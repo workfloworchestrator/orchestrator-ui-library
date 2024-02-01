@@ -38,3 +38,6 @@ npm-debug.log*
 # IDE
 .idea
 .vscode
+
+# typescript
+tsconfig.tsbuildinfo
