@@ -57,7 +57,7 @@ deploy dev:
       - tags
       - pipelines
 
-deploy production:
+.deploy production:
   variables:
     KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.automation.surf.net
     DEPLOY_NAMESPACE: production

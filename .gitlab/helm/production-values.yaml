@@ -1,0 +1,25 @@
+image:
+  setTag: true
+
+env:
+  ENVIRONMENT_NAME: "Production"
+  PROCESS_DETAIL_REFETCH_INTERVAL: "3000"
+  ORCHESTRATOR_API_HOST: "https://orchestrator.automation.surf.net"
+  ORCHESTRATOR_API_PATH: "/api"
+  ORCHESTRATOR_GRAPHQL_HOST: "https://orchestrator.automation.surf.net"
+  ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
+  AUTH_ACTIVE: "true"
+  NEXTAUTH_SECRET: "EcABWGo8ZL07Ki9e9uJEvC7D7Bf0wFoExaLyiUs/+h8="
+  NEXTAUTH_ID: "connext"
+  NEXTAUTH_CLIENT_ID: "orchestrator-client.automation.surf.net"
+  NEXTAUTH_URL: "https://orchestrator-v2.automation.surf.net/api/auth"
+  FRONTEND_URL: "https://orchestrator-v2.automation.surf.net"
+  CIM_API_HOST: "https://orchestrator.automation.surf.net"
+  NEXTAUTH_ISSUER: "https://connect.surfconext.nl"
+
+ingress:
+  ingressClassName: nginx-production
+  extraWhitelistSourceRange:
+    - 10.0.0.0/8
+  annotations:
+    cert-manager.io/issuer: letsencrypt

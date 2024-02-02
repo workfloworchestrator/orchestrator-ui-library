@@ -1,0 +1,22 @@
+image:
+  setTag: true
+
+env:
+  ENVIRONMENT_NAME: "Development"
+  PROCESS_DETAIL_REFETCH_INTERVAL: "3000"
+  ORCHESTRATOR_API_HOST: "https://orchestrator.dev.automation.surf.net"
+  ORCHESTRATOR_API_PATH: "/api"
+  ORCHESTRATOR_GRAPHQL_HOST: "https://orchestrator.dev.automation.surf.net"
+  ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
+  AUTH_ACTIVE: "false"
+  NEXTAUTH_SECRET: "ToDo"
+  CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
+
+ingress:
+  tls:
+    secretName: tls-secret-orchestrator-ui
+  ingressClassName: nginx-development
+  extraWhitelistSourceRange:
+    - 10.0.0.0/8
+  annotations:
+    cert-manager.io/issuer: letsencrypt
