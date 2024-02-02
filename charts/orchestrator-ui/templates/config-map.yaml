@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  annotations:
+    helm.sh/chart: {{ include "surf-common.chart" . }}
+  name: {{ .Values.configMapName }}-{{ .Release.Namespace }}
+  namespace: {{ .Release.Namespace }}
+{{- with .Values.env }}
+data:
+    {{- toYaml . | nindent 8 }}
+{{- end }}

@@ -1,0 +1,11 @@
+env:
+  NEXTAUTH_ID: "keycloak"
+  NEXTAUTH_CLIENT_ID: "orchestrator-ui-v2.test.automation.surf.net"
+
+ingress:
+  enabled: true
+  tls:
+    secretName: null
+  annotations:
+  extraWhitelistSourceRange:
+    - 10.0.0.0/8

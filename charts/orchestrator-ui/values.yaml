@@ -1,0 +1,68 @@
+# Default values for orchestrator-ui.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: overriden-by-okteto
+  setTag: false
+  tag:
+  secrets:
+    - name: gitlab-registry-orchestrator-ui
+
+deployToNewCluster: false
+
+configMapName: "orchestrator-ui-configuration"
+
+nameOverride: "orchestrator-ui"
+fullnameOverride: "orchestrator-ui-service"
+
+service:
+  port: 80
+  internalPort: 3000
+
+ingress:
+  enabled: true
+  environmentUrl:
+  tls:
+    secretName: null
+  whitelistSourceRange:
+    - 145.90.230.0/23
+    - 145.101.60.0/23
+    - 91.208.87.0/24
+    - 95.142.102.0/24
+    - 185.150.69.52/32
+    - 192.87.118.43/32
+    - 145.144.240.0/24
+    - 192.87.102.192/27
+    - 195.169.126.0/23
+    - 145.101.126.0/24
+    - 145.145.2.81/32
+    - 150.254.160.149/32 # uptime kuma
+  extraWhitelistSourceRange: []
+  ingressClassName: nginx
+  annotations:
+
+healthChecks:
+  enabled: false
+
+resources:
+  limits:
+    memory: 1000Mi
+  requests:
+    memory: 1000Mi
+
+env:
+  CIM_API_PATH: "/cim"
+
+opa:
+  enabled: false
+
+gitlab:
+  app:
+  env:
+
+secret:
+  secretChecksum:
+  secretName: orchestrator-ui-secret

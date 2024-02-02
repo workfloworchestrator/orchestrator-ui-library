@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.nameOverride }}
+  labels:
+    app.kubernetes.io/name: {{ .Values.nameOverride }}
+    helm.sh/chart: {{ include "surf-common.chart" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.nameOverride }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ .Values.nameOverride }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+      annotations:
+        {{- include "surf-common.gitlab-annotations" .Values.gitlab | nindent 8 }}
+        checksum/config: {{ include (print $.Template.BasePath "/config-map.yaml") . | sha256sum }}
+        co.elastic.logs/enabled: "true"
+        co.elastic.logs/fileset.stderr: error
+        co.elastic.logs/fileset.stdout: access
+        co.elastic.logs/module: nginx
+    spec:
+      imagePullSecrets:
+        {{- if .Values.deployToNewCluster }}
+        {{ include "surf-common.gitlab-image-pull-secrets" nil | nindent 8 }}
+        {{- else -}}
+        {{ toYaml .Values.image.secrets | nindent 8 }}
+        {{- end }}
+      containers:
+        - name: {{ .Values.nameOverride }}
+          image: {{ .Values.image.repository }}{{- if .Values.image.setTag }}:{{ .Values.image.tag }}{{ end }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Values.configMapName }}-{{ .Release.Namespace }}
+          {{- if .Values.secret.secretName }}
+            - secretRef:
+                name: {{ .Values.secret.secretName }}
+           {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.internalPort }}
+              protocol: TCP
+          {{- if .Values.healthChecks.enabled }}
+          livenessProbe: &livenessProbe
+            httpGet:
+              path: /user/api/config
+              port: http
+              httpHeaders:
+                - name: Accept
+                  value: application/json
+            failureThreshold: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
+          readinessProbe: *livenessProbe
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          {{- end }}
