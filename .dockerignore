@@ -1,5 +1,9 @@
+.git/
+.gitlab/
+charts/
 .idea/
 .next/
 node_modules/
 dist/
 out/
+.gitlab-ci.yaml
