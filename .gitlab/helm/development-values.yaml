@@ -13,6 +13,8 @@ env:
   CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
 
 ingress:
+  tls:
+    secretName: tls-secret-orchestrator-ui
   ingressClassName: nginx-development
   extraWhitelistSourceRange:
     - 10.0.0.0/8
