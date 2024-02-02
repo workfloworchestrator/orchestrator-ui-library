@@ -1,23 +1,18 @@
 build:
-  orchestrator-ui-v2:
+  orchestrator-ui:
     context: .
     dockerfile: Dockerfile
-    args:
-      BRANCH_OPEN_SOURCE: ${BRANCH_OPEN_SOURCE}
-      COMMIT_OPEN_SOURCE: ${COMMIT_OPEN_SOURCE}
 
 deploy:
   image: git.ia.surfsara.nl:5050/netdev/public-build-containers/okteto-pipeline-runner:${PIPELINE_RUNNER_SHA}
   commands:
-    - echo "K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET=$(python /usr/bin/surf-deploy.py password orchestrator-ui-v2.test.automation.surf.net | grep OUTPUT_FOR_BASH | cut -d "=" -f 2)" >> $OKTETO_ENV
-    - echo "Github branch=${BRANCH_OPEN_SOURCE}"
-    - echo "Github commit=${COMMIT_OPEN_SOURCE}"
-    - echo "Deploy image=${OKTETO_BUILD_ORCHESTRATOR_UI_V2_IMAGE}"
-    - echo "Github commit=${DEPLOY_NAME:-orchestrator-ui-v2}"
+    - echo "K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET=$(python /usr/bin/surf-deploy.py password orchestrator-ui.test.automation.surf.net | grep OUTPUT_FOR_BASH | cut -d "=" -f 2)" >> $OKTETO_ENV
+    - echo "Deploy image=${OKTETO_BUILD_ORCHESTRATOR_UI_IMAGE}"
+    - echo "Github commit=${DEPLOY_NAME:-orchestrator-ui}"
     - bash auto-deploy.sh prepare_helm
     - >
       OKTETO_NAMESPACE=$DEPLOY_NAMESPACE bash -c "
-      APP_SECRET=${DEPLOY_NAME:-orchestrator-ui-v2}
+      APP_SECRET=${DEPLOY_NAME:-orchestrator-ui}
       APP_SHORT=ORCHUI bash auto-deploy.sh
       create_application_secret"
     - >
@@ -27,14 +22,14 @@ deploy:
         export BACKEND_URL=https://orchestrator.dev.automation.surf.net
       fi &&
       helm upgrade --install --debug --wait
-      -f .gitlab/helm/okteto-values-opensource.yaml
-      --set image.repository=${OKTETO_BUILD_ORCHESTRATOR_UI_V2_IMAGE}
+      -f .gitlab/helm/okteto-values.yaml
+      --set image.repository=${OKTETO_BUILD_ORCHESTRATOR_UI_IMAGE}
       --set image.setTag=false
-      --set nameOverride="${DEPLOY_NAME:-orchestrator-ui-v2}"
-      --set configMapName="${DEPLOY_NAME:-orchestrator-ui-v2}"
+      --set nameOverride="${DEPLOY_NAME:-orchestrator-ui}"
+      --set configMapName="${DEPLOY_NAME:-orchestrator-ui}"
       --set secret.secretName="${DEPLOY_NAME}"
       --set image.pullPolicy="Always"
-      --set ingress.environmentUrl="${URL_PREFIX:-ui-v2}-${OKTETO_NAMESPACE}.test.automation.surf.net"
+      --set ingress.environmentUrl="${URL_PREFIX:-ui}-${OKTETO_NAMESPACE}.test.automation.surf.net"
       --set healthChecks.enabled=false
       --set env.ENVIRONMENT_NAME="${ENVIRONMENT_NAME:-Development}"
       --set-string env.PROCESS_DETAIL_REFETCH_INTERVAL="${PROCESS_DETAIL_REFETCH_INTERVAL:-3000}"
@@ -47,6 +42,5 @@ deploy:
       --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
       --set env.NEXTAUTH_ISSUER="https://keycloak-${OKTETO_NAMESPACE}.test.automation.surf.net/realms/development"
       --set env.NEXTAUTH_URL="https://${URL_PREFIX}-${OKTETO_NAMESPACE}.test.automation.surf.net/api/auth"
-      --set env.APP_WORKDIR="${APP_WORKDIR:-apps/wfo-ui}"
-      ${DEPLOY_NAME:-orchestrator-ui-v2} charts/orchestrator-ui-opensource
+      ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui
     - echo "should be deployed"
