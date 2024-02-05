@@ -123,3 +123,30 @@ export const useAcceptImpact = () => {
         },
     });
 };
+
+export const useCreateServiceTicket = () => {
+    const { queryClient, cimApiBaseUrl, requestHeaders } = useCimSettings();
+
+    const mutate = async (payload: any) => {
+        const data = payload;
+
+        const response = await fetch(
+            `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}`,
+            {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...requestHeaders,
+                },
+            },
+        );
+        return await response.json();
+    };
+
+    return useMutation(mutate, {
+        onSuccess: () => {
+            queryClient.invalidateQueries(['serviceTickets']);
+        },
+    });
+}

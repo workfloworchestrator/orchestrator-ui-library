@@ -17,17 +17,17 @@ import {
     StoredTableConfig,
     WfoFilterTabs,
     useDataDisplayParams,
-    useStoredTableConfig,
+    useStoredTableConfig, WfoPlusCircleFill,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY,
     COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY,
-} from '../../constants-surf';
+} from '@/constants-surf';
 import {
     ServiceTicketDefinition,
     WfoServiceTicketListTabType,
-} from '../../types';
+} from '@/types';
 import { WfoServiceTicketsList } from '../WfoServiceTicketsList';
 import { getServiceTicketListTabTypeFromString } from '../WfoServiceTicketsList/getServiceTicketListTabTypeFromString';
 import { defaultServiceTicketsListTabs } from './tabConfig';
@@ -76,6 +76,11 @@ export const WfoServiceTicketListPage = () => {
             },
         });
 
+    const navigateToNewServiceTicketPage = () => {
+        const currentPath = router.asPath;
+        router.push(`${currentPath}/create`);
+    };
+
     const handleChangeServiceTicketListTab = (
         updatedServiceTicketListTab: WfoServiceTicketListTabType,
     ) => {
@@ -103,7 +108,8 @@ export const WfoServiceTicketListPage = () => {
                     <EuiButton
                         style={{ paddingInline: '1vw' }}
                         fill
-                        iconType="plusInCircleFilled"
+                        iconType={()=> <WfoPlusCircleFill color={"currentColor"}/>}
+                        onClick={navigateToNewServiceTicketPage}
                     >
                         {t('newServiceTicket')}
                     </EuiButton>
