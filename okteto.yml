@@ -2,6 +2,9 @@ build:
   orchestrator-ui:
     context: .
     dockerfile: Dockerfile
+    # export_cache: ${COMMIT_UI_LIBRARY}
+    args:
+      COMMIT_SHA: ${COMMIT_UI_LIBRARY}
 
 deploy:
   image: git.ia.surfsara.nl:5050/netdev/public-build-containers/okteto-pipeline-runner:${PIPELINE_RUNNER_SHA}

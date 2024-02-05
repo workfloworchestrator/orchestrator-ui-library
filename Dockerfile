@@ -5,7 +5,11 @@ RUN apk update && apk add git
 
 WORKDIR /usr/src/app
 
+ARG COMMIT_SHA
+
 RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.git
+RUN cd orchestrator-ui-library && git checkout ${COMMIT_SHA}
+
 COPY . orchestrator-ui-library/apps/wfo-ui-surf
 
 WORKDIR /usr/src/app/orchestrator-ui-library
