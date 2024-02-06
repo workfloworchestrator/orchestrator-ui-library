@@ -85,9 +85,9 @@ function CustomApp({
                     <StoreProvider
                         initialOrchestratorConfig={orchestratorConfig}
                     >
-                        <SessionProvider session={pageProps.session}>
-                            <WfoAuth>
-                                <NoSSR>
+                        <NoSSR>
+                            <SessionProvider session={pageProps.session}>
+                                <WfoAuth>
                                     <EuiProvider
                                         colorMode="light"
                                         modify={defaultOrchestratorTheme}
@@ -146,9 +146,9 @@ function CustomApp({
                                             </QueryClientProvider>
                                         </ApiClientContextProvider>
                                     </EuiProvider>
-                                </NoSSR>
-                            </WfoAuth>
-                        </SessionProvider>
+                                </WfoAuth>
+                            </SessionProvider>
+                        </NoSSR>
                     </StoreProvider>
                 </SurfConfigProvider>
             </OrchestratorConfigProvider>
