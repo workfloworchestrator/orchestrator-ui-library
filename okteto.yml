@@ -2,6 +2,7 @@ build:
   orchestrator-ui:
     context: .
     dockerfile: Dockerfile
+    target: dev
     # export_cache: ${COMMIT_UI_LIBRARY}
     args:
       COMMIT_SHA: ${COMMIT_UI_LIBRARY}

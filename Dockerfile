@@ -1,10 +1,16 @@
 FROM node:18-alpine as builder
 ENV NEXT_TELEMETRY_DISABLED 1
 
+
+####################################
+### IMAGE FOR OKTETO
+### with commit-sha of ui-library as
+### a variable
+FROM builder as dev
+
 RUN apk update && apk add git
 
 WORKDIR /usr/src/app
-
 ARG COMMIT_SHA
 
 RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.git
@@ -19,4 +25,18 @@ RUN npm run build
 
 EXPOSE 3000
 
-CMD pwd && cd apps/wfo-ui-surf && npm start
+CMD cd apps/wfo-ui-surf && npm start
+
+####################################
+### IMAGE FOR PRODUCTION/DEVELOPMENT
+FROM builder
+ENV NEXT_TELEMETRY_DISABLED 1
+
+COPY . .
+
+RUN npm ci
+RUN npm run build
+
+EXPOSE 3000
+
+CMD npm start
