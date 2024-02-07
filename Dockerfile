@@ -1,7 +1,6 @@
 FROM node:18-alpine as builder
 ENV NEXT_TELEMETRY_DISABLED 1
 
-
 ####################################
 ### IMAGE FOR OKTETO
 ### with commit-sha of ui-library as
