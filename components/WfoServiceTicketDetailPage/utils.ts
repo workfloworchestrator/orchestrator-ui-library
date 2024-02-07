@@ -5,7 +5,7 @@ import {
     ImpactedCustomersTableColumns,
     ImpactedCustomersTableData,
     ImpactedObject,
-    ServiceTicketProcessState,
+    ServiceTicketProcessState, IMSCircuit, BackgroundJobLog,
 } from '@/types';
 
 export const abortEnabledValues: ServiceTicketProcessState[] = [
@@ -135,3 +135,43 @@ export const getImpactedCustomersTableData = (
         imsCircuits: impactedObject.ims_circuits,
     };
 };
+
+export const makeDescriptionListItem = (
+    attr: string,
+    jsonValue: string,
+): {
+    title: string;
+    description: string;
+} => {
+    switch (attr) {
+        case 'circuits':
+            const ciruitNames = JSON.parse(jsonValue).map(
+                (circuit: IMSCircuit) =>
+                    `"${circuit.ims_circuit_name || '???'}"`,
+            );
+            ciruitNames.sort();
+            return {
+                title: 'circuits',
+                description: `[${ciruitNames.join(', ')}]`,
+            };
+        case 'subscription_info':
+            const subscriptionDescription =
+                JSON.parse(jsonValue).description || '???';
+            return {
+                title: 'description',
+                description: subscriptionDescription,
+            };
+        default:
+            return { title: attr, description: jsonValue };
+    }
+};
+
+export const mapBackgroundLogToColumns = (data: BackgroundJobLog[]) => {
+    return data.map(({ entry_time, process_state, message, context }) => ({
+        entryTime: entry_time,
+        processState: process_state,
+        message,
+        context,
+    }));
+};
+

@@ -19,46 +19,17 @@ import {
     getSortDirectionFromString,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { BackgroundJobLog, BackgroundJobLogColumns, IMSCircuit } from '@/types';
+import { BackgroundJobLog, BackgroundJobLogColumns } from '@/types';
+import {makeDescriptionListItem, mapBackgroundLogToColumns} from "@/components/WfoServiceTicketDetailPage/utils";
 
 interface WfoBackgroundJobsModalProps {
     data: BackgroundJobLog[];
     closeModal: () => void;
 }
 
-const make_description_listitem = (
-    attr: string,
-    json_value: string,
-): {
-    title: string;
-    description: string;
-} => {
-    switch (attr) {
-        case 'circuits':
-            const ciruit_names = JSON.parse(json_value).map(
-                (circuit: IMSCircuit) =>
-                    `"${circuit.ims_circuit_name || '???'}"`,
-            );
-            ciruit_names.sort();
-            return {
-                title: 'circuits',
-                description: `[${ciruit_names.join(', ')}]`,
-            };
-        case 'subscription_info':
-            const subscription_description =
-                JSON.parse(json_value).description || '???';
-            return {
-                title: 'description',
-                description: subscription_description,
-            };
-        default:
-            return { title: attr, description: json_value };
-    }
-};
-
-const render_context = (context: object) => {
-    const items = Object.entries(context)
-        .map(([attr, value]) => make_description_listitem(attr, value))
+const BackgroundJobContext = ({jobContext}: {jobContext: object}) => {
+    const items = Object.entries(jobContext)
+        .map(([attr, value]) => makeDescriptionListItem(attr, value))
         .filter((item) => item !== undefined);
     items.sort((a, b) => (a.title < b.title ? -1 : 1));
     return (
@@ -69,15 +40,6 @@ const render_context = (context: object) => {
             compressed={true}
         />
     );
-};
-
-const mapBackgroundLogToColumns = (data: BackgroundJobLog[]) => {
-    return data.map(({ entry_time, process_state, message, context }) => ({
-        entryTime: entry_time,
-        processState: process_state,
-        message,
-        context,
-    }));
 };
 
 export const WfoBackgroundJobsModal = ({
@@ -116,7 +78,7 @@ export const WfoBackgroundJobsModal = ({
             field: 'context',
             name: 'Context',
             sortable: true,
-            render: (context: object) => render_context(context),
+            render: (jobContext: object) => <BackgroundJobContext jobContext={jobContext}/>,
             width: '40%',
         },
     };
