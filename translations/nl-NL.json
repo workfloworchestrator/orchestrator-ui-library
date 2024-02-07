@@ -99,7 +99,10 @@
                     "sendOpenEmail": "Todo-Send OPEN e-mail",
                     "sendUpdateEmail": "Todo-Send UPDATE e-mail",
                     "sendOpenCloseEmail": "Todo-Send OPEN & CLOSE e-mail",
-                    "sendCloseEmail": "Todo-Send CLOSE e-mail"
+                    "sendCloseEmail": "Todo-Send CLOSE e-mail",
+                    "restartOpenRelate": "Todo-Restart OPEN relate",
+                    "backgroundJobLogs": "Todo-Background job logs",
+                    "activeBackgroundJobs": "Todo-Active background jobs"
                 }
             }
         }

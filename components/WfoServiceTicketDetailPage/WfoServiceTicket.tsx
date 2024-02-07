@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import {
     EuiButton,
+    EuiFacetButton,
     EuiFlexGroup,
     EuiFlexItem,
     EuiIcon,
@@ -17,15 +18,23 @@ import {
     WfoContactEnvelopeFill,
     WfoDropdownButton,
     WfoLoading,
+    WfoRefresh,
+    WfoXCircleFill,
     useFilterQueryWithRest,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { WfoBackgroundJobsModal } from '@/components/WfoServiceTicketDetailPage/WfoBackgroundJobsModal';
 import { WfoServiceTicketNotificationLog } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketNotificationLog';
 import { WfoServiceTicketSentEmails } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketSentEmails';
 import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
-import { ServiceTicketTabIds, ServiceTicketWithDetails } from '@/types';
+import { useCimRestartOpenRelate } from '@/hooks/modifyResourceHooks';
+import {
+    ServiceTicketProcessState,
+    ServiceTicketTabIds,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 import { ServiceTicketDropdownItems } from './WfoServiceTicketDropdownItems';
 import { WfoServiceTicketGeneral } from './WfoServiceTicketGeneral';
@@ -40,12 +49,15 @@ export const WfoServiceTicket = ({
 }: WfoServiceTicketProps) => {
     const t = useTranslations('cim.serviceTickets.detail');
     const { cimApiBaseUrl } = useContext(SurfConfigContext);
+    const [isBackgroundJobModalOpen, setIsBackgroundJobModalOpen] =
+        useState(false);
+    const { mutate } = useCimRestartOpenRelate();
 
     const [selectedTabId, setSelectedTabId] = useState<ServiceTicketTabIds>(
         ServiceTicketTabIds.GENERAL_TAB,
     );
 
-    const { data, isFetching } =
+    const { data: serviceTicket, isFetching } =
         useFilterQueryWithRest<ServiceTicketWithDetails>(
             cimApiBaseUrl + CIM_TICKETS_ENDPOINT + '/' + serviceTicketId,
             ['serviceTickets', serviceTicketId],
@@ -54,6 +66,11 @@ export const WfoServiceTicket = ({
     const onSelectedTabChanged = (id: ServiceTicketTabIds) => {
         setSelectedTabId(id);
     };
+
+    const handleCloseBackgroundJobModal = () =>
+        setIsBackgroundJobModalOpen(false);
+    const handleOpenBackgroundJobModal = () =>
+        setIsBackgroundJobModalOpen(true);
 
     const WfoDetailPageTabs = ({
         sentEmailsCount,
@@ -119,26 +136,59 @@ export const WfoServiceTicket = ({
     return (
         <>
             {(isFetching && <WfoLoading />) ||
-                (data && (
+                (serviceTicket && (
                     <>
+                        {isBackgroundJobModalOpen && (
+                            <WfoBackgroundJobsModal
+                                data={serviceTicket.background_logs}
+                                closeModal={handleCloseBackgroundJobModal}
+                            />
+                        )}
                         <EuiFlexGroup
                             css={{ marginBottom: 10 }}
                             justifyContent="spaceBetween"
+                            alignItems={'center'}
                         >
                             <EuiFlexItem grow={true}>
                                 <EuiText>
-                                    <h2>{data.title_nl}</h2>
+                                    <h2>{serviceTicket.title_nl}</h2>
                                 </EuiText>
+                            </EuiFlexItem>
+                            <EuiFlexItem grow={false} style={{ minWidth: 100 }}>
+                                <EuiFacetButton
+                                    style={{ marginTop: -3 }}
+                                    icon={<EuiIcon type="apmTrace" />}
+                                    onClick={handleOpenBackgroundJobModal}
+                                    quantity={
+                                        serviceTicket?.background_logs.length
+                                    }
+                                >
+                                    {t('buttons.backgroundJobLogs')}
+                                </EuiFacetButton>
+                            </EuiFlexItem>
+                            <EuiFlexItem grow={false} style={{ minWidth: 140 }}>
+                                <EuiFacetButton
+                                    quantity={
+                                        serviceTicket?.transition_action ? 1 : 0
+                                    }
+                                    isSelected={
+                                        !!serviceTicket?.transition_action
+                                    }
+                                >
+                                    {t('buttons.activeBackgroundJobs')}
+                                </EuiFacetButton>
                             </EuiFlexItem>
                             <EuiFlexItem grow={false}>
                                 <EuiFlexGroup>
                                     <EuiFlexItem grow={false}>
                                         <EuiButton
-                                            iconType="error"
+                                            iconType={() => (
+                                                <WfoXCircleFill color="currentColor" />
+                                            )}
                                             color="danger"
                                             isDisabled={
                                                 !abortEnabledValues.includes(
-                                                    data.process_state,
+                                                    serviceTicket.process_state,
                                                 )
                                             }
                                         >
@@ -150,32 +200,63 @@ export const WfoServiceTicket = ({
                                             label={t('buttons.sendNewEmail')}
                                         >
                                             <ServiceTicketDropdownItems
-                                                serviceTicket={data}
+                                                serviceTicket={serviceTicket}
                                             />
                                         </WfoDropdownButton>
                                     </EuiFlexItem>
+                                    {serviceTicket?.process_state ===
+                                        ServiceTicketProcessState.NEW && (
+                                        <EuiFlexItem
+                                            grow={false}
+                                            style={{ minWidth: 200 }}
+                                        >
+                                            <EuiButton
+                                                color={'danger'}
+                                                iconType={() => (
+                                                    <WfoRefresh color="currentColor" />
+                                                )}
+                                                isDisabled={
+                                                    serviceTicket?.transition_action !==
+                                                    null
+                                                }
+                                                isLoading={
+                                                    serviceTicket?.transition_action !==
+                                                    null
+                                                }
+                                                size="m"
+                                                fill
+                                                onClick={() => {
+                                                    mutate(serviceTicketId);
+                                                }}
+                                            >
+                                                {t('buttons.restartOpenRelate')}
+                                            </EuiButton>
+                                        </EuiFlexItem>
+                                    )}
                                 </EuiFlexGroup>
                             </EuiFlexItem>
                         </EuiFlexGroup>
                         <WfoDetailPageTabs
                             sentEmailsCount={
-                                data.email_logs ? data.email_logs.length : '0'
+                                serviceTicket.email_logs
+                                    ? serviceTicket.email_logs.length
+                                    : '0'
                             }
                         />
                         {selectedTabId === ServiceTicketTabIds.GENERAL_TAB && (
                             <WfoServiceTicketGeneral
-                                serviceTicketDetail={data}
+                                serviceTicketDetail={serviceTicket}
                             />
                         )}
                         {selectedTabId ===
                             ServiceTicketTabIds.NOTIFICATION_LOG && (
                             <WfoServiceTicketNotificationLog
-                                serviceTicketDetail={data}
+                                serviceTicketDetail={serviceTicket}
                             />
                         )}
                         {selectedTabId === ServiceTicketTabIds.SENT_EMAILS && (
                             <WfoServiceTicketSentEmails
-                                serviceTicketDetail={data}
+                                serviceTicketDetail={serviceTicket}
                             />
                         )}
                     </>

@@ -3,7 +3,13 @@ import React, { useContext, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { Criteria, EuiText } from '@elastic/eui';
+import {
+    Criteria,
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiLoadingSpinner,
+    EuiText,
+} from '@elastic/eui';
 import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
@@ -13,6 +19,7 @@ import {
     WfoBasicTable,
     WfoDataSorting,
     WfoTableColumns,
+    WfoWarningTriangle,
     formatDate,
     getSortDirectionFromString,
     getWfoBasicTableStyles,
@@ -103,7 +110,32 @@ export const WfoServiceTicketsList = ({
             name: t('jiraTicketId'),
             width: '100',
             render: (value, object) => (
-                <Link href={`/service-tickets/${object._id}`}>{value}</Link>
+                <EuiFlexGroup gutterSize={'s'} alignItems={'center'}>
+                    {object.transition_action === null &&
+                        object.process_state === NEW && (
+                            <EuiFlexItem>
+                                <WfoWarningTriangle
+                                    color={theme.colors.warningText}
+                                    width={22}
+                                    height={22}
+                                />
+                            </EuiFlexItem>
+                        )}
+                    {object.transition_action === 'relating' &&
+                        object.process_state === NEW && (
+                            <EuiFlexItem>
+                                <EuiLoadingSpinner
+                                    css={{ marginLeft: theme.size.xs }}
+                                    size="m"
+                                />
+                            </EuiFlexItem>
+                        )}
+                    <EuiFlexItem>
+                        <Link href={`/service-tickets/${object._id}`}>
+                            {value}
+                        </Link>
+                    </EuiFlexItem>
+                </EuiFlexGroup>
             ),
             sortable: true,
         },
@@ -115,7 +147,7 @@ export const WfoServiceTicketsList = ({
         process_state: {
             field: SERVICE_TICKET_FIELD_PROCESS_STATE,
             name: t('processState'),
-            width: '120',
+            width: '100',
             render: (value, object) => (
                 <WfoServiceTicketStatusBadge
                     serviceTicketState={object.process_state}
@@ -125,7 +157,7 @@ export const WfoServiceTicketsList = ({
         opened_by: {
             field: SERVICE_TICKET_FIELD_OPENED_BY,
             name: t('openedBy'),
-            width: '180',
+            width: '150',
         },
         start_date: {
             field: SERVICE_TICKET_FIELD_START_DATE,
@@ -134,7 +166,7 @@ export const WfoServiceTicketsList = ({
             render: (date, object) => {
                 return object.create_date > date ? (
                     <EuiText color={theme.colors.dangerText} size={'s'}>
-                        <b>{formatDate(date)}</b>
+                        {formatDate(date)}
                     </EuiText>
                 ) : (
                     <EuiText size="s">{formatDate(date)}</EuiText>

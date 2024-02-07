@@ -70,6 +70,7 @@ export type ServiceTicketDefinition = {
     last_update_time: string;
     title_nl: string;
     title_en?: string;
+    transition_action?: string;
 };
 
 export type ServiceTicketListItem = Pick<
@@ -192,6 +193,13 @@ export interface BackgroundJobLog {
     subscription_id?: string;
     entry_time: string;
     process_state: string;
+    context: object;
+}
+
+export interface BackgroundJobLogColumns {
+    entryTime: string;
+    processState: string;
+    message: string;
     context: object;
 }
 
