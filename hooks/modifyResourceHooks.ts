@@ -1,14 +1,13 @@
 import { useContext } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 
-import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/router';
-
-import {
+import { useWfoSession,
     ToastTypes,
-    useSessionWithToken,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 import {
     ACCEPT_IMPACT_ENDPOINT,
@@ -35,7 +34,7 @@ export interface AcceptImpactPayload {
 
 const useCimSettings = () => {
     const queryClient = useQueryClient();
-    const { session } = useSessionWithToken();
+    const { session } = useWfoSession();
     const { cimApiBaseUrl } = useContext(SurfConfigContext);
     let requestHeaders = {};
 
