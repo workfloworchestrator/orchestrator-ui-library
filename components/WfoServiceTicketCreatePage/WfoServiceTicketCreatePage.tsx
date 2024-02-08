@@ -1,41 +1,39 @@
-import {EuiButton, EuiFlexGroup, EuiFlexItem, EuiHorizontalRule, EuiSpacer, EuiTitle} from "@elastic/eui";
+import {EuiSpacer, EuiTitle, EuiPanel} from "@elastic/eui";
 import React from "react";
-import {CreateForm, WfoXCircleFill} from "@orchestrator-ui/orchestrator-ui-components";
-import {CreateServiceTicketPayload} from "@/types";
+import {CreateForm} from "@orchestrator-ui/orchestrator-ui-components";
+import {CreateServiceTicketPayload, ServiceTicketUserInput} from "@/types";
 import {useCreateServiceTicket} from "@/hooks/modifyResourceHooks";
-import {redirect} from "next/navigation";
+import {useRouter} from "next/router";
+import {useTranslations} from "next-intl";
+import {PATH_SERVICE_TICKETS} from "@/constants-surf";
 
 export const WfoServiceTicketCreatePage = () => {
-    // const {theme} = useOrchestratorTheme();
-    // const {redirect, customApiClient} = useContext(ApplicationContext);
+    const t = useTranslations("cim.serviceTickets");
     const { mutate } = useCreateServiceTicket();
+    const router = useRouter();
 
 
-    const handleSubmit = async (userInputs: any) => {
+    const handleSubmit = async (userInputs: ServiceTicketUserInput) => {
         const ticket: CreateServiceTicketPayload = {
             ims_pw_id: userInputs.ims_ticket.name,
             jira_ticket_id: userInputs.jira_ticket.ticket_id,
             title_nl: userInputs.jira_ticket.summary,
             type: userInputs.ticket_type,
         };
-        mutate(ticket).then(() => redirect("/tickets"));
+        mutate(ticket);
     };
+    const handleCancel = () => router.replace(PATH_SERVICE_TICKETS)
 
     return (
         <>
             <EuiSpacer size="s"/>
-            <EuiFlexGroup>
-                <EuiFlexItem>
-                    <EuiTitle size="l">
-                        <h1> New service ticket </h1>
-                    </EuiTitle>
-                </EuiFlexItem>
-                <EuiFlexItem grow={false}>
-                    <EuiButton color={"danger"} iconType={()=> <WfoXCircleFill color={"currentColor"}/>}> Cancel </EuiButton>
-                </EuiFlexItem>
-            </EuiFlexGroup>
-            <CreateForm formKey="create_ticket_form" handleSubmit={handleSubmit} />
-            <EuiHorizontalRule/>
+            <EuiTitle size="l">
+                <h1> {t("newServiceTicket")}</h1>
+            </EuiTitle>
+            <EuiSpacer/>
+            <EuiPanel>
+                <CreateForm formKey="create_ticket_form" handleSubmit={handleSubmit} handleCancel={handleCancel}/>
+            </EuiPanel>
         </>
     );
 };

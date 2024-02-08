@@ -22,7 +22,7 @@ import {
 
 import {
     ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY,
-    COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY,
+    COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY, PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import {
     ServiceTicketDefinition,
@@ -77,8 +77,7 @@ export const WfoServiceTicketListPage = () => {
         });
 
     const navigateToNewServiceTicketPage = () => {
-        const currentPath = router.asPath;
-        router.push(`${currentPath}/create`);
+        router.push(`${PATH_SERVICE_TICKETS}/create`);
     };
 
     const handleChangeServiceTicketListTab = (
@@ -93,7 +92,7 @@ export const WfoServiceTicketListPage = () => {
     )?.alwaysOnFilters;
 
     if (!selectedServiceTicketListTab) {
-        router.replace('/service-tickets');
+        router.replace(PATH_SERVICE_TICKETS);
         return null;
     }
 

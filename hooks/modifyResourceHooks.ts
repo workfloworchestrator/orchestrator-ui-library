@@ -1,15 +1,18 @@
-import { useContext } from 'react';
-import { useMutation, useQueryClient } from 'react-query';
+import {useContext} from 'react';
+import {useMutation, useQueryClient} from 'react-query';
 
-import { useSessionWithToken } from '@orchestrator-ui/orchestrator-ui-components';
+import {ToastTypes, useSessionWithToken, useShowToastMessage} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ACCEPT_IMPACT_ENDPOINT,
     CIM_TICKETS_ENDPOINT,
     PATCH_IMPACT_OVERRIDE_ENDPOINT,
+    PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
-import { ImpactLevel, ServiceTicketWithDetails } from '@/types';
+import {SurfConfigContext} from '@/contexts/SurfConfigContext';
+import {CreateServiceTicketPayload, ImpactLevel, ServiceTicketWithDetails} from '@/types';
+import {useTranslations} from "next-intl";
+import {useRouter} from "next/router";
 
 export interface PatchImpactOverridePayload {
     impact_override: ImpactLevel;
@@ -125,28 +128,41 @@ export const useAcceptImpact = () => {
 };
 
 export const useCreateServiceTicket = () => {
-    const { queryClient, cimApiBaseUrl, requestHeaders } = useCimSettings();
+    const { cimApiBaseUrl, requestHeaders, queryClient } = useCimSettings();
+    const { showToastMessage } = useShowToastMessage();
+    const t = useTranslations('cim.serviceTickets');
+    const router = useRouter();
 
-    const mutate = async (payload: any) => {
-        const data = payload;
-
+    const mutate = async (payload: CreateServiceTicketPayload) => {
         const response = await fetch(
             `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}`,
             {
                 method: 'POST',
-                body: JSON.stringify(data),
+                body: JSON.stringify(payload),
                 headers: {
                     'Content-Type': 'application/json',
                     ...requestHeaders,
                 },
             },
         );
+        !response.ok ?
+            showToastMessage(
+                ToastTypes.ERROR,
+                t('failedToCreate'),
+                t('error')) :
+            showToastMessage(
+                ToastTypes.SUCCESS,
+                t('successfullyCreated'),
+                t('success'),
+            );
+
         return await response.json();
     };
 
     return useMutation(mutate, {
         onSuccess: () => {
             queryClient.invalidateQueries(['serviceTickets']);
+            router.push(PATH_SERVICE_TICKETS);
         },
     });
 }
