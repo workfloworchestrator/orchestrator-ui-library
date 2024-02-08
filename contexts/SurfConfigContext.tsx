@@ -14,12 +14,20 @@ export type SurfConfig = {
     cimDefaultSendingLevel: ImpactLevel;
     cimApiBaseUrl: string;
     imsBaseUrl: string;
+    openPolicyAgent: {
+        publicBundleUrl: string;
+        clientId: string;
+    };
 };
 
 export const SurfConfigContext = createContext<SurfConfig>({
     cimDefaultSendingLevel: ImpactLevel.NEVER,
     cimApiBaseUrl: '',
     imsBaseUrl: '',
+    openPolicyAgent: {
+        publicBundleUrl: '',
+        clientId: '',
+    },
 });
 
 export type SuftConfigProviderProps = {

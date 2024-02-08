@@ -19,7 +19,6 @@ import {
     OrchestratorConfig,
     OrchestratorConfigProvider,
     StoreProvider,
-    WfoAuth,
     WfoErrorBoundary,
     WfoPageTemplate,
     WfoToastsList,
@@ -27,6 +26,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
+import { WfoAuthWithPolicy } from '@/components/WfoAuthWithPolicy/WfoAuthWithPolicy';
 import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
@@ -87,7 +87,7 @@ function CustomApp({
                     >
                         <NoSSR>
                             <SessionProvider session={pageProps.session}>
-                                <WfoAuth>
+                                <WfoAuthWithPolicy>
                                     <EuiProvider
                                         colorMode="light"
                                         modify={defaultOrchestratorTheme}
@@ -146,7 +146,7 @@ function CustomApp({
                                             </QueryClientProvider>
                                         </ApiClientContextProvider>
                                     </EuiProvider>
-                                </WfoAuth>
+                                </WfoAuthWithPolicy>
                             </SessionProvider>
                         </NoSSR>
                     </StoreProvider>

@@ -51,6 +51,8 @@ export const getInitialSurfConfig = (): SurfConfig => {
     const SURF_CIM_DEFAULT_SENDING_LEVEL = ImpactLevel.NEVER;
     const DEFAULT_CIM_API_BASE_URL = 'http://localhost:8080/api';
     const DEFAULT_IMS_BASE_URL = 'https://ims-01.surfnet.nl:4445';
+    const DEFAULT_OPA_PUBLIC_BUNDLE_URL = 'http://localhost:8080/opa/bundle';
+    const DEFAULT_OPA_CLIENT_ID = 'unknownClientId';
 
     const cimDefaultSendingLevel =
         (process.env.SURF_CIM_DEFAULT_SENDING_LEVEL as ImpactLevel) ??
@@ -70,5 +72,11 @@ export const getInitialSurfConfig = (): SurfConfig => {
         cimDefaultSendingLevel,
         cimApiBaseUrl,
         imsBaseUrl,
+        openPolicyAgent: {
+            publicBundleUrl:
+                process.env.OPA_PUBLIC_BUNDLE_URL ??
+                DEFAULT_OPA_PUBLIC_BUNDLE_URL,
+            clientId: process.env.OPA_CLIENT_ID ?? DEFAULT_OPA_CLIENT_ID,
+        },
     };
 };
