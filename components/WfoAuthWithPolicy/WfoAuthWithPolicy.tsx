@@ -80,7 +80,7 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
         getPolicy();
     }, [authActive, openPolicyAgent]);
 
-    const isAllowedHandler = (resource: string, routerPath: string) => {
+    const isAllowedHandler = (routerPath: string, resource?: string) => {
         if (
             session &&
             policy.policyLoadingStatus === PolicyLoadingStatus.SUCCESS
@@ -88,8 +88,7 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
             const { profile } = session;
 
             const policyInput = {
-                resource,
-                routerPath,
+                resource: resource ?? routerPath,
                 active: true,
                 client_id: openPolicyAgent.clientId,
                 method: 'GET',
