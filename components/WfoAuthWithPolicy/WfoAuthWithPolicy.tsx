@@ -109,12 +109,9 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
         return <WfoLoading />;
     }
 
-    if (
-        !authActive ||
-        policy.policyLoadingStatus === PolicyLoadingStatus.NOT_LOADED
-    ) {
-        return <WfoAuth>{children}</WfoAuth>;
-    }
-
-    return <WfoAuth isAllowedHandler={isAllowedHandler}>{children}</WfoAuth>;
+    return authActive ? (
+        <WfoAuth isAllowedHandler={isAllowedHandler}>{children}</WfoAuth>
+    ) : (
+        <WfoAuth>{children}</WfoAuth>
+    );
 };
