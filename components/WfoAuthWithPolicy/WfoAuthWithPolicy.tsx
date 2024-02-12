@@ -116,5 +116,5 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
         return <WfoAuth>{children}</WfoAuth>;
     }
 
-    return <WfoAuth isAllowed={isAllowedHandler}>{children}</WfoAuth>;
+    return <WfoAuth isAllowedHandler={isAllowedHandler}>{children}</WfoAuth>;
 };
