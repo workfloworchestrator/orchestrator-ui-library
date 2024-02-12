@@ -1,4 +1,4 @@
-import React, { FC, JSX, useContext, useEffect, useState } from 'react';
+import React, { FC, ReactNode, useContext, useEffect, useState } from 'react';
 
 import { LoadedPolicy, loadPolicy } from '@open-policy-agent/opa-wasm';
 import {
@@ -11,7 +11,7 @@ import {
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 
 export type WfoAuthWithPolicyProps = {
-    children: JSX.Element;
+    children: ReactNode;
 };
 
 export enum PolicyLoadingStatus {
