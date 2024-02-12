@@ -99,6 +99,8 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
             return policyTestResult[0].result === true;
         }
 
+        // By default the handler allows everything when session is null or when
+        // the policy is not available (failed or not loaded)
         return true;
     };
 
