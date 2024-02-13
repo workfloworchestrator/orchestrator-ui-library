@@ -24,6 +24,8 @@
             "openRelateSuccess": "Todo-Open Relate has been restarted successfully",
             "error": "Todo-Error",
             "success": "Todo-Success",
+            "successfullyCreated": "Todo-Service ticket has been created successfully",
+            "failedToCreate": "Todo-Failed to create service ticket",
             "detail": {
                 "tabs": {
                     "general": "Todo-General",

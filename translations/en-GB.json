@@ -24,6 +24,8 @@
             "openRelateSuccess": "Open Relate has been restarted successfully",
             "error": "Error",
             "success": "Success",
+            "successfullyCreated": "Service ticket has been created successfully",
+            "failedToCreate": "Failed to create service ticket",
             "detail": {
                 "tabs": {
                     "general": "General",
