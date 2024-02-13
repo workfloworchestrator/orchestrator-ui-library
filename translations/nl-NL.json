@@ -19,13 +19,13 @@
             "success:": "Succes",
             "error": "Error",
             "backgroundJobLogColumns": {
-                "date": "Todo-Date",
-                "state": "Todo-State",
-                "logMessage": "Todo-Log message",
-                "context": "Todo-Context"
+                "date": "Datum",
+                "state": "Status",
+                "logMessage": "Log bericht",
+                "context": "Context"
             },
-            "openRelateFailed": "Todo-Failed to restart Open Relate",
-            "openRelateSuccess": "Todo-Open Relate has been restarted successfully",
+            "openRelateFailed": "Herstarten Open Relate actie mislukt",
+            "openRelateSuccess": "Herstarten Open Relate actie was succesvol",
             "detail": {
                 "tabs": {
                     "general": "Algemeen",
@@ -108,9 +108,9 @@
                     "sendUpdateEmail": "Verstuur UPDATE e-mail",
                     "sendOpenCloseEmail": "Verstuur OPEN & CLOSE e-mail",
                     "sendCloseEmail": "Verstuur CLOSE e-mail",
-                    "restartOpenRelate": "Todo-Restart OPEN relate",
-                    "backgroundJobLogs": "Todo-Background job logs",
-                    "activeBackgroundJobs": "Todo-Active background jobs"
+                    "restartOpenRelate": "Herstart OPEN relate actie",
+                    "backgroundJobLogs": "Background job logs",
+                    "activeBackgroundJobs": "Actieve background jobs"
                 }
             }
         }
