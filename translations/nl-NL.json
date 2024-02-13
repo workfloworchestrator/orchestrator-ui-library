@@ -12,12 +12,18 @@
                 "active": "Todo-Active",
                 "completed": "Todo-Completed"
             },
+            "backgroundJobLogColumns": {
+                "date": "Todo-Date",
+                "state": "Todo-State",
+                "logMessage": "Todo-Log message",
+                "context": "Todo-Context"
+            },
             "newServiceTicket": "Todo-New Service Ticket",
             "serviceTicketPageTitle": "Todo-Service Tickets",
-            "failedToCreate": "Todo-Failed to create service ticket",
-            "successfullyCreated": "Todo-Service ticket has been created successfully",
-            "success:": "Todo-Success",
+            "openRelateFailed": "Todo-Failed to restart Open Relate",
+            "openRelateSuccess": "Todo-Open Relate has been restarted successfully",
             "error": "Todo-Error",
+            "success": "Todo-Success",
             "detail": {
                 "tabs": {
                     "general": "Todo-General",

@@ -1,11 +1,18 @@
 import {
+    SortOrder,
+    WfoDataSorting,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
+    BackgroundJobLog,
+    IMSCircuit,
     ImpactLevel,
     ImpactLevelFromApi,
     ImpactedCustomerRelation,
     ImpactedCustomersTableColumns,
     ImpactedCustomersTableData,
     ImpactedObject,
-    ServiceTicketProcessState, IMSCircuit, BackgroundJobLog,
+    ServiceTicketProcessState,
 } from '@/types';
 
 export const abortEnabledValues: ServiceTicketProcessState[] = [
@@ -175,3 +182,23 @@ export const mapBackgroundLogToColumns = (data: BackgroundJobLog[]) => {
     }));
 };
 
+export const sortData = <T>(data: T[], dataSorting: WfoDataSorting<T>) => {
+    return data?.sort((a: T, b: T) => {
+        const aValue = a[dataSorting.field];
+        const bValue = b[dataSorting.field];
+
+        if (aValue === bValue) {
+            return 0;
+        }
+        if (aValue === null || aValue === undefined) {
+            return 1;
+        }
+        if (bValue === null || bValue === undefined) {
+            return -1;
+        }
+        if (aValue > bValue) {
+            return dataSorting.sortOrder === SortOrder.ASC ? 1 : -1;
+        }
+        return dataSorting.sortOrder === SortOrder.ASC ? -1 : 1;
+    });
+};

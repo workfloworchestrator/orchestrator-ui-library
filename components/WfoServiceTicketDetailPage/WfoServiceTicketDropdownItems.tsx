@@ -6,18 +6,16 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ServiceTicketProcessState,
-    ServiceTicketType,
-    ServiceTicketWithDetails,
-} from '../../types';
+import { ServiceTicketProcessState, ServiceTicketType } from '@/types';
 
 interface ServiceTicketDropdownItemsProps {
-    serviceTicket: ServiceTicketWithDetails;
+    processState: ServiceTicketProcessState;
+    type: ServiceTicketType;
 }
 
 export const ServiceTicketDropdownItems = ({
-    serviceTicket,
+    processState,
+    type,
 }: ServiceTicketDropdownItemsProps) => {
     const { theme } = useOrchestratorTheme();
     const t = useTranslations('cim.serviceTickets.detail');
@@ -40,7 +38,7 @@ export const ServiceTicketDropdownItems = ({
                     color={'text'}
                     isDisabled={
                         !(
-                            serviceTicket.process_state ===
+                            processState ===
                             ServiceTicketProcessState.OPEN_ACCEPTED
                         )
                     }
@@ -54,10 +52,8 @@ export const ServiceTicketDropdownItems = ({
                     color={'text'}
                     isDisabled={
                         !(
-                            serviceTicket.process_state ===
-                                ServiceTicketProcessState.OPEN ||
-                            serviceTicket.process_state ===
-                                ServiceTicketProcessState.UPDATED
+                            processState === ServiceTicketProcessState.OPEN ||
+                            processState === ServiceTicketProcessState.UPDATED
                         )
                     }
                     onClick={navigateToNewEmailPage}
@@ -70,9 +66,9 @@ export const ServiceTicketDropdownItems = ({
                     color={'text'}
                     isDisabled={
                         !(
-                            serviceTicket.process_state ===
+                            processState ===
                                 ServiceTicketProcessState.OPEN_ACCEPTED &&
-                            serviceTicket.type === ServiceTicketType.INCIDENT
+                            type === ServiceTicketType.INCIDENT
                         )
                     }
                     onClick={navigateToNewEmailPage}
@@ -85,10 +81,8 @@ export const ServiceTicketDropdownItems = ({
                     color={'text'}
                     isDisabled={
                         !(
-                            serviceTicket.process_state ===
-                                ServiceTicketProcessState.OPEN ||
-                            serviceTicket.process_state ===
-                                ServiceTicketProcessState.UPDATED
+                            processState === ServiceTicketProcessState.OPEN ||
+                            processState === ServiceTicketProcessState.UPDATED
                         )
                     }
                     onClick={navigateToNewEmailPage}

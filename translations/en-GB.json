@@ -12,12 +12,18 @@
                 "active": "Active",
                 "completed": "Completed"
             },
+            "backgroundJobLogColumns": {
+                "date": "Date",
+                "state": "State",
+                "logMessage": "Log message",
+                "context": "Context"
+            },
             "newServiceTicket": "New Service Ticket",
             "serviceTicketPageTitle": "Service Tickets",
-            "failedToCreate": "Failed to create service ticket",
-            "successfullyCreated": "Service ticket has been created successfully",
-            "success:": "Success",
+            "openRelateFailed": "Failed to restart Open Relate",
+            "openRelateSuccess": "Open Relate has been restarted successfully",
             "error": "Error",
+            "success": "Success",
             "detail": {
                 "tabs": {
                     "general": "General",

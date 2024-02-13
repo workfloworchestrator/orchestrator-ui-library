@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import {
     Criteria,
     EuiButton,
@@ -19,19 +21,23 @@ import {
     getSortDirectionFromString,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import {
+    makeDescriptionListItem,
+    mapBackgroundLogToColumns,
+    sortData,
+} from '@/components/WfoServiceTicketDetailPage/utils';
 import { BackgroundJobLog, BackgroundJobLogColumns } from '@/types';
-import {makeDescriptionListItem, mapBackgroundLogToColumns} from "@/components/WfoServiceTicketDetailPage/utils";
 
 interface WfoBackgroundJobsModalProps {
     data: BackgroundJobLog[];
     closeModal: () => void;
 }
 
-const BackgroundJobContext = ({jobContext}: {jobContext: object}) => {
+const BackgroundJobContext = ({ jobContext }: { jobContext: object }) => {
     const items = Object.entries(jobContext)
         .map(([attr, value]) => makeDescriptionListItem(attr, value))
         .filter((item) => item !== undefined);
-    items.sort((a, b) => (a.title < b.title ? -1 : 1));
+    items.sort((a, b) => a.title.localeCompare(b.title));
     return (
         <EuiDescriptionList
             listItems={items}
@@ -46,6 +52,8 @@ export const WfoBackgroundJobsModal = ({
     data,
     closeModal,
 }: WfoBackgroundJobsModalProps) => {
+    const t = useTranslations('cim.serviceTickets.backgroundJobLogColumns');
+
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<BackgroundJobLogColumns>
     >({
@@ -56,29 +64,31 @@ export const WfoBackgroundJobsModal = ({
     const columns: WfoTableColumns<BackgroundJobLogColumns> = {
         entryTime: {
             field: 'entryTime',
-            name: 'Date',
+            name: t('date'),
             sortable: true,
             render: formatDate,
             width: '18%',
         },
         processState: {
             field: 'processState',
-            name: 'State',
+            name: t('state'),
             sortable: true,
             width: '9%',
         },
         message: {
             field: 'message',
-            name: 'Log message',
+            name: t('logMessage'),
             sortable: true,
             truncateText: false,
             width: '35%',
         },
         context: {
             field: 'context',
-            name: 'Context',
+            name: t('context'),
             sortable: true,
-            render: (jobContext: object) => <BackgroundJobContext jobContext={jobContext}/>,
+            render: (jobContext: object) => (
+                <BackgroundJobContext jobContext={jobContext} />
+            ),
             width: '40%',
         },
     };
@@ -86,9 +96,8 @@ export const WfoBackgroundJobsModal = ({
     const onCriteriaChange = ({ sort }: Criteria<BackgroundJobLogColumns>) => {
         if (sort) {
             const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromString(
-                sortDirection,
-            ) as SortOrder;
+            const sortOrder = getSortDirectionFromString(sortDirection);
+            if (!sortOrder) return;
             setDataSorting({
                 field: sortField,
                 sortOrder: sortOrder,
@@ -96,28 +105,7 @@ export const WfoBackgroundJobsModal = ({
         }
     };
 
-    const sortedData = mapBackgroundLogToColumns(data).sort(
-        (a: BackgroundJobLogColumns, b: BackgroundJobLogColumns) => {
-            const aValue = a[dataSorting.field];
-            const bValue = b[dataSorting.field];
-            if (aValue === bValue) {
-                return 0;
-            }
-            if (aValue === null || aValue === undefined) {
-                return 1;
-            }
-            if (bValue === null || bValue === undefined) {
-                return -1;
-            }
-            return aValue > bValue
-                ? dataSorting.sortOrder === SortOrder.ASC
-                    ? 1
-                    : -1
-                : dataSorting.sortOrder === SortOrder.ASC
-                  ? -1
-                  : 1;
-        },
-    );
+    const sortedData = sortData(mapBackgroundLogToColumns(data), dataSorting);
 
     return (
         <EuiModal style={{ minWidth: 1024 }} onClose={closeModal}>
