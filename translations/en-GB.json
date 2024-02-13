@@ -12,8 +12,8 @@
                 "active": "Active",
                 "completed": "Completed"
             },
-            "newServiceTicket": "New Service Ticket",
-            "serviceTicketPageTitle": "Service Tickets",
+            "newServiceTicket": "New service ticket",
+            "serviceTicketPageTitle": "Service tickets",
             "failedToCreate": "Failed to create service ticket",
             "successfullyCreated": "Service ticket has been created successfully",
             "success:": "Success",
@@ -21,7 +21,7 @@
             "detail": {
                 "tabs": {
                     "general": "General",
-                    "notificationLog": "Notification Log",
+                    "notificationLog": "Notification log",
                     "sentEmails": "Sent e-mails"
                 },
                 "tabDetails": {
@@ -39,23 +39,23 @@
                         "createDate": "Created on",
                         "lastUpdateTime": "Updated on",
                         "type": "Type",
-                        "defaultSendingLevel": "Default sending level",
-                        "defaultSendingLevelModalTitle": "Default sending level of CIM",
-                        "defaultSendingLevelModalText": "Default sending level (DSL) of CIM defines the minimal impact levels for which CIM shall send email to customers. Impacted subscriptions with a lower impact than the DSL will not be included in the email notification to the customer. However if the customer has set the minimal impact notification level (MINL) of the subscription to a lower impact than the DSL, the subscription will be included.",
+                        "defaultSendingLevel": "Default notification level",
+                        "defaultSendingLevelModalTitle": "Default notification level of CIM",
+                        "defaultSendingLevelModalText": "Default notification level (DNL) of CIM defines the minimal impact levels for which CIM shall send email to customers. Impacted subscriptions with a lower impact than the DNL will not be included in the email notification to the customer. However, if the customer has set the Minimal Impact Notification Level (MINL) of the subscription to a lower impact than DNL, the subscription will be included in the email.",
                         "impactOnSubscriptions": "Impact on subscriptions",
                         "acceptImpact": "Accept impact",
                         "subscriptionImpactTable": {
                             "subscriptionTitle": "Subscriptions",
-                            "affectedCustomers": "Affected Customers",
-                            "informCustomers": "Inform Customers",
-                            "imsCalculatedImpact": "IMS Calculated Impact",
-                            "nocManualOverride": "NOC Manual Impact Override",
-                            "impactOverrideModalTitle": "Override Impact Level",
-                            "overrideImpactButton": "Override Impact"
+                            "affectedCustomers": "Number of affected customers",
+                            "informCustomers": "Inform customers",
+                            "imsCalculatedImpact": "IMS calculated impact",
+                            "nocManualOverride": "NOC manual impact override",
+                            "impactOverrideModalTitle": "Override impact level",
+                            "overrideImpactButton": "Override impact"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Customers",
-                            "relation": "Relation",
+                            "relation": "Relation to subscription",
                             "contacts": "Contacts",
                             "acceptedImpact": "Accepted impact",
                             "minl": "Minimal impact notification level",
@@ -67,7 +67,7 @@
                             "customerContacts": "Customer contacts",
                             "showImsServiceInformation": "Show IMS service information",
                             "imsInformationModalTitle": "IMS service information",
-                            "imsCircuitId": "ID",
+                            "imsCircuitId": "IMS circuit ID",
                             "imsCircuitName": "IMS name",
                             "extraInformation": "Extra info",
                             "impact": "Impact"

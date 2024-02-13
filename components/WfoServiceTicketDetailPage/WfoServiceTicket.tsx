@@ -6,7 +6,6 @@ import {
     EuiButton,
     EuiFlexGroup,
     EuiFlexItem,
-    EuiIcon,
     EuiTab,
     EuiTabs,
     EuiText,
@@ -15,6 +14,7 @@ import { EuiNotificationBadge } from '@elastic/eui';
 import {
     WfoBell,
     WfoContactEnvelopeFill,
+    WfoCubeSolid,
     WfoDropdownButton,
     WfoLoading,
     useFilterQueryWithRest,
@@ -66,7 +66,13 @@ export const WfoServiceTicket = ({
             {
                 id: ServiceTicketTabIds.GENERAL_TAB,
                 translationKey: 'tabs.general',
-                prepend: <EuiIcon type="devToolsApp" />,
+                prepend: (
+                    <EuiFlexGroup justifyContent={'center'}>
+                    <EuiFlexItem>
+                        <WfoCubeSolid width="18" height="18" color="currentColor" />
+                    </EuiFlexItem>
+                </EuiFlexGroup>
+                ),
                 append: <></>,
             },
             {
