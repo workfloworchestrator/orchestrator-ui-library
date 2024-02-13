@@ -10,12 +10,12 @@ import { ServiceTicketProcessState, ServiceTicketType } from '@/types';
 
 interface ServiceTicketDropdownItemsProps {
     processState: ServiceTicketProcessState;
-    type: ServiceTicketType;
+    ticketType: ServiceTicketType;
 }
 
 export const ServiceTicketDropdownItems = ({
     processState,
-    type,
+    ticketType,
 }: ServiceTicketDropdownItemsProps) => {
     const { theme } = useOrchestratorTheme();
     const t = useTranslations('cim.serviceTickets.detail');
@@ -26,6 +26,31 @@ export const ServiceTicketDropdownItems = ({
         router.push(`${currentPath}/new-email`);
     };
 
+    const buttons = [
+        {
+            title: t('buttons.sendOpenEmail'),
+            isEnabled: processState === ServiceTicketProcessState.OPEN_ACCEPTED,
+        },
+        {
+            title: t('buttons.sendUpdateEmail'),
+            isEnabled:
+                processState === ServiceTicketProcessState.OPEN ||
+                processState === ServiceTicketProcessState.UPDATED,
+        },
+        {
+            title: t('buttons.sendOpenCloseEmail'),
+            isEnabled:
+                processState === ServiceTicketProcessState.OPEN_ACCEPTED &&
+                ticketType === ServiceTicketType.INCIDENT,
+        },
+        {
+            title: t('buttons.sendCloseEmail'),
+            isEnabled:
+                processState === ServiceTicketProcessState.OPEN ||
+                processState === ServiceTicketProcessState.UPDATED,
+        },
+    ];
+
     return (
         <EuiFlexGroup
             direction={'column'}
@@ -33,63 +58,17 @@ export const ServiceTicketDropdownItems = ({
             gutterSize={'none'}
             css={{ paddingRight: theme.size.xxxxl }}
         >
-            <EuiFlexItem>
-                <EuiButtonEmpty
-                    color={'text'}
-                    isDisabled={
-                        !(
-                            processState ===
-                            ServiceTicketProcessState.OPEN_ACCEPTED
-                        )
-                    }
-                    onClick={navigateToNewEmailPage}
-                >
-                    {t('buttons.sendOpenEmail')}
-                </EuiButtonEmpty>
-            </EuiFlexItem>
-            <EuiFlexItem>
-                <EuiButtonEmpty
-                    color={'text'}
-                    isDisabled={
-                        !(
-                            processState === ServiceTicketProcessState.OPEN ||
-                            processState === ServiceTicketProcessState.UPDATED
-                        )
-                    }
-                    onClick={navigateToNewEmailPage}
-                >
-                    {t('buttons.sendUpdateEmail')}
-                </EuiButtonEmpty>
-            </EuiFlexItem>
-            <EuiFlexItem>
-                <EuiButtonEmpty
-                    color={'text'}
-                    isDisabled={
-                        !(
-                            processState ===
-                                ServiceTicketProcessState.OPEN_ACCEPTED &&
-                            type === ServiceTicketType.INCIDENT
-                        )
-                    }
-                    onClick={navigateToNewEmailPage}
-                >
-                    {t('buttons.sendOpenCloseEmail')}
-                </EuiButtonEmpty>
-            </EuiFlexItem>
-            <EuiFlexItem>
-                <EuiButtonEmpty
-                    color={'text'}
-                    isDisabled={
-                        !(
-                            processState === ServiceTicketProcessState.OPEN ||
-                            processState === ServiceTicketProcessState.UPDATED
-                        )
-                    }
-                    onClick={navigateToNewEmailPage}
-                >
-                    {t('buttons.sendCloseEmail')}
-                </EuiButtonEmpty>
-            </EuiFlexItem>
+            {buttons.map((button, index) => (
+                <EuiFlexItem key={index}>
+                    <EuiButtonEmpty
+                        color={'text'}
+                        disabled={!button.isEnabled}
+                        onClick={navigateToNewEmailPage}
+                    >
+                        {button.title}
+                    </EuiButtonEmpty>
+                </EuiFlexItem>
+            ))}
         </EuiFlexGroup>
     );
 };
