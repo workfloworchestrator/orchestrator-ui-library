@@ -2,10 +2,11 @@ import React from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiIcon, EuiNotificationBadge, EuiTab, EuiTabs } from '@elastic/eui';
+import { EuiFlexGroup, EuiFlexItem, EuiNotificationBadge, EuiTab, EuiTabs } from '@elastic/eui';
 import {
     WfoBell,
     WfoContactEnvelopeFill,
+    WfoCubeSolid,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -32,7 +33,13 @@ export const WfoServiceTicketDetailTabs = ({
         {
             id: ServiceTicketTabIds.GENERAL_TAB,
             translationKey: 'tabs.general',
-            prepend: <EuiIcon type="devToolsApp" />,
+            prepend: (
+                <EuiFlexGroup justifyContent={'center'}>
+                    <EuiFlexItem>
+                        <WfoCubeSolid width="18" height="18" color="currentColor" />
+                    </EuiFlexItem>
+                </EuiFlexGroup>
+            ),
             append: <></>,
         },
         {
