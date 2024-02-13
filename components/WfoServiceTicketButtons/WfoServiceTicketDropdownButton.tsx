@@ -22,7 +22,7 @@ export const WfoServiceTicketDropdownButton = ({
         <WfoDropdownButton label={t('buttons.sendNewEmail')}>
             <ServiceTicketDropdownItems
                 processState={processState}
-                type={type}
+                ticketType={type}
             />
         </WfoDropdownButton>
     );

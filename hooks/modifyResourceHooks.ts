@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 import {
     ToastTypes,
@@ -21,7 +22,6 @@ import {
     ImpactLevel,
     ServiceTicketWithDetails,
 } from '@/types';
-import {useRouter} from "next/router";
 
 export interface PatchImpactOverridePayload {
     impact_override: ImpactLevel;
