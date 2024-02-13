@@ -16,7 +16,7 @@
             "serviceTicketPageTitle": "Todo-Service Tickets",
             "failedToCreate": "Todo-Failed to create service ticket",
             "successfullyCreated": "Todo-Service ticket has been created successfully",
-            "success:" : "Todo-Success",
+            "success:": "Todo-Success",
             "error": "Todo-Error",
             "detail": {
                 "tabs": {

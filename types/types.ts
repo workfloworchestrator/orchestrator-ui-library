@@ -308,21 +308,20 @@ type ImsTicket = {
     end_datetime: string;
     name: string;
     start_datetime: string;
-}
+};
 
 type JiraTicket = {
-    end_date: string
-    incident_impact: string
-    start_date: string
-    status: string
-    summary: string
-    ticket_id: string
-}
+    end_date: string;
+    incident_impact: string;
+    start_date: string;
+    status: string;
+    summary: string;
+    ticket_id: string;
+};
 
 export type ServiceTicketUserInput = {
-    ims_ticket: ImsTicket
-    jira_ticket: JiraTicket
-    ticket_id: string
-    ticket_type: ServiceTicketType
-}
-
+    ims_ticket: ImsTicket;
+    jira_ticket: JiraTicket;
+    ticket_id: string;
+    ticket_type: ServiceTicketType;
+};

@@ -16,7 +16,7 @@
             "serviceTicketPageTitle": "Service Tickets",
             "failedToCreate": "Failed to create service ticket",
             "successfullyCreated": "Service ticket has been created successfully",
-            "success:" : "Success",
+            "success:": "Success",
             "error": "Error",
             "detail": {
                 "tabs": {

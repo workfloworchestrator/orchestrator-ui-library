@@ -1,17 +1,19 @@
-import {EuiSpacer, EuiTitle, EuiPanel} from "@elastic/eui";
-import React from "react";
-import {CreateForm} from "@orchestrator-ui/orchestrator-ui-components";
-import {CreateServiceTicketPayload, ServiceTicketUserInput} from "@/types";
-import {useCreateServiceTicket} from "@/hooks/modifyResourceHooks";
-import {useRouter} from "next/router";
-import {useTranslations} from "next-intl";
-import {PATH_SERVICE_TICKETS} from "@/constants-surf";
+import React from 'react';
+
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+
+import { EuiPanel, EuiSpacer, EuiTitle } from '@elastic/eui';
+import { CreateForm } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { PATH_SERVICE_TICKETS } from '@/constants-surf';
+import { useCreateServiceTicket } from '@/hooks/modifyResourceHooks';
+import { CreateServiceTicketPayload, ServiceTicketUserInput } from '@/types';
 
 export const WfoServiceTicketCreatePage = () => {
-    const t = useTranslations("cim.serviceTickets");
+    const t = useTranslations('cim.serviceTickets');
     const { mutate } = useCreateServiceTicket();
     const router = useRouter();
-
 
     const handleSubmit = async (userInputs: ServiceTicketUserInput) => {
         const ticket: CreateServiceTicketPayload = {
@@ -22,17 +24,21 @@ export const WfoServiceTicketCreatePage = () => {
         };
         mutate(ticket);
     };
-    const handleCancel = () => router.replace(PATH_SERVICE_TICKETS)
+    const handleCancel = () => router.replace(PATH_SERVICE_TICKETS);
 
     return (
         <>
-            <EuiSpacer size="s"/>
+            <EuiSpacer size="s" />
             <EuiTitle size="l">
-                <h1> {t("newServiceTicket")}</h1>
+                <h1> {t('newServiceTicket')}</h1>
             </EuiTitle>
-            <EuiSpacer/>
+            <EuiSpacer />
             <EuiPanel>
-                <CreateForm formKey="create_ticket_form" handleSubmit={handleSubmit} handleCancel={handleCancel}/>
+                <CreateForm
+                    formKey="create_ticket_form"
+                    handleSubmit={handleSubmit}
+                    handleCancel={handleCancel}
+                />
             </EuiPanel>
         </>
     );

@@ -1,7 +1,14 @@
-import {useContext} from 'react';
-import {useMutation, useQueryClient} from 'react-query';
+import { useContext } from 'react';
+import { useMutation, useQueryClient } from 'react-query';
 
-import {ToastTypes, useSessionWithToken, useShowToastMessage} from '@orchestrator-ui/orchestrator-ui-components';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+
+import {
+    ToastTypes,
+    useSessionWithToken,
+    useShowToastMessage,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ACCEPT_IMPACT_ENDPOINT,
@@ -9,10 +16,12 @@ import {
     PATCH_IMPACT_OVERRIDE_ENDPOINT,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
-import {SurfConfigContext} from '@/contexts/SurfConfigContext';
-import {CreateServiceTicketPayload, ImpactLevel, ServiceTicketWithDetails} from '@/types';
-import {useTranslations} from "next-intl";
-import {useRouter} from "next/router";
+import { SurfConfigContext } from '@/contexts/SurfConfigContext';
+import {
+    CreateServiceTicketPayload,
+    ImpactLevel,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 export interface PatchImpactOverridePayload {
     impact_override: ImpactLevel;
@@ -145,16 +154,15 @@ export const useCreateServiceTicket = () => {
                 },
             },
         );
-        !response.ok ?
-            showToastMessage(
-                ToastTypes.ERROR,
-                t('failedToCreate'),
-                t('error')) :
+        if (!response.ok) {
+            showToastMessage(ToastTypes.ERROR, t('failedToCreate'), t('error'));
+        } else {
             showToastMessage(
                 ToastTypes.SUCCESS,
                 t('successfullyCreated'),
                 t('success'),
             );
+        }
 
         return await response.json();
     };
@@ -165,4 +173,4 @@ export const useCreateServiceTicket = () => {
             router.push(PATH_SERVICE_TICKETS);
         },
     });
-}
+};
