@@ -7,3 +7,4 @@ node_modules/
 dist/
 out/
 .gitlab-ci.yaml
+okteto.yml

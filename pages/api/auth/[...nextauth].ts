@@ -11,6 +11,10 @@ const token_endpoint_auth_method = process.env.NEXTAUTH_CLIENT_SECRET
     ? 'client_secret_basic'
     : 'none';
 
+type WfoJwt = JWT & {
+    idToken: string;
+};
+
 const authActive = process.env.AUTH_ACTIVE?.toLowerCase() != 'false';
 const wfoProvider: OAuthConfig<WfoUserProfile> = {
     id: process.env.NEXTAUTH_ID || '',
@@ -25,6 +29,8 @@ const wfoProvider: OAuthConfig<WfoUserProfile> = {
     idToken: true,
     checks: ['pkce', 'state'],
     userinfo: {
+        // For our SURF specific implementation we need to manually call the userinfo endpoint
+        // OIDC-proxy add extra scopes to be used during the policy check with our Open Policy Agent
         request: async (context) => {
             const { client, tokens } = context;
 
@@ -56,6 +62,7 @@ export const authOptions: AuthOptions = {
             if (account) {
                 token.accessToken = account.access_token;
                 token.profile = profile;
+                token.idToken = account.id_token;
             }
             return token;
         },
@@ -67,6 +74,27 @@ export const authOptions: AuthOptions = {
                 : '';
 
             return session;
+        },
+    },
+    events: {
+        async signOut({ token }) {
+            // Nextauth does not signOut at the issuer (Keycloak / SURF Connext)
+            // In this signOut callback we sign out at the issues based on the
+            // data provided by the well-known endpoint
+            const wfoToken = token as WfoJwt;
+
+            // The well-known configuration is not available in the signOut callback
+            const wellKnownUrl = new URL(
+                process.env.NEXTAUTH_WELL_KNOWN_OVERRIDE ??
+                    `${process.env.NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
+            );
+            const wellKnown = await fetch(wellKnownUrl);
+            const { end_session_endpoint } = await wellKnown.json();
+
+            // Signing out at the issuer
+            const logOutUrl = new URL(end_session_endpoint);
+            logOutUrl.searchParams.set('id_token_hint', wfoToken.idToken);
+            await fetch(logOutUrl);
         },
     },
 };
