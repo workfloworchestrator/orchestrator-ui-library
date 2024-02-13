@@ -22,6 +22,7 @@ import {
     WfoAuth,
     WfoErrorBoundary,
     WfoPageTemplate,
+    WfoToastsList,
     defaultOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -134,7 +135,7 @@ function CustomApp({
                                                                 </QueryParamProvider>
                                                             </WfoPageTemplate>
                                                         </ConfirmationDialogContextWrapper>
-
+                                                        <WfoToastsList />
                                                         <ReactQueryDevtools
                                                             initialIsOpen={
                                                                 false

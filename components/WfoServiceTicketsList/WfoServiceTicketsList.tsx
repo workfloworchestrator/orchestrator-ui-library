@@ -1,7 +1,6 @@
 import React, { useContext, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 
 import { Criteria, EuiText } from '@elastic/eui';
 import {
@@ -20,6 +19,8 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { sortData } from '@/components/WfoServiceTicketDetailPage/utils';
+import { WfoTransitionActionBadge } from '@/components/WfoServiceTicketsList/WfoTransitionActionBadge';
 import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
@@ -103,7 +104,12 @@ export const WfoServiceTicketsList = ({
             name: t('jiraTicketId'),
             width: '100',
             render: (value, object) => (
-                <Link href={`/service-tickets/${object._id}`}>{value}</Link>
+                <WfoTransitionActionBadge
+                    transitionAction={object.transition_action ?? null}
+                    processState={object.process_state}
+                    serviceTicketId={object._id}
+                    jiraTicketId={value}
+                />
             ),
             sortable: true,
         },
@@ -115,7 +121,7 @@ export const WfoServiceTicketsList = ({
         process_state: {
             field: SERVICE_TICKET_FIELD_PROCESS_STATE,
             name: t('processState'),
-            width: '120',
+            width: '100',
             render: (value, object) => (
                 <WfoServiceTicketStatusBadge
                     serviceTicketState={object.process_state}
@@ -125,7 +131,7 @@ export const WfoServiceTicketsList = ({
         opened_by: {
             field: SERVICE_TICKET_FIELD_OPENED_BY,
             name: t('openedBy'),
-            width: '180',
+            width: '150',
         },
         start_date: {
             field: SERVICE_TICKET_FIELD_START_DATE,
@@ -134,7 +140,7 @@ export const WfoServiceTicketsList = ({
             render: (date, object) => {
                 return object.create_date > date ? (
                     <EuiText color={theme.colors.dangerText} size={'s'}>
-                        <b>{formatDate(date)}</b>
+                        {formatDate(date)}
                     </EuiText>
                 ) : (
                     <EuiText size="s">{formatDate(date)}</EuiText>
@@ -197,28 +203,7 @@ export const WfoServiceTicketsList = ({
         };
     };
 
-    const sortedData = data?.sort(
-        (a: ServiceTicketDefinition, b: ServiceTicketDefinition) => {
-            const aValue = a[dataSorting.field];
-            const bValue = b[dataSorting.field];
-            if (aValue === bValue) {
-                return 0;
-            }
-            if (aValue === null || aValue === undefined) {
-                return 1;
-            }
-            if (bValue === null || bValue === undefined) {
-                return -1;
-            }
-            return aValue > bValue
-                ? dataSorting.sortOrder === SortOrder.ASC
-                    ? 1
-                    : -1
-                : dataSorting.sortOrder === SortOrder.ASC
-                  ? -1
-                  : 1;
-        },
-    );
+    const sortedData = sortData(data, dataSorting);
 
     const { pageOfItems, totalItemCount } = paginateServiceTickets(
         sortedData ? sortedData : [],

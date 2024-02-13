@@ -18,6 +18,14 @@
             "successfullyCreated": "Service ticket is succesvol aangemaakt",
             "success:": "Succes",
             "error": "Error",
+            "backgroundJobLogColumns": {
+                "date": "Todo-Date",
+                "state": "Todo-State",
+                "logMessage": "Todo-Log message",
+                "context": "Todo-Context"
+            },
+            "openRelateFailed": "Todo-Failed to restart Open Relate",
+            "openRelateSuccess": "Todo-Open Relate has been restarted successfully",
             "detail": {
                 "tabs": {
                     "general": "Algemeen",
@@ -99,7 +107,10 @@
                     "sendOpenEmail": "Verstuur OPEN e-mail",
                     "sendUpdateEmail": "Verstuur UPDATE e-mail",
                     "sendOpenCloseEmail": "Verstuur OPEN & CLOSE e-mail",
-                    "sendCloseEmail": "Verstuur CLOSE e-mail"
+                    "sendCloseEmail": "Verstuur CLOSE e-mail",
+                    "restartOpenRelate": "Todo-Restart OPEN relate",
+                    "backgroundJobLogs": "Todo-Background job logs",
+                    "activeBackgroundJobs": "Todo-Active background jobs"
                 }
             }
         }

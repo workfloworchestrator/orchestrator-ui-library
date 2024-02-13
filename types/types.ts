@@ -1,12 +1,7 @@
 /** CIM */
 import { ReactNode } from 'react';
 
-import {
-    Process,
-    Step,
-    StepState,
-    StepStatus,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { Process } from '@orchestrator-ui/orchestrator-ui-components';
 
 export enum WfoServiceTicketListTabType {
     ACTIVE = 'ACTIVE',
@@ -70,6 +65,7 @@ export type ServiceTicketDefinition = {
     last_update_time: string;
     title_nl: string;
     title_en?: string;
+    transition_action?: ServiceTicketTransition;
 };
 
 export type ServiceTicketListItem = Pick<
@@ -195,6 +191,13 @@ export interface BackgroundJobLog {
     context: object;
 }
 
+export interface BackgroundJobLogColumns {
+    entryTime: string;
+    processState: string;
+    message: string;
+    context: object;
+}
+
 export interface Email {
     _id: string;
     customer: ImpactedCustomer;
@@ -302,6 +305,11 @@ export type ImpactedCustomersTableData = {
     columns: ImpactedCustomersTableColumns[];
     informCustomers: number;
     imsCircuits: IMSCircuit[];
+};
+
+export type DescriptionListItem = {
+    title: string;
+    description: string;
 };
 
 type ImsTicket = {

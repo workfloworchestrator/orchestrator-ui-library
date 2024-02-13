@@ -17,7 +17,16 @@
             "failedToCreate": "Failed to create service ticket",
             "successfullyCreated": "Service ticket has been created successfully",
             "success:": "Success",
+            "backgroundJobLogColumns": {
+                "date": "Date",
+                "state": "State",
+                "logMessage": "Log message",
+                "context": "Context"
+            },
+            "openRelateFailed": "Failed to restart Open Relate",
+            "openRelateSuccess": "Open Relate has been restarted successfully",
             "error": "Error",
+            "success": "Success",
             "detail": {
                 "tabs": {
                     "general": "General",
@@ -99,7 +108,10 @@
                     "sendOpenEmail": "Send OPEN e-mail",
                     "sendUpdateEmail": "Send UPDATE e-mail",
                     "sendOpenCloseEmail": "Send OPEN & CLOSE e-mail",
-                    "sendCloseEmail": "Send CLOSE e-mail"
+                    "sendCloseEmail": "Send CLOSE e-mail",
+                    "restartOpenRelate": "Restart open relate",
+                    "backgroundJobLogs": "Background job logs",
+                    "activeBackgroundJobs": "Active background jobs"
                 }
             }
         }

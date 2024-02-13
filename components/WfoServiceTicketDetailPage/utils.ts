@@ -1,4 +1,12 @@
 import {
+    SortOrder,
+    WfoDataSorting,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
+    BackgroundJobLog,
+    DescriptionListItem,
+    IMSCircuit,
     ImpactLevel,
     ImpactLevelFromApi,
     ImpactedCustomerRelation,
@@ -134,4 +142,61 @@ export const getImpactedCustomersTableData = (
         informCustomers: informCustomersCount,
         imsCircuits: impactedObject.ims_circuits,
     };
+};
+
+export const makeDescriptionListItem = (
+    attr: string,
+    jsonValue: string,
+): DescriptionListItem => {
+    switch (attr) {
+        case 'circuits':
+            const ciruitNames = JSON.parse(jsonValue).map(
+                (circuit: IMSCircuit) =>
+                    `"${circuit.ims_circuit_name || '???'}"`,
+            );
+            ciruitNames.sort();
+            return {
+                title: 'circuits',
+                description: `[${ciruitNames.join(', ')}]`,
+            };
+        case 'subscription_info':
+            const subscriptionDescription =
+                JSON.parse(jsonValue).description || '???';
+            return {
+                title: 'description',
+                description: subscriptionDescription,
+            };
+        default:
+            return { title: attr, description: jsonValue };
+    }
+};
+
+export const mapBackgroundLogToColumns = (data: BackgroundJobLog[]) => {
+    return data.map(({ entry_time, process_state, message, context }) => ({
+        entryTime: entry_time,
+        processState: process_state,
+        message,
+        context,
+    }));
+};
+
+export const sortData = <T>(data: T[], dataSorting: WfoDataSorting<T>) => {
+    return data?.sort((a: T, b: T) => {
+        const aValue = a[dataSorting.field];
+        const bValue = b[dataSorting.field];
+
+        if (aValue === bValue) {
+            return 0;
+        }
+        if (aValue === null || aValue === undefined) {
+            return 1;
+        }
+        if (bValue === null || bValue === undefined) {
+            return -1;
+        }
+        if (aValue > bValue) {
+            return dataSorting.sortOrder === SortOrder.ASC ? 1 : -1;
+        }
+        return dataSorting.sortOrder === SortOrder.ASC ? -1 : 1;
+    });
 };
