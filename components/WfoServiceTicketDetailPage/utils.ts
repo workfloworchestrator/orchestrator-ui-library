@@ -5,6 +5,7 @@ import {
 
 import {
     BackgroundJobLog,
+    DescriptionListItem,
     IMSCircuit,
     ImpactLevel,
     ImpactLevelFromApi,
@@ -146,10 +147,7 @@ export const getImpactedCustomersTableData = (
 export const makeDescriptionListItem = (
     attr: string,
     jsonValue: string,
-): {
-    title: string;
-    description: string;
-} => {
+): DescriptionListItem => {
     switch (attr) {
         case 'circuits':
             const ciruitNames = JSON.parse(jsonValue).map(

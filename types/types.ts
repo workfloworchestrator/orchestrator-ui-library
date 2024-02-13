@@ -307,6 +307,11 @@ export type ImpactedCustomersTableData = {
     imsCircuits: IMSCircuit[];
 };
 
+export type DescriptionListItem = {
+    title: string;
+    description: string;
+};
+
 type ImsTicket = {
     end_datetime: string;
     name: string;
