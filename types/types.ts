@@ -333,3 +333,10 @@ export type ServiceTicketUserInput = {
     ticket_id: string;
     ticket_type: ServiceTicketType;
 };
+
+export enum SendEmailPath {
+    OPEN = 'open',
+    UPDATE = 'update',
+    OPEN_CLOSE = 'open-close',
+    CLOSE = 'close',
+}
