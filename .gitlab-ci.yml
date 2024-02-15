@@ -33,8 +33,8 @@ include:
   auto-deploy publish_chart
   auto-deploy persist_environment_url
 
-preview:
-  stage: deploy
+deploy preview:
+  stage: build
   image: okteto/okteto:latest
   variables:
     PREVIEW_NAME: orchestrator-v2-latest 
