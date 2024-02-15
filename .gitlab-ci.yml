@@ -33,6 +33,40 @@ include:
   auto-deploy publish_chart
   auto-deploy persist_environment_url
 
+preview:
+  stage: deploy
+  image: okteto/okteto:latest
+  variables:
+    PREVIEW_NAME: orchestrator-v2-latest 
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: https://orchestrator-v2.test.automation.surf.net
+  before_script:
+    - apk add --no-cache git
+  script:
+    # We cannot deploy a preview environment with the same name twice. Therefore we first destroy the existing
+    # preview environment
+    - okteto preview destroy --wait $PREVIEW_NAME || true
+    - sleep 60    # give the destroy command some extra time to complete....
+
+    # Get the latest commit-sha for the ui-library main branch
+    - LATEST_LIB_COMMIT=$(git ls-remote  https://github.com/workfloworchestrator/orchestrator-ui-library.git | grep refs/heads/main | cut -f 1)
+
+    # Deploy preview environment
+    - |
+      okteto preview deploy $PREVIEW_NAME \
+        -b $CI_COMMIT_BRANCH \
+        -v LOCAL_BACKEND=false \
+        -v DEPLOY_NAME=orchestrator-v2 \
+        -v AUTH_ACTIVE=false \
+        -v DEPLOY_KEYCLOAK=false \
+        -v PREVIEW_PREFIX=$PREVIEW_NAME \
+        -v COMMIT_UI_LIBRARY=$LATEST_LIB_COMMIT \
+        --scope global --wait
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      allow_failure: true
+
 deploy dev:
   variables:
     KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.dev.automation.surf.net

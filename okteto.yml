@@ -23,6 +23,18 @@ deploy:
         else
           echo "BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
         fi
+    - name: Set URL prefix
+      command: >
+        if [ -n "$URL_PREFIX" ]; then
+          echo "${URL_PREFIX}"
+          echo "URL: ${URL_PREFIX}-${OKTETO_NAMESPACE}"
+          echo "URL_P=${URL_PREFIX}-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
+        else
+          echo "${URL_PREFIX}"
+          echo "URL: ${PREVIEW_PREFIX}"
+          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
+
+        fi
     - name: Deploy
       command: >
         helm upgrade --install --debug --wait
@@ -33,7 +45,7 @@ deploy:
         --set configMapName="${DEPLOY_NAME:-orchestrator-ui}"
         --set secret.secretName="${DEPLOY_NAME}"
         --set image.pullPolicy="Always"
-        --set ingress.environmentUrl="${URL_PREFIX:-ui}-${OKTETO_NAMESPACE}.test.automation.surf.net"
+        --set ingress.environmentUrl="${URL_P}.test.automation.surf.net"
         --set healthChecks.enabled=false
         --set env.ENVIRONMENT_NAME="${ENVIRONMENT_NAME:-Development}"
         --set-string env.PROCESS_DETAIL_REFETCH_INTERVAL="${PROCESS_DETAIL_REFETCH_INTERVAL:-3000}"
@@ -45,5 +57,5 @@ deploy:
         --set env.NEXTAUTH_CLIENT_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set env.NEXTAUTH_ISSUER="https://keycloak-${OKTETO_NAMESPACE}.test.automation.surf.net/realms/development"
-        --set env.NEXTAUTH_URL="https://${URL_PREFIX}-${OKTETO_NAMESPACE}.test.automation.surf.net/api/auth"
+        --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui

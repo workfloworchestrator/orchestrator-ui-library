@@ -13,7 +13,7 @@ WORKDIR /usr/src/app
 ARG COMMIT_SHA
 
 RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.git
-RUN cd orchestrator-ui-library && git checkout ${COMMIT_SHA}
+RUN cd orchestrator-ui-library && git checkout ${COMMIT_SHA} && git log -1
 
 COPY . orchestrator-ui-library/apps/wfo-ui-surf
 
