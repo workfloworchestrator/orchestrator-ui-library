@@ -41,6 +41,7 @@ import { SurfConfig, SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
 import '../font/inter.css';
+import {SurfApiClientContextProvider} from "@/contexts/SurfApiClientContext";
 
 type AppOwnProps = {
     orchestratorConfig: OrchestratorConfig;
@@ -99,7 +100,7 @@ function CustomApp({
                 router.push(IP_PREFIXES);
             },
         },
-        
+
     ];
 
     const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
@@ -139,7 +140,7 @@ function CustomApp({
                                         colorMode={themeMode}
                                         modify={defaultOrchestratorTheme}
                                     >
-                                        <ApiClientContextProvider>
+                                        <SurfApiClientContextProvider>
                                             <QueryClientProvider
                                                 client={queryClient}
                                                 contextSharing={true}
@@ -194,7 +195,7 @@ function CustomApp({
                                                     </main>
                                                 </TranslationsProvider>
                                             </QueryClientProvider>
-                                        </ApiClientContextProvider>
+                                        </SurfApiClientContextProvider>
                                     </EuiProvider>
                                 </WfoAuthWithPolicy>
                             </SessionProvider>
