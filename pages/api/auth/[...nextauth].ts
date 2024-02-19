@@ -79,7 +79,7 @@ export const authOptions: AuthOptions = {
     events: {
         async signOut({ token }) {
             // Nextauth does not signOut at the issuer (Keycloak / SURF Connext)
-            // In this signOut callback we sign out at the issues based on the
+            // In this signOut callback we sign out at the issuers based on the
             // data provided by the well-known endpoint
             const wfoToken = token as WfoJwt;
 
