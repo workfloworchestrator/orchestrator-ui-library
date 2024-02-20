@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import NoSSR from 'react-no-ssr';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { ReactQueryDevtools } from 'react-query/devtools';
@@ -11,10 +11,15 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { QueryParamProvider } from 'use-query-params';
 
-import { EuiProvider, EuiSideNavItemType } from '@elastic/eui';
+import {
+    EuiProvider,
+    EuiSideNavItemType,
+    EuiThemeColorMode,
+} from '@elastic/eui';
 import '@elastic/eui/dist/eui_theme_light.min.css';
 import {
     ApiClientContextProvider,
+    ColorModes,
     ConfirmationDialogContextWrapper,
     OrchestratorConfig,
     OrchestratorConfigProvider,
@@ -97,6 +102,27 @@ function CustomApp({
         
     ];
 
+    const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
+        ColorModes.LIGHT,
+    );
+
+    const handleThemeSwitch = (newThemeMode: EuiThemeColorMode) => {
+        setThemeMode(newThemeMode);
+        localStorage.setItem('themeMode', newThemeMode);
+    };
+
+    useEffect(() => {
+        // Initialize theme mode from localStorage or set it to 'light' if not present
+        const storedTheme = localStorage.getItem('themeMode');
+        if (
+            !storedTheme ||
+            (storedTheme !== ColorModes.LIGHT &&
+                storedTheme !== ColorModes.DARK)
+        ) {
+            handleThemeSwitch(ColorModes.LIGHT);
+        }
+    }, []);
+
     return (
         <WfoErrorBoundary>
             <OrchestratorConfigProvider
@@ -110,7 +136,7 @@ function CustomApp({
                             <SessionProvider session={pageProps.session}>
                                 <WfoAuthWithPolicy>
                                     <EuiProvider
-                                        colorMode="light"
+                                        colorMode={themeMode}
                                         modify={defaultOrchestratorTheme}
                                     >
                                         <ApiClientContextProvider>
@@ -137,6 +163,9 @@ function CustomApp({
                                                                 }
                                                                 overrideMenuItems={
                                                                     getMenuItems
+                                                                }
+                                                                onThemeSwitch={
+                                                                    handleThemeSwitch
                                                                 }
                                                             >
                                                                 <QueryParamProvider
