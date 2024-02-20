@@ -65,18 +65,8 @@ function CustomApp({
     ): EuiSideNavItemType<object>[] => [
         ...defaultMenuItems,
         {
-            name: 'LIR Prefixes',
-            id: '8',
-            isSelected: router.pathname === IP_PREFIXES,
-            href: IP_PREFIXES,
-            onClick: (e) => {
-                e.preventDefault();
-                router.push(IP_PREFIXES);
-            },
-        },
-        {
             name: 'Service Tickets',
-            id: '9',
+            id: '8',
             isSelected: router.pathname === PATH_SERVICE_TICKETS,
             href: PATH_SERVICE_TICKETS,
             onClick: (e) => {
@@ -86,12 +76,22 @@ function CustomApp({
         },
         {
             name: 'Orchestrator V1 - production',
-            id: '10',
+            id: '9',
             isSelected: router.pathname === ORCHESTRATOR_V1,
             href: ORCHESTRATOR_V1,
             onClick: (e) => {
                 e.preventDefault();
                 router.push(ORCHESTRATOR_V1);
+            },
+        },
+        {
+            name: 'LIR Prefixes - Orch-V1-prod',
+            id: '10',
+            isSelected: router.pathname === IP_PREFIXES,
+            href: IP_PREFIXES,
+            onClick: (e) => {
+                e.preventDefault();
+                router.push(IP_PREFIXES);
             },
         },
         
