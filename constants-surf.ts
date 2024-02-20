@@ -1,4 +1,6 @@
 export const PATH_SERVICE_TICKETS = '/service-tickets';
+export const IP_PREFIXES = 'https://orchestrator-v1.automation.surf.net/prefixes';
+export const ORCHESTRATOR_V1 = 'https://orchestrator-v1.automation.surf.net/';
 export const CIM_TICKETS_ENDPOINT = '/tickets';
 export const MINL_BY_SUBSCRIPTION_ENDPOINT =
     '/minimal_impact_notifications/subscription/';

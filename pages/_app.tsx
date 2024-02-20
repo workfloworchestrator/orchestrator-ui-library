@@ -31,7 +31,7 @@ import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
 } from '@/configuration';
-import { PATH_SERVICE_TICKETS } from '@/constants-surf';
+import { PATH_SERVICE_TICKETS, IP_PREFIXES, ORCHESTRATOR_V1 } from '@/constants-surf';
 import { SurfConfig, SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
@@ -65,8 +65,18 @@ function CustomApp({
     ): EuiSideNavItemType<object>[] => [
         ...defaultMenuItems,
         {
-            name: 'Service Tickets',
+            name: 'LIR Prefixes',
             id: '8',
+            isSelected: router.pathname === IP_PREFIXES,
+            href: IP_PREFIXES,
+            onClick: (e) => {
+                e.preventDefault();
+                router.push(IP_PREFIXES);
+            },
+        },
+        {
+            name: 'Service Tickets',
+            id: '9',
             isSelected: router.pathname === PATH_SERVICE_TICKETS,
             href: PATH_SERVICE_TICKETS,
             onClick: (e) => {
@@ -74,6 +84,17 @@ function CustomApp({
                 router.push(PATH_SERVICE_TICKETS);
             },
         },
+        {
+            name: 'Orchestrator V1 - production',
+            id: '10',
+            isSelected: router.pathname === ORCHESTRATOR_V1,
+            href: ORCHESTRATOR_V1,
+            onClick: (e) => {
+                e.preventDefault();
+                router.push(ORCHESTRATOR_V1);
+            },
+        },
+        
     ];
 
     return (
