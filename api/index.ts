@@ -12,8 +12,9 @@
  * limitations under the License.
  *
  */
-import {BaseApiClient} from "@orchestrator-ui/orchestrator-ui-components";
-import {CIM_FORMS_ENDPOINT} from "@/constants-surf";
+import { BaseApiClient } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { CIM_FORMS_ENDPOINT } from '@/constants-surf';
 
 abstract class ApiClientInterface extends BaseApiClient {
     abstract cimStartForm: (
@@ -35,7 +36,6 @@ export class CimApiClient extends ApiClientInterface {
             true,
         );
     };
-
 }
 
 export function getCimApiClient(apiEndPoint: string, accessToken?: string) {

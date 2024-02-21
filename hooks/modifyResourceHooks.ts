@@ -2,8 +2,10 @@ import { useContext } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 
 import {
-    snakeToHuman, snakeToKebab,
-    ToastTypes, upperCaseFirstChar,
+    ToastTypes,
+    snakeToHuman,
+    snakeToKebab,
+    upperCaseFirstChar,
     useShowToastMessage, useWfoSession
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -18,7 +20,9 @@ import {
 } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import {
-    CreateServiceTicketPayload, EmailServiceTicketPayload, EmailType,
+    CreateServiceTicketPayload,
+    EmailServiceTicketPayload,
+    EmailType,
     ImpactLevel,
     ServiceTicketWithDetails,
 } from '@/types';
@@ -43,10 +47,9 @@ const useCimSettings = () => {
         const { accessToken } = session;
         requestHeaders = {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${accessToken}`,
+            Authorization: `Bearer ${accessToken}`,
         };
-    }
-    else {
+    } else {
         requestHeaders = {
             'Content-Type': 'application/json',
         };
@@ -235,9 +238,10 @@ export const useSendEmail = (emailType: EmailType) => {
             },
         );
         if (!response.ok) {
-            showToastMessage(ToastTypes.ERROR,
+            showToastMessage(
+                ToastTypes.ERROR,
                 `${upperCaseFirstChar(snakeToHuman(emailType))} ${t('ticketFormFailed')}`,
-                t('error')
+                t('error'),
             );
         } else {
             showToastMessage(
@@ -257,4 +261,3 @@ export const useSendEmail = (emailType: EmailType) => {
         },
     });
 };
-

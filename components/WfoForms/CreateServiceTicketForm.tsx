@@ -12,35 +12,36 @@
  * limitations under the License.
  *
  */
-import React, {useCallback, useContext, useEffect, useState} from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 
-import {UserInputFormWizard} from "@orchestrator-ui/orchestrator-ui-components";
-import { Form, FormNotCompleteResponse } from "@orchestrator-ui/orchestrator-ui-components";
-// import {useAxiosCimApiClient} from "@/components/WfoForms/axiosApiClients";
-import {SurfApiClientContext} from "@/contexts/SurfApiClientContext";
+import { UserInputFormWizard } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    Form,
+    FormNotCompleteResponse,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import { SurfApiClientContext } from '@/contexts/SurfApiClientContext';
 
 interface IProps {
     /* eslint-disable  @typescript-eslint/no-explicit-any */
-    preselectedInput?: unknown;
     formKey: string;
     handleSubmit: (userInputs: any) => void;
     handleCancel?: () => void;
-    ticketId?: string;
 }
 
-export function CreateForm(props: IProps) {
-    const { preselectedInput, formKey, handleSubmit, handleCancel , ticketId} = props;
+export function CreateServiceTicketForm(props: IProps) {
+    const { formKey, handleSubmit, handleCancel } = props;
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
     const { cimApiClient } = useContext(SurfApiClientContext);
 
     const submit = useCallback(
         (userInputs: object[]) => {
-            ticketId ? userInputs = [{ ticket_id: ticketId }, ...userInputs] : userInputs;
-
-            return cimApiClient.cimStartForm(formKey, userInputs).then((form) => {
-                handleSubmit(form);
-            });
+            return cimApiClient
+                .cimStartForm(formKey, userInputs)
+                .then((form) => {
+                    handleSubmit(form);
+                });
         },
         [formKey, handleSubmit, cimApiClient],
     );
@@ -58,7 +59,7 @@ export function CreateForm(props: IProps) {
                 },
             );
         }
-    }, [formKey, submit, preselectedInput, cimApiClient]);
+    }, [formKey, submit, cimApiClient]);
 
     return (
         <div>

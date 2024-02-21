@@ -37,11 +37,11 @@ import {
     getInitialSurfConfig,
 } from '@/configuration';
 import { PATH_SERVICE_TICKETS, IP_PREFIXES, ORCHESTRATOR_V1 } from '@/constants-surf';
+import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
 import { SurfConfig, SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
 import '../font/inter.css';
-import {SurfApiClientContextProvider} from "@/contexts/SurfApiClientContext";
 
 type AppOwnProps = {
     orchestratorConfig: OrchestratorConfig;

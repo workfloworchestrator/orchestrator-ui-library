@@ -6,7 +6,11 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {EmailType, ServiceTicketProcessState, ServiceTicketType} from '@/types';
+import {
+    EmailType,
+    ServiceTicketProcessState,
+    ServiceTicketType,
+} from '@/types';
 
 interface ServiceTicketDropdownItemsProps {
     processState: ServiceTicketProcessState;
@@ -30,28 +34,28 @@ export const ServiceTicketDropdownItems = ({
         {
             title: t('buttons.sendOpenEmail'),
             isEnabled: processState === ServiceTicketProcessState.OPEN_ACCEPTED,
-            path: EmailType.OPEN
+            path: EmailType.OPEN,
         },
         {
             title: t('buttons.sendUpdateEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN ||
                 processState === ServiceTicketProcessState.UPDATED,
-            path: EmailType.UPDATE
+            path: EmailType.UPDATE,
         },
         {
             title: t('buttons.sendOpenCloseEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN_ACCEPTED &&
                 ticketType === ServiceTicketType.INCIDENT,
-            path: EmailType.OPEN_CLOSE
+            path: EmailType.OPEN_CLOSE,
         },
         {
             title: t('buttons.sendCloseEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN ||
                 processState === ServiceTicketProcessState.UPDATED,
-            path: EmailType.CLOSE
+            path: EmailType.CLOSE,
         },
     ];
 
@@ -67,7 +71,7 @@ export const ServiceTicketDropdownItems = ({
                     <EuiButtonEmpty
                         color={'text'}
                         disabled={!button.isEnabled}
-                        onClick={()=>navigateToNewEmailPage(button.path)}
+                        onClick={() => navigateToNewEmailPage(button.path)}
                     >
                         {button.title}
                     </EuiButtonEmpty>

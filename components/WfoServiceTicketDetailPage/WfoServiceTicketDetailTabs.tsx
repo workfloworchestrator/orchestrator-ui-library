@@ -2,7 +2,13 @@ import React from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiFlexGroup, EuiFlexItem, EuiNotificationBadge, EuiTab, EuiTabs } from '@elastic/eui';
+import {
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiNotificationBadge,
+    EuiTab,
+    EuiTabs,
+} from '@elastic/eui';
 import {
     WfoBell,
     WfoContactEnvelopeFill,
@@ -36,7 +42,11 @@ export const WfoServiceTicketDetailTabs = ({
             prepend: (
                 <EuiFlexGroup justifyContent={'center'}>
                     <EuiFlexItem>
-                        <WfoCubeSolid width="18" height="18" color="currentColor" />
+                        <WfoCubeSolid
+                            width="18"
+                            height="18"
+                            color="currentColor"
+                        />
                     </EuiFlexItem>
                 </EuiFlexGroup>
             ),
