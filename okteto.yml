@@ -20,8 +20,10 @@ deploy:
       command: >
         if [ $LOCAL_BACKEND = "true" ]; then
           echo "BACKEND_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
         else
           echo "BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "CIM_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
         fi
     - name: Set URL prefix
       command: >
@@ -58,6 +60,7 @@ deploy:
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set env.NEXTAUTH_ISSUER="https://keycloak-${OKTETO_NAMESPACE}.test.automation.surf.net/realms/development"
         --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
+        --set env.CIM_API_HOST="${CIM_API_HOST}"
         --set env.NEXTAUTH_WELL_KNOWN_OVERRIDE="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration"
         --set env.OPA_PUBLIC_BUNDLE_URL="https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
         --set env.OPA_CLIENT_ID="orchestrator-client.automation.surf.net"
