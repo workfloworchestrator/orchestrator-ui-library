@@ -2,7 +2,7 @@ import React, { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
 import { ApiClientContextProvider } from '@orchestrator-ui/orchestrator-ui-components';
-import { useSessionWithToken } from '@orchestrator-ui/orchestrator-ui-components';
+import { useWfoSession } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { CimApiClient, getCimApiClient } from '@/api';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
@@ -23,7 +23,7 @@ export const SurfApiClientContextProvider = ({
     children,
 }: ApiClientContextProviderProps) => {
     const { cimApiBaseUrl } = useContext(SurfConfigContext);
-    const { session } = useSessionWithToken();
+    const { session } = useWfoSession();
     const accessToken = session?.accessToken;
     const cimApiClient = getCimApiClient(cimApiBaseUrl, accessToken);
 
