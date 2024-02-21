@@ -9,3 +9,4 @@ export const ACCEPT_IMPACT_ENDPOINT = '/accept';
 export const ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY = 'activeTicketsTable';
 export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
+export const CIM_FORMS_ENDPOINT = '/forms';

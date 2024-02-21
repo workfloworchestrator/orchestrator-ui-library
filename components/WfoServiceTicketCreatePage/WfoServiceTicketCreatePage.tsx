@@ -1,21 +1,21 @@
-import React from 'react';
+import React, {useCallback} from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import { EuiPanel, EuiSpacer, EuiTitle } from '@elastic/eui';
-import { CreateForm } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useCreateServiceTicket } from '@/hooks/modifyResourceHooks';
 import { CreateServiceTicketPayload, ServiceTicketUserInput } from '@/types';
+import {CreateForm} from "@/components/WfoForms/CreateForm";
 
 export const WfoServiceTicketCreatePage = () => {
     const t = useTranslations('cim.serviceTickets');
     const { mutate } = useCreateServiceTicket();
     const router = useRouter();
 
-    const handleSubmit = async (userInputs: ServiceTicketUserInput) => {
+    const handleSubmit = useCallback(async (userInputs: ServiceTicketUserInput) => {
         const ticket: CreateServiceTicketPayload = {
             ims_pw_id: userInputs.ims_ticket.name,
             jira_ticket_id: userInputs.jira_ticket.ticket_id,
@@ -23,7 +23,7 @@ export const WfoServiceTicketCreatePage = () => {
             type: userInputs.ticket_type,
         };
         mutate(ticket);
-    };
+    }, [mutate]);
     const handleCancel = () => router.replace(PATH_SERVICE_TICKETS);
 
     return (

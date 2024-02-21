@@ -2,17 +2,18 @@ import React, { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
 import {SurfConfigContext} from "@/contexts/SurfConfigContext";
-import {OrchestratorConfigContext} from "@orchestrator-ui/orchestrator-ui-components";
-import {ApiClient, getApiClient, useSessionWithToken} from "@orchestrator-ui/orchestrator-ui-components";
+import {getApiClient, OrchestratorConfigContext} from "@orchestrator-ui/orchestrator-ui-components";
+import {ApiClient, useSessionWithToken} from "@orchestrator-ui/orchestrator-ui-components";
+import {CimApiClient, getCimApiClient} from "@/api";
 
 export interface SurfApiContext {
     apiClient: ApiClient;
-    cimApiClient: ApiClient;
+    cimApiClient: CimApiClient;
 }
 
 export const SurfApiClientContext = createContext<SurfApiContext>({
     apiClient: getApiClient(''),
-    cimApiClient: getApiClient(''),
+    cimApiClient: getCimApiClient(''),
 });
 
 export type ApiClientContextProviderProps = {
@@ -27,7 +28,7 @@ export const SurfApiClientContextProvider = ({
     const { session } = useSessionWithToken();
     const accessToken = session?.accessToken;
     const apiClient = getApiClient(orchestratorApiBaseUrl, accessToken);
-    const cimApiClient = getApiClient(cimApiBaseUrl, accessToken);
+    const cimApiClient = getCimApiClient(cimApiBaseUrl, accessToken);
 
     return (
         <SurfApiClientContext.Provider value={{ apiClient: apiClient, cimApiClient: cimApiClient }}>

@@ -1,9 +1,10 @@
 import { useContext } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 
-import { useWfoSession,
-    ToastTypes,
-    useShowToastMessage,
+import {
+    snakeToHuman, snakeToKebab,
+    ToastTypes, upperCaseFirstChar,
+    useShowToastMessage, useWfoSession
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useTranslations } from 'next-intl';
@@ -17,7 +18,7 @@ import {
 } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import {
-    CreateServiceTicketPayload,
+    CreateServiceTicketPayload, EmailServiceTicketPayload, EmailType,
     ImpactLevel,
     ServiceTicketWithDetails,
 } from '@/types';
@@ -36,15 +37,21 @@ const useCimSettings = () => {
     const queryClient = useQueryClient();
     const { session } = useWfoSession();
     const { cimApiBaseUrl } = useContext(SurfConfigContext);
-    let requestHeaders = {};
 
+    let requestHeaders = {};
     if (session) {
         const { accessToken } = session;
-
         requestHeaders = {
-            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${accessToken}`,
         };
     }
+    else {
+        requestHeaders = {
+            'Content-Type': 'application/json',
+        };
+    }
+
     return {
         queryClient,
         cimApiBaseUrl,
@@ -80,7 +87,6 @@ export const usePatchImpactedObject = (serviceTicketId: string) => {
                 method: 'PATCH',
                 body: JSON.stringify(data),
                 headers: {
-                    'Content-Type': 'application/json',
                     ...requestHeaders,
                 },
             },
@@ -116,7 +122,6 @@ export const useAcceptImpact = () => {
                 method: 'POST',
                 body: JSON.stringify(data),
                 headers: {
-                    'Content-Type': 'application/json',
                     ...requestHeaders,
                 },
             },
@@ -138,7 +143,7 @@ export const useAcceptImpact = () => {
 export const useCreateServiceTicket = () => {
     const { cimApiBaseUrl, requestHeaders, queryClient } = useCimSettings();
     const { showToastMessage } = useShowToastMessage();
-    const t = useTranslations('cim.serviceTickets');
+    const t = useTranslations('cim.serviceTickets.toasts');
     const router = useRouter();
 
     const mutate = async (payload: CreateServiceTicketPayload) => {
@@ -148,7 +153,6 @@ export const useCreateServiceTicket = () => {
                 method: 'POST',
                 body: JSON.stringify(payload),
                 headers: {
-                    'Content-Type': 'application/json',
                     ...requestHeaders,
                 },
             },
@@ -177,7 +181,7 @@ export const useCreateServiceTicket = () => {
 export const useCimRestartOpenRelate = () => {
     const { cimApiBaseUrl, requestHeaders, queryClient } = useCimSettings();
     const { showToastMessage } = useShowToastMessage();
-    const t = useTranslations('cim.serviceTickets');
+    const t = useTranslations('cim.serviceTickets.toasts');
 
     const mutate = async (ticket_id: string) => {
         const response = await fetch(
@@ -185,7 +189,6 @@ export const useCimRestartOpenRelate = () => {
             {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
                     ...requestHeaders,
                 },
             },
@@ -213,3 +216,45 @@ export const useCimRestartOpenRelate = () => {
 
     return useMutation(mutate);
 };
+
+export const useSendEmail = (emailType: EmailType) => {
+    const { cimApiBaseUrl, requestHeaders, queryClient } = useCimSettings();
+    const { showToastMessage } = useShowToastMessage();
+    const t = useTranslations('cim.serviceTickets.toasts');
+    const router = useRouter();
+
+    const mutate = async (payload: EmailServiceTicketPayload) => {
+        const response = await fetch(
+            `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}/${payload.cim_ticket_id}/${snakeToKebab(emailType)}`,
+            {
+                method: 'POST',
+                body: JSON.stringify(payload),
+                headers: {
+                    ...requestHeaders,
+                },
+            },
+        );
+        if (!response.ok) {
+            showToastMessage(ToastTypes.ERROR,
+                `${upperCaseFirstChar(snakeToHuman(emailType))} ${t('ticketFormFailed')}`,
+                t('error')
+            );
+        } else {
+            showToastMessage(
+                ToastTypes.SUCCESS,
+                `${upperCaseFirstChar(snakeToHuman(emailType))} ${t('ticketFormSubmitted')}`,
+                t('success'),
+            );
+        }
+
+        return await response.json();
+    };
+
+    return useMutation(mutate, {
+        onSuccess: () => {
+            queryClient.invalidateQueries(['serviceTickets']);
+            router.push(PATH_SERVICE_TICKETS);
+        },
+    });
+};
+

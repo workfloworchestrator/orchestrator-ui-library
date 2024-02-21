@@ -15,24 +15,6 @@ export interface CreateServiceTicketPayload {
     type: ServiceTicketType;
 }
 
-export interface OpenServiceTicketPayload {
-    cim_ticket_id: string;
-    title_nl: string;
-    description_nl: string;
-    title_en: string;
-    description_en: string;
-    mail_subject: string;
-}
-
-export interface UpdateServiceTicketPayload extends OpenServiceTicketPayload {
-    start_date?: string;
-    end_date?: string;
-}
-
-export interface CloseServiceTicketPayload extends OpenServiceTicketPayload {
-    end_date?: string;
-}
-
 export enum ServiceTicketProcessState {
     NEW = 'new',
     OPEN = 'open',
@@ -334,9 +316,20 @@ export type ServiceTicketUserInput = {
     ticket_type: ServiceTicketType;
 };
 
-export enum SendEmailPath {
+export enum EmailType {
     OPEN = 'open',
     UPDATE = 'update',
-    OPEN_CLOSE = 'open-close',
+    OPEN_CLOSE = 'open_and_close',
     CLOSE = 'close',
+}
+
+export interface EmailServiceTicketPayload {
+    cim_ticket_id: string;
+    title_nl: string;
+    description_nl: string;
+    title_en: string;
+    description_en: string;
+    mail_subject: string;
+    start_date?: string;
+    end_date?: string;
 }

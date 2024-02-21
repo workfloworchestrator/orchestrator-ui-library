@@ -12,11 +12,12 @@
  * limitations under the License.
  *
  */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, {useCallback, useContext, useEffect, useState} from 'react';
 
 import {UserInputFormWizard} from "@orchestrator-ui/orchestrator-ui-components";
 import { Form, FormNotCompleteResponse } from "@orchestrator-ui/orchestrator-ui-components";
-import {useAxiosCimApiClient} from "@/components/WfoForms/axiosApiClients";
+// import {useAxiosCimApiClient} from "@/components/WfoForms/axiosApiClients";
+import {SurfApiClientContext} from "@/contexts/SurfApiClientContext";
 
 interface IProps {
     /* eslint-disable  @typescript-eslint/no-explicit-any */
@@ -24,26 +25,29 @@ interface IProps {
     formKey: string;
     handleSubmit: (userInputs: any) => void;
     handleCancel?: () => void;
+    ticketId?: string;
 }
 
 export function CreateForm(props: IProps) {
-    const { preselectedInput, formKey, handleSubmit, handleCancel } = props;
+    const { preselectedInput, formKey, handleSubmit, handleCancel , ticketId} = props;
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
-    const apiClient = useAxiosCimApiClient();
+    const { cimApiClient } = useContext(SurfApiClientContext);
 
     const submit = useCallback(
         (userInputs: object[]) => {
-            return apiClient.cimStartForm(formKey, userInputs).then((form) => {
+            ticketId ? userInputs = [{ ticket_id: ticketId }, ...userInputs] : userInputs;
+
+            return cimApiClient.cimStartForm(formKey, userInputs).then((form) => {
                 handleSubmit(form);
             });
         },
-        [formKey, handleSubmit, apiClient],
+        [formKey, handleSubmit, cimApiClient],
     );
 
     useEffect(() => {
-        if (formKey && apiClient) {
-            apiClient.catchErrorStatus<FormNotCompleteResponse>(
+        if (formKey && cimApiClient) {
+            cimApiClient.catchErrorStatus<FormNotCompleteResponse>(
                 submit([]),
                 510,
                 (json) => {
@@ -54,7 +58,7 @@ export function CreateForm(props: IProps) {
                 },
             );
         }
-    }, [formKey, submit, preselectedInput, apiClient]);
+    }, [formKey, submit, preselectedInput, cimApiClient]);
 
     return (
         <div>

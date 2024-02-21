@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {SendEmailPath, ServiceTicketProcessState, ServiceTicketType} from '@/types';
+import {EmailType, ServiceTicketProcessState, ServiceTicketType} from '@/types';
 
 interface ServiceTicketDropdownItemsProps {
     processState: ServiceTicketProcessState;
@@ -21,7 +21,7 @@ export const ServiceTicketDropdownItems = ({
     const t = useTranslations('cim.serviceTickets.detail');
     const router = useRouter();
 
-    const navigateToNewEmailPage = (sendEmailPath: SendEmailPath) => {
+    const navigateToNewEmailPage = (sendEmailPath: EmailType) => {
         const currentPath = router.asPath;
         router.push(`${currentPath}/${sendEmailPath}`);
     };
@@ -30,28 +30,28 @@ export const ServiceTicketDropdownItems = ({
         {
             title: t('buttons.sendOpenEmail'),
             isEnabled: processState === ServiceTicketProcessState.OPEN_ACCEPTED,
-            path: SendEmailPath.OPEN
+            path: EmailType.OPEN
         },
         {
             title: t('buttons.sendUpdateEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN ||
                 processState === ServiceTicketProcessState.UPDATED,
-            path: SendEmailPath.UPDATE
+            path: EmailType.UPDATE
         },
         {
             title: t('buttons.sendOpenCloseEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN_ACCEPTED &&
                 ticketType === ServiceTicketType.INCIDENT,
-            path: SendEmailPath.OPEN_CLOSE
+            path: EmailType.OPEN_CLOSE
         },
         {
             title: t('buttons.sendCloseEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN ||
                 processState === ServiceTicketProcessState.UPDATED,
-            path: SendEmailPath.CLOSE
+            path: EmailType.CLOSE
         },
     ];
 

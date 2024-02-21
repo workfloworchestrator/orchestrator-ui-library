@@ -8,25 +8,29 @@
             "openedBy": "Opened by",
             "createDate": "Created on",
             "lastUpdateTime": "Updated on",
+            "newServiceTicket": "New service ticket",
+            "serviceTicketPageTitle": "Service tickets",
             "tabs": {
                 "active": "Active",
                 "completed": "Completed"
             },
-            "newServiceTicket": "New service ticket",
-            "serviceTicketPageTitle": "Service tickets",
-            "failedToCreate": "Failed to create service ticket",
-            "successfullyCreated": "Service ticket has been created successfully",
-            "success:": "Success",
+            "toasts": {
+                "ticketFormSubmitted": "ticket form submitted",
+                "ticketFormFailed": "ticket form failed",
+                "failedToCreate": "Failed to create service ticket",
+                "successfullyCreated": "Service ticket has been created successfully",
+                "openRelateFailed": "Failed to restart Open Relate",
+                "openRelateSuccess": "Open Relate has been restarted successfully",
+                "backendProblem": "Couldn't query CIM backend",
+                "error": "Error",
+                "success": "Success"
+            },
             "backgroundJobLogColumns": {
                 "date": "Date",
                 "state": "State",
                 "logMessage": "Log message",
                 "context": "Context"
             },
-            "openRelateFailed": "Failed to restart Open Relate",
-            "openRelateSuccess": "Open Relate has been restarted successfully",
-            "error": "Error",
-            "success": "Success",
             "detail": {
                 "tabs": {
                     "general": "General",

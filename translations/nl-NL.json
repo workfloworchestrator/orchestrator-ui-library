@@ -8,24 +8,28 @@
             "openedBy": "Geopened door",
             "createDate": "Aangemaakt",
             "lastUpdateTime": "Laatst aangepast",
+            "newServiceTicket": "Nieuw service ticket",
+            "serviceTicketPageTitle": "Service tickets",
             "tabs": {
                 "active": "Actief",
                 "completed": "Voltooid"
             },
-            "newServiceTicket": "Nieuw service ticket",
-            "serviceTicketPageTitle": "Service tickets",
-            "failedToCreate": "Aanmaken van service ticket mislukt",
-            "successfullyCreated": "Service ticket is succesvol aangemaakt",
-            "success:": "Succes",
-            "error": "Error",
+            "toasts": {
+                "ticketFormSubmitted": "Todo- ticket form submitted",
+                "failedToCreate": "Aanmaken van service ticket mislukt",
+                "successfullyCreated": "Service ticket is succesvol aangemaakt",
+                "openRelateFailed": "Herstarten Open Relate actie mislukt",
+                "openRelateSuccess": "Herstarten Open Relate actie was succesvol",
+                "backendProblem": "Todo-Couldn't query CIM backend",
+                "error": "Error",
+                "success:": "Succes"
+            },
             "backgroundJobLogColumns": {
                 "date": "Datum",
                 "state": "Status",
                 "logMessage": "Log bericht",
                 "context": "Context"
             },
-            "openRelateFailed": "Herstarten Open Relate actie mislukt",
-            "openRelateSuccess": "Herstarten Open Relate actie was succesvol",
             "detail": {
                 "tabs": {
                     "general": "Algemeen",
