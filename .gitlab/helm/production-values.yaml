@@ -13,9 +13,11 @@ env:
   NEXTAUTH_ID: "connext"
   NEXTAUTH_CLIENT_ID: "orchestrator-client.automation.surf.net"
   NEXTAUTH_URL: "https://orchestrator-v2.automation.surf.net/api/auth"
+  NEXTAUTH_ISSUER: "https://connect.surfconext.nl"
   FRONTEND_URL: "https://orchestrator-v2.automation.surf.net"
   CIM_API_HOST: "https://orchestrator.automation.surf.net"
-  NEXTAUTH_ISSUER: "https://connect.surfconext.nl"
+  OPA_CLIENT_ID: "orchestrator-client.automation.surf.net"
+  OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
 
 ingress:
   ingressClassName: nginx-production
