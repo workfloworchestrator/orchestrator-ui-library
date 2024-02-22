@@ -96,16 +96,6 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
             };
             const policyTestResult = policy.loadedPolicy.evaluate(policyInput);
 
-            // Todo: Remove before PR
-            // eslint-disable-next-line no-console
-            console.info('Policy Result', {
-                resource,
-                routerPath,
-                policyInput,
-                firstPolicyResult: policyTestResult[0].result === true,
-                policyTestResult,
-            });
-
             return policyTestResult[0].result === true;
         }
 
