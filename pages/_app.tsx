@@ -18,7 +18,6 @@ import {
 } from '@elastic/eui';
 import '@elastic/eui/dist/eui_theme_light.min.css';
 import {
-    ApiClientContextProvider,
     ColorModes,
     ConfirmationDialogContextWrapper,
     OrchestratorConfig,
@@ -105,27 +104,6 @@ function CustomApp({
             },
         },
     ];
-
-    const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
-        ColorModes.LIGHT,
-    );
-
-    const handleThemeSwitch = (newThemeMode: EuiThemeColorMode) => {
-        setThemeMode(newThemeMode);
-        localStorage.setItem('themeMode', newThemeMode);
-    };
-
-    useEffect(() => {
-        // Initialize theme mode from localStorage or set it to 'light' if not present
-        const storedTheme = localStorage.getItem('themeMode');
-        if (
-            !storedTheme ||
-            (storedTheme !== ColorModes.LIGHT &&
-                storedTheme !== ColorModes.DARK)
-        ) {
-            handleThemeSwitch(ColorModes.LIGHT);
-        }
-    }, []);
 
     const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
         ColorModes.LIGHT,
