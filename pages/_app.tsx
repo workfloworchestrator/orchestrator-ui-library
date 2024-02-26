@@ -36,7 +36,11 @@ import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
 } from '@/configuration';
-import { PATH_SERVICE_TICKETS, IP_PREFIXES, ORCHESTRATOR_V1 } from '@/constants-surf';
+import {
+    IP_PREFIXES,
+    ORCHESTRATOR_V1,
+    PATH_SERVICE_TICKETS,
+} from '@/constants-surf';
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
 import { SurfConfig, SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
@@ -100,8 +104,28 @@ function CustomApp({
                 router.push(IP_PREFIXES);
             },
         },
-
     ];
+
+    const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
+        ColorModes.LIGHT,
+    );
+
+    const handleThemeSwitch = (newThemeMode: EuiThemeColorMode) => {
+        setThemeMode(newThemeMode);
+        localStorage.setItem('themeMode', newThemeMode);
+    };
+
+    useEffect(() => {
+        // Initialize theme mode from localStorage or set it to 'light' if not present
+        const storedTheme = localStorage.getItem('themeMode');
+        if (
+            !storedTheme ||
+            (storedTheme !== ColorModes.LIGHT &&
+                storedTheme !== ColorModes.DARK)
+        ) {
+            handleThemeSwitch(ColorModes.LIGHT);
+        }
+    }, []);
 
     const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
         ColorModes.LIGHT,

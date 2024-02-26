@@ -15,12 +15,12 @@
                 "completed": "Voltooid"
             },
             "toasts": {
-                "ticketFormSubmitted": "Todo- ticket form submitted",
+                "ticketFormSubmitted": "Ticket form verstuurd",
                 "failedToCreate": "Aanmaken van service ticket mislukt",
                 "successfullyCreated": "Service ticket is succesvol aangemaakt",
                 "openRelateFailed": "Herstarten Open Relate actie mislukt",
                 "openRelateSuccess": "Herstarten Open Relate actie was succesvol",
-                "backendProblem": "Todo-Couldn't query CIM backend",
+                "backendProblem": "CIM backend onbereikbaar",
                 "error": "Error",
                 "success:": "Succes"
             },

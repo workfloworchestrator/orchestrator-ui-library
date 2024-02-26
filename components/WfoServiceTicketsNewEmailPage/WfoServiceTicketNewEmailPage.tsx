@@ -27,7 +27,7 @@ export const WfoServiceTicketNewEmailPage = () => {
 
     const handleSubmit = useCallback(
         async (userInputs: EmailServiceTicketPayload) => {
-            const payload: EmailServiceTicketPayload = {
+            const payload = {
                 cim_ticket_id: serviceTicketId,
                 title_nl: userInputs.title_nl,
                 description_nl: userInputs.description_nl,

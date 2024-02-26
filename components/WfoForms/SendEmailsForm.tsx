@@ -18,22 +18,20 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import {
+    Form,
+    FormNotCompleteResponse,
     ToastTypes,
     UserInputFormWizard,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import {
-    Form,
-    FormNotCompleteResponse,
-} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { SurfApiClientContext } from '@/contexts/SurfApiClientContext';
+import { EmailServiceTicketPayload } from '@/types';
 
 interface IProps {
-    /* eslint-disable  @typescript-eslint/no-explicit-any */
     formKey: string;
-    handleSubmit: (userInputs: any) => void;
+    handleSubmit: (userInputs: EmailServiceTicketPayload) => void;
     handleCancel?: () => void;
     ticketId?: string;
 }

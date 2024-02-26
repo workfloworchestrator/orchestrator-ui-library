@@ -15,6 +15,7 @@
 import { BaseApiClient } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { CIM_FORMS_ENDPOINT } from '@/constants-surf';
+import { EmailServiceTicketPayload } from '@/types';
 
 abstract class ApiClientInterface extends BaseApiClient {
     abstract cimStartForm: (
@@ -27,7 +28,7 @@ export class CimApiClient extends ApiClientInterface {
     cimStartForm = (
         formKey: string,
         userInputs: object[],
-    ): Promise<{ id: string }> => {
+    ): Promise<EmailServiceTicketPayload> => {
         return this.postPutJson(
             `${CIM_FORMS_ENDPOINT}/${formKey}`,
             userInputs,

@@ -12,6 +12,7 @@ export const DEFAULT_GRAPHQL_CORE_ENDPOINT =
     'http://localhost:8080/api/graphql';
 export const DEFAULT_ORCHESTRATOR_API_BASE_URL = 'http://localhost:8080/api';
 export const DEFAULT_ORCHESTRATOR_WEBSOCKET_URL = 'ws://localhost:8080';
+
 export const ENGINE_STATUS_ENDPOINT = '/settings/status';
 export const PROCESS_STATUS_COUNTS_ENDPOINT = '/processes/status-counts';
 export const PROCESSES_ENDPOINT = '/processes';
