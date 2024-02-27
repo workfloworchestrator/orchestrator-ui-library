@@ -14,6 +14,7 @@ env:
   NEXTAUTH_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
   NEXTAUTH_URL: "https://orchestrator-v2.dev.automation.surf.net/api/auth"
   NEXTAUTH_ISSUER: "https://sso.dev.automation.surf.net/realms/development"
+  NEXTAUTH_WELL_KNOWN_OVERRIDE: "https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration"
   FRONTEND_URL: "https://orchestrator-v2.dev.automation.surf.net"
   CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
   OPA_CLIENT_ID: "orchestrator-client.automation.surf.net"
