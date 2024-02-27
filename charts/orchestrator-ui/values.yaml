@@ -41,6 +41,8 @@ ingress:
     - 145.145.2.81/32
     - 150.254.160.149/32 # uptime kuma
     - 2001:610:450:5b::/80 # eduVPN IPv6
+    - fd12:3456:789a::/64
+    - fc00:610:188::/64
   extraWhitelistSourceRange: []
   ingressClassName: nginx
   annotations:
