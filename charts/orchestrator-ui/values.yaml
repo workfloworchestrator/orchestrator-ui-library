@@ -24,7 +24,6 @@ service:
 
 ingress:
   enabled: true
-  ipv6: false
   environmentUrl:
   tls:
     secretName: null
