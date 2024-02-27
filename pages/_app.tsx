@@ -131,21 +131,23 @@ function CustomApp({
             <OrchestratorConfigProvider
                 initialOrchestratorConfig={orchestratorConfig}
             >
-                <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
-                    <StoreProvider
-                        initialOrchestratorConfig={orchestratorConfig}
-                    >
-                        <NoSSR>
-                            <SessionProvider session={pageProps.session}>
-                                <WfoAuthWithPolicy>
-                                    <EuiProvider
-                                        colorMode={themeMode}
-                                        modify={defaultOrchestratorTheme}
-                                    >
-                                        <SurfApiClientContextProvider>
-                                            <QueryClientProvider
-                                                client={queryClient}
-                                                contextSharing={true}
+                <StoreProvider initialOrchestratorConfig={orchestratorConfig}>
+                    <NoSSR>
+                        <SessionProvider session={pageProps.session}>
+                            <WfoAuthWithPolicy>
+                                <EuiProvider
+                                    colorMode={themeMode}
+                                    modify={defaultOrchestratorTheme}
+                                >
+                                    <SurfApiClientContextProvider>
+                                        <QueryClientProvider
+                                            client={queryClient}
+                                            contextSharing={true}
+                                        >
+                                            <SurfConfigProvider
+                                                initialOrchestratorConfig={
+                                                    surfConfig
+                                                }
                                             >
                                                 <TranslationsProvider>
                                                     <Head>
@@ -196,14 +198,14 @@ function CustomApp({
                                                         />
                                                     </main>
                                                 </TranslationsProvider>
-                                            </QueryClientProvider>
-                                        </SurfApiClientContextProvider>
-                                    </EuiProvider>
-                                </WfoAuthWithPolicy>
-                            </SessionProvider>
-                        </NoSSR>
-                    </StoreProvider>
-                </SurfConfigProvider>
+                                            </SurfConfigProvider>
+                                        </QueryClientProvider>
+                                    </SurfApiClientContextProvider>
+                                </EuiProvider>
+                            </WfoAuthWithPolicy>
+                        </SessionProvider>
+                    </NoSSR>
+                </StoreProvider>
             </OrchestratorConfigProvider>
         </WfoErrorBoundary>
     );

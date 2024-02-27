@@ -1,17 +1,36 @@
 import React, { useState } from 'react';
 import { FC, ReactNode, createContext } from 'react';
 
-import { ImpactLevel } from '@/types';
+import { useQueryWithFetch } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { CIM_APP_SETTINGS_ENDPOINT } from '@/constants-surf';
+import { CimAppSettings, ImpactNotificationLevel } from '@/types';
 
 export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
-    const [surfConfig] = useState(initialSurfConfig);
+    const [surfConfig, setSurfConfig] = useState(initialSurfConfig);
+
+    //TODO: Refactor to RTK
+    useQueryWithFetch<CimAppSettings, Record<string, never>>(
+        surfConfig.cimApiBaseUrl + CIM_APP_SETTINGS_ENDPOINT,
+        {},
+        'cimDefaultSendingLevel',
+        {
+            onSuccess: (data) => {
+                setSurfConfig((prev) => ({
+                    ...prev,
+                    cimDefaultSendingLevel: data.default_sending_level,
+                }));
+            },
+        }
+    );
+
     return {
         surfConfig,
     };
 };
 
 export type SurfConfig = {
-    cimDefaultSendingLevel: ImpactLevel;
+    cimDefaultSendingLevel: ImpactNotificationLevel;
     cimApiBaseUrl: string;
     imsBaseUrl: string;
     openPolicyAgent: {
@@ -21,7 +40,7 @@ export type SurfConfig = {
 };
 
 export const SurfConfigContext = createContext<SurfConfig>({
-    cimDefaultSendingLevel: ImpactLevel.NEVER,
+    cimDefaultSendingLevel: ImpactNotificationLevel.NEVER,
     cimApiBaseUrl: '',
     imsBaseUrl: '',
     openPolicyAgent: {

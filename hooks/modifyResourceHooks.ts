@@ -24,12 +24,12 @@ import {
     CreateServiceTicketPayload,
     EmailServiceTicketPayload,
     EmailType,
-    ImpactLevel,
+    Impact,
     ServiceTicketWithDetails,
 } from '@/types';
 
 export interface PatchImpactOverridePayload {
-    impact_override: ImpactLevel;
+    impact_override: Impact;
     serviceTicket: ServiceTicketWithDetails;
     index: number;
 }

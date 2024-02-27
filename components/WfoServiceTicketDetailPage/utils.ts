@@ -7,8 +7,8 @@ import {
     BackgroundJobLog,
     DescriptionListItem,
     IMSCircuit,
-    ImpactLevel,
-    ImpactLevelFromApi,
+    Impact,
+    ImpactNotificationLevel,
     ImpactedCustomerRelation,
     ImpactedCustomersTableColumns,
     ImpactedCustomersTableData,
@@ -27,54 +27,85 @@ export const acceptImpactEnabledValues: ServiceTicketProcessState[] = [
     ServiceTicketProcessState.OPEN_ACCEPTED,
 ];
 
-const impactLevelPriority = [
-    ImpactLevel.NEVER,
-    ImpactLevel.REDUCED_REDUNDANCY,
-    ImpactLevel.RESILIENCE_LOSS,
-    ImpactLevel.DOWN,
-];
-
-export const getImpactedObjectPriority = (impact: ImpactLevel) => {
-    return impactLevelPriority.indexOf(impact);
+const impactLevelPriority = {
+    [Impact.UNKNOWN]: -1,
+    [Impact.NO_IMPACT]: 0,
+    [Impact.REDUCED_REDUNDANCY]: 1,
+    [Impact.RESILIENCE_LOSS]: 2,
+    [Impact.DOWN]: 3,
 };
 
-export const convertApiToUiImpactLevel = (
-    apiImpactLevel?: ImpactLevelFromApi,
-) => {
-    switch (apiImpactLevel) {
-        case ImpactLevelFromApi.NEVER:
-            return ImpactLevel.NEVER;
-        case ImpactLevelFromApi.REDUCED_REDUNDANCY:
-            return ImpactLevel.REDUCED_REDUNDANCY;
-        case ImpactLevelFromApi.RESILIENCE_LOSS:
-            return ImpactLevel.RESILIENCE_LOSS;
-        case ImpactLevelFromApi.DOWN:
-            return ImpactLevel.DOWN;
-        default:
-            return null;
-    }
+const minlPriority = {
+    [ImpactNotificationLevel.REDUCED_REDUNDANCY]: 1,
+    [ImpactNotificationLevel.RESILIENCE_LOSS]: 2,
+    [ImpactNotificationLevel.DOWN]: 3,
+    [ImpactNotificationLevel.NEVER]: 4,
 };
 
-export const getMinlForCustomer = (
-    customerId: string,
-    apiMinl: ImpactLevelFromApi,
-) => {
-    return convertApiToUiImpactLevel(apiMinl);
+const getImpactLevelPriority = (impact: Impact) => {
+    return impactLevelPriority[impact];
 };
+
+const getMinlPriority = (minl: ImpactNotificationLevel) => {
+    return minlPriority[minl];
+};
+
+// const impactLevelPriority = [
+//     // Impact.NEVER,
+//     Impact.NO_IMPACT,
+//     Impact.REDUCED_REDUNDANCY,
+//     Impact.RESILIENCE_LOSS,
+//     Impact.DOWN,
+// ];
+
+// export const getImpactedObjectPriority = (impact: Impact) => {
+//     return impactLevelPriority.indexOf(impact);
+// };
+
+// export const convertApiToUiImpactLevel = (
+//     apiImpactLevel?: MinimumImpactNotificationLevel,
+// ) => {
+//     switch (apiImpactLevel) {
+//         // case MinimumImpactNotificationLevel.NEVER:
+//         //     return Impact.NEVER;
+//         case MinimumImpactNotificationLevel.REDUCED_REDUNDANCY:
+//             return Impact.REDUCED_REDUNDANCY;
+//         case MinimumImpactNotificationLevel.RESILIENCE_LOSS:
+//             return Impact.RESILIENCE_LOSS;
+//         case MinimumImpactNotificationLevel.DOWN:
+//             return Impact.DOWN;
+//         default:
+//             return null;
+//     }
+// };
+
+// export const getMinlForCustomer = (
+//     customerId: string,
+//     apiMinl: ImpactNotificationLevel,
+// ) => {
+//     return convertApiToUiImpactLevel(apiMinl);
+// };
 
 export const calculateInformCustomer = (
-    sendingLevel: ImpactLevel,
-    acceptedImpact: ImpactLevel,
+    sendingLevel: ImpactNotificationLevel,
+    acceptedImpact: Impact,
 ): boolean => {
     return (
-        getImpactedObjectPriority(acceptedImpact) >=
-        getImpactedObjectPriority(sendingLevel)
+        // getImpactedObjectPriority(acceptedImpact) >= getImpactedObjectPriority(sendingLevel)
+        getImpactLevelPriority(acceptedImpact) >= getMinlPriority(sendingLevel)
     );
 };
 
-export const calculateSendingLevel = (
-    minimalImpactLevel: ImpactLevel | null,
-    defaultSendingLevel: ImpactLevel,
+// export const calculateSendingLevel = (
+//     minimalImpactLevel: Impact | null,
+//     defaultSendingLevel: Impact,
+// ) => {
+//     return minimalImpactLevel ?? defaultSendingLevel;
+// };
+
+export const getMinlIfCustomerHasMinl = (
+    minimalImpactLevel: ImpactNotificationLevel | null,
+    defaultSendingLevel: ImpactNotificationLevel,
 ) => {
     return minimalImpactLevel ?? defaultSendingLevel;
 };
@@ -83,15 +114,17 @@ export const getImsCalculatedImpact = (object: ImpactedObject) => {
     const { ims_circuits } = object;
 
     return ims_circuits.reduce((highest, current) => {
-        const highestIndex = impactLevelPriority.indexOf(highest);
-        const currentIndex = impactLevelPriority.indexOf(current.impact);
+        // const highestIndex = impactLevelPriority.indexOf(highest);
+        const highestIndex = getImpactLevelPriority(highest);
+        // const currentIndex = impactLevelPriority.indexOf(current.impact);
+        const currentIndex = getImpactLevelPriority(current.impact);
         return currentIndex > highestIndex ? current.impact : highest;
     }, ims_circuits[0].impact);
 };
 
 export const getImpactedCustomersTableData = (
     impactedObject: ImpactedObject,
-    cimDefaultSendingLevel: ImpactLevel,
+    cimDefaultSendingLevel: ImpactNotificationLevel,
 ): ImpactedCustomersTableData => {
     const customerTableColumns: ImpactedCustomersTableColumns[] = [];
 
@@ -112,14 +145,22 @@ export const getImpactedCustomersTableData = (
         const acceptedImpact =
             impactedObject.impact_override ??
             getImsCalculatedImpact(impactedObject);
-        const customerMinl = getMinlForCustomer(
-            object.customer.customer_id,
-            object.customer.customer_minl,
-        );
-        const sendingLevel = calculateSendingLevel(
+        // const customerMinl = getMinlForCustomer(
+        //     object.customer.customer_id,
+        //     object.customer.customer_minl,
+        // );
+        const customerMinl = object.customer.customer_minl;
+
+        // const sendingLevel = calculateSendingLevel(
+        //     customerMinl,
+        //     cimDefaultSendingLevel,
+        // );
+
+        const sendingLevel = getMinlIfCustomerHasMinl(
             customerMinl,
             cimDefaultSendingLevel,
         );
+
         const informCustomer: boolean = calculateInformCustomer(
             sendingLevel,
             acceptedImpact,

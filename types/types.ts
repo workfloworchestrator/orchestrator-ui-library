@@ -86,24 +86,31 @@ export interface ServiceTicketLog {
     log_id: string;
 }
 
-export enum ImpactLevel {
-    NEVER = 'no_impact',
+// Impact level: UNKNOWN - Lowest, DOWN - Highest
+export enum Impact {
+    UNKNOWN = 'unknown',
+    NO_IMPACT = 'no_impact',
     REDUCED_REDUNDANCY = 'reduced_redundancy',
     RESILIENCE_LOSS = 'resilience_loss',
     DOWN = 'down',
 }
 
-export enum ImpactLevelFromApi {
-    NEVER = 'Never',
-    REDUCED_REDUNDANCY = 'Reduced Redundancy',
+export enum ImpactNotificationLevel {
+    REDUCED_REDUNDANCY = 'Reduced Redundancy', // Notify on reduced redundancy
     RESILIENCE_LOSS = 'Loss of Resiliency',
     DOWN = 'Downtime',
+    NEVER = 'Never', // Notify never
+}
+
+export enum ImpactNotificationLevelExtras {
+    UNKNOWN = 'Unknown',
+    NO_IMPACT = 'No Impact',
 }
 
 export interface IMSCircuit {
     ims_circuit_id: number;
     ims_circuit_name: string;
-    impact: ImpactLevel;
+    impact: Impact;
     extra_information?: string;
 }
 
@@ -111,7 +118,7 @@ export interface ImpactedCustomer {
     customer_id: string;
     customer_name: string;
     customer_abbrev: string;
-    customer_minl: ImpactLevelFromApi;
+    customer_minl: ImpactNotificationLevel;
 }
 export interface ServiceTicketBackgroundJobCount {
     number_of_active_jobs: number;
@@ -129,7 +136,7 @@ export interface ImpactedRelatedCustomer {
 }
 
 export interface ImpactedObject {
-    impact_override: ImpactLevel;
+    impact_override: Impact;
     subscription_id: string | null;
     product_type: string;
     logged_by: string;
@@ -144,10 +151,10 @@ export interface ImpactedObject {
 export type ImpactTableColumns = {
     subscriptionId: string | null;
     subscriptionDescription: string;
-    impactOverride: ImpactLevel;
+    impactOverride: Impact;
     affectedCustomers: number; //think about 0 or null
     informCustomers: number;
-    imsCalculatedImpact: ImpactLevel;
+    imsCalculatedImpact: Impact;
     showImpactOverride: boolean;
     impactedCustomersTableData?: ImpactedCustomersTableData;
 };
@@ -215,7 +222,7 @@ export interface ServiceTicketWithDetails extends ServiceTicketDefinition {
 }
 
 export interface ImsInfo {
-    impact: ImpactLevel;
+    impact: Impact;
     ims_circuit_id: number;
     ims_circuit_name: string;
     extra_information?: string;
@@ -243,7 +250,7 @@ export interface MinlObjectFromApi {
     created_at: number;
     customer_id: string;
     id: string;
-    impact: ImpactLevelFromApi;
+    impact: ImpactNotificationLevel;
     last_modified: number;
     subscription_id: string;
 }
@@ -257,9 +264,9 @@ export type ImpactedCustomersTableColumns = {
     customer: ImpactedCustomer;
     relation: ImpactedCustomerRelation;
     contacts: ImpactedCustomerContact[];
-    acceptedImpact: ImpactLevel;
-    minl: ImpactLevel | null;
-    sendingLevel: ImpactLevel;
+    acceptedImpact: Impact;
+    minl: ImpactNotificationLevel | null;
+    sendingLevel: ImpactNotificationLevel;
     informCustomer: boolean;
 };
 
@@ -333,3 +340,7 @@ export interface EmailServiceTicketPayload {
     start_date?: string;
     end_date?: string;
 }
+
+export type CimAppSettings = {
+    default_sending_level: ImpactNotificationLevel;
+};

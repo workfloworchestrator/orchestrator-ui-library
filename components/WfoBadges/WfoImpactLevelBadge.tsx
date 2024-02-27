@@ -6,10 +6,10 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ImpactLevel } from '@/types';
+import { Impact, ImpactNotificationLevel } from '@/types';
 
 export type WfoProcessStatusBadgeProps = {
-    impactedObjectImpact: ImpactLevel;
+    impactedObjectImpact: ImpactNotificationLevel | Impact;
     size?: TextSize;
 };
 
@@ -31,22 +31,22 @@ export const WfoImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
             dangerText,
         } = theme.colors;
 
-        const { NEVER, REDUCED_REDUNDANCY, RESILIENCE_LOSS, DOWN } =
-            ImpactLevel;
-
         switch (impactedObjectImpact) {
-            case NEVER:
+            case Impact.NO_IMPACT:
                 return {
                     badgeColor: toSecondaryColor(success),
                     textColor: successText,
                 };
-            case REDUCED_REDUNDANCY:
-            case RESILIENCE_LOSS:
+            case Impact.RESILIENCE_LOSS:
+            case ImpactNotificationLevel.RESILIENCE_LOSS:
+            case Impact.REDUCED_REDUNDANCY:
+            case ImpactNotificationLevel.REDUCED_REDUNDANCY:
                 return {
                     badgeColor: toSecondaryColor(warning),
                     textColor: warningText,
                 };
-            case DOWN:
+            case Impact.DOWN:
+            case ImpactNotificationLevel.DOWN:
                 return {
                     badgeColor: toSecondaryColor(danger),
                     textColor: dangerText,
@@ -63,7 +63,7 @@ export const WfoImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
 
     return (
         <WfoBadge textColor={textColor} color={badgeColor} size={size ?? 'xs'}>
-            {impactedObjectImpact.toLowerCase()}
+            {impactedObjectImpact}
         </WfoBadge>
     );
 };

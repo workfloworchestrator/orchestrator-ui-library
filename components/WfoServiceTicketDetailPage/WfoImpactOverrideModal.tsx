@@ -9,7 +9,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { usePatchImpactedObject } from '@/hooks/modifyResourceHooks';
-import { ImpactLevel, ServiceTicketWithDetails } from '@/types';
+import { Impact, ServiceTicketWithDetails } from '@/types';
 
 export const WfoImpactOverrideModal = ({
     serviceTicketDetail,
@@ -21,9 +21,7 @@ export const WfoImpactOverrideModal = ({
     closeAction: () => void;
 }) => {
     const impactedObject = serviceTicketDetail.impacted_objects[index];
-    const [value, setValue] = useState<ImpactLevel>(
-        impactedObject.impact_override,
-    );
+    const [value, setValue] = useState<Impact>(impactedObject.impact_override);
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
@@ -33,7 +31,7 @@ export const WfoImpactOverrideModal = ({
     );
 
     const onChange = (value: string) => {
-        setValue(value as ImpactLevel);
+        setValue(value as Impact);
     };
 
     const handleSubmit = () => {
@@ -44,7 +42,14 @@ export const WfoImpactOverrideModal = ({
         });
     };
 
-    const options = Object.values(ImpactLevel).map((impact) => ({
+    const overrideImpactValues = [
+        Impact.NO_IMPACT,
+        Impact.REDUCED_REDUNDANCY,
+        Impact.RESILIENCE_LOSS,
+        Impact.DOWN,
+    ];
+
+    const options = overrideImpactValues.map((impact) => ({
         label: impact,
         id: impact,
         css: {
