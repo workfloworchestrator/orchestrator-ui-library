@@ -50,58 +50,14 @@ const getMinlPriority = (minl: ImpactNotificationLevel) => {
     return minlPriority[minl];
 };
 
-// const impactLevelPriority = [
-//     // Impact.NEVER,
-//     Impact.NO_IMPACT,
-//     Impact.REDUCED_REDUNDANCY,
-//     Impact.RESILIENCE_LOSS,
-//     Impact.DOWN,
-// ];
-
-// export const getImpactedObjectPriority = (impact: Impact) => {
-//     return impactLevelPriority.indexOf(impact);
-// };
-
-// export const convertApiToUiImpactLevel = (
-//     apiImpactLevel?: MinimumImpactNotificationLevel,
-// ) => {
-//     switch (apiImpactLevel) {
-//         // case MinimumImpactNotificationLevel.NEVER:
-//         //     return Impact.NEVER;
-//         case MinimumImpactNotificationLevel.REDUCED_REDUNDANCY:
-//             return Impact.REDUCED_REDUNDANCY;
-//         case MinimumImpactNotificationLevel.RESILIENCE_LOSS:
-//             return Impact.RESILIENCE_LOSS;
-//         case MinimumImpactNotificationLevel.DOWN:
-//             return Impact.DOWN;
-//         default:
-//             return null;
-//     }
-// };
-
-// export const getMinlForCustomer = (
-//     customerId: string,
-//     apiMinl: ImpactNotificationLevel,
-// ) => {
-//     return convertApiToUiImpactLevel(apiMinl);
-// };
-
 export const calculateInformCustomer = (
     sendingLevel: ImpactNotificationLevel,
     acceptedImpact: Impact,
 ): boolean => {
     return (
-        // getImpactedObjectPriority(acceptedImpact) >= getImpactedObjectPriority(sendingLevel)
         getImpactLevelPriority(acceptedImpact) >= getMinlPriority(sendingLevel)
     );
 };
-
-// export const calculateSendingLevel = (
-//     minimalImpactLevel: Impact | null,
-//     defaultSendingLevel: Impact,
-// ) => {
-//     return minimalImpactLevel ?? defaultSendingLevel;
-// };
 
 export const getMinlIfCustomerHasMinl = (
     minimalImpactLevel: ImpactNotificationLevel | null,
@@ -114,9 +70,7 @@ export const getImsCalculatedImpact = (object: ImpactedObject) => {
     const { ims_circuits } = object;
 
     return ims_circuits.reduce((highest, current) => {
-        // const highestIndex = impactLevelPriority.indexOf(highest);
         const highestIndex = getImpactLevelPriority(highest);
-        // const currentIndex = impactLevelPriority.indexOf(current.impact);
         const currentIndex = getImpactLevelPriority(current.impact);
         return currentIndex > highestIndex ? current.impact : highest;
     }, ims_circuits[0].impact);
@@ -145,16 +99,7 @@ export const getImpactedCustomersTableData = (
         const acceptedImpact =
             impactedObject.impact_override ??
             getImsCalculatedImpact(impactedObject);
-        // const customerMinl = getMinlForCustomer(
-        //     object.customer.customer_id,
-        //     object.customer.customer_minl,
-        // );
         const customerMinl = object.customer.customer_minl;
-
-        // const sendingLevel = calculateSendingLevel(
-        //     customerMinl,
-        //     cimDefaultSendingLevel,
-        // );
 
         const sendingLevel = getMinlIfCustomerHasMinl(
             customerMinl,
