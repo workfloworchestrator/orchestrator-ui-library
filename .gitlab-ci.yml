@@ -1,4 +1,4 @@
-image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:16
+image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
 
 default:
   before_script:
