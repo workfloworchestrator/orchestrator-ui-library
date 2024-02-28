@@ -7,7 +7,7 @@ default:
     - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
     - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
     - echo "Installing git"
-    - apk add --no-cache git
+    - apt-get update -qq && apt-get install -y -qq sshpass git
   cache:
     paths:
       - .npm/
