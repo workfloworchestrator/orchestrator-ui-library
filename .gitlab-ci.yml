@@ -2,11 +2,20 @@ image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node
 
 default:
   before_script:
+    - echo "Logging in and setting up docker"
     - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
     - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
     - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
+  cache:
+    paths:
+      - .npm/
+      - node_modules/
+    key: "$CI_COMMIT_REF_SLUG"
 
 stages:
+  - cache-dependencies
+  - linting-and-prettier
+  - unit-tests
   - build
   - deploy
 
@@ -33,11 +42,57 @@ include:
   auto-deploy publish_chart
   auto-deploy persist_environment_url
 
+cache-dependencies:
+    stage: cache-dependencies
+    before_script:
+        - echo "Installing git"
+        - apk add --no-cache git
+    script:
+        - echo "Cache Dependencies"
+        - npm ci
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+linting-and-prettier:
+    stage: linting-and-prettier
+    before_script:
+        - echo "Installing git"
+        - apk add --no-cache git
+    script:
+        - echo "Linting and prettier"
+        - npm run tsc
+        - npm run lint
+        - npm run prettier
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+unit-tests:
+    stage: unit-tests
+    before_script:
+        - echo "Installing git"
+        - apk add --no-cache git
+    script:
+        - echo "Unit Tests"
+        - npm run test
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+build:
+    stage: build
+    before_script:
+        - echo "Installing git"
+        - apk add --no-cache git
+    script:
+        - echo "Build"
+        - npm run build
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
 deploy preview:
   stage: build
   image: okteto/okteto:latest
   variables:
-    PREVIEW_NAME: orchestrator-v2-latest 
+    PREVIEW_NAME: orchestrator-v2-latest
   environment:
     name: review/$CI_COMMIT_REF_SLUG
     url: https://orchestrator-v2.test.automation.surf.net
