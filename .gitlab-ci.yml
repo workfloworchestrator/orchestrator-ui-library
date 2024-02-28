@@ -6,6 +6,8 @@ default:
     - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
     - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
     - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
+    - echo "Installing git"
+    - apk add --no-cache git
   cache:
     paths:
       - .npm/
@@ -44,9 +46,6 @@ include:
 
 cache-dependencies:
     stage: cache-dependencies
-    before_script:
-        - echo "Installing git"
-        - apk add --no-cache git
     script:
         - echo "Cache Dependencies"
         - npm ci
@@ -55,9 +54,6 @@ cache-dependencies:
 
 linting-and-prettier:
     stage: linting-and-prettier
-    before_script:
-        - echo "Installing git"
-        - apk add --no-cache git
     script:
         - echo "Linting and prettier"
         - npm run tsc
@@ -68,9 +64,6 @@ linting-and-prettier:
 
 unit-tests:
     stage: unit-tests
-    before_script:
-        - echo "Installing git"
-        - apk add --no-cache git
     script:
         - echo "Unit Tests"
         - npm run test
@@ -79,9 +72,6 @@ unit-tests:
 
 build:
     stage: build
-    before_script:
-        - echo "Installing git"
-        - apk add --no-cache git
     script:
         - echo "Build"
         - npm run build
