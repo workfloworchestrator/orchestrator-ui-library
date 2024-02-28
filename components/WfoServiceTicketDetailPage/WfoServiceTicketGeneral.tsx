@@ -17,13 +17,19 @@ import {
     WfoKeyValueTableDataType,
     formatDate,
     useOrchestratorTheme,
+    useQueryWithFetch,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { WfoStatistic } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { acceptImpactEnabledValues } from '@/components/WfoServiceTicketDetailPage/utils';
+import { CIM_APP_SETTINGS_ENDPOINT } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import { useAcceptImpact } from '@/hooks/modifyResourceHooks';
-import { ServiceTicketWithDetails } from '@/types';
+import {
+    CimAppSettings,
+    ImpactNotificationLevel,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 import { WfoImpactLevelBadge } from '../WfoBadges/WfoImpactLevelBadge';
 import { WfoServiceTicketStatusBadge } from '../WfoBadges/WfoServiceTicketStatusBadge';
@@ -38,10 +44,22 @@ export const WfoServiceTicketGeneral = ({
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
     const { theme } = useOrchestratorTheme();
-    const { cimDefaultSendingLevel } = useContext(SurfConfigContext);
     const { mutate } = useAcceptImpact();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
+    const { cimApiBaseUrl } = useContext(SurfConfigContext);
+
+    // TODO: Refactor to RTK
+    const { data } = useQueryWithFetch<CimAppSettings, Record<string, never>>(
+        cimApiBaseUrl + CIM_APP_SETTINGS_ENDPOINT,
+        {},
+        'cimDefaultSendingLevel',
+        {
+            initialData: {
+                default_sending_level: ImpactNotificationLevel.NEVER,
+            },
+        },
+    );
 
     const handleAcceptTicket = () => {
         mutate({
@@ -100,92 +118,106 @@ export const WfoServiceTicketGeneral = ({
     };
 
     return (
-        <>
-            <EuiFlexGrid direction={'row'}>
-                <>
-                    <EuiFlexItem>
-                        <SubscriptionKeyValueBlock
-                            title={t('title')}
-                            keyValues={getSubscriptionDetailBlockData()}
+        data && (
+            <>
+                <EuiFlexGrid direction={'row'}>
+                    <>
+                        <EuiFlexItem>
+                            <SubscriptionKeyValueBlock
+                                title={t('title')}
+                                keyValues={getSubscriptionDetailBlockData()}
+                            />
+                        </EuiFlexItem>
+                    </>
+                </EuiFlexGrid>
+                <EuiSpacer />
+                <EuiFlexGroup gutterSize={'xs'}>
+                    <EuiFlexItem
+                        grow={false}
+                        style={{ paddingRight: theme.size.xxl }}
+                    >
+                        <EuiText
+                            grow={false}
+                            css={{ fontWeight: theme.font.weight.semiBold }}
+                        >
+                            {t('defaultSendingLevel')}
+                        </EuiText>
+                    </EuiFlexItem>
+                    <EuiFlexItem grow={false}>
+                        <WfoImpactLevelBadge
+                            impactedObjectImpact={data.default_sending_level}
+                            size={'m'}
                         />
                     </EuiFlexItem>
-                </>
-            </EuiFlexGrid>
-            <EuiSpacer />
-            <EuiFlexGroup gutterSize={'xs'}>
-                <EuiFlexItem
-                    grow={false}
-                    style={{ paddingRight: theme.size.xxl }}
-                >
-                    <EuiText
-                        grow={false}
-                        css={{ fontWeight: theme.font.weight.semiBold }}
+                    <EuiFlexItem grow={false}>
+                        <EuiButtonIcon
+                            onClick={() =>
+                                setDefaultSendingLevelModalIsOpen(true)
+                            }
+                            iconSize={'l'}
+                            iconType={'iInCircle'}
+                            style={{ marginTop: theme.size.xxs }}
+                        />
+                    </EuiFlexItem>
+                </EuiFlexGroup>
+                {defaultSendingLevelModalIsOpen && (
+                    <WfoInformationModal
+                        title={t('defaultSendingLevelModalTitle')}
+                        onClose={() => setDefaultSendingLevelModalIsOpen(false)}
                     >
-                        {t('defaultSendingLevel')}
-                    </EuiText>
-                </EuiFlexItem>
-                <EuiFlexItem grow={false}>
-                    <WfoImpactLevelBadge
-                        impactedObjectImpact={cimDefaultSendingLevel}
-                        size={'m'}
-                    />
-                </EuiFlexItem>
-                <EuiFlexItem grow={false}>
-                    <EuiButtonIcon
-                        onClick={() => setDefaultSendingLevelModalIsOpen(true)}
-                        iconSize={'l'}
-                        iconType={'iInCircle'}
-                        style={{ marginTop: theme.size.xxs }}
-                    />
-                </EuiFlexItem>
-            </EuiFlexGroup>
-            {defaultSendingLevelModalIsOpen && (
-                <WfoInformationModal
-                    title={t('defaultSendingLevelModalTitle')}
-                    onClose={() => setDefaultSendingLevelModalIsOpen(false)}
+                        <EuiText>
+                            <p>{t('defaultSendingLevelModalText')}</p>
+                        </EuiText>
+                    </WfoInformationModal>
+                )}
+                <EuiSpacer size={'xxl'} />
+                <EuiFlexGroup
+                    justifyContent={'spaceBetween'}
+                    alignItems={'center'}
                 >
-                    <EuiText>
-                        <p>{t('defaultSendingLevelModalText')}</p>
-                    </EuiText>
-                </WfoInformationModal>
-            )}
-            <EuiSpacer size={'xxl'} />
-            <EuiFlexGroup justifyContent={'spaceBetween'} alignItems={'center'}>
-                <EuiFlexItem grow={7}>
-                    <EuiFlexGroup gutterSize={'s'}>
-                        <EuiFlexItem grow={false}>
-                            <WfoStatistic color={theme.colors.primaryText} />
-                        </EuiFlexItem>
-                        <EuiFlexItem
-                            grow={false}
-                            style={{ paddingRight: theme.size.xxl }}
-                        >
-                            <EuiText
+                    <EuiFlexItem grow={7}>
+                        <EuiFlexGroup gutterSize={'s'}>
+                            <EuiFlexItem grow={false}>
+                                <WfoStatistic
+                                    color={theme.colors.primaryText}
+                                />
+                            </EuiFlexItem>
+                            <EuiFlexItem
                                 grow={false}
-                                css={{ fontWeight: theme.font.weight.semiBold }}
+                                style={{ paddingRight: theme.size.xxl }}
                             >
-                                {t('impactOnSubscriptions')}
-                            </EuiText>
-                        </EuiFlexItem>
-                    </EuiFlexGroup>
-                </EuiFlexItem>
-                <EuiFlexItem grow={1}>
-                    <EuiButton
-                        onClick={handleAcceptTicket}
-                        fill
-                        iconType={'check'}
-                        isDisabled={
-                            !acceptImpactEnabledValues.includes(
-                                serviceTicketDetail.process_state,
-                            )
-                        }
-                    >
-                        {t('acceptImpact')}
-                    </EuiButton>
-                </EuiFlexItem>
-            </EuiFlexGroup>
-            <EuiSpacer size={'m'} />
-            <WfoImpactTable serviceTicketDetail={serviceTicketDetail} />
-        </>
+                                <EuiText
+                                    grow={false}
+                                    css={{
+                                        fontWeight: theme.font.weight.semiBold,
+                                    }}
+                                >
+                                    {t('impactOnSubscriptions')}
+                                </EuiText>
+                            </EuiFlexItem>
+                        </EuiFlexGroup>
+                    </EuiFlexItem>
+                    <EuiFlexItem grow={1}>
+                        <EuiButton
+                            onClick={handleAcceptTicket}
+                            fill
+                            iconType={'check'}
+                            isDisabled={
+                                !acceptImpactEnabledValues.includes(
+                                    serviceTicketDetail.process_state,
+                                )
+                            }
+                        >
+                            {t('acceptImpact')}
+                        </EuiButton>
+                    </EuiFlexItem>
+                </EuiFlexGroup>
+                <EuiSpacer size={'m'} />
+                <WfoImpactTable
+                    serviceTicketDetail={serviceTicketDetail}
+                    cimDefaultSendingLevel={data.default_sending_level}
+                />
+            </>
+        )
     );
 };

@@ -1,4 +1,4 @@
-import React, { ReactNode, useContext, useState } from 'react';
+import React, { ReactNode, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -12,8 +12,8 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import {
+    ImpactNotificationLevel,
     ImpactTableColumns,
     ImpactedObject,
     ServiceTicketProcessState,
@@ -41,15 +41,16 @@ const SUBSCRIPTION_IMPACT_FIELD_SET_IMPACT_OVERRIDE: keyof ImpactTableColumns =
 
 interface WfoImpactTableProps {
     serviceTicketDetail: ServiceTicketWithDetails;
+    cimDefaultSendingLevel: ImpactNotificationLevel;
 }
 
 export const WfoImpactTable = ({
     serviceTicketDetail,
+    cimDefaultSendingLevel,
 }: WfoImpactTableProps) => {
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
-    const { cimDefaultSendingLevel } = useContext(SurfConfigContext);
     const { theme } = useOrchestratorTheme();
     const { expandableTableStyle } = getWfoBasicTableStyles(theme);
 

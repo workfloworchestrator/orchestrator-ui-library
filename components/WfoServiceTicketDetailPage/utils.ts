@@ -19,7 +19,6 @@ import {
 export const abortEnabledValues: ServiceTicketProcessState[] = [
     ServiceTicketProcessState.OPEN_RELATED,
     ServiceTicketProcessState.OPEN_ACCEPTED,
-    ServiceTicketProcessState.OPEN,
 ];
 
 export const acceptImpactEnabledValues: ServiceTicketProcessState[] = [

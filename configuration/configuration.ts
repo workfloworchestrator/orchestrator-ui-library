@@ -6,7 +6,6 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfConfig } from '@/contexts/SurfConfigContext';
-import { ImpactNotificationLevel } from '@/types';
 
 export const DEFAULT_GRAPHQL_CORE_ENDPOINT =
     'http://localhost:8080/api/graphql';
@@ -53,13 +52,10 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
 };
 
 export const getInitialSurfConfig = (): SurfConfig => {
-    const SURF_CIM_DEFAULT_SENDING_LEVEL = ImpactNotificationLevel.NEVER;
     const DEFAULT_CIM_API_BASE_URL = 'http://localhost:8080/api';
     const DEFAULT_IMS_BASE_URL = 'https://ims-01.surfnet.nl:4445';
     const DEFAULT_OPA_PUBLIC_BUNDLE_URL = 'http://localhost:8080/opa/bundle';
     const DEFAULT_OPA_CLIENT_ID = 'unknownClientId';
-
-    const cimDefaultSendingLevel = SURF_CIM_DEFAULT_SENDING_LEVEL;
 
     const cimApiBaseUrl =
         process.env.CIM_API_HOST && process.env.CIM_API_PATH
@@ -72,7 +68,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
             : DEFAULT_IMS_BASE_URL;
 
     return {
-        cimDefaultSendingLevel,
         cimApiBaseUrl,
         imsBaseUrl,
         openPolicyAgent: {

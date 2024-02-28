@@ -1,12 +1,15 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 
-import {useTranslations} from 'next-intl';
+import { useTranslations } from 'next-intl';
 
-import {EuiRadioGroup} from '@elastic/eui';
-import {useOrchestratorTheme, WfoSubmitModal,} from '@orchestrator-ui/orchestrator-ui-components';
+import { EuiRadioGroup } from '@elastic/eui';
+import {
+    WfoSubmitModal,
+    useOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
-import {usePatchImpactedObject} from '@/hooks/modifyResourceHooks';
-import {Impact, ServiceTicketWithDetails} from '@/types';
+import { usePatchImpactedObject } from '@/hooks/modifyResourceHooks';
+import { Impact, ServiceTicketWithDetails } from '@/types';
 
 export const WfoImpactOverrideModal = ({
     serviceTicketDetail,
@@ -42,15 +45,15 @@ export const WfoImpactOverrideModal = ({
     const options = Object.values(Impact)
         .filter((impact) => impact !== Impact.UNKNOWN)
         .map((impact) => ({
-        label: impact,
-        id: impact,
-        css: {
-            color:
-                value === impact
-                    ? theme.colors.primary
-                    : theme.colors.darkShade,
-        },
-    }));
+            label: impact,
+            id: impact,
+            css: {
+                color:
+                    value === impact
+                        ? theme.colors.primary
+                        : theme.colors.darkShade,
+            },
+        }));
 
     isSuccess && closeAction();
 
