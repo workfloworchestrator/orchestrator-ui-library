@@ -63,6 +63,7 @@ export const WfoImpactOverrideModal = ({
             onClose={closeAction}
             onSubmit={handleSubmit}
             isLoading={isLoading}
+            isDisabled={value === impactedObject.impact_override}
             submitButtonLabel={t('overrideImpactButton')}
         >
             <EuiRadioGroup
