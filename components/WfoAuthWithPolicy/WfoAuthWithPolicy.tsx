@@ -1,5 +1,6 @@
 import React, { FC, ReactNode, useContext, useEffect, useState } from 'react';
-import { join } from "lodash";
+
+import { join } from 'lodash';
 
 import { LoadedPolicy, loadPolicy } from '@open-policy-agent/opa-wasm';
 import {
@@ -90,7 +91,7 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
 
             // Fix unexpected scope array
             if (profile && Array.isArray(profile.scope)) {
-                profile.scope = join(profile.scope, " ");
+                profile.scope = join(profile.scope, ' ');
             }
 
             const policyInput = {
