@@ -6,13 +6,6 @@ default:
     - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
     - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
     - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
-    - echo "Installing git"
-    - apt-get update -qq && apt-get install -y -qq sshpass git
-  cache:
-    paths:
-      - node_modules/
-      - .next/cache/
-    key: "$CI_COMMIT_REF_SLUG"
 
 stages:
   - cache-dependencies
@@ -46,14 +39,25 @@ include:
 
 cache-dependencies:
     stage: cache-dependencies
+    before_script:
+        - echo "Installing git"
+        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Cache Dependencies"
         - npm ci --include=dev
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    cache:
+        paths:
+            - node_modules/
+            - .next/cache/
+        key: "$CI_COMMIT_REF_SLUG"
 
 linting-and-prettier:
     stage: linting-and-prettier
+    before_script:
+        - echo "Installing git"
+        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Linting and prettier"
         - npm run tsc
@@ -61,25 +65,45 @@ linting-and-prettier:
         - npm run prettier
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    cache:
+        paths:
+            - node_modules/
+            - .next/cache/
+        key: "$CI_COMMIT_REF_SLUG"
 
 unit-tests:
     stage: unit-tests
+    before_script:
+        - echo "Installing git"
+        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Unit Tests"
         - npm run test
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    cache:
+        paths:
+            - node_modules/
+            - .next/cache/
+        key: "$CI_COMMIT_REF_SLUG"
 
-build:
+npm-build:
     stage: build
+    before_script:
+        - echo "Installing git"
+        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Build"
         - npm run build
     rules:
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
         - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
-
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    cache:
+        paths:
+            - node_modules/
+            - .next/cache/
+        key: "$CI_COMMIT_REF_SLUG"
 
 deploy preview:
   stage: build
