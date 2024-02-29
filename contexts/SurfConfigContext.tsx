@@ -27,12 +27,12 @@ export const SurfConfigContext = createContext<SurfConfig>({
     },
 });
 
-export type SuftConfigProviderProps = {
+export type SurfConfigProviderProps = {
     initialOrchestratorConfig: SurfConfig;
     children: ReactNode;
 };
 
-export const SurfConfigProvider: FC<SuftConfigProviderProps> = ({
+export const SurfConfigProvider: FC<SurfConfigProviderProps> = ({
     initialOrchestratorConfig,
     children,
 }) => {
