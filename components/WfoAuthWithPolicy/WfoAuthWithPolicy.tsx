@@ -1,4 +1,5 @@
 import React, { FC, ReactNode, useContext, useEffect, useState } from 'react';
+import { join } from "lodash";
 
 import { LoadedPolicy, loadPolicy } from '@open-policy-agent/opa-wasm';
 import {
@@ -86,6 +87,11 @@ export const WfoAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({ children }) => {
             policy.policyLoadingStatus === PolicyLoadingStatus.SUCCESS
         ) {
             const { profile } = session;
+
+            // Fix unexpected scope array
+            if (profile && Array.isArray(profile.scope)) {
+                profile.scope = join(profile.scope, " ");
+            }
 
             const policyInput = {
                 resource: resource ?? routerPath,
