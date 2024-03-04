@@ -59,6 +59,8 @@ linting-and-prettier:
         - npm run lint
         - npm run prettier
     rules:
+        - if: $CI_COMMIT_BRANCH == "main"
+        - if: $CI_COMMIT_TAG
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     cache:
         paths:
@@ -72,20 +74,8 @@ unit-tests:
         - npm run test
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    cache:
-        paths:
-            - node_modules/
-        key: '$CI_COMMIT_REF_SLUG'
-
-npm-build:
-    stage: build
-    script:
-        - echo "Build"
-        - npm run build
-    rules:
-        - if: $CI_COMMIT_BRANCH == "main"
+                - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     cache:
         paths:
             - node_modules/
