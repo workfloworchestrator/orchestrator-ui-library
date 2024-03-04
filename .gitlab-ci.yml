@@ -70,7 +70,7 @@ linting-and-prettier:
 unit-tests:
     stage: unit-tests
     script:
-        - echo "Unit Tests"
+        - echo "Unit Test"
         - npm run test
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
