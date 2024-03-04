@@ -70,9 +70,6 @@ linting-and-prettier:
 
 unit-tests:
     stage: unit-tests
-    before_script:
-        - echo "Installing git"
-        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Unit Tests"
         - npm run test
@@ -86,9 +83,6 @@ unit-tests:
 
 npm-build:
     stage: build
-    before_script:
-        - echo "Installing git"
-        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Build"
         - npm run build
