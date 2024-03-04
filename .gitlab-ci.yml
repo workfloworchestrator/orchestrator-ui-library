@@ -39,9 +39,6 @@ include:
 
 cache-dependencies:
     stage: cache-dependencies
-    before_script:
-        - echo "Installing git"
-        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Cache Dependencies"
         - npm ci --include=dev
@@ -57,9 +54,6 @@ cache-dependencies:
 
 linting-and-prettier:
     stage: linting-and-prettier
-    before_script:
-        - echo "Installing git"
-        - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Linting and prettier"
         - npm ci --include=dev
