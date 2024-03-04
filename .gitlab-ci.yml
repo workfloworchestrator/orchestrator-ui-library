@@ -49,14 +49,12 @@ cache-dependencies:
     cache:
         paths:
             - node_modules/
-            - .next/cache/
         key: '$CI_COMMIT_REF_SLUG'
 
 linting-and-prettier:
     stage: linting-and-prettier
     script:
         - echo "Linting and prettier"
-        - npm ci --include=dev
         - npm run tsc
         - npm run lint
         - npm run prettier
@@ -65,7 +63,6 @@ linting-and-prettier:
     cache:
         paths:
             - node_modules/
-            - .next/cache/
         key: '$CI_COMMIT_REF_SLUG'
 
 unit-tests:
@@ -78,7 +75,6 @@ unit-tests:
     cache:
         paths:
             - node_modules/
-            - .next/cache/
         key: '$CI_COMMIT_REF_SLUG'
 
 npm-build:
@@ -93,7 +89,6 @@ npm-build:
     cache:
         paths:
             - node_modules/
-            - .next/cache/
         key: '$CI_COMMIT_REF_SLUG'
 
 deploy preview:
