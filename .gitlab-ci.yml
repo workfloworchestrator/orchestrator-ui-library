@@ -62,7 +62,7 @@ linting-and-prettier:
         - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Linting and prettier"
-        - npm run ci --include=dev
+        - npm ci --include=dev
         - npm run tsc
         - npm run lint
         - npm run prettier
