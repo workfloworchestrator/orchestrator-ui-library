@@ -1,41 +1,41 @@
 image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
 
 default:
-  before_script:
-    - echo "Logging in and setting up docker"
-    - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
-    - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
-    - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
+    before_script:
+        - echo "Logging in and setting up docker"
+        - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
+        - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
+        - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
 
 stages:
-  - cache-dependencies
-  - linting-and-prettier
-  - unit-tests
-  - build
-  - deploy
+    - cache-dependencies
+    - linting-and-prettier
+    - unit-tests
+    - build
+    - deploy
 
 variables:
-  DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: ""
-  ROLLOUT_RESOURCE_TYPE: "deployment"
-  GIT_SUBMODULE_STRATEGY: "normal"
-  DOCKER_BUILDKIT: 1
-  STANDARD_AGENT_NAME: "development"
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ''
+    ROLLOUT_RESOURCE_TYPE: 'deployment'
+    GIT_SUBMODULE_STRATEGY: 'normal'
+    DOCKER_BUILDKIT: 1
+    STANDARD_AGENT_NAME: 'development'
 
 include:
-  - template: Jobs/Build.gitlab-ci.yml
-    rules:
-      - if: $CI_COMMIT_BRANCH == "main"
-      - if: $CI_COMMIT_TAG
+    - template: Jobs/Build.gitlab-ci.yml
+      rules:
+          - if: $CI_COMMIT_BRANCH == "main"
+          - if: $CI_COMMIT_TAG
 
 .deploy_script: &deploy_script |-
-  auto-deploy ensure_namespace
-  auto-deploy initialize_helm
-  auto-deploy prepare_chart
-  auto-deploy create_secret
-  auto-deploy deploy
-  auto-deploy publish_chart
-  auto-deploy persist_environment_url
+    auto-deploy ensure_namespace
+    auto-deploy initialize_helm
+    auto-deploy prepare_chart
+    auto-deploy create_secret
+    auto-deploy deploy
+    auto-deploy publish_chart
+    auto-deploy persist_environment_url
 
 cache-dependencies:
     stage: cache-dependencies
@@ -53,7 +53,7 @@ cache-dependencies:
         paths:
             - node_modules/
             - .next/cache/
-        key: "$CI_COMMIT_REF_SLUG"
+        key: '$CI_COMMIT_REF_SLUG'
 
 linting-and-prettier:
     stage: linting-and-prettier
@@ -62,6 +62,7 @@ linting-and-prettier:
         - apt-get update -qq && apt-get install -y -qq sshpass git
     script:
         - echo "Linting and prettier"
+        - npm run ci --include=dev
         - npm run tsc
         - npm run lint
         - npm run prettier
@@ -71,7 +72,7 @@ linting-and-prettier:
         paths:
             - node_modules/
             - .next/cache/
-        key: "$CI_COMMIT_REF_SLUG"
+        key: '$CI_COMMIT_REF_SLUG'
 
 unit-tests:
     stage: unit-tests
@@ -87,7 +88,7 @@ unit-tests:
         paths:
             - node_modules/
             - .next/cache/
-        key: "$CI_COMMIT_REF_SLUG"
+        key: '$CI_COMMIT_REF_SLUG'
 
 npm-build:
     stage: build
@@ -105,83 +106,83 @@ npm-build:
         paths:
             - node_modules/
             - .next/cache/
-        key: "$CI_COMMIT_REF_SLUG"
+        key: '$CI_COMMIT_REF_SLUG'
 
 deploy preview:
-  stage: build
-  image: okteto/okteto:latest
-  variables:
-    PREVIEW_NAME: orchestrator-v2-latest
-  environment:
-    name: review/$CI_COMMIT_REF_SLUG
-    url: https://orchestrator-v2.test.automation.surf.net
-  before_script:
-    - apk add --no-cache git
-  script:
-    # We cannot deploy a preview environment with the same name twice. Therefore we first destroy the existing
-    # preview environment
-    - okteto preview destroy --wait $PREVIEW_NAME || true
-    - sleep 60    # give the destroy command some extra time to complete....
+    stage: build
+    image: okteto/okteto:latest
+    variables:
+        PREVIEW_NAME: orchestrator-v2-latest
+    environment:
+        name: review/$CI_COMMIT_REF_SLUG
+        url: https://orchestrator-v2.test.automation.surf.net
+    before_script:
+        - apk add --no-cache git
+    script:
+        # We cannot deploy a preview environment with the same name twice. Therefore we first destroy the existing
+        # preview environment
+        - okteto preview destroy --wait $PREVIEW_NAME || true
+        - sleep 60 # give the destroy command some extra time to complete....
 
-    # Get the latest commit-sha for the ui-library main branch
-    - LATEST_LIB_COMMIT=$(git ls-remote  https://github.com/workfloworchestrator/orchestrator-ui-library.git | grep refs/heads/main | cut -f 1)
+        # Get the latest commit-sha for the ui-library main branch
+        - LATEST_LIB_COMMIT=$(git ls-remote  https://github.com/workfloworchestrator/orchestrator-ui-library.git | grep refs/heads/main | cut -f 1)
 
-    # Deploy preview environment
-    - |
-      okteto preview deploy $PREVIEW_NAME \
-        -b $CI_COMMIT_BRANCH \
-        -v LOCAL_BACKEND=false \
-        -v DEPLOY_NAME=orchestrator-v2 \
-        -v AUTH_ACTIVE=false \
-        -v DEPLOY_KEYCLOAK=false \
-        -v PREVIEW_PREFIX=$PREVIEW_NAME \
-        -v COMMIT_UI_LIBRARY=$LATEST_LIB_COMMIT \
-        --scope global --wait
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      allow_failure: true
+        # Deploy preview environment
+        - |
+            okteto preview deploy $PREVIEW_NAME \
+              -b $CI_COMMIT_BRANCH \
+              -v LOCAL_BACKEND=false \
+              -v DEPLOY_NAME=orchestrator-v2 \
+              -v AUTH_ACTIVE=false \
+              -v DEPLOY_KEYCLOAK=false \
+              -v PREVIEW_PREFIX=$PREVIEW_NAME \
+              -v COMMIT_UI_LIBRARY=$LATEST_LIB_COMMIT \
+              --scope global --wait
+    rules:
+        - if: $CI_COMMIT_BRANCH == "main"
+          allow_failure: true
 
 deploy dev:
-  variables:
-    KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.dev.automation.surf.net
-    DEPLOY_NAMESPACE: development
-  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-  stage: deploy
-  before_script:
-    - kubectl config use-context netdev/automation/gitlab-agent:${GITLAB_AGENT_NAME:-$STANDARD_AGENT_NAME}
-    - kubectl config set-context --current --namespace=$DEPLOY_NAMESPACE
-  script:
-    - *deploy_script
-  only:
-    refs:
-      - main
-  artifacts:
-    paths: [environment_url.txt]
-  environment:
-    name: development
-    url: https://$KUBE_INGRESS_BASE_DOMAIN
-  except:
-    refs:
-      - tags
-      - pipelines
+    variables:
+        KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.dev.automation.surf.net
+        DEPLOY_NAMESPACE: development
+    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+    stage: deploy
+    before_script:
+        - kubectl config use-context netdev/automation/gitlab-agent:${GITLAB_AGENT_NAME:-$STANDARD_AGENT_NAME}
+        - kubectl config set-context --current --namespace=$DEPLOY_NAMESPACE
+    script:
+        - *deploy_script
+    only:
+        refs:
+            - main
+    artifacts:
+        paths: [environment_url.txt]
+    environment:
+        name: development
+        url: https://$KUBE_INGRESS_BASE_DOMAIN
+    except:
+        refs:
+            - tags
+            - pipelines
 
 deploy production:
-  variables:
-    KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.automation.surf.net
-    DEPLOY_NAMESPACE: production
-    GITLAB_AGENT_NAME: production
-  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-  stage: deploy
-  before_script:
-    - kubectl config use-context netdev/automation/gitlab-agent:${GITLAB_AGENT_NAME:-$STANDARD_AGENT_NAME}
-    - kubectl config set-context --current --namespace=$DEPLOY_NAMESPACE
-  script:
-    - *deploy_script
-  only:
-    refs:
-      - tags
-  artifacts:
-    paths: [environment_url.txt]
-  environment:
-    name: production
-    url: https://$KUBE_INGRESS_BASE_DOMAIN
+    variables:
+        KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.automation.surf.net
+        DEPLOY_NAMESPACE: production
+        GITLAB_AGENT_NAME: production
+    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+    stage: deploy
+    before_script:
+        - kubectl config use-context netdev/automation/gitlab-agent:${GITLAB_AGENT_NAME:-$STANDARD_AGENT_NAME}
+        - kubectl config set-context --current --namespace=$DEPLOY_NAMESPACE
+    script:
+        - *deploy_script
+    only:
+        refs:
+            - tags
+    artifacts:
+        paths: [environment_url.txt]
+    environment:
+        name: production
+        url: https://$KUBE_INGRESS_BASE_DOMAIN
