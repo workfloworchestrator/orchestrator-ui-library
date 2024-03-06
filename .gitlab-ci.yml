@@ -40,7 +40,7 @@ linting-and-prettier:
     stage: linting-and-prettier
     script:
         - echo "Linting and prettier"
-        - npm ci
+        - npm ci 
         - npm run tsc
         - npm run lint
         - npm run prettier
@@ -48,25 +48,17 @@ linting-and-prettier:
         - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    cache:
-        paths:
-            - node_modules/
-        key: '$CI_COMMIT_REF_SLUG'
 
 unit-tests:
     stage: unit-tests
     script:
-        - echo "Unit Test"
+        - echo "Unit Tests"
         - npm ci
         - npm run test
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
         - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
-    cache:
-        paths:
-            - node_modules/
-        key: '$CI_COMMIT_REF_SLUG'
 
 deploy preview:
     stage: build
