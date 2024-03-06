@@ -62,9 +62,6 @@ unit-tests:
 
 build:
     stage: build
-    before_script:
-        - echo "Installing git"
-        - apk add --no-cache git
     script:
         - echo "Build"
         - npm run build
