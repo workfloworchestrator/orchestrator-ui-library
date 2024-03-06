@@ -62,6 +62,6 @@ deploy:
         --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
         --set env.CIM_API_HOST="${CIM_API_HOST}"
         --set env.NEXTAUTH_WELL_KNOWN_OVERRIDE="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration"
-        --set env.OPA_PUBLIC_BUNDLE_URL="https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
-        --set env.OPA_CLIENT_ID="orchestrator-client.automation.surf.net"
+        --set env.OPA_PUBLIC_BUNDLE_URL="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
+        --set env.OPA_CLIENT_ID="orchestrator-client.test.automation.surf.net"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui

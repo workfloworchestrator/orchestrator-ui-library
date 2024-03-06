@@ -1,6 +1,6 @@
 env:
   NEXTAUTH_ID: "keycloak"
-  NEXTAUTH_CLIENT_ID: "orchestrator-ui.test.automation.surf.net"
+  NEXTAUTH_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
 
 ingress:
   enabled: true
