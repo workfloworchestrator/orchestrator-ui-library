@@ -3,30 +3,33 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { filterDataByCriteria } from '@orchestrator-ui/orchestrator-ui-components';
+import { FetchBaseQueryMeta } from '@reduxjs/toolkit/query';
 
-import { ServiceTicketDefinition } from '@/types';
+import { CustomBaseQueryType, ServiceTicketDefinition } from '@/types';
 
 const ticketsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getCimTickets: build.query<
             ServiceTicketDefinition[],
-            { filters: GraphqlFilter<ServiceTicketDefinition>[] }
+            { filters?: GraphqlFilter<ServiceTicketDefinition>[] }
         >({
             query: () => '/tickets',
             extraOptions: {
-                customBaseQueryType: 'cim',
+                customBaseQueryType: CustomBaseQueryType.CIM_FETCH,
             },
             transformResponse: (
                 response: ServiceTicketDefinition[],
-                _,
-                filters: GraphqlFilter<ServiceTicketDefinition>[],
-            ): ServiceTicketDefinition[] => {
-                const filteredData =
-                    filterDataByCriteria<ServiceTicketDefinition>(
-                        response,
-                        filters,
-                    );
-                return filters ? filteredData : response;
+                meta: NonNullable<unknown> | FetchBaseQueryMeta | undefined,
+                arg: { filters?: GraphqlFilter<ServiceTicketDefinition>[] },
+            ):
+                | ServiceTicketDefinition[]
+                | Promise<ServiceTicketDefinition[]> => {
+                return arg.filters
+                    ? filterDataByCriteria<ServiceTicketDefinition>(
+                          response,
+                          arg.filters,
+                      )
+                    : response;
             },
         }),
     }),

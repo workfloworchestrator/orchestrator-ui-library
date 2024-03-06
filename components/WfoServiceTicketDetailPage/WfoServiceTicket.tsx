@@ -25,7 +25,7 @@ export const WfoServiceTicket = ({
     serviceTicketId,
 }: WfoServiceTicketProps) => {
     const { theme } = useOrchestratorTheme();
-    const { surfApiBaseUrl } = useContext(SurfConfigContext);
+    const { cimApiBaseUrl } = useContext(SurfConfigContext);
 
     const [selectedTabId, setSelectedTabId] = useState<ServiceTicketTabIds>(
         ServiceTicketTabIds.GENERAL_TAB,
@@ -33,7 +33,7 @@ export const WfoServiceTicket = ({
 
     const { data: serviceTicket, isFetching } =
         useFilterQueryWithRest<ServiceTicketWithDetails>(
-            surfApiBaseUrl + CIM_TICKETS_ENDPOINT + '/' + serviceTicketId,
+            cimApiBaseUrl + CIM_TICKETS_ENDPOINT + '/' + serviceTicketId,
             ['serviceTickets', serviceTicketId],
         );
 

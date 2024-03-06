@@ -76,7 +76,9 @@ export const WfoServiceTicketsList = ({
     const t = useTranslations('cim.serviceTickets');
     const { getStatusColumnStyle } = getWfoBasicTableStyles(theme);
 
-    const { data, isFetching } = useGetCimTicketsQuery(alwaysOnFilters);
+    const { data, isFetching } = useGetCimTicketsQuery({
+        filters: alwaysOnFilters,
+    });
 
     const serviceTicketColorMappings: ColorMappings = {
         [theme.colors.success]: [OPEN, NEW],

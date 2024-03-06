@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import NoSSR from 'react-no-ssr';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { ReactQueryDevtools } from 'react-query/devtools';
@@ -43,12 +43,9 @@ import {
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
-import {
-    SurfConfigContext,
-    SurfConfigProvider,
-} from '@/contexts/SurfConfigContext';
+import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
-import { SurfConfig } from '@/types';
+import { CustomBaseQueryType, SurfConfig } from '@/types';
 
 import '../font/inter.css';
 
@@ -132,12 +129,12 @@ function CustomApp({
         }
     }, []);
 
-    const getCimQueries = (cimApiBaseUrl: string) => {
+    const getCimQueries = (cimApiUrl: string) => {
         return [
             {
-                queryType: 'cim',
+                queryType: CustomBaseQueryType.CIM_FETCH,
                 customFn: fetchBaseQuery({
-                    baseUrl: cimApiBaseUrl,
+                    baseUrl: cimApiUrl,
                     prepareHeaders: prepareHeaders,
                 }),
             },
@@ -223,7 +220,6 @@ function CustomApp({
                                 </WfoAuthWithPolicy>
                             </SessionProvider>
                         </NoSSR>
-                        {/*</SurfStoreProvider>*/}
                     </StoreProvider>
                 </SurfConfigProvider>
             </OrchestratorConfigProvider>

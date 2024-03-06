@@ -12,7 +12,7 @@ export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
 };
 
 export const SurfConfigContext = createContext<SurfConfig>({
-    surfApiBaseUrl: '',
+    cimApiBaseUrl: '',
     imsBaseUrl: '',
     openPolicyAgent: {
         publicBundleUrl: '',
