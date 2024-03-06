@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -15,14 +15,12 @@ import {
     formatDate,
     getSortDirectionFromString,
     getWfoBasicTableStyles,
-    useFilterQueryWithRest,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { sortData } from '@/components/WfoServiceTicketDetailPage/utils';
 import { WfoTransitionActionBadge } from '@/components/WfoServiceTicketsList/WfoTransitionActionBadge';
-import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
+import { useGetCimTicketsQuery } from '@/rtk';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
 
@@ -77,14 +75,8 @@ export const WfoServiceTicketsList = ({
 
     const t = useTranslations('cim.serviceTickets');
     const { getStatusColumnStyle } = getWfoBasicTableStyles(theme);
-    const { cimApiBaseUrl } = useContext(SurfConfigContext);
 
-    const { data, isFetching } =
-        useFilterQueryWithRest<ServiceTicketDefinition>(
-            cimApiBaseUrl + CIM_TICKETS_ENDPOINT,
-            ['serviceTickets'],
-            alwaysOnFilters,
-        );
+    const { data, isFetching } = useGetCimTicketsQuery(alwaysOnFilters);
 
     const serviceTicketColorMappings: ColorMappings = {
         [theme.colors.success]: [OPEN, NEW],
@@ -203,7 +195,7 @@ export const WfoServiceTicketsList = ({
         };
     };
 
-    const sortedData = sortData(data, dataSorting);
+    const sortedData = sortData(data ? [...data] : [], dataSorting);
 
     const { pageOfItems, totalItemCount } = paginateServiceTickets(
         sortedData ? sortedData : [],

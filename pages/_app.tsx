@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import NoSSR from 'react-no-ssr';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { ReactQueryDevtools } from 'react-query/devtools';
@@ -27,7 +27,9 @@ import {
     WfoPageTemplate,
     WfoToastsList,
     defaultOrchestratorTheme,
+    prepareHeaders,
 } from '@orchestrator-ui/orchestrator-ui-components';
+import { fetchBaseQuery } from '@reduxjs/toolkit/query';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { WfoAuthWithPolicy } from '@/components/WfoAuthWithPolicy/WfoAuthWithPolicy';
@@ -41,8 +43,12 @@ import {
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
-import { SurfConfig, SurfConfigProvider } from '@/contexts/SurfConfigContext';
+import {
+    SurfConfigContext,
+    SurfConfigProvider,
+} from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
+import { SurfConfig } from '@/types';
 
 import '../font/inter.css';
 
@@ -126,6 +132,18 @@ function CustomApp({
         }
     }, []);
 
+    const getCimQueries = (cimApiBaseUrl: string) => {
+        return [
+            {
+                queryType: 'cim',
+                customFn: fetchBaseQuery({
+                    baseUrl: cimApiBaseUrl,
+                    prepareHeaders: prepareHeaders,
+                }),
+            },
+        ];
+    };
+
     return (
         <WfoErrorBoundary>
             <OrchestratorConfigProvider
@@ -134,6 +152,9 @@ function CustomApp({
                 <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
                     <StoreProvider
                         initialOrchestratorConfig={orchestratorConfig}
+                        customBaseQueries={getCimQueries(
+                            surfConfig.cimApiBaseUrl,
+                        )}
                     >
                         <NoSSR>
                             <SessionProvider session={pageProps.session}>
@@ -202,6 +223,7 @@ function CustomApp({
                                 </WfoAuthWithPolicy>
                             </SessionProvider>
                         </NoSSR>
+                        {/*</SurfStoreProvider>*/}
                     </StoreProvider>
                 </SurfConfigProvider>
             </OrchestratorConfigProvider>

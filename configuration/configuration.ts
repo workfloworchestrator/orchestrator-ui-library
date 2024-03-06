@@ -5,7 +5,7 @@ import {
     OrchestratorConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfConfig } from '@/contexts/SurfConfigContext';
+import { SurfConfig } from '@/types';
 
 export const DEFAULT_GRAPHQL_CORE_ENDPOINT =
     'http://localhost:8080/api/graphql';
@@ -76,5 +76,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
                 DEFAULT_OPA_PUBLIC_BUNDLE_URL,
             clientId: process.env.OPA_CLIENT_ID ?? DEFAULT_OPA_CLIENT_ID,
         },
+        graphqlEndpointSurf: process.env.GRAPHQL_ENDPOINT_SURF ?? '',
     };
 };

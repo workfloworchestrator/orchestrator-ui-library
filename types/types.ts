@@ -1,7 +1,10 @@
 /** CIM */
 import { ReactNode } from 'react';
 
-import { Process } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    Environment,
+    Process,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 export enum WfoServiceTicketListTabType {
     ACTIVE = 'ACTIVE',
@@ -343,4 +346,14 @@ export interface EmailServiceTicketPayload {
 
 export type CimAppSettings = {
     default_sending_level: ImpactNotificationLevel;
+};
+
+export type SurfConfig = {
+    cimApiBaseUrl: string;
+    imsBaseUrl: string;
+    openPolicyAgent: {
+        publicBundleUrl: string;
+        clientId: string;
+    };
+    graphqlEndpointSurf: string;
 };

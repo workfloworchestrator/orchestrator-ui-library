@@ -47,11 +47,11 @@ export const WfoServiceTicketGeneral = ({
     const { mutate } = useAcceptImpact();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
-    const { cimApiBaseUrl } = useContext(SurfConfigContext);
+    const { surfApiBaseUrl } = useContext(SurfConfigContext);
 
     // TODO: Refactor to RTK
     const { data } = useQueryWithFetch<CimAppSettings, Record<string, never>>(
-        cimApiBaseUrl + CIM_APP_SETTINGS_ENDPOINT,
+        surfApiBaseUrl + CIM_APP_SETTINGS_ENDPOINT,
         {},
         'cimDefaultSendingLevel',
         {

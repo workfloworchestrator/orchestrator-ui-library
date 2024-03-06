@@ -22,10 +22,10 @@ export type ApiClientContextProviderProps = {
 export const SurfApiClientContextProvider = ({
     children,
 }: ApiClientContextProviderProps) => {
-    const { cimApiBaseUrl } = useContext(SurfConfigContext);
+    const { surfApiBaseUrl } = useContext(SurfConfigContext);
     const { session } = useWfoSession();
     const accessToken = session?.accessToken;
-    const cimApiClient = getCimApiClient(cimApiBaseUrl, accessToken);
+    const cimApiClient = getCimApiClient(surfApiBaseUrl, accessToken);
 
     return (
         <SurfApiClientContext.Provider value={{ cimApiClient: cimApiClient }}>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { FC, ReactNode, createContext } from 'react';
 
+import { SurfConfig } from '@/types';
+
 export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
     const [surfConfig] = useState(initialSurfConfig);
 
@@ -9,22 +11,14 @@ export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
     };
 };
 
-export type SurfConfig = {
-    cimApiBaseUrl: string;
-    imsBaseUrl: string;
-    openPolicyAgent: {
-        publicBundleUrl: string;
-        clientId: string;
-    };
-};
-
 export const SurfConfigContext = createContext<SurfConfig>({
-    cimApiBaseUrl: '',
+    surfApiBaseUrl: '',
     imsBaseUrl: '',
     openPolicyAgent: {
         publicBundleUrl: '',
         clientId: '',
     },
+    graphqlEndpointSurf: '',
 });
 
 export type SurfConfigProviderProps = {
