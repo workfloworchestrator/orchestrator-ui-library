@@ -358,7 +358,6 @@ export type SurfConfig = {
     graphqlEndpointSurf: string;
 };
 
-export enum CustomBaseQueryType {
-    CIM_FETCH = 'cimFetch',
-    CIM_GRAPHQL = 'cimGraphql',
+export enum ApiName {
+    CIM = 'cim',
 }

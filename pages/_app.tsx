@@ -27,9 +27,7 @@ import {
     WfoPageTemplate,
     WfoToastsList,
     defaultOrchestratorTheme,
-    prepareHeaders,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { fetchBaseQuery } from '@reduxjs/toolkit/query';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { WfoAuthWithPolicy } from '@/components/WfoAuthWithPolicy/WfoAuthWithPolicy';
@@ -45,7 +43,7 @@ import {
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
 import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { TranslationsProvider } from '@/translations/translationsProvider';
-import { CustomBaseQueryType, SurfConfig } from '@/types';
+import { ApiName, SurfConfig } from '@/types';
 
 import '../font/inter.css';
 
@@ -129,14 +127,23 @@ function CustomApp({
         }
     }, []);
 
-    const getCimQueries = (cimApiUrl: string) => {
+    // const getCimQueries = (cimApiUrl: string) => {
+    //     return [
+    //         {
+    //             apiName: ApiName.CIM,
+    //             customFn: fetchBaseQuery({
+    //                 apiBaseUrl: cimApiUrl,
+    //                 prepareHeaders: prepareHeaders,
+    //             }),
+    //         },
+    //     ];
+    // };
+
+    const getCimQueries2 = (cimApiUrl: string) => {
         return [
             {
-                queryType: CustomBaseQueryType.CIM_FETCH,
-                customFn: fetchBaseQuery({
-                    baseUrl: cimApiUrl,
-                    prepareHeaders: prepareHeaders,
-                }),
+                apiName: ApiName.CIM,
+                apiBaseUrl: cimApiUrl,
             },
         ];
     };
@@ -149,7 +156,7 @@ function CustomApp({
                 <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
                     <StoreProvider
                         initialOrchestratorConfig={orchestratorConfig}
-                        customBaseQueries={getCimQueries(
+                        customBaseQueries={getCimQueries2(
                             surfConfig.cimApiBaseUrl,
                         )}
                     >

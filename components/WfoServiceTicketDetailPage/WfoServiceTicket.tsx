@@ -15,8 +15,6 @@ import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import { ServiceTicketTabIds, ServiceTicketWithDetails } from '@/types';
 
-import { WfoServiceTicketGeneral } from './WfoServiceTicketGeneral';
-
 type WfoServiceTicketProps = {
     serviceTicketId: string;
 };
@@ -63,11 +61,11 @@ export const WfoServiceTicket = ({
                                 serviceTicket.email_logs?.length ?? '0'
                             }
                         />
-                        {selectedTabId === ServiceTicketTabIds.GENERAL_TAB && (
-                            <WfoServiceTicketGeneral
-                                serviceTicketDetail={serviceTicket}
-                            />
-                        )}
+                        {/*{selectedTabId === ServiceTicketTabIds.GENERAL_TAB && (*/}
+                        {/*    <WfoServiceTicketGeneral*/}
+                        {/*        serviceTicketDetail={serviceTicket}*/}
+                        {/*    />*/}
+                        {/*)}*/}
                         {selectedTabId ===
                             ServiceTicketTabIds.NOTIFICATION_LOG && (
                             <WfoServiceTicketNotificationLog

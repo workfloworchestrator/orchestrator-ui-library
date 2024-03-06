@@ -1,11 +1,12 @@
 import {
+    BaseQueryTypes,
     GraphqlFilter,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { filterDataByCriteria } from '@orchestrator-ui/orchestrator-ui-components';
 import { FetchBaseQueryMeta } from '@reduxjs/toolkit/query';
 
-import { CustomBaseQueryType, ServiceTicketDefinition } from '@/types';
+import { ApiName, ServiceTicketDefinition } from '@/types';
 
 const ticketsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
@@ -15,7 +16,8 @@ const ticketsApi = orchestratorApi.injectEndpoints({
         >({
             query: () => '/tickets',
             extraOptions: {
-                customBaseQueryType: CustomBaseQueryType.CIM_FETCH,
+                apiName: ApiName.CIM,
+                baseQueryType: BaseQueryTypes.fetch,
             },
             transformResponse: (
                 response: ServiceTicketDefinition[],
