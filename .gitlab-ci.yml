@@ -60,6 +60,17 @@ unit-tests:
         - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
 
+build:
+    stage: build
+    before_script:
+        - echo "Installing git"
+        - apk add --no-cache git
+    script:
+        - echo "Build"
+        - npm run build
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
 deploy preview:
     stage: build
     image: okteto/okteto:latest
