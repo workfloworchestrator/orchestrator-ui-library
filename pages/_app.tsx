@@ -127,19 +127,7 @@ function CustomApp({
         }
     }, []);
 
-    // const getCimQueries = (cimApiUrl: string) => {
-    //     return [
-    //         {
-    //             apiName: ApiName.CIM,
-    //             customFn: fetchBaseQuery({
-    //                 apiBaseUrl: cimApiUrl,
-    //                 prepareHeaders: prepareHeaders,
-    //             }),
-    //         },
-    //     ];
-    // };
-
-    const getCimQueries2 = (cimApiUrl: string) => {
+    const getCimQuery = (cimApiUrl: string) => {
         return [
             {
                 apiName: ApiName.CIM,
@@ -156,7 +144,7 @@ function CustomApp({
                 <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
                     <StoreProvider
                         initialOrchestratorConfig={orchestratorConfig}
-                        customBaseQueries={getCimQueries2(
+                        customBaseQueries={getCimQuery(
                             surfConfig.cimApiBaseUrl,
                         )}
                     >

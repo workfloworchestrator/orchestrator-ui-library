@@ -52,7 +52,8 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
 };
 
 export const getInitialSurfConfig = (): SurfConfig => {
-    const DEFAULT_CIM_API_BASE_URL = 'http://localhost:8080/api';
+    const DEFAULT_CIM_API_BASE_URL = 'http://localhost:8080/cim';
+    const DEFAULT_CIM_GRAPHQL_BASE_URL = DEFAULT_CIM_API_BASE_URL + '/graphql';
     const DEFAULT_IMS_BASE_URL = 'https://ims-01.surfnet.nl:4445';
     const DEFAULT_OPA_PUBLIC_BUNDLE_URL = 'http://localhost:8080/opa/bundle';
     const DEFAULT_OPA_CLIENT_ID = 'unknownClientId';
@@ -76,6 +77,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
                 DEFAULT_OPA_PUBLIC_BUNDLE_URL,
             clientId: process.env.OPA_CLIENT_ID ?? DEFAULT_OPA_CLIENT_ID,
         },
-        graphqlEndpointSurf: process.env.GRAPHQL_ENDPOINT_SURF ?? '',
+        cimGraphqlEndpoint:
+            process.env.GRAPHQL_ENDPOINT_SURF ?? DEFAULT_CIM_GRAPHQL_BASE_URL,
     };
 };

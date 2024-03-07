@@ -355,7 +355,7 @@ export type SurfConfig = {
         publicBundleUrl: string;
         clientId: string;
     };
-    graphqlEndpointSurf: string;
+    cimGraphqlEndpoint: string;
 };
 
 export enum ApiName {

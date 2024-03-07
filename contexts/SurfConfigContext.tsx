@@ -18,7 +18,7 @@ export const SurfConfigContext = createContext<SurfConfig>({
         publicBundleUrl: '',
         clientId: '',
     },
-    graphqlEndpointSurf: '',
+    cimGraphqlEndpoint: '',
 });
 
 export type SurfConfigProviderProps = {
