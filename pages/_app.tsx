@@ -127,14 +127,12 @@ function CustomApp({
         }
     }, []);
 
-    const getCimQuery = (cimApiUrl: string) => {
-        return [
-            {
-                apiName: ApiName.CIM,
-                apiBaseUrl: cimApiUrl,
-            },
-        ];
-    };
+    const customApis =[
+        {
+            apiName: ApiName.CIM,
+            apiBaseUrl: surfConfig.cimApiBaseUrl,
+        },
+    ];
 
     return (
         <WfoErrorBoundary>
@@ -144,9 +142,7 @@ function CustomApp({
                 <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
                     <StoreProvider
                         initialOrchestratorConfig={orchestratorConfig}
-                        customBaseQueries={getCimQuery(
-                            surfConfig.cimApiBaseUrl,
-                        )}
+                        customApis={customApis}
                     >
                         <NoSSR>
                             <SessionProvider session={pageProps.session}>
