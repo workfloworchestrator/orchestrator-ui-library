@@ -6,6 +6,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 ### with commit-sha of ui-library as
 ### a variable
 FROM builder as dev
+ENV NEXT_PUBLIC_USE_THEME_TOGGLE true
 
 RUN apk update && apk add git
 
@@ -30,6 +31,7 @@ CMD cd apps/wfo-ui-surf && npm start
 ### IMAGE FOR PRODUCTION/DEVELOPMENT
 FROM builder
 ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_PUBLIC_USE_THEME_TOGGLE true
 
 COPY . .
 
