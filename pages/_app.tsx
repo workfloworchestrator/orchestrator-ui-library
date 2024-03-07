@@ -127,7 +127,7 @@ function CustomApp({
         }
     }, []);
 
-    const customApis =[
+    const customApis = [
         {
             apiName: ApiName.CIM,
             apiBaseUrl: surfConfig.cimApiBaseUrl,
