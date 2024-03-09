@@ -14,9 +14,9 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
-    ACCEPT_IMPACT_ENDPOINT,
+    CIM_ACCEPT_IMPACT_ENDPOINT,
+    CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT,
     CIM_TICKETS_ENDPOINT,
-    PATCH_IMPACT_OVERRIDE_ENDPOINT,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
@@ -82,7 +82,7 @@ export const usePatchImpactedObject = (serviceTicketId: string) => {
 
         const response = await fetch(
             cimApiBaseUrl +
-                PATCH_IMPACT_OVERRIDE_ENDPOINT +
+                CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT +
                 '/' +
                 serviceTicket._id +
                 '/' +
@@ -121,7 +121,7 @@ export const useAcceptImpact = () => {
         const data = {};
 
         const response = await fetch(
-            `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}/${serviceTicketId}${ACCEPT_IMPACT_ENDPOINT}`,
+            `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}/${serviceTicketId}${CIM_ACCEPT_IMPACT_ENDPOINT}`,
             {
                 method: 'POST',
                 body: JSON.stringify(data),

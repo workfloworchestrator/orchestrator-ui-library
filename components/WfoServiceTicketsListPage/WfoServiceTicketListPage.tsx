@@ -12,7 +12,6 @@ import {
     EuiSpacer,
 } from '@elastic/eui';
 import {
-    DEFAULT_PAGE_SIZE,
     SortOrder,
     StoredTableConfig,
     WfoFilterTabs,
@@ -23,7 +22,9 @@ import {
 
 import {
     ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY,
+    CIM_CREATE_SERVICE_TICKET_ENDPOINT,
     COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY,
+    DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import { ServiceTicketDefinition, WfoServiceTicketListTabType } from '@/types';
@@ -69,7 +70,9 @@ export const WfoServiceTicketListPage = () => {
             // the fist time before the useEffect has populated the tableDefaults. Better is to create a way for
             // the query to wait for the values to be available
             // https://github.com/workfloworchestrator/orchestrator-ui/issues/261
-            pageSize: tableDefaults?.selectedPageSize || DEFAULT_PAGE_SIZE,
+            pageSize:
+                tableDefaults?.selectedPageSize ||
+                DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
             sortBy: {
                 field: 'last_update_time',
                 order: SortOrder.DESC,
@@ -77,7 +80,9 @@ export const WfoServiceTicketListPage = () => {
         });
 
     const navigateToNewServiceTicketPage = () => {
-        router.push(`${PATH_SERVICE_TICKETS}/create`);
+        router.push(
+            `${PATH_SERVICE_TICKETS}/${CIM_CREATE_SERVICE_TICKET_ENDPOINT}`,
+        );
     };
 
     const handleChangeServiceTicketListTab = (

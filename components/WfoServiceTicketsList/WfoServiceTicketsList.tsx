@@ -62,10 +62,11 @@ export type WfoServiceTicketsListProps = {
 
 export const WfoServiceTicketsList = ({
     alwaysOnFilters,
+    dataDisplayParams,
 }: WfoServiceTicketsListProps) => {
     const { theme } = useOrchestratorTheme();
     const [pageIndex, setPageIndex] = useState(0);
-    const [pageSize, setPageSize] = useState(5);
+    const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<ServiceTicketDefinition>
     >({
