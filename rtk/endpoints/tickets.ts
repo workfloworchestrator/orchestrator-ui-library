@@ -1,6 +1,6 @@
 import {
     BaseQueryTypes,
-    GraphqlFilter,
+    FetchFilter,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { filterDataByCriteria } from '@orchestrator-ui/orchestrator-ui-components';
@@ -12,7 +12,7 @@ const ticketsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getCimTickets: build.query<
             ServiceTicketDefinition[],
-            { filters?: GraphqlFilter<ServiceTicketDefinition>[] }
+            { filters?: FetchFilter<ServiceTicketDefinition>[] }
         >({
             query: () => '/tickets',
             extraOptions: {
@@ -22,7 +22,7 @@ const ticketsApi = orchestratorApi.injectEndpoints({
             transformResponse: (
                 response: ServiceTicketDefinition[],
                 meta: NonNullable<unknown> | FetchBaseQueryMeta | undefined,
-                arg: { filters?: GraphqlFilter<ServiceTicketDefinition>[] },
+                arg: { filters?: FetchFilter<ServiceTicketDefinition>[] },
             ):
                 | ServiceTicketDefinition[]
                 | Promise<ServiceTicketDefinition[]> => {

@@ -9,6 +9,7 @@ import {
 
 import { WfoServiceTicketControls } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketControls';
 import { WfoServiceTicketDetailTabs } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketDetailTabs';
+import { WfoServiceTicketGeneral } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketGeneral';
 import { WfoServiceTicketNotificationLog } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketNotificationLog';
 import { WfoServiceTicketSentEmails } from '@/components/WfoServiceTicketDetailPage/WfoServiceTicketSentEmails';
 import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
@@ -61,11 +62,11 @@ export const WfoServiceTicket = ({
                                 serviceTicket.email_logs?.length ?? '0'
                             }
                         />
-                        {/*{selectedTabId === ServiceTicketTabIds.GENERAL_TAB && (*/}
-                        {/*    <WfoServiceTicketGeneral*/}
-                        {/*        serviceTicketDetail={serviceTicket}*/}
-                        {/*    />*/}
-                        {/*)}*/}
+                        {selectedTabId === ServiceTicketTabIds.GENERAL_TAB && (
+                            <WfoServiceTicketGeneral
+                                serviceTicketDetail={serviceTicket}
+                            />
+                        )}
                         {selectedTabId ===
                             ServiceTicketTabIds.NOTIFICATION_LOG && (
                             <WfoServiceTicketNotificationLog
