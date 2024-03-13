@@ -20,6 +20,7 @@ import '@elastic/eui/dist/eui_theme_light.min.css';
 import {
     ColorModes,
     ConfirmationDialogContextWrapper,
+    Environment,
     OrchestratorConfig,
     OrchestratorConfigProvider,
     StoreProvider,
@@ -38,6 +39,7 @@ import {
 import {
     IP_PREFIXES,
     ORCHESTRATOR_V1,
+    ORCHESTRATOR_V1_TICKETS,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
@@ -69,21 +71,48 @@ function CustomApp({
 }: AppProps & AppOwnProps) {
     const router = useRouter();
     const [queryClient] = useState(() => new QueryClient(queryClientConfig));
+    const [environment] = useState<Environment | string>(
+        orchestratorConfig.environmentName,
+    );
+
+    // Navigate to service tickets v1 if the environment is production
+    const getServiceTicketMenuItems = (
+        envName: Environment | string,
+    ): EuiSideNavItemType<object>[] => {
+        if (envName === Environment.PRODUCTION) {
+            return [
+                {
+                    name: 'Service Tickets V1 - prod',
+                    id: '8',
+                    isSelected: router.pathname === ORCHESTRATOR_V1_TICKETS,
+                    href: ORCHESTRATOR_V1_TICKETS,
+                    onClick: (e) => {
+                        e.preventDefault();
+                        router.push(ORCHESTRATOR_V1_TICKETS);
+                    },
+                },
+            ];
+        } else {
+            return [
+                {
+                    name: 'Service Tickets',
+                    id: '8',
+                    isSelected: router.pathname === PATH_SERVICE_TICKETS,
+                    href: PATH_SERVICE_TICKETS,
+                    onClick: (e) => {
+                        e.preventDefault();
+                        router.push(PATH_SERVICE_TICKETS);
+                    },
+                },
+            ];
+        }
+    };
 
     const getMenuItems = (
         defaultMenuItems: EuiSideNavItemType<object>[],
     ): EuiSideNavItemType<object>[] => [
         ...defaultMenuItems,
-        {
-            name: 'Service Tickets',
-            id: '8',
-            isSelected: router.pathname === PATH_SERVICE_TICKETS,
-            href: PATH_SERVICE_TICKETS,
-            onClick: (e) => {
-                e.preventDefault();
-                router.push(PATH_SERVICE_TICKETS);
-            },
-        },
+        ...getServiceTicketMenuItems(environment),
         {
             name: 'Orchestrator V1 - production',
             id: '9',

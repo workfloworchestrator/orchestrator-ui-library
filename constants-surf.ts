@@ -1,6 +1,8 @@
 export const IP_PREFIXES =
     'https://orchestrator-v1.automation.surf.net/prefixes';
 export const ORCHESTRATOR_V1 = 'https://orchestrator-v1.automation.surf.net/';
+export const ORCHESTRATOR_V1_TICKETS =
+    'https://orchestrator-v1.automation.surf.net/tickets';
 export const PATH_SERVICE_TICKETS = '/service-tickets';
 export const CIM_TICKETS_ENDPOINT = '/tickets';
 export const CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT = '/objects';
