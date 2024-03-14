@@ -35,4 +35,11 @@ spec:
               name: {{ .Values.nameOverride }}
               port:
                 name: http
+        - path: /api/auth
+          pathType: Prefix
+          backend:
+            service:
+              name: {{ .Values.nameOverride }}
+              port:
+                name: http
 {{- end}}
