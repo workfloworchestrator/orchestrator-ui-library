@@ -24,14 +24,18 @@ deploy:
         fi
     - name: Set URL prefix
       command: >
-        if [ -n "$URL_PREFIX" ]; then
+        if [ -n "$PREVIEW_PREFIX" ]; then
+          echo "URL: ${PREVIEW_PREFIX}"
+          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
+        elif [ -n "$URL_PREFIX" ]; then
           echo "${URL_PREFIX}"
           echo "URL: ${URL_PREFIX}-${OKTETO_NAMESPACE}"
           echo "URL_P=${URL_PREFIX}-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         else
-          echo "${URL_PREFIX}"
-          echo "URL: ${PREVIEW_PREFIX}"
-          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
+          echo "URL_PREFIX is ''"
+          echo "URL: ${OKTETO_NAMESPACE}"
+          echo "URL_P=${OKTETO_NAMESPACE}" >> $OKTETO_ENV
+
 
         fi
     - name: Deploy
