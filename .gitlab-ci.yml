@@ -40,7 +40,7 @@ linting-and-prettier:
     stage: linting-and-prettier
     script:
         - echo "Linting and prettier"
-        - npm ci 
+        - npm ci
         - npm run tsc
         - npm run lint
         - npm run prettier
@@ -76,7 +76,7 @@ deploy preview:
         PREVIEW_NAME: orchestrator-v2-latest
     environment:
         name: review/$CI_COMMIT_REF_SLUG
-        url: https://orchestrator-v2.test.automation.surf.net
+        url: https://orchestrator.test.automation.surf.net
     before_script:
         - apk add --no-cache git
     script:
@@ -105,7 +105,7 @@ deploy preview:
 
 deploy dev:
     variables:
-        KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.dev.automation.surf.net
+        KUBE_INGRESS_BASE_DOMAIN: orchestrator.dev.automation.surf.net
         DEPLOY_NAMESPACE: development
     image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
     stage: deploy
@@ -129,7 +129,7 @@ deploy dev:
 
 deploy production:
     variables:
-        KUBE_INGRESS_BASE_DOMAIN: orchestrator-v2.automation.surf.net
+        KUBE_INGRESS_BASE_DOMAIN: orchestrator.automation.surf.net
         DEPLOY_NAMESPACE: production
         GITLAB_AGENT_NAME: production
     image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
