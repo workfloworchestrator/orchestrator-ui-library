@@ -4,7 +4,7 @@ build:
     dockerfile: Dockerfile
 
 deploy:
-  image: git.ia.surfsara.nl:5050/netdev/public-build-containers/okteto-pipeline-runner:${PIPELINE_RUNNER_SHA}
+  image: ${PIPELINE_RUNNER_IMAGE}:${PIPELINE_RUNNER_SHA}
   commands:
     - name: Get client secret from keycloak
       command: echo "K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET=$(python /usr/bin/surf-deploy.py password orchestrator-ui.test.automation.surf.net | grep OUTPUT_FOR_BASH | cut -d "=" -f 2)" >> $OKTETO_ENV
