@@ -38,6 +38,7 @@ import {
 } from '@/configuration';
 import {
     IP_PREFIXES,
+    ISSUE_LIST,
     ORCHESTRATOR_V1,
     ORCHESTRATOR_V1_TICKETS,
     PATH_SERVICE_TICKETS,
@@ -120,7 +121,7 @@ function CustomApp({
             href: ORCHESTRATOR_V1,
             onClick: (e) => {
                 e.preventDefault();
-                router.push(ORCHESTRATOR_V1);
+                window.open(ORCHESTRATOR_V1, '_blank');
             },
         },
         {
@@ -130,7 +131,18 @@ function CustomApp({
             href: IP_PREFIXES,
             onClick: (e) => {
                 e.preventDefault();
-                router.push(IP_PREFIXES);
+
+                window.open(IP_PREFIXES, '_blank');
+            },
+        },
+        {
+            name: 'Known issues UI V2',
+            id: '11',
+            isSelected: router.pathname === ISSUE_LIST,
+            href: ISSUE_LIST,
+            onClick: (e) => {
+                e.preventDefault();
+                window.open(ISSUE_LIST, '_blank');
             },
         },
     ];
