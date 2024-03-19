@@ -14,14 +14,20 @@ import { WfoServiceTicketAbortButton } from '@/components/WfoServiceTicketButton
 import { WfoServiceTicketDropdownButton } from '@/components/WfoServiceTicketButtons/WfoServiceTicketDropdownButton';
 import { WfoBackgroundJobsModal } from '@/components/WfoServiceTicketDetailPage/WfoBackgroundJobsModal';
 import { useCimRestartOpenRelate } from '@/hooks/modifyResourceHooks';
-import { ServiceTicketProcessState, ServiceTicketWithDetails } from '@/types';
+import {
+    ImpactedCustomer,
+    ServiceTicketProcessState,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 interface WfoServiceTicketControlsProps {
     serviceTicketDetail: ServiceTicketWithDetails;
+    uniqueInformCustomers: ImpactedCustomer[];
 }
 
 export const WfoServiceTicketControls = ({
     serviceTicketDetail,
+    uniqueInformCustomers,
 }: WfoServiceTicketControlsProps) => {
     const t = useTranslations('cim.serviceTickets.detail');
     const { mutate } = useCimRestartOpenRelate();
@@ -43,6 +49,8 @@ export const WfoServiceTicketControls = ({
         setIsBackgroundJobModalOpen(true);
 
     const restartOpenRelate = () => mutate(serviceTicketDetail._id);
+
+    const isDropdownButtonDisabled = uniqueInformCustomers.length === 0;
 
     return (
         <>
@@ -74,6 +82,7 @@ export const WfoServiceTicketControls = ({
                 <EuiFlexGroup>
                     <WfoServiceTicketAbortButton processState={processState} />
                     <WfoServiceTicketDropdownButton
+                        isDisabled={isDropdownButtonDisabled}
                         processState={processState}
                         type={type}
                     />

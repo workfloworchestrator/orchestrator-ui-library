@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -8,37 +8,40 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { usePatchImpactedObject } from '@/hooks/modifyResourceHooks';
+import { useOverrideImpactMutation } from '@/rtk/endpoints/ticketDetail';
 import { Impact, ServiceTicketWithDetails } from '@/types';
 
 export const WfoImpactOverrideModal = ({
     serviceTicketDetail,
-    index,
+    impactedObjectIndex,
     closeAction,
 }: {
     serviceTicketDetail: ServiceTicketWithDetails;
-    index: number;
+    impactedObjectIndex: number;
     closeAction: () => void;
 }) => {
-    const impactedObject = serviceTicketDetail.impacted_objects[index];
-    const [value, setValue] = useState<Impact>(impactedObject.impact_override);
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
+    const impactedObject =
+        serviceTicketDetail.impacted_objects[impactedObjectIndex];
     const { theme } = useOrchestratorTheme();
-    const { mutate, isLoading, isSuccess } = usePatchImpactedObject(
-        serviceTicketDetail._id,
-    );
 
-    const onChange = (value: string) => {
-        setValue(value as Impact);
+    const [overrideImpact, { isSuccess, isLoading }] =
+        useOverrideImpactMutation();
+
+    const initialValue = impactedObject.impact_override;
+    const [value, setValue] = useState<Impact>(initialValue);
+
+    const onChange = (newValue: string) => {
+        setValue(newValue as Impact);
     };
 
     const handleSubmit = () => {
-        mutate({
-            impact_override: value,
+        overrideImpact({
+            impactOverride: value,
             serviceTicket: serviceTicketDetail,
-            index: index,
+            impactedObjectIndex: impactedObjectIndex,
         });
     };
 
@@ -55,7 +58,11 @@ export const WfoImpactOverrideModal = ({
             },
         }));
 
-    isSuccess && closeAction();
+    useEffect(() => {
+        if (isSuccess) {
+            closeAction();
+        }
+    }, [closeAction, isSuccess]);
 
     return (
         <WfoSubmitModal
@@ -63,7 +70,7 @@ export const WfoImpactOverrideModal = ({
             onClose={closeAction}
             onSubmit={handleSubmit}
             isLoading={isLoading}
-            isDisabled={value === impactedObject.impact_override}
+            isDisabled={value === initialValue}
             submitButtonLabel={t('overrideImpactButton')}
         >
             <EuiRadioGroup

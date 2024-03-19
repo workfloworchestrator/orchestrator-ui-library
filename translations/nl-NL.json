@@ -56,6 +56,7 @@
                         "defaultSendingLevelModalText": "Het Default Notificatie Level (DNL) van CIM definieert de minimale impactniveaus waarvoor CIM e-mails naar klanten moet sturen. Geïmpacteerde subscriptions met een lagere impact dan de DNL worden niet opgenomen in de e-mail notificatie naar de klant. Als de klant echter het Minimale Impact Notificatie Level (MINL) van het abonnement heeft ingesteld op een lagere impact dan DNL, wordt de subscription wel opgenomen in de e-mail.",
                         "impactOnSubscriptions": "Impact op subscriptions",
                         "acceptImpact": "Acccepteer impact",
+                        "customersToInform": "Klanten om te informeren",
                         "subscriptionImpactTable": {
                             "subscriptionTitle": "Subscriptions",
                             "affectedCustomers": "Aantal betrokken klanten",
@@ -114,7 +115,8 @@
                     "sendCloseEmail": "Verstuur CLOSE e-mail",
                     "restartOpenRelate": "Herstart OPEN relate actie",
                     "backgroundJobLogs": "Background job logs",
-                    "activeBackgroundJobs": "Actieve background jobs"
+                    "activeBackgroundJobs": "Actieve background jobs",
+                    "noCustomersToInform": "Geen klanten om te informeren"
                 }
             }
         }

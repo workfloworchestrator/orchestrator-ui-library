@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -13,23 +13,18 @@ import {
 } from '@elastic/eui';
 import {
     SubscriptionKeyValueBlock,
+    WfoBadge,
     WfoInformationModal,
     WfoKeyValueTableDataType,
     formatDate,
     useOrchestratorTheme,
-    useQueryWithFetch,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { WfoStatistic } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { acceptImpactEnabledValues } from '@/components/WfoServiceTicketDetailPage/utils';
-import { CIM_APP_SETTINGS_ENDPOINT } from '@/constants-surf';
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import { useAcceptImpact } from '@/hooks/modifyResourceHooks';
-import {
-    CimAppSettings,
-    ImpactNotificationLevel,
-    ServiceTicketWithDetails,
-} from '@/types';
+import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
+import { InformedCustomersWithIndex, ServiceTicketWithDetails } from '@/types';
 
 import { WfoImpactLevelBadge } from '../WfoBadges/WfoImpactLevelBadge';
 import { WfoServiceTicketStatusBadge } from '../WfoBadges/WfoServiceTicketStatusBadge';
@@ -37,29 +32,22 @@ import { WfoImpactTable } from './WfoImpactTable';
 
 interface WfoSubscriptionGeneralProps {
     serviceTicketDetail: ServiceTicketWithDetails;
+    uniqueInformCustomers: object[];
+    informCustomersWithIndex: InformedCustomersWithIndex[];
 }
 
 export const WfoServiceTicketGeneral = ({
     serviceTicketDetail,
+    uniqueInformCustomers,
+    informCustomersWithIndex,
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
-    const { theme } = useOrchestratorTheme();
+    const { theme, toSecondaryColor } = useOrchestratorTheme();
     const { mutate } = useAcceptImpact();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
-    const { cimApiBaseUrl } = useContext(SurfConfigContext);
-
-    // TODO: Refactor to RTK
-    const { data } = useQueryWithFetch<CimAppSettings, Record<string, never>>(
-        cimApiBaseUrl + CIM_APP_SETTINGS_ENDPOINT,
-        {},
-        'cimDefaultSendingLevel',
-        {
-            initialData: {
-                default_sending_level: ImpactNotificationLevel.NEVER,
-            },
-        },
-    );
+    const customersToInform = uniqueInformCustomers.length;
+    const { data: cimSettings } = useGetAppSettingsQuery();
 
     const handleAcceptTicket = () => {
         mutate({
@@ -114,52 +102,62 @@ export const WfoServiceTicketGeneral = ({
                     />
                 ),
             },
-        ];
-    };
-
-    return (
-        data && (
-            <>
-                <EuiFlexGrid direction={'row'}>
+            {
+                key: t('defaultSendingLevel'),
+                value: (
                     <>
-                        <EuiFlexItem>
-                            <SubscriptionKeyValueBlock
-                                title={t('title')}
-                                keyValues={getSubscriptionDetailBlockData()}
-                            />
-                        </EuiFlexItem>
-                    </>
-                </EuiFlexGrid>
-                <EuiSpacer />
-                <EuiFlexGroup gutterSize={'xs'}>
-                    <EuiFlexItem
-                        grow={false}
-                        style={{ paddingRight: theme.size.xxl }}
-                    >
-                        <EuiText
-                            grow={false}
-                            css={{ fontWeight: theme.font.weight.semiBold }}
-                        >
-                            {t('defaultSendingLevel')}
-                        </EuiText>
-                    </EuiFlexItem>
-                    <EuiFlexItem grow={false}>
                         <WfoImpactLevelBadge
-                            impactedObjectImpact={data.default_sending_level}
-                            size={'m'}
+                            impactedObjectImpact={
+                                cimSettings!.defaultSendingLevel
+                            }
+                            size={'s'}
                         />
-                    </EuiFlexItem>
-                    <EuiFlexItem grow={false}>
                         <EuiButtonIcon
                             onClick={() =>
                                 setDefaultSendingLevelModalIsOpen(true)
                             }
                             iconSize={'l'}
                             iconType={'iInCircle'}
-                            style={{ marginTop: theme.size.xxs }}
+                            style={{ marginLeft: theme.size.xxs }}
+                        />
+                    </>
+                ),
+            },
+            {
+                key: t('customersToInform'),
+                value: (
+                    <WfoBadge
+                        textColor={
+                            customersToInform > 0
+                                ? theme.colors.primaryText
+                                : theme.colors.dangerText
+                        }
+                        color={
+                            customersToInform > 0
+                                ? toSecondaryColor(theme.colors.primary)
+                                : toSecondaryColor(theme.colors.danger)
+                        }
+                    >
+                        <EuiText>
+                            <b>{customersToInform}</b>
+                        </EuiText>
+                    </WfoBadge>
+                ),
+            },
+        ];
+    };
+
+    return (
+        cimSettings && (
+            <>
+                <EuiFlexGrid direction={'row'}>
+                    <EuiFlexItem>
+                        <SubscriptionKeyValueBlock
+                            title={t('title')}
+                            keyValues={getSubscriptionDetailBlockData()}
                         />
                     </EuiFlexItem>
-                </EuiFlexGroup>
+                </EuiFlexGrid>
                 {defaultSendingLevelModalIsOpen && (
                     <WfoInformationModal
                         title={t('defaultSendingLevelModalTitle')}
@@ -215,7 +213,7 @@ export const WfoServiceTicketGeneral = ({
                 <EuiSpacer size={'m'} />
                 <WfoImpactTable
                     serviceTicketDetail={serviceTicketDetail}
-                    cimDefaultSendingLevel={data.default_sending_level}
+                    informCustomersWithIndex={informCustomersWithIndex}
                 />
             </>
         )

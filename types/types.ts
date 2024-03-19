@@ -1,10 +1,7 @@
 /** CIM */
 import { ReactNode } from 'react';
 
-import {
-    Environment,
-    Process,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { Process } from '@orchestrator-ui/orchestrator-ui-components';
 
 export enum WfoServiceTicketListTabType {
     ACTIVE = 'ACTIVE',
@@ -105,11 +102,6 @@ export enum ImpactNotificationLevel {
     NEVER = 'Never', // Notify never
 }
 
-export enum ImpactNotificationLevelExtras {
-    UNKNOWN = 'Unknown',
-    NO_IMPACT = 'No Impact',
-}
-
 export interface IMSCircuit {
     ims_circuit_id: number;
     ims_circuit_name: string;
@@ -156,10 +148,10 @@ export type ImpactTableColumns = {
     subscriptionDescription: string;
     impactOverride: Impact;
     affectedCustomers: number; //think about 0 or null
-    informCustomers: number;
+    informedCustomers: number;
     imsCalculatedImpact: Impact;
     showImpactOverride: boolean;
-    impactedCustomersTableData?: ImpactedCustomersTableData;
+    impactedObjectIndex?: number;
 };
 
 export enum ImpactedCustomerRelation {
@@ -258,19 +250,14 @@ export interface MinlObjectFromApi {
     subscription_id: string;
 }
 
-export type ImpactedObjectWithIndex = {
-    item: ImpactTableColumns;
-    index: number;
-};
-
-export type ImpactedCustomersTableColumns = {
+export type ImpactTableExpandedRowColumns = {
     customer: ImpactedCustomer;
     relation: ImpactedCustomerRelation;
     contacts: ImpactedCustomerContact[];
     acceptedImpact: Impact;
     minl: ImpactNotificationLevel | null;
     sendingLevel: ImpactNotificationLevel;
-    informCustomer: boolean;
+    isCustomerInformed: boolean;
 };
 
 export type CustomerWithContacts = {
@@ -293,10 +280,9 @@ export type EmailListItem = {
     isButton: boolean;
 };
 
-export type ImpactedCustomersTableData = {
-    columns: ImpactedCustomersTableColumns[];
-    informCustomers: number;
-    imsCircuits: IMSCircuit[];
+export type ImpactTableExpandedRowData = {
+    expandedRowData: ImpactTableExpandedRowColumns[];
+    informedCustomers: ImpactedCustomer[];
 };
 
 export type DescriptionListItem = {
@@ -344,8 +330,17 @@ export interface EmailServiceTicketPayload {
     end_date?: string;
 }
 
-export type CimAppSettings = {
+export type InformedCustomersWithIndex = {
+    informedCustomers: ImpactedCustomer[];
+    impactedObjectIndex: number;
+};
+
+export type CimAppSettingsFromApi = {
     default_sending_level: ImpactNotificationLevel;
+};
+
+export type CimAppSettings = {
+    defaultSendingLevel: ImpactNotificationLevel;
 };
 
 export type SurfConfig = {
@@ -360,4 +355,9 @@ export type SurfConfig = {
 
 export enum ApiName {
     CIM = 'cim',
+}
+
+export enum CimCacheTags {
+    cimSettings = 'cimSettings',
+    serviceTickets = 'serviceTickets',
 }

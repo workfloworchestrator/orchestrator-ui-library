@@ -5,15 +5,19 @@ import {
 
 import {
     BackgroundJobLog,
+    CimAppSettings,
     DescriptionListItem,
     IMSCircuit,
     Impact,
     ImpactNotificationLevel,
+    ImpactTableExpandedRowColumns,
+    ImpactTableExpandedRowData,
+    ImpactedCustomer,
     ImpactedCustomerRelation,
-    ImpactedCustomersTableColumns,
-    ImpactedCustomersTableData,
     ImpactedObject,
+    InformedCustomersWithIndex,
     ServiceTicketProcessState,
+    ServiceTicketWithDetails,
 } from '@/types';
 
 export const abortEnabledValues: ServiceTicketProcessState[] = [
@@ -49,7 +53,7 @@ const getMinlPriority = (minl: ImpactNotificationLevel) => {
     return minlPriority[minl];
 };
 
-export const calculateInformCustomer = (
+export const calculateIsCustomerInformed = (
     sendingLevel: ImpactNotificationLevel,
     acceptedImpact: Impact,
 ): boolean => {
@@ -75,12 +79,11 @@ export const getImsCalculatedImpact = (object: ImpactedObject) => {
     }, ims_circuits[0].impact);
 };
 
-export const getImpactedCustomersTableData = (
+// Calculate the data for a single row for the impact table.
+export const getImpactTableExpandedRowData = (
     impactedObject: ImpactedObject,
     cimDefaultSendingLevel: ImpactNotificationLevel,
-): ImpactedCustomersTableData => {
-    const customerTableColumns: ImpactedCustomersTableColumns[] = [];
-
+): ImpactTableExpandedRowData => {
     const allCustomers = [
         {
             customer: impactedObject.owner_customer,
@@ -94,38 +97,42 @@ export const getImpactedCustomersTableData = (
         })),
     ];
 
-    allCustomers.map((object) => {
-        const acceptedImpact =
-            impactedObject.impact_override ??
-            getImsCalculatedImpact(impactedObject);
-        const customerMinl = object.customer.customer_minl;
+    const expandedRowData: ImpactTableExpandedRowColumns[] = allCustomers.map(
+        (object) => {
+            const acceptedImpact =
+                impactedObject.impact_override ??
+                getImsCalculatedImpact(impactedObject);
+            const customerMinl = object.customer.customer_minl;
 
-        const sendingLevel = getMinlIfCustomerHasMinl(
-            customerMinl,
-            cimDefaultSendingLevel,
-        );
+            const sendingLevel = getMinlIfCustomerHasMinl(
+                customerMinl,
+                cimDefaultSendingLevel,
+            );
 
-        const informCustomer: boolean = calculateInformCustomer(
-            sendingLevel,
-            acceptedImpact,
-        );
-        customerTableColumns.push({
-            customer: object.customer,
-            relation: object.relation,
-            contacts: object.contacts,
-            acceptedImpact: acceptedImpact,
-            minl: customerMinl,
-            sendingLevel: sendingLevel,
-            informCustomer: informCustomer,
-        });
-    });
-    const informCustomersCount = customerTableColumns.filter(
-        (column) => column.informCustomer,
-    ).length;
+            const isCustomerInformed: boolean = calculateIsCustomerInformed(
+                sendingLevel,
+                acceptedImpact,
+            );
+
+            return {
+                customer: object.customer,
+                relation: object.relation,
+                contacts: object.contacts,
+                acceptedImpact: acceptedImpact,
+                minl: customerMinl,
+                sendingLevel: sendingLevel,
+                isCustomerInformed: isCustomerInformed,
+            };
+        },
+    );
+
+    const informedCustomers: ImpactedCustomer[] = expandedRowData
+        .filter((c) => c.isCustomerInformed)
+        .map((c) => c.customer);
+
     return {
-        columns: customerTableColumns,
-        informCustomers: informCustomersCount,
-        imsCircuits: impactedObject.ims_circuits,
+        expandedRowData,
+        informedCustomers,
     };
 };
 
@@ -184,4 +191,38 @@ export const sortData = <T>(data: T[], dataSorting: WfoDataSorting<T>) => {
         }
         return dataSorting.sortOrder === SortOrder.ASC ? -1 : 1;
     });
+};
+
+export const getInformedCustomersWithIndex = (
+    serviceTicket?: ServiceTicketWithDetails,
+    cimSettings?: CimAppSettings,
+) => {
+    if (!serviceTicket || !cimSettings) {
+        return [];
+    }
+    return serviceTicket.impacted_objects
+        .filter((object) => object.subscription_id !== null)
+        .map((object, index) => {
+            const expandedImpactTableRowData = getImpactTableExpandedRowData(
+                object,
+                cimSettings.defaultSendingLevel,
+            );
+            return {
+                informedCustomers: expandedImpactTableRowData.informedCustomers,
+                impactedObjectIndex: index,
+            };
+        });
+};
+
+export const getUniqueCustomers = (
+    informedCustomersWithIndex: InformedCustomersWithIndex[],
+) => {
+    const onlyInformCustomers = informedCustomersWithIndex.flatMap(
+        (item) => item.informedCustomers,
+    );
+    const uniqueCustomersMap = new Map();
+    onlyInformCustomers.map((customer) => {
+        uniqueCustomersMap.set(customer.customer_id, customer);
+    });
+    return Array.from(uniqueCustomersMap.values());
 };

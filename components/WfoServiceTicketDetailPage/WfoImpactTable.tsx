@@ -13,17 +13,17 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
-    ImpactNotificationLevel,
     ImpactTableColumns,
     ImpactedObject,
+    InformedCustomersWithIndex,
     ServiceTicketProcessState,
     ServiceTicketWithDetails,
 } from '@/types';
 
 import { WfoImpactLevelBadge } from '../WfoBadges/WfoImpactLevelBadge';
 import { WfoImpactOverrideModal } from './WfoImpactOverrideModal';
-import { WfoImpactedCustomersTable } from './WfoImpactedCustomersTable';
-import { getImpactedCustomersTableData, getImsCalculatedImpact } from './utils';
+import { WfoImpactTableExpandedRow } from './WfoImpactTableExpandedRow';
+import { getImsCalculatedImpact } from './utils';
 
 const SUBSCRIPTION_IMPACT_FIELD_ID: keyof ImpactTableColumns = 'subscriptionId';
 const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
@@ -31,7 +31,7 @@ const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
 const SUBSCRIPTION_IMPACT_FIELD_AFFECTED_CUSTOMERS: keyof ImpactTableColumns =
     'affectedCustomers';
 const SUBSCRIPTION_IMPACT_FIELD_INFORM_CUSTOMERS: keyof ImpactTableColumns =
-    'informCustomers';
+    'informedCustomers';
 const SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT: keyof ImpactTableColumns =
     'imsCalculatedImpact';
 const SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE: keyof ImpactTableColumns =
@@ -41,12 +41,12 @@ const SUBSCRIPTION_IMPACT_FIELD_SET_IMPACT_OVERRIDE: keyof ImpactTableColumns =
 
 interface WfoImpactTableProps {
     serviceTicketDetail: ServiceTicketWithDetails;
-    cimDefaultSendingLevel: ImpactNotificationLevel;
+    informCustomersWithIndex: InformedCustomersWithIndex[];
 }
 
 export const WfoImpactTable = ({
     serviceTicketDetail,
-    cimDefaultSendingLevel,
+    informCustomersWithIndex,
 }: WfoImpactTableProps) => {
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
@@ -58,6 +58,7 @@ export const WfoImpactTable = ({
         Record<string, ReactNode>
     >({});
     const [currentModalItemIndex, setCurrentModalItemIndex] = useState(-1);
+
     const showImpactOverride =
         serviceTicketDetail.process_state ===
             ServiceTicketProcessState.OPEN_ACCEPTED ||
@@ -67,14 +68,16 @@ export const WfoImpactTable = ({
     const toggleDetails = (impactTableColumns: ImpactTableColumns) => {
         const itemIdToExpandedRowMapValues = { ...itemIdToExpandedRowMap };
         const subscriptionId = impactTableColumns.subscriptionId!;
-        const tableData = impactTableColumns.impactedCustomersTableData;
 
         if (itemIdToExpandedRowMapValues[subscriptionId]) {
             delete itemIdToExpandedRowMapValues[subscriptionId];
-        } else if (tableData) {
+        } else if (subscriptionId) {
             itemIdToExpandedRowMapValues[subscriptionId] = (
-                <WfoImpactedCustomersTable
-                    impactCustomerTableData={tableData}
+                <WfoImpactTableExpandedRow
+                    impactedObjectIndex={
+                        impactTableColumns.impactedObjectIndex!
+                    }
+                    serviceTicketId={serviceTicketDetail._id}
                 />
             );
         }
@@ -134,7 +137,7 @@ export const WfoImpactTable = ({
             ),
             sortable: true,
         },
-        informCustomers: {
+        informedCustomers: {
             field: SUBSCRIPTION_IMPACT_FIELD_INFORM_CUSTOMERS,
             name: t('informCustomers'),
             width: '75',
@@ -186,6 +189,7 @@ export const WfoImpactTable = ({
                             }}
                             display="base"
                             iconType="pencil"
+                            aria-label="Override Impact"
                         />
                     )
                 );
@@ -198,21 +202,18 @@ export const WfoImpactTable = ({
     ): ImpactTableColumns[] => {
         return input
             .filter((object) => object.subscription_id !== null)
-            .map((object) => {
-                const impactedCustomersTableData =
-                    getImpactedCustomersTableData(
-                        object,
-                        cimDefaultSendingLevel,
-                    );
+            .map((object, index) => {
+                const informedCustomers = informCustomersWithIndex[index];
                 return {
                     subscriptionId: object.subscription_id,
                     subscriptionDescription: object.subscription_description,
                     affectedCustomers: object.related_customers.length + 1,
-                    informCustomers: impactedCustomersTableData.informCustomers,
+                    informedCustomers:
+                        informedCustomers.informedCustomers.length,
                     imsCalculatedImpact: getImsCalculatedImpact(object),
                     impactOverride: object.impact_override,
                     showImpactOverride: showImpactOverride,
-                    impactedCustomersTableData: impactedCustomersTableData,
+                    impactedObjectIndex: index,
                 };
             });
     };
@@ -224,13 +225,9 @@ export const WfoImpactTable = ({
     return (
         <>
             <WfoBasicTable
-                data={
-                    serviceTicketDetail
-                        ? mapImpactedObjectsToImpactTableColumns(
-                              serviceTicketDetail.impacted_objects,
-                          )
-                        : []
-                }
+                data={mapImpactedObjectsToImpactTableColumns(
+                    serviceTicketDetail.impacted_objects,
+                )}
                 columns={impactTableColumns}
                 isExpandable={true}
                 itemIdToExpandedRowMap={itemIdToExpandedRowMap}
@@ -240,7 +237,7 @@ export const WfoImpactTable = ({
             {currentModalItemIndex >= 0 && (
                 <WfoImpactOverrideModal
                     serviceTicketDetail={serviceTicketDetail}
-                    index={currentModalItemIndex}
+                    impactedObjectIndex={currentModalItemIndex}
                     closeAction={handleModalAction}
                 />
             )}

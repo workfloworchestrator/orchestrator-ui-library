@@ -57,6 +57,7 @@
                         "defaultSendingLevelModalText": "Default notification level (DNL) of CIM defines the minimal impact levels for which CIM shall send email to customers. Impacted subscriptions with a lower impact than the DNL will not be included in the email notification to the customer. However, if the customer has set the Minimal Impact Notification Level (MINL) of the subscription to a lower impact than DNL, the subscription will be included in the email.",
                         "impactOnSubscriptions": "Impact on subscriptions",
                         "acceptImpact": "Accept impact",
+                        "customersToInform": "Customers to inform",
                         "subscriptionImpactTable": {
                             "subscriptionTitle": "Subscriptions",
                             "affectedCustomers": "Number of affected customers",
@@ -115,7 +116,8 @@
                     "sendCloseEmail": "Send CLOSE e-mail",
                     "restartOpenRelate": "Restart open relate",
                     "backgroundJobLogs": "Background job logs",
-                    "activeBackgroundJobs": "Active background jobs"
+                    "activeBackgroundJobs": "Active background jobs",
+                    "noCustomersToInform": "No customers to inform"
                 }
             }
         }
