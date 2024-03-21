@@ -18,7 +18,7 @@ export const WfoSubscriptionDetailFieldValueOverrides: FC<
         switch (key) {
             case 'nodeIpv4IpamId':
             case 'nodeIpv6IpamId':
-                return <WfoIpamData key={key} value={value} />;
+                return <WfoIpamData value={value} />;
 
             default:
                 return null;
