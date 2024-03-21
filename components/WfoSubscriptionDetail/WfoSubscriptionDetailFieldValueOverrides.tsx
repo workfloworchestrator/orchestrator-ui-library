@@ -5,6 +5,8 @@ import {
     OverrideValueRenderProvider,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { WfoIpamData } from '@/components/WfoSubscriptionDetail/WfoIpamData';
+
 export type WfoSubscriptionDetailFieldValueOverridesProps = {
     children: React.ReactNode;
 };
@@ -14,15 +16,13 @@ export const WfoSubscriptionDetailFieldValueOverrides: FC<
 > = ({ children }) => {
     const overrideValueRender: OverrideValueRenderFunction = (key, value) => {
         switch (key) {
-            case 'imsCircuitId':
-                return (
-                    <>
-                        <h1>(+)</h1>
-                        <div css={{ color: 'hotpink' }}>{value}</div>
-                    </>
-                );
+            case 'nodeIpv4IpamId':
+            case 'nodeIpv6IpamId':
+                return <WfoIpamData key={key} value={value} />;
+
+            default:
+                return null;
         }
-        return null;
     };
 
     return (
