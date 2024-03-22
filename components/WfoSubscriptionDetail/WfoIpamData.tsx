@@ -8,16 +8,17 @@ import {
 import { useGetIpamDetailQuery } from '@/rtk/endpoints/ipamDetail';
 
 export type WfoIpamDataProps = {
-    value: FieldValue['value'];
+    data: FieldValue;
 };
 
-export const WfoIpamData: FC<WfoIpamDataProps> = ({ value }) => {
+export const WfoIpamData: FC<WfoIpamDataProps> = ({ data }) => {
     // Todo: use the lazy query here
-    const { data } = useGetIpamDetailQuery(value);
+    const { data: ipamData } = useGetIpamDetailQuery(data.value);
 
+    // Todo: finish implementation
     return (
         <>
-            <WfoJsonCodeBlock data={data} />
+            <WfoJsonCodeBlock data={ipamData} />
         </>
     );
 };

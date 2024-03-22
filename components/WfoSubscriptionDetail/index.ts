@@ -1,1 +1,1 @@
-export * from './WfoSubscriptionDetailFieldValueOverrides';
+export * from './WfoIpamData';
