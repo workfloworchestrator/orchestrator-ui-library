@@ -1,24 +1,36 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 
 import {
     FieldValue,
+    WfoExpandableField,
     WfoJsonCodeBlock,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { useGetIpamDetailQuery } from '@/rtk/endpoints/ipamDetail';
+import { useLazyGetIpamDetailQuery } from '@/rtk/endpoints/ipamDetail';
 
 export type WfoIpamDataProps = {
     data: FieldValue;
 };
 
 export const WfoIpamData: FC<WfoIpamDataProps> = ({ data }) => {
-    // Todo: use the lazy query here
-    const { data: ipamData } = useGetIpamDetailQuery(data.value);
+    const [getIpamDetail, { data: ipamData }] = useLazyGetIpamDetailQuery();
+    const [isExpanded, setIsExpanded] = useState(false);
 
-    // Todo: finish implementation
+    const handleExpand = (updatedIsExpanded: boolean) => {
+        setIsExpanded(updatedIsExpanded);
+
+        if (updatedIsExpanded) {
+            getIpamDetail(data.value);
+        }
+    };
+
     return (
-        <>
-            <WfoJsonCodeBlock data={ipamData} />
-        </>
+        <WfoExpandableField
+            isExpanded={isExpanded}
+            title={data.value}
+            onExpandedChange={handleExpand}
+        >
+            <WfoJsonCodeBlock data={ipamData ?? {}} isBasicStyle />
+        </WfoExpandableField>
     );
 };
