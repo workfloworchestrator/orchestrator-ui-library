@@ -3,11 +3,13 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { IPAM_ADDRESS_BY_ID } from '@/constants-surf';
+
 const ipamDetailApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
-        getIpamDetail: builder.query({
-            // Todo: add constant
-            query: (variables) => `/surf/ipam/address_by_id/${variables}`,
+        // The return type is "object" because the data is directly rendered in a table
+        getIpamDetail: builder.query<object, string>({
+            query: (id) => `${IPAM_ADDRESS_BY_ID}/${id}`,
             extraOptions: {
                 baseQueryType: BaseQueryTypes.fetch,
             },
