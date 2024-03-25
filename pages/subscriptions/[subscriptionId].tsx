@@ -6,7 +6,7 @@ import {
     WfoSubscriptionDetailPage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoIpamData } from '@/components/WfoSubscriptionDetail/WfoIpamData';
+import { WfoIpamData } from '@/components';
 
 const SubscriptionDetailPage = () => {
     const valueOverrides: ValueOverrideConfiguration = {

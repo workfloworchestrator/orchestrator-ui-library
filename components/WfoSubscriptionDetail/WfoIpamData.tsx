@@ -6,7 +6,7 @@ import {
     WfoJsonCodeBlock,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { useLazyGetIpamDetailQuery } from '@/rtk/endpoints/ipamDetail';
+import { useLazyGetIpamDetailQuery } from '@/rtk';
 
 export type WfoIpamDataProps = {
     data: FieldValue;
