@@ -14,18 +14,20 @@ import {
 } from '@elastic/eui';
 import {
     SubscriptionKeyValueBlock,
+    ToastTypes,
     WfoBadge,
     WfoInformationModal,
     WfoKeyValueTableDataType,
     WfoStatistic,
     formatDate,
     useOrchestratorTheme,
+    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoBackgroundJobLogs } from '@/components/WfoServiceTicketDetailPage/WfoBackgroundJobLogs';
 import { acceptImpactEnabledValues } from '@/components/WfoServiceTicketDetailPage/utils';
-import { useAcceptImpact } from '@/hooks/modifyResourceHooks';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
+import { useAcceptImpactMutation } from '@/rtk/endpoints/ticketDetail';
 import {
     InformedCustomersWithIndex,
     ServiceTicketType,
@@ -49,16 +51,31 @@ export const WfoServiceTicketGeneral = ({
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
-    const { mutate } = useAcceptImpact();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
     const customersToInform = uniqueInformCustomers.length;
     const { data: cimSettings } = useGetAppSettingsQuery();
+    const [acceptImpact] = useAcceptImpactMutation();
+    const { showToastMessage } = useShowToastMessage();
 
-    const handleAcceptTicket = () => {
-        mutate({
-            serviceTicketId: serviceTicketDetail._id,
-        });
+    const handleAcceptImpact = () => {
+        acceptImpact({ serviceTicketId: serviceTicketDetail._id })
+            .unwrap()
+            .then(() => {
+                showToastMessage(
+                    ToastTypes.SUCCESS,
+                    t('impactAccepted'),
+                    t('success'),
+                );
+            })
+            .catch((err) => {
+                showToastMessage(
+                    ToastTypes.ERROR,
+                    t('failedToAcceptImpact'),
+                    t('error'),
+                );
+                console.error(err);
+            });
     };
 
     const subscriptionDetailBlockData: WfoKeyValueTableDataType[] = [
@@ -231,7 +248,7 @@ export const WfoServiceTicketGeneral = ({
                     </EuiFlexItem>
                     <EuiFlexItem grow={1}>
                         <EuiButton
-                            onClick={handleAcceptTicket}
+                            onClick={handleAcceptImpact}
                             fill
                             iconType={'check'}
                             isDisabled={

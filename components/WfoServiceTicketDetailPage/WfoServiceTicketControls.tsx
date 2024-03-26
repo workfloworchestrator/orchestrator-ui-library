@@ -1,11 +1,17 @@
 import React from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
+import {
+    ToastTypes,
+    useShowToastMessage,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoRestartOpenRelateButton } from '@/components/WfoServiceTicketButtons/WfoRestartOpenRelateButton';
 import { WfoServiceTicketAbortButton } from '@/components/WfoServiceTicketButtons/WfoServiceTicketAbortButton';
 import { WfoServiceTicketDropdownButton } from '@/components/WfoServiceTicketButtons/WfoServiceTicketDropdownButton';
-import { useCimRestartOpenRelate } from '@/hooks/modifyResourceHooks';
+import { useRestartOpenRelateMutation } from '@/rtk/endpoints/ticketDetail';
 import {
     ImpactedCustomer,
     ServiceTicketProcessState,
@@ -21,7 +27,10 @@ export const WfoServiceTicketControls = ({
     serviceTicketDetail,
     uniqueInformCustomers,
 }: WfoServiceTicketControlsProps) => {
-    const { mutate } = useCimRestartOpenRelate();
+    const { showToastMessage } = useShowToastMessage();
+    const t = useTranslations('cim.serviceTickets.toasts');
+
+    const [restartOpenRelate] = useRestartOpenRelateMutation();
 
     const {
         process_state: processState,
@@ -30,7 +39,24 @@ export const WfoServiceTicketControls = ({
         background_logs: backgroundLogs,
     } = serviceTicketDetail;
 
-    const restartOpenRelate = () => mutate(serviceTicketDetail._id);
+    const handleRestartOpenRelate = () =>
+        restartOpenRelate({ serviceTicketId: serviceTicketDetail._id })
+            .unwrap()
+            .then(() => {
+                showToastMessage(
+                    ToastTypes.SUCCESS,
+                    t('openRelateSuccess'),
+                    t('success'),
+                );
+            })
+            .catch((err) => {
+                showToastMessage(
+                    ToastTypes.ERROR,
+                    t('openRelateFailed'),
+                    t('error'),
+                );
+                console.error(err);
+            });
 
     const hasNoInformCustomers = uniqueInformCustomers.length === 0;
     const showRestartOpenRelateButton =
@@ -54,7 +80,7 @@ export const WfoServiceTicketControls = ({
                     {showRestartOpenRelateButton && (
                         <WfoRestartOpenRelateButton
                             transitionAction={transitionAction}
-                            action={restartOpenRelate}
+                            action={handleRestartOpenRelate}
                         />
                     )}
                 </EuiFlexGroup>

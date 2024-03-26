@@ -18,5 +18,6 @@ export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
 export const CIM_ABORT_TICKET_ENDPOINT = '/abort';
 export const CIM_CLOSE_WITHOUT_INFORM_ENDPOINT = '/close-without-inform';
+export const CIM_RESTART_OPEN_RELATE_ENDPOINT = '/restart-open-relate-job';
 
 export const IPAM_ADDRESS_BY_ID = '/surf/ipam/address_by_id';

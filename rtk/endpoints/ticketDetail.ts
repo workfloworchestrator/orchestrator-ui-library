@@ -6,8 +6,10 @@ import {
 
 import {
     CIM_ABORT_TICKET_ENDPOINT,
+    CIM_ACCEPT_IMPACT_ENDPOINT,
     CIM_CLOSE_WITHOUT_INFORM_ENDPOINT,
     CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT,
+    CIM_RESTART_OPEN_RELATE_ENDPOINT,
     CIM_TICKETS_ENDPOINT,
 } from '@/constants-surf';
 import { ApiName, CimCacheTags, ServiceTicketWithDetails } from '@/types';
@@ -28,6 +30,51 @@ const ticketDetailApi = orchestratorApi
                 },
                 providesTags: (result, error, { serviceTicketId }) => [
                     { type: CimCacheTags.serviceTickets, id: serviceTicketId },
+                ],
+            }),
+            acceptImpact: build.mutation<
+                ServiceTicketWithDetails,
+                { serviceTicketId: string }
+            >({
+                query: ({ serviceTicketId }) => ({
+                    url: `${CIM_TICKETS_ENDPOINT}/${serviceTicketId}${CIM_ACCEPT_IMPACT_ENDPOINT}`,
+                    method: 'POST',
+                    body: JSON.stringify({}),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                invalidatesTags: (result, error, { serviceTicketId }) => [
+                    {
+                        type: CimCacheTags.serviceTickets,
+                        id: serviceTicketId,
+                    },
+                ],
+            }),
+            restartOpenRelate: build.mutation<
+                ServiceTicketWithDetails,
+                { serviceTicketId: string }
+            >({
+                query: ({ serviceTicketId }) => ({
+                    url: `${CIM_TICKETS_ENDPOINT}/${serviceTicketId}${CIM_RESTART_OPEN_RELATE_ENDPOINT}`,
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                invalidatesTags: (result, error, { serviceTicketId }) => [
+                    {
+                        type: CimCacheTags.serviceTickets,
+                        id: serviceTicketId,
+                    },
                 ],
             }),
             overrideImpact: build.mutation<
@@ -105,7 +152,7 @@ const ticketDetailApi = orchestratorApi
                         title_nl: serviceTicket.title_nl,
                         title_en: serviceTicket.title_en,
                         description_en:
-                            'Service ticket closed without informing customers', // Do we want to prompt this description ?
+                            'Service ticket closed without informing customers',
                         description_nl:
                             'Service ticket gesloten zonder klanten te informeren',
                         mail_subject: '',
@@ -133,4 +180,6 @@ export const {
     useOverrideImpactMutation,
     useAbortTicketMutation,
     useCloseTicketWithoutInformMutation,
+    useAcceptImpactMutation,
+    useRestartOpenRelateMutation,
 } = ticketDetailApi;

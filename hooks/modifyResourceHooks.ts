@@ -187,9 +187,9 @@ export const useCimRestartOpenRelate = () => {
     const { showToastMessage } = useShowToastMessage();
     const t = useTranslations('cim.serviceTickets.toasts');
 
-    const mutate = async (ticket_id: string) => {
+    const mutate = async (serviceTicketId: string) => {
         const response = await fetch(
-            `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}/${ticket_id}/restart-open-relate-job`,
+            `${cimApiBaseUrl}${CIM_TICKETS_ENDPOINT}/${serviceTicketId}/restart-open-relate-job`,
             {
                 method: 'POST',
                 headers: {
@@ -206,14 +206,17 @@ export const useCimRestartOpenRelate = () => {
                 t('openRelateFailed'),
                 t('error'),
             );
-            await queryClient.invalidateQueries(['serviceTickets', ticket_id]);
+            await queryClient.invalidateQueries([
+                'serviceTickets',
+                serviceTicketId,
+            ]);
         } else {
             showToastMessage(
                 ToastTypes.SUCCESS,
                 t('openRelateSuccess'),
                 t('success'),
             );
-            queryClient.setQueryData(['serviceTickets', ticket_id], data);
+            queryClient.setQueryData(['serviceTickets', serviceTicketId], data);
         }
         return data;
     };

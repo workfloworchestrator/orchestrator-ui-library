@@ -34,6 +34,7 @@ export const WfoServiceTicketAbortButton = ({
     const isCloseWithoutInform =
         abortEnabledValues.includes(processState) && hasNoInformCustomers;
 
+    //TODO move to parent ?
     const abortServiceTicket = () => {
         abortTicket({ serviceTicketId: serviceTicket._id });
     };
