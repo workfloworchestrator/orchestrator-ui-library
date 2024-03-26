@@ -31,6 +31,8 @@
                 "context": "Context"
             },
             "detail": {
+                "abortServiceTicketQuestion": "Het afbreken van het ticket is onomkeerbaar. Weet je het zeker?",
+                "closeTicketWithoutSendingQuestion": "Todo- Are you sure you want to close the service ticket without sending emails?",
                 "tabs": {
                     "general": "Algemeen",
                     "notificationLog": "Notificatie log",
@@ -57,6 +59,9 @@
                         "impactOnSubscriptions": "Impact op subscriptions",
                         "acceptImpact": "Acccepteer impact",
                         "customersToInform": "Klanten om te informeren",
+                        "backgroundJobLogs": "Achtergrondtaak logs",
+                        "activeBackgroundJobs": "Actieve achtergrond taken",
+                        "priority": "Prioriteit",
                         "subscriptionImpactTable": {
                             "subscriptionTitle": "Subscriptions",
                             "affectedCustomers": "Aantal betrokken klanten",
@@ -108,6 +113,7 @@
                 },
                 "buttons": {
                     "abort": "Stop",
+                    "closeWithoutSending": "Todo- Close without sending emails",
                     "sendNewEmail": "Verstuur nieuwe e-mail",
                     "sendOpenEmail": "Verstuur OPEN e-mail",
                     "sendUpdateEmail": "Verstuur UPDATE e-mail",

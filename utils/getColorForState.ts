@@ -1,5 +1,3 @@
-import { ServiceTicketProcessState } from '../types';
-
 const DEFAULT_COLOR = 'lightShade';
 
 export type ColorMappings = {

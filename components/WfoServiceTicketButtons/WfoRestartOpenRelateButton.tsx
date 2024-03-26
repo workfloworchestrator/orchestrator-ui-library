@@ -26,7 +26,6 @@ export const WfoRestartOpenRelateButton = ({
             color={'danger'}
             iconType={() => <WfoRefresh color="currentColor" />}
             isDisabled={isDisabled}
-            isLoading={isDisabled}
             size="m"
             fill
             onClick={handleClick}

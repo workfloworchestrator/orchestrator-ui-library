@@ -40,8 +40,16 @@ const SERVICE_TICKET_FIELD_CREATE_DATE: keyof ServiceTicketDefinition =
 const SERVICE_TICKET_FIELD_LAST_UPDATE: keyof ServiceTicketDefinition =
     'last_update_time';
 
-const { NEW, OPEN, OPEN_RELATED, OPEN_ACCEPTED, UPDATED, ABORTED, CLOSED } =
-    ServiceTicketProcessState;
+const {
+    NEW,
+    OPEN,
+    OPEN_RELATED,
+    OPEN_ACCEPTED,
+    UPDATED,
+    ABORTED,
+    CLOSED,
+    CLOSED_WITHOUT_INFORM,
+} = ServiceTicketProcessState;
 
 export type WfoServiceTicketsListProps = {
     alwaysOnFilters?: FilterQuery<ServiceTicketDefinition>[];
@@ -85,7 +93,7 @@ export const WfoServiceTicketsList = ({
         [theme.colors.success]: [OPEN, NEW],
         [theme.colors.warning]: [OPEN_ACCEPTED, OPEN_RELATED],
         [theme.colors.primary]: [UPDATED],
-        [theme.colors.lightShade]: [CLOSED, ABORTED],
+        [theme.colors.lightShade]: [CLOSED, ABORTED, CLOSED_WITHOUT_INFORM],
     };
 
     const tableColumns: WfoTableColumns<ServiceTicketDefinition> = {

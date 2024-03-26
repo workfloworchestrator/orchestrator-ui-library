@@ -32,6 +32,8 @@
                 "context": "Context"
             },
             "detail": {
+                "abortServiceTicketQuestion": "Aborting the ticket is irreversible. Are you sure?",
+                "closeTicketWithoutSendingQuestion": "Are you sure you want to close the service ticket without sending emails?",
                 "tabs": {
                     "general": "General",
                     "notificationLog": "Notification log",
@@ -58,6 +60,9 @@
                         "impactOnSubscriptions": "Impact on subscriptions",
                         "acceptImpact": "Accept impact",
                         "customersToInform": "Customers to inform",
+                        "backgroundJobLogs": "Background job logs",
+                        "activeBackgroundJobs": "Active background jobs",
+                        "priority": "Priority",
                         "subscriptionImpactTable": {
                             "subscriptionTitle": "Subscriptions",
                             "affectedCustomers": "Number of affected customers",
@@ -109,6 +114,7 @@
                 },
                 "buttons": {
                     "abort": "Abort",
+                    "closeWithoutSending": "Close without sending emails",
                     "sendNewEmail": "Send new e-mail",
                     "sendOpenEmail": "Send OPEN e-mail",
                     "sendUpdateEmail": "Send UPDATE e-mail",

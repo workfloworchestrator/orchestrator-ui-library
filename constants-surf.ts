@@ -16,3 +16,5 @@ export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 export const ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY = 'activeTicketsTable';
 export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
+export const CIM_ABORT_TICKET_ENDPOINT = '/abort';
+export const CIM_CLOSE_WITHOUT_INFORM_ENDPOINT = '/close-without-inform';

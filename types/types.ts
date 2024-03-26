@@ -23,6 +23,7 @@ export enum ServiceTicketProcessState {
     UPDATED = 'updated',
     ABORTED = 'aborted',
     CLOSED = 'closed',
+    CLOSED_WITHOUT_INFORM = 'closed_without_inform',
 }
 
 export enum ServiceTicketTransition {
@@ -34,6 +35,7 @@ export enum ServiceTicketTransition {
     UPDATING = 'updating',
     CLOSING = 'closing',
     CLEANING = 'cleaning',
+    CLOSING_WITHOUT_INFORMING = 'closing_without_informing',
 }
 
 export type ServiceTicketDefinition = {
@@ -214,6 +216,7 @@ export interface ServiceTicketWithDetails extends ServiceTicketDefinition {
     impacted_objects: ImpactedObject[];
     background_logs: BackgroundJobLog[];
     email_logs: EmailLog[];
+    priority: string;
 }
 
 export interface ImsInfo {

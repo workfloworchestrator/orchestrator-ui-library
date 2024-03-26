@@ -8,6 +8,7 @@ import {
     EuiFlexGrid,
     EuiFlexGroup,
     EuiFlexItem,
+    EuiLoadingSpinner,
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
@@ -16,15 +17,20 @@ import {
     WfoBadge,
     WfoInformationModal,
     WfoKeyValueTableDataType,
+    WfoStatistic,
     formatDate,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { WfoStatistic } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { WfoBackgroundJobLogs } from '@/components/WfoServiceTicketDetailPage/WfoBackgroundJobLogs';
 import { acceptImpactEnabledValues } from '@/components/WfoServiceTicketDetailPage/utils';
 import { useAcceptImpact } from '@/hooks/modifyResourceHooks';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
-import { InformedCustomersWithIndex, ServiceTicketWithDetails } from '@/types';
+import {
+    InformedCustomersWithIndex,
+    ServiceTicketType,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 import { WfoImpactLevelBadge } from '../WfoBadges/WfoImpactLevelBadge';
 import { WfoServiceTicketStatusBadge } from '../WfoBadges/WfoServiceTicketStatusBadge';
@@ -55,97 +61,125 @@ export const WfoServiceTicketGeneral = ({
         });
     };
 
-    const getSubscriptionDetailBlockData = (): WfoKeyValueTableDataType[] => {
-        return [
-            {
-                key: t('serviceTicketTitle'),
-                value: serviceTicketDetail.title_nl,
-                textToCopy: serviceTicketDetail.title_nl,
-            },
-            {
-                key: t('jiraTicketId'),
-                value: serviceTicketDetail.jira_ticket_id,
-            },
-            {
-                key: t('imsPlannedWork'),
-                value: serviceTicketDetail.ims_pw_id,
-            },
-            {
-                key: t('type'),
-                value: serviceTicketDetail.type,
-            },
-            {
-                key: t('startDate'),
-                value: formatDate(serviceTicketDetail.last_update_time),
-            },
-            {
-                key: t('endDate'),
-                value: formatDate(serviceTicketDetail.last_update_time),
-            },
-            {
-                key: t('openedBy'),
-                value: serviceTicketDetail.opened_by,
-            },
-            {
-                key: t('createDate'),
-                value: formatDate(serviceTicketDetail.create_date),
-            },
-            {
-                key: t('lastUpdateTime'),
-                value: formatDate(serviceTicketDetail.last_update_time),
-            },
-            {
-                key: t('processState'),
-                value: (
-                    <WfoServiceTicketStatusBadge
-                        serviceTicketState={serviceTicketDetail.process_state}
+    const subscriptionDetailBlockData: WfoKeyValueTableDataType[] = [
+        {
+            key: t('serviceTicketTitle'),
+            value: serviceTicketDetail.title_nl,
+            textToCopy: serviceTicketDetail.title_nl,
+        },
+        {
+            key: t('jiraTicketId'),
+            value: serviceTicketDetail.jira_ticket_id,
+        },
+        {
+            key: t('imsPlannedWork'),
+            value: serviceTicketDetail.ims_pw_id,
+        },
+        {
+            key: t('type'),
+            value: serviceTicketDetail.type,
+        },
+        {
+            key: t('startDate'),
+            value: serviceTicketDetail.start_date
+                ? formatDate(serviceTicketDetail.start_date)
+                : '-',
+        },
+        {
+            key: t('endDate'),
+            value: serviceTicketDetail.end_date
+                ? formatDate(serviceTicketDetail.end_date)
+                : '-',
+        },
+        {
+            key: t('openedBy'),
+            value: serviceTicketDetail.opened_by,
+        },
+        {
+            key: t('createDate'),
+            value: formatDate(serviceTicketDetail.create_date),
+        },
+        {
+            key: t('lastUpdateTime'),
+            value: formatDate(serviceTicketDetail.last_update_time),
+        },
+        {
+            key: t('processState'),
+            value: (
+                <WfoServiceTicketStatusBadge
+                    serviceTicketState={serviceTicketDetail.process_state}
+                />
+            ),
+        },
+        {
+            key: t('activeBackgroundJobs'),
+            value: serviceTicketDetail.transition_action ? (
+                <WfoBadge
+                    textColor={theme.colors.successText}
+                    color={toSecondaryColor(theme.colors.success)}
+                >
+                    <EuiFlexGroup gutterSize={'s'} alignItems={'center'}>
+                        {serviceTicketDetail.transition_action}
+                        <EuiLoadingSpinner size="s" />
+                    </EuiFlexGroup>
+                </WfoBadge>
+            ) : (
+                '-'
+            ),
+        },
+        {
+            key: t('backgroundJobLogs'),
+            value: (
+                <WfoBackgroundJobLogs
+                    backgroundLogs={serviceTicketDetail.background_logs}
+                />
+            ),
+        },
+        {
+            key: t('defaultSendingLevel'),
+            value: (
+                <>
+                    <WfoImpactLevelBadge
+                        impactedObjectImpact={cimSettings!.defaultSendingLevel}
+                        size={'xs'}
                     />
-                ),
-            },
-            {
-                key: t('defaultSendingLevel'),
-                value: (
-                    <>
-                        <WfoImpactLevelBadge
-                            impactedObjectImpact={
-                                cimSettings!.defaultSendingLevel
-                            }
-                            size={'s'}
-                        />
-                        <EuiButtonIcon
-                            onClick={() =>
-                                setDefaultSendingLevelModalIsOpen(true)
-                            }
-                            iconSize={'l'}
-                            iconType={'iInCircle'}
-                            style={{ marginLeft: theme.size.xxs }}
-                        />
-                    </>
-                ),
-            },
-            {
-                key: t('customersToInform'),
-                value: (
-                    <WfoBadge
-                        textColor={
-                            customersToInform > 0
-                                ? theme.colors.primaryText
-                                : theme.colors.dangerText
-                        }
-                        color={
-                            customersToInform > 0
-                                ? toSecondaryColor(theme.colors.primary)
-                                : toSecondaryColor(theme.colors.danger)
-                        }
-                    >
-                        <EuiText>
-                            <b>{customersToInform}</b>
-                        </EuiText>
-                    </WfoBadge>
-                ),
-            },
-        ];
-    };
+                    <EuiButtonIcon
+                        onClick={() => setDefaultSendingLevelModalIsOpen(true)}
+                        iconSize={'l'}
+                        iconType={'iInCircle'}
+                        style={{ marginLeft: theme.size.xxs }}
+                    />
+                </>
+            ),
+        },
+        {
+            key: t('customersToInform'),
+            value: (
+                <WfoBadge
+                    textColor={
+                        customersToInform > 0
+                            ? theme.colors.primaryText
+                            : theme.colors.dangerText
+                    }
+                    color={
+                        customersToInform > 0
+                            ? toSecondaryColor(theme.colors.primary)
+                            : toSecondaryColor(theme.colors.danger)
+                    }
+                >
+                    <EuiText>
+                        <b>{customersToInform}</b>
+                    </EuiText>
+                </WfoBadge>
+            ),
+        },
+    ];
+
+    serviceTicketDetail.type === ServiceTicketType.INCIDENT &&
+        subscriptionDetailBlockData.splice(4, 0, {
+            key: t('priority'),
+            value: serviceTicketDetail.priority ?? '-',
+        });
 
     return (
         cimSettings && (
@@ -154,7 +188,7 @@ export const WfoServiceTicketGeneral = ({
                     <EuiFlexItem>
                         <SubscriptionKeyValueBlock
                             title={t('title')}
-                            keyValues={getSubscriptionDetailBlockData()}
+                            keyValues={subscriptionDetailBlockData}
                         />
                     </EuiFlexItem>
                 </EuiFlexGrid>

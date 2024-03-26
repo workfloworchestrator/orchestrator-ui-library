@@ -48,6 +48,10 @@ export const defaultServiceTicketsListTabs: WfoFilterTab<
                 field: 'process_state',
                 value: ServiceTicketProcessState.ABORTED,
             },
+            {
+                field: 'process_state',
+                value: ServiceTicketProcessState.CLOSED_WITHOUT_INFORM,
+            },
         ],
     },
 ];
