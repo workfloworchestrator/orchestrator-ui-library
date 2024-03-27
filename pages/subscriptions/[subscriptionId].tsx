@@ -1,24 +1,9 @@
 import React from 'react';
 
-import {
-    ValueOverrideConfiguration,
-    ValueOverrideProvider,
-    WfoSubscriptionDetailPage,
-} from '@orchestrator-ui/orchestrator-ui-components';
-
-import { WfoIpamData } from '@/components';
+import { WfoSubscriptionDetailPage } from '@orchestrator-ui/orchestrator-ui-components';
 
 const SubscriptionDetailPage = () => {
-    const valueOverrides: ValueOverrideConfiguration = {
-        nodeIpv4IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-        // nodeIpv6IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-    };
-
-    return (
-        <ValueOverrideProvider valueOverrideConfiguration={valueOverrides}>
-            <WfoSubscriptionDetailPage />
-        </ValueOverrideProvider>
-    );
+    return <WfoSubscriptionDetailPage />;
 };
 
 export default SubscriptionDetailPage;

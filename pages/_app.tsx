@@ -21,7 +21,6 @@ import {
     ColorModes,
     ConfirmationDialogContextWrapper,
     Environment,
-    OrchestratorComponentOverride,
     OrchestratorConfig,
     OrchestratorConfigProvider,
     StoreProvider,
@@ -31,13 +30,13 @@ import {
     defaultOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoIpamData } from '@/components';
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { WfoAuthWithPolicy } from '@/components/WfoAuthWithPolicy/WfoAuthWithPolicy';
 import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
 } from '@/configuration';
+import { orchestratorComponentOverride } from '@/configuration/overrides';
 import {
     IP_PREFIXES,
     ISSUE_LIST,
@@ -176,22 +175,6 @@ function CustomApp({
             apiBaseUrl: surfConfig.cimApiBaseUrl,
         },
     ];
-
-    const orchestratorComponentOverride: OrchestratorComponentOverride = {
-        subscriptionDetail: {
-            valueOverrides: {
-                // nodeIpv4IpamId: (fieldValue) => (
-                //     <>
-                //         {'TEST'}
-                //         <WfoIpamData data={fieldValue} />
-                //     </>
-                // ),
-                nodeIpv6IpamId: (fieldValue) => (
-                    <WfoIpamData data={fieldValue} />
-                ),
-            },
-        },
-    };
 
     return (
         <WfoErrorBoundary>
