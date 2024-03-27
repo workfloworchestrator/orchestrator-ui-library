@@ -81,7 +81,7 @@ export const WfoServiceTicketListPage = () => {
 
     const navigateToNewServiceTicketPage = () => {
         router.push(
-            `${PATH_SERVICE_TICKETS}/${CIM_CREATE_SERVICE_TICKET_ENDPOINT}`,
+            `${PATH_SERVICE_TICKETS}${CIM_CREATE_SERVICE_TICKET_ENDPOINT}`,
         );
     };
 

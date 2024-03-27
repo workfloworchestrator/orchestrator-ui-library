@@ -15,12 +15,9 @@
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 
 import { UserInputFormWizard } from '@orchestrator-ui/orchestrator-ui-components';
-import {
-    Form,
-    FormNotCompleteResponse,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { Form } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfApiClientContext } from '@/contexts/SurfApiClientContext';
+import { useCreateFormMutation } from '@/rtk/endpoints/forms';
 
 interface IProps {
     /* eslint-disable  @typescript-eslint/no-explicit-any */
@@ -33,33 +30,39 @@ export function CreateServiceTicketForm(props: IProps) {
     const { formKey, handleSubmit, handleCancel } = props;
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
-    const { cimApiClient } = useContext(SurfApiClientContext);
+    console.log('STEP USER INPUT: ', stepUserInput);
+    // const { cimApiClient } = useContext(SurfApiClientContext);
+
+    const [createForm] = useCreateFormMutation();
 
     const submit = useCallback(
         (userInputs: object[]) => {
-            return cimApiClient
-                .cimStartForm(formKey, userInputs)
+            return createForm({ formKey, userInputs })
+                .unwrap()
                 .then((form) => {
                     handleSubmit(form);
                 });
         },
-        [formKey, handleSubmit, cimApiClient],
+        [formKey, handleSubmit, createForm],
     );
 
     useEffect(() => {
-        if (formKey && cimApiClient) {
-            cimApiClient.catchErrorStatus<FormNotCompleteResponse>(
-                submit([]),
-                510,
-                (json) => {
+        if (!stepUserInput) {
+            console.log('YES USE EFFECT');
+            submit([]).catch((err) => {
+                if (err.data && err.status === 510) {
+                    console.log('ERR DATA', err.data);
+                    console.log('err status', err.status);
                     setForm({
-                        stepUserInput: json.form,
-                        hasNext: json.hasNext ?? false,
+                        stepUserInput: err.data.form,
+                        hasNext: err.data.hasNext ?? false,
                     });
-                },
-            );
+                } else {
+                    throw err;
+                }
+            });
         }
-    }, [formKey, submit, cimApiClient]);
+    }, [stepUserInput, submit]);
 
     return (
         <div>

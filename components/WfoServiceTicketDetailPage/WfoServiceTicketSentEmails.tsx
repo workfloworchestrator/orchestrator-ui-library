@@ -28,7 +28,7 @@ export const WfoServiceTicketSentEmails = ({
         'cim.serviceTickets.detail.tabDetails.sentEmails',
     );
 
-    const data = serviceTicketDetail.email_logs
+    const data = [...serviceTicketDetail.email_logs]
         .sort((a, b) => {
             const timeA = new Date(a.entry_time).getTime();
             const timeB = new Date(b.entry_time).getTime();

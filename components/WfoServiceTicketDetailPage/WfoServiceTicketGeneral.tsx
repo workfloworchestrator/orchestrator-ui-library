@@ -55,7 +55,7 @@ export const WfoServiceTicketGeneral = ({
         useState(false);
     const customersToInform = uniqueInformCustomers.length;
     const { data: cimSettings } = useGetAppSettingsQuery();
-    const [acceptImpact] = useAcceptImpactMutation();
+    const [acceptImpact, { isLoading }] = useAcceptImpactMutation();
     const { showToastMessage } = useShowToastMessage();
 
     const handleAcceptImpact = () => {
@@ -256,6 +256,7 @@ export const WfoServiceTicketGeneral = ({
                                     serviceTicketDetail.process_state,
                                 )
                             }
+                            isLoading={isLoading}
                         >
                             {t('acceptImpact')}
                         </EuiButton>

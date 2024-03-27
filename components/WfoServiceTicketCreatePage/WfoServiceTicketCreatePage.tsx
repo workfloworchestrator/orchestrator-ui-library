@@ -4,15 +4,20 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import { EuiPanel, EuiSpacer, EuiTitle } from '@elastic/eui';
+import {
+    ToastTypes,
+    useShowToastMessage,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { CreateServiceTicketForm } from '@/components/WfoForms/CreateServiceTicketForm';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
-import { useCreateServiceTicket } from '@/hooks/modifyResourceHooks';
+import { useCreateTicketMutation } from '@/rtk';
 import { CreateServiceTicketPayload, ServiceTicketUserInput } from '@/types';
 
 export const WfoServiceTicketCreatePage = () => {
     const t = useTranslations('cim.serviceTickets');
-    const { mutate } = useCreateServiceTicket();
+    const { showToastMessage } = useShowToastMessage();
+    const [createTicket] = useCreateTicketMutation();
     const router = useRouter();
 
     const handleSubmit = useCallback(
@@ -23,9 +28,27 @@ export const WfoServiceTicketCreatePage = () => {
                 title_nl: userInputs.jira_ticket.summary,
                 type: userInputs.ticket_type,
             };
-            mutate(ticket);
+            createTicket(ticket)
+                .unwrap()
+                .then(() => {
+                    showToastMessage(
+                        ToastTypes.SUCCESS,
+                        t('toasts.successfullyCreated'),
+                        t('toasts.success'),
+                    );
+                    router.replace(PATH_SERVICE_TICKETS);
+                })
+                .catch(() => {
+                    showToastMessage(
+                        ToastTypes.ERROR,
+                        t('toasts.failedToCreate'),
+                        t('toasts.error'),
+                    );
+                });
         },
-        [mutate],
+        //translations cause unnecessary rerender
+        //eslint-disable-next-line react-hooks/exhaustive-deps
+        [createTicket],
     );
     const handleCancel = () => router.replace(PATH_SERVICE_TICKETS);
 

@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 
+import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 
@@ -9,21 +10,27 @@ import {
     EuiPageHeader,
     EuiSpacer,
 } from '@elastic/eui';
-import { snakeToHuman } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    ToastTypes,
+    snakeToHuman,
+    upperCaseFirstChar,
+    useShowToastMessage,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SendEmailsForm } from '@/components/WfoForms/SendEmailsForm';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
-import { useSendEmail } from '@/hooks/modifyResourceHooks';
+import { useSendEmailMutation } from '@/rtk/endpoints/ticketDetail';
 import { EmailServiceTicketPayload, EmailType } from '@/types';
 
 export const WfoServiceTicketNewEmailPage = () => {
+    const t = useTranslations('cim.serviceTickets.toasts');
+    const { showToastMessage } = useShowToastMessage();
     const { serviceTicketId, newEmailType } = useParams<{
         serviceTicketId: string;
         newEmailType: EmailType;
     }>();
     const router = useRouter();
-
-    const { mutate } = useSendEmail(newEmailType);
+    const [sendEmail] = useSendEmailMutation();
 
     const handleSubmit = useCallback(
         async (userInputs: EmailServiceTicketPayload) => {
@@ -39,9 +46,27 @@ export const WfoServiceTicketNewEmailPage = () => {
                 }),
                 ...(userInputs.end_date && { end_date: userInputs.end_date }),
             };
-            mutate(payload);
+            sendEmail({ payload: payload, emailType: newEmailType })
+                .unwrap()
+                .then(() => {
+                    showToastMessage(
+                        ToastTypes.SUCCESS,
+                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${t('ticketFormSubmitted')}`,
+                        t('success'),
+                    );
+                    router.push(`${PATH_SERVICE_TICKETS}/${serviceTicketId}`);
+                })
+                .catch(() => {
+                    showToastMessage(
+                        ToastTypes.ERROR,
+                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${t('ticketFormFailed')}`,
+                        t('error'),
+                    );
+                });
         },
-        [mutate, serviceTicketId],
+        //translations cause unnecessary rerender
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [sendEmail, serviceTicketId],
     );
 
     const handleCancel = () =>

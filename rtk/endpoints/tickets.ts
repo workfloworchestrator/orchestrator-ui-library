@@ -7,7 +7,13 @@ import { filterDataByCriteria } from '@orchestrator-ui/orchestrator-ui-component
 import { FetchBaseQueryMeta } from '@reduxjs/toolkit/query';
 
 import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
-import { ApiName, CimCacheTags, ServiceTicketDefinition } from '@/types';
+import {
+    ApiName,
+    CimCacheTags,
+    CreateServiceTicketPayload,
+    ServiceTicketDefinition,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 const ticketsApi = orchestratorApi
     .enhanceEndpoints({ addTagTypes: [CimCacheTags.serviceTickets] })
@@ -37,7 +43,25 @@ const ticketsApi = orchestratorApi
                         : response;
                 },
             }),
+            createTicket: build.mutation<
+                ServiceTicketDefinition[],
+                CreateServiceTicketPayload
+            >({
+                query: (payload: CreateServiceTicketPayload) => ({
+                    url: `${CIM_TICKETS_ENDPOINT}`,
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                invalidatesTags: () => [CimCacheTags.serviceTickets],
+            }),
         }),
     });
 
-export const { useGetCimTicketsQuery } = ticketsApi;
+export const { useGetCimTicketsQuery, useCreateTicketMutation } = ticketsApi;

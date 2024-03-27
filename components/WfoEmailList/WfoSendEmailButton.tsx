@@ -24,7 +24,7 @@ export const WfoSendEmailButton = ({
 
     const navigateToNewEmailPage = () => {
         const currentPath = router.asPath;
-        router.push(`${currentPath}/new-email`);
+        router.push(`${currentPath}/${emailListItem.step.status}`);
     };
 
     const t = useTranslations(

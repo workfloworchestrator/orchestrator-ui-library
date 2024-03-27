@@ -2,6 +2,7 @@ import {
     BaseQueryTypes,
     orchestratorApi,
     parseDate,
+    snakeToKebab,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -12,7 +13,15 @@ import {
     CIM_RESTART_OPEN_RELATE_ENDPOINT,
     CIM_TICKETS_ENDPOINT,
 } from '@/constants-surf';
-import { ApiName, CimCacheTags, ServiceTicketWithDetails } from '@/types';
+import {
+    ApiName,
+    CimCacheTags,
+    CreateServiceTicketPayload,
+    EmailServiceTicketPayload,
+    EmailType,
+    ServiceTicketDefinition,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 const ticketDetailApi = orchestratorApi
     .enhanceEndpoints({ addTagTypes: [CimCacheTags.serviceTickets] })
@@ -172,6 +181,29 @@ const ticketDetailApi = orchestratorApi
                     },
                 ],
             }),
+            sendEmail: build.mutation<
+                ServiceTicketWithDetails,
+                { payload: EmailServiceTicketPayload; emailType: EmailType }
+            >({
+                query: ({ payload, emailType }) => ({
+                    url: `${CIM_TICKETS_ENDPOINT}/${payload.cim_ticket_id}/${snakeToKebab(emailType)}`,
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                invalidatesTags: (result, error, { payload }) => [
+                    {
+                        type: CimCacheTags.serviceTickets,
+                        id: payload.cim_ticket_id,
+                    },
+                ],
+            }),
         }),
     });
 
@@ -182,4 +214,5 @@ export const {
     useCloseTicketWithoutInformMutation,
     useAcceptImpactMutation,
     useRestartOpenRelateMutation,
+    useSendEmailMutation,
 } = ticketDetailApi;

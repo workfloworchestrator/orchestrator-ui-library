@@ -21,7 +21,7 @@ import {
     Form,
     FormNotCompleteResponse,
     ToastTypes,
-    UserInputFormWizard,
+    UserInputFormWizardDeprecated,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -109,7 +109,7 @@ export function SendEmailsForm({
     return (
         <div>
             {stepUserInput && (
-                <UserInputFormWizard
+                <UserInputFormWizardDeprecated
                     stepUserInput={stepUserInput}
                     validSubmit={submitForm}
                     cancel={handleCancel}
