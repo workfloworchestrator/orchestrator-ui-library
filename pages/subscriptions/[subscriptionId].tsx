@@ -11,7 +11,7 @@ import { WfoIpamData } from '@/components';
 const SubscriptionDetailPage = () => {
     const valueOverrides: ValueOverrideConfiguration = {
         nodeIpv4IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-        nodeIpv6IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
+        // nodeIpv6IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
     };
 
     return (

@@ -21,6 +21,7 @@ import {
     ColorModes,
     ConfirmationDialogContextWrapper,
     Environment,
+    OrchestratorComponentOverride,
     OrchestratorConfig,
     OrchestratorConfigProvider,
     StoreProvider,
@@ -30,6 +31,7 @@ import {
     defaultOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { WfoIpamData } from '@/components';
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { WfoAuthWithPolicy } from '@/components/WfoAuthWithPolicy/WfoAuthWithPolicy';
 import {
@@ -175,6 +177,22 @@ function CustomApp({
         },
     ];
 
+    const orchestratorComponentOverride: OrchestratorComponentOverride = {
+        subscriptionDetail: {
+            valueOverrides: {
+                // nodeIpv4IpamId: (fieldValue) => (
+                //     <>
+                //         {'TEST'}
+                //         <WfoIpamData data={fieldValue} />
+                //     </>
+                // ),
+                nodeIpv6IpamId: (fieldValue) => (
+                    <WfoIpamData data={fieldValue} />
+                ),
+            },
+        },
+    };
+
     return (
         <WfoErrorBoundary>
             <OrchestratorConfigProvider
@@ -183,6 +201,9 @@ function CustomApp({
                 <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
                     <StoreProvider
                         initialOrchestratorConfig={orchestratorConfig}
+                        orchestratorComponentOverride={
+                            orchestratorComponentOverride
+                        }
                         customApis={customApis}
                     >
                         <NoSSR>
