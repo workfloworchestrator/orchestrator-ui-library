@@ -46,6 +46,9 @@ export const WfoEmailStep = React.forwardRef(
             'by',
         )} ${step.sentBy}`;
         const stepShowLabel = isExpanded ? t('showLess') : t('showMore');
+        const sortedEmails = step.emails.toSorted((a, b) =>
+            a.customer.customer_name.localeCompare(b.customer.customer_name),
+        );
 
         return (
             <div ref={ref}>
@@ -93,7 +96,7 @@ export const WfoEmailStep = React.forwardRef(
                         </EuiFlexGroup>
                     </EuiFlexGroup>
                     {hasStepContent && isExpanded && (
-                        <WfoEmailStepContent emails={step.emails} />
+                        <WfoEmailStepContent emails={sortedEmails} />
                     )}
                 </EuiPanel>
             </div>

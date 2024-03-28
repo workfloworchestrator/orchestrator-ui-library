@@ -91,6 +91,7 @@ export const WfoEmailStepContent = ({ emails }: WfoEmailStepContentProps) => {
                         options={emails.map(mapEmailToOption)}
                         valueOfSelected={selectedEmail}
                         onChange={onChange}
+                        hasDividers={true}
                     />
                     <EuiSpacer />
                     <EuiText>
