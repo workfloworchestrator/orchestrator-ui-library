@@ -25,6 +25,7 @@ import {
     OrchestratorConfigProvider,
     StoreProvider,
     WfoErrorBoundary,
+    WfoMenuItemLink,
     WfoPageTemplate,
     WfoToastsList,
     defaultOrchestratorTheme,
@@ -101,10 +102,15 @@ function CustomApp({
                     id: '8',
                     isSelected: router.pathname === PATH_SERVICE_TICKETS,
                     href: PATH_SERVICE_TICKETS,
-                    onClick: (e) => {
-                        e.preventDefault();
-                        router.push(PATH_SERVICE_TICKETS);
-                    },
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_SERVICE_TICKETS}
+                            translationString="Service Tickets"
+                            isSelected={
+                                router.pathname === PATH_SERVICE_TICKETS
+                            }
+                        />
+                    ),
                 },
             ];
         }
