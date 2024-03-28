@@ -20,7 +20,7 @@ export const WfoServiceTicketCreatePage = () => {
     const [createTicket] = useCreateTicketMutation();
     const router = useRouter();
 
-    const handleSubmit = useCallback(
+    const handleCreateTicket = useCallback(
         async (userInputs: ServiceTicketUserInput) => {
             const ticket: CreateServiceTicketPayload = {
                 ims_pw_id: userInputs.ims_ticket.name,
@@ -62,7 +62,7 @@ export const WfoServiceTicketCreatePage = () => {
             <EuiPanel>
                 <CreateServiceTicketForm
                     formKey="create_ticket_form"
-                    handleSubmit={handleSubmit}
+                    handleCreateTicket={handleCreateTicket}
                     handleCancel={handleCancel}
                 />
             </EuiPanel>

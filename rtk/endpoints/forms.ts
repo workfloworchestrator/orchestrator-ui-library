@@ -8,7 +8,7 @@ import { ApiName, ServiceTicketDefinition } from '@/types';
 
 const formsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
-        createForm: build.mutation<
+        cimForm: build.mutation<
             ServiceTicketDefinition[],
             { formKey: string; userInputs: object[] }
         >({
@@ -20,10 +20,6 @@ const formsApi = orchestratorApi.injectEndpoints({
                     'Content-Type': 'application/json',
                 },
             }),
-            // transformErrorResponse: (err: {status: number, data: object}, _meta, arg) => {
-            //     console.log('err', err);
-            //     return err
-            // },
             extraOptions: {
                 apiName: ApiName.CIM,
                 baseQueryType: BaseQueryTypes.fetch,
@@ -32,4 +28,4 @@ const formsApi = orchestratorApi.injectEndpoints({
     }),
 });
 
-export const { useCreateFormMutation } = formsApi;
+export const { useCimFormMutation } = formsApi;

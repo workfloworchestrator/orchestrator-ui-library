@@ -12,64 +12,65 @@
  * limitations under the License.
  *
  */
-import React, { useCallback, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
-import { UserInputFormWizard } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    FormNotCompleteResponse,
+    HttpStatus,
+    UserInputFormWizard,
+    handlePromiseErrorWithCallback,
+} from '@orchestrator-ui/orchestrator-ui-components';
 import { Form } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { useCreateFormMutation } from '@/rtk/endpoints/forms';
+import { useCimFormMutation } from '@/rtk/endpoints/forms';
 
 interface IProps {
     /* eslint-disable  @typescript-eslint/no-explicit-any */
     formKey: string;
-    handleSubmit: (userInputs: any) => void;
+    handleCreateTicket: (userInputs: any) => void;
     handleCancel?: () => void;
 }
 
 export function CreateServiceTicketForm(props: IProps) {
-    const { formKey, handleSubmit, handleCancel } = props;
+    const { formKey, handleCreateTicket, handleCancel } = props;
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
-    console.log('STEP USER INPUT: ', stepUserInput);
-    // const { cimApiClient } = useContext(SurfApiClientContext);
 
-    const [createForm] = useCreateFormMutation();
+    const [cimForm] = useCimFormMutation();
 
-    const submit = useCallback(
+    const stepSubmit = useCallback(
         (userInputs: object[]) => {
-            return createForm({ formKey, userInputs })
+            return cimForm({ formKey, userInputs })
                 .unwrap()
                 .then((form) => {
-                    handleSubmit(form);
+                    handleCreateTicket(form);
                 });
         },
-        [formKey, handleSubmit, createForm],
+        [formKey, handleCreateTicket, cimForm],
     );
+
+    const setFormCallback = (data: FormNotCompleteResponse) =>
+        setForm({
+            stepUserInput: data.form,
+            hasNext: data.hasNext ?? false,
+        });
 
     useEffect(() => {
         if (!stepUserInput) {
-            console.log('YES USE EFFECT');
-            submit([]).catch((err) => {
-                if (err.data && err.status === 510) {
-                    console.log('ERR DATA', err.data);
-                    console.log('err status', err.status);
-                    setForm({
-                        stepUserInput: err.data.form,
-                        hasNext: err.data.hasNext ?? false,
-                    });
-                } else {
-                    throw err;
-                }
-            });
+            handlePromiseErrorWithCallback<FormNotCompleteResponse>(
+                stepSubmit([]),
+                HttpStatus.FormNotComplete,
+                setFormCallback,
+            );
         }
-    }, [stepUserInput, submit]);
+    }, [stepUserInput, stepSubmit]);
 
     return (
         <div>
             {stepUserInput && (
                 <UserInputFormWizard
                     stepUserInput={stepUserInput}
-                    validSubmit={submit}
+                    stepSubmit={stepSubmit}
                     cancel={handleCancel}
                     hasNext={hasNext ?? false}
                     isTask={false}

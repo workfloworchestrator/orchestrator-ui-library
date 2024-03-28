@@ -20,13 +20,17 @@ import { useRouter } from 'next/router';
 import {
     Form,
     FormNotCompleteResponse,
+    HttpStatus,
     ToastTypes,
+    UserInputFormWizard,
     UserInputFormWizardDeprecated,
+    handlePromiseErrorWithCallback,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { SurfApiClientContext } from '@/contexts/SurfApiClientContext';
+import { useCimFormMutation } from '@/rtk/endpoints/forms';
 import { EmailServiceTicketPayload } from '@/types';
 
 interface IProps {
@@ -45,36 +49,38 @@ export function SendEmailsForm({
     const t = useTranslations('cim.serviceTickets.toasts');
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
-    const { cimApiClient } = useContext(SurfApiClientContext);
+    // const { cimApiClient } = useContext(SurfApiClientContext);
+    const [cimForm] = useCimFormMutation();
+
     const { showToastMessage } = useShowToastMessage();
 
     const router = useRouter();
 
-    const submitForm = useCallback(
+    const stepSubmit = useCallback(
         (userInputs: object[]) => {
             userInputs = [{ ticket_id: ticketId }, ...userInputs];
-            return cimApiClient
-                .cimStartForm(formKey, userInputs)
+            return cimForm({ formKey, userInputs })
+                .unwrap()
                 .then((form) => {
                     handleSubmit(form);
                 })
                 .catch((e) => {
                     if (
-                        e.response.status === 400 &&
+                        e.status === 400 &&
                         [
                             'invalid statemachine transition',
                             'unfinished inform',
-                        ].includes(e.response.data?.title.toLowerCase())
+                        ].includes(e.data?.title.toLowerCase())
                     ) {
                         showToastMessage(
                             ToastTypes.ERROR,
-                            e.response.data.detail,
+                            e.data.detail,
                             t('error'),
                         );
                         return router.push(
                             `${PATH_SERVICE_TICKETS}/${ticketId}`,
                         );
-                    } else if (e.response.status === 502) {
+                    } else if (e.status === 502) {
                         showToastMessage(
                             ToastTypes.ERROR,
                             t('backendProblem'),
@@ -86,32 +92,32 @@ export function SendEmailsForm({
                 });
         },
         //eslint-disable-next-line react-hooks/exhaustive-deps
-        [ticketId, cimApiClient, formKey, handleSubmit, router],
+        [ticketId, cimForm, formKey, handleSubmit, router],
     );
 
-    useEffect(() => {
-        if (formKey) {
-            const clientResultCallback = (json: FormNotCompleteResponse) => {
-                setForm({
-                    stepUserInput: json.form,
-                    hasNext: json.hasNext ?? false,
-                });
-            };
+    const setFormCallback = (json: FormNotCompleteResponse) => {
+        setForm({
+            stepUserInput: json.form,
+            hasNext: json.hasNext ?? false,
+        });
+    };
 
-            cimApiClient.catchErrorStatus<FormNotCompleteResponse>(
-                submitForm([]),
-                510,
-                clientResultCallback,
+    useEffect(() => {
+        if (!stepUserInput) {
+            handlePromiseErrorWithCallback<FormNotCompleteResponse>(
+                stepSubmit([]),
+                HttpStatus.FormNotComplete,
+                setFormCallback,
             );
         }
-    }, [cimApiClient, formKey, submitForm]);
+    }, [formKey, stepUserInput, stepSubmit]);
 
     return (
         <div>
             {stepUserInput && (
-                <UserInputFormWizardDeprecated
+                <UserInputFormWizard
                     stepUserInput={stepUserInput}
-                    validSubmit={submitForm}
+                    stepSubmit={stepSubmit}
                     cancel={handleCancel}
                     hasNext={hasNext ?? false}
                     isTask={false}
