@@ -4,12 +4,12 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { CIM_FORMS_ENDPOINT } from '@/constants-surf';
-import { ApiName, ServiceTicketDefinition } from '@/types';
+import { ApiName, EmailServiceTicketPayload } from '@/types';
 
 const formsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         cimForm: build.mutation<
-            ServiceTicketDefinition[],
+            EmailServiceTicketPayload,
             { formKey: string; userInputs: object[] }
         >({
             query: ({ formKey, userInputs }) => ({

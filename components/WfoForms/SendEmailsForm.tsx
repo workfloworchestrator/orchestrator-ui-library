@@ -12,7 +12,7 @@
  * limitations under the License.
  *
  */
-import React, { useCallback, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -23,13 +23,11 @@ import {
     HttpStatus,
     ToastTypes,
     UserInputFormWizard,
-    UserInputFormWizardDeprecated,
     handlePromiseErrorWithCallback,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
-import { SurfApiClientContext } from '@/contexts/SurfApiClientContext';
 import { useCimFormMutation } from '@/rtk/endpoints/forms';
 import { EmailServiceTicketPayload } from '@/types';
 
@@ -49,7 +47,6 @@ export function SendEmailsForm({
     const t = useTranslations('cim.serviceTickets.toasts');
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
-    // const { cimApiClient } = useContext(SurfApiClientContext);
     const [cimForm] = useCimFormMutation();
 
     const { showToastMessage } = useShowToastMessage();
@@ -66,7 +63,7 @@ export function SendEmailsForm({
                 })
                 .catch((e) => {
                     if (
-                        e.status === 400 &&
+                        e.status === HttpStatus.BadRequest &&
                         [
                             'invalid statemachine transition',
                             'unfinished inform',
@@ -80,7 +77,7 @@ export function SendEmailsForm({
                         return router.push(
                             `${PATH_SERVICE_TICKETS}/${ticketId}`,
                         );
-                    } else if (e.status === 502) {
+                    } else if (e.status === HttpStatus.BadGateway) {
                         showToastMessage(
                             ToastTypes.ERROR,
                             t('backendProblem'),
