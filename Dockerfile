@@ -1,5 +1,6 @@
 FROM node:18-alpine as builder
 ENV NEXT_TELEMETRY_DISABLED 1
+ARG RANDOM_STRING_FORCE_REBUILD
 
 ####################################
 ### IMAGE FOR OKTETO

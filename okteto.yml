@@ -5,6 +5,7 @@ build:
     target: dev
     args:
       COMMIT_SHA: ${COMMIT_UI_LIBRARY}
+      RANDOM_STRING_FORCE_REBUILD: ${RANDOM_STRING_FORCE_REBUILD}
 
 deploy:
   image: ${PIPELINE_RUNNER_IMAGE}:${PIPELINE_RUNNER_SHA}
