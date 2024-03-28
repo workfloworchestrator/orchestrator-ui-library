@@ -3,10 +3,11 @@ import React, { ReactNode, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiButtonIcon, EuiText } from '@elastic/eui';
+import { EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
 import {
     WfoBadge,
     WfoBasicTable,
+    WfoPencil,
     WfoTableColumns,
     getWfoBasicTableStyles,
     useOrchestratorTheme,
@@ -183,14 +184,18 @@ export const WfoImpactTable = ({
                 );
                 return (
                     value && (
-                        <EuiButtonIcon
-                            onClick={() => {
-                                setCurrentModalItemIndex(index);
-                            }}
-                            display="base"
-                            iconType="pencil"
-                            aria-label="Override Impact"
-                        />
+                        <EuiToolTip content={t('changeImsImpactToolTip')}>
+                            <EuiButtonIcon
+                                onClick={() => {
+                                    setCurrentModalItemIndex(index);
+                                }}
+                                display="base"
+                                iconType={() => (
+                                    <WfoPencil color="currentColor" />
+                                )}
+                                aria-label="Override Impact"
+                            />
+                        </EuiToolTip>
                     )
                 );
             },

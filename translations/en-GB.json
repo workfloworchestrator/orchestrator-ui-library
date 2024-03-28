@@ -70,7 +70,8 @@
                             "imsCalculatedImpact": "IMS calculated impact",
                             "nocManualOverride": "NOC manual impact override",
                             "impactOverrideModalTitle": "Override impact level",
-                            "overrideImpactButton": "Override impact"
+                            "overrideImpactButton": "Override impact",
+                            "changeImsImpactToolTip": "Change the IMS calculated impact"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Customers",

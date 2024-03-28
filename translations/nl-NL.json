@@ -69,7 +69,8 @@
                             "nocManualOverride": "Handmatige impact aanpassing (NOC)",
                             "imsCalculatedImpact": "IMS berekende impact",
                             "impactOverrideModalTitle": "Pas impact level aan",
-                            "overrideImpactButton": "Pas impact aan"
+                            "overrideImpactButton": "Pas impact aan",
+                            "changeImsImpactToolTip": "Wijzig de berekende IMS impact"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Klanten",
