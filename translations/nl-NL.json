@@ -135,5 +135,14 @@
                 }
             }
         }
+    },
+    "subscriptions": {
+        "detail": {
+            "externalLinks": "Externe links",
+            "goToGrafana": "Ga naar Grafana",
+            "goToNetworkdashboard": "Ga naar SURF Networkdashboard",
+            "statistics": "Statistieken",
+            "networkdashboard": "Networkdashboard URL (Customer subscriptions)"
+        }
     }
 }

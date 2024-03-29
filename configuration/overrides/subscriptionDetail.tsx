@@ -12,6 +12,8 @@ import {
     WfoIpamData,
 } from '@/components';
 
+import { WfoExternalLinks } from '@/components/WfoSubscriptionDetail/WfoExternalLinks';
+
 const ipamRenderFunction: (
     ipamResourceType: IpamResourceType,
 ) => ValueOverrideFunction = (ipamResourceType) => (data) => (
@@ -57,5 +59,17 @@ export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDeta
             // IMS
             imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsNodeId: imsRenderFunction(ImsResourceType.NODE),
+        },
+        generalSectionConfigurationOverride: (defaultSections) => {
+            const [firstSection, ...otherSections] = defaultSections;
+
+            return [
+                firstSection,
+                {
+                    id: 'externalLinks',
+                    node: <WfoExternalLinks />,
+                },
+                ...otherSections,
+            ];
         },
     };
