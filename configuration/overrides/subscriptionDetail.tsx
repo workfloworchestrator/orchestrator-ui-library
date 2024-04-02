@@ -60,14 +60,21 @@ export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDeta
             imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsNodeId: imsRenderFunction(ImsResourceType.NODE),
         },
-        generalSectionConfigurationOverride: (defaultSections) => {
+        generalSectionConfigurationOverride: (
+            defaultSections,
+            subscriptionDetail,
+        ) => {
             const [firstSection, ...otherSections] = defaultSections;
 
             return [
                 firstSection,
                 {
                     id: 'externalLinks',
-                    node: <WfoExternalLinks />,
+                    node: (
+                        <WfoExternalLinks
+                            subscriptionDetail={subscriptionDetail}
+                        />
+                    ),
                 },
                 ...otherSections,
             ];
