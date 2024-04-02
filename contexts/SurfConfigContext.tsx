@@ -19,6 +19,8 @@ export const SurfConfigContext = createContext<SurfConfig>({
         clientId: '',
     },
     cimGraphqlEndpoint: '',
+    grafanaBaseUrl: '',
+    networkDashboardBaseUrl: '',
 });
 
 export type SurfConfigProviderProps = {

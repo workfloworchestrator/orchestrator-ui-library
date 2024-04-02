@@ -354,6 +354,8 @@ export type SurfConfig = {
         clientId: string;
     };
     cimGraphqlEndpoint: string;
+    grafanaBaseUrl: string;
+    networkDashboardBaseUrl: string;
 };
 
 export enum ApiName {

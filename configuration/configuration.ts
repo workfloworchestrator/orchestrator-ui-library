@@ -57,6 +57,9 @@ export const getInitialSurfConfig = (): SurfConfig => {
     const DEFAULT_IMS_BASE_URL = 'https://ims-01.surfnet.nl:4445';
     const DEFAULT_OPA_PUBLIC_BUNDLE_URL = 'http://localhost:8080/opa/bundle';
     const DEFAULT_OPA_CLIENT_ID = 'unknownClientId';
+    const DEFAULT_GRAFANA_BASE_URL = 'https://grafana.surf.net';
+    const DEFAULT_NETWORK_DASHBOARD_BASE_URL =
+        'https://netwerkdashboard.dev.automation.surf.net';
 
     const cimApiBaseUrl =
         process.env.CIM_API_HOST && process.env.CIM_API_PATH
@@ -79,5 +82,10 @@ export const getInitialSurfConfig = (): SurfConfig => {
         },
         cimGraphqlEndpoint:
             process.env.GRAPHQL_ENDPOINT_SURF ?? DEFAULT_CIM_GRAPHQL_BASE_URL,
+        grafanaBaseUrl:
+            process.env.GRAFANA_BASE_URL ?? DEFAULT_GRAFANA_BASE_URL,
+        networkDashboardBaseUrl:
+            process.env.NETWORK_DASHBOARD_BASE_URL ??
+            DEFAULT_NETWORK_DASHBOARD_BASE_URL,
     };
 };
