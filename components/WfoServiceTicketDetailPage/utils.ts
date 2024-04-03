@@ -118,9 +118,9 @@ export const getImpactTableExpandedRowData = (
                 customer: object.customer,
                 relation: object.relation,
                 contacts: object.contacts,
-                acceptedImpact: acceptedImpact,
+                effectiveImpact: acceptedImpact,
                 minl: customerMinl,
-                sendingLevel: sendingLevel,
+                effectiveNotification: sendingLevel,
                 isCustomerInformed: isCustomerInformed,
             };
         },

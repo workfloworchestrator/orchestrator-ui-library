@@ -11,11 +11,13 @@ import { Impact, ImpactNotificationLevel } from '@/types';
 export type WfoProcessStatusBadgeProps = {
     impactedObjectImpact: ImpactNotificationLevel | Impact;
     size?: TextSize;
+    isOverride?: boolean;
 };
 
 export const WfoImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
     impactedObjectImpact,
     size,
+    isOverride,
 }) => {
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
@@ -60,10 +62,13 @@ export const WfoImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
     };
 
     const { badgeColor, textColor } = getBadgeColorFromImpactLevel();
+    const badgeText = isOverride
+        ? impactedObjectImpact + ' *'
+        : impactedObjectImpact;
 
     return (
         <WfoBadge textColor={textColor} color={badgeColor} size={size ?? 'xs'}>
-            {impactedObjectImpact}
+            {badgeText}
         </WfoBadge>
     );
 };

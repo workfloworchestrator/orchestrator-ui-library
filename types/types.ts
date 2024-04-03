@@ -257,9 +257,9 @@ export type ImpactTableExpandedRowColumns = {
     customer: ImpactedCustomer;
     relation: ImpactedCustomerRelation;
     contacts: ImpactedCustomerContact[];
-    acceptedImpact: Impact;
-    minl: ImpactNotificationLevel | null;
-    sendingLevel: ImpactNotificationLevel;
+    effectiveImpact: Impact;
+    minl?: ImpactNotificationLevel | null;
+    effectiveNotification: ImpactNotificationLevel;
     isCustomerInformed: boolean;
 };
 

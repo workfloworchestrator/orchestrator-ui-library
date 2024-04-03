@@ -9,6 +9,7 @@ import {
     EuiModal,
     EuiModalHeader,
     EuiText,
+    EuiToolTip,
 } from '@elastic/eui';
 import {
     WfoBadge,
@@ -62,6 +63,19 @@ export const WfoImpactTableExpandedRow = ({
         defaultSendingLevel,
     );
 
+    const effectiveNotificationDescription = t.rich(
+        'effectiveNotificationDescription',
+        {
+            br: () => <br />,
+            p: (chunks) => <p>{chunks}</p>,
+        },
+    );
+
+    const effectiveImpactDescription = t.rich('effectiveImpactDescription', {
+        br: () => <br />,
+        p: (chunks) => <p>{chunks}</p>,
+    });
+
     const columns: WfoTableColumns<ImpactTableExpandedRowColumns> = {
         customer: {
             name: t('customers'),
@@ -100,24 +114,37 @@ export const WfoImpactTableExpandedRow = ({
                 </EuiButtonEmpty>
             ),
         },
-        acceptedImpact: {
-            field: 'acceptedImpact',
-            name: t('acceptedImpact'),
+        effectiveImpact: {
+            field: 'effectiveImpact',
+            name: t('effectiveImpact'),
             render: (value) => (
-                <WfoImpactLevelBadge impactedObjectImpact={value} />
+                <EuiToolTip
+                    content={effectiveImpactDescription}
+                    title={t('effectiveImpact')}
+                >
+                    <WfoImpactLevelBadge impactedObjectImpact={value} />
+                </EuiToolTip>
             ),
         },
-        minl: {
-            field: 'minl',
-            name: t('minl'),
-            render: (value) =>
-                value && <WfoImpactLevelBadge impactedObjectImpact={value} />,
-        },
-        sendingLevel: {
-            field: 'sendingLevel',
-            name: t('sendingLevel'),
-            render: (value) => (
-                <WfoImpactLevelBadge impactedObjectImpact={value} />
+        effectiveNotification: {
+            field: 'effectiveNotification',
+            name: t('effectiveNotification'),
+            render: (value, object) => (
+                <EuiToolTip
+                    content={effectiveNotificationDescription}
+                    title={t('effectiveNotification')}
+                >
+                    {object.minl ? (
+                        <WfoImpactLevelBadge
+                            impactedObjectImpact={value}
+                            isOverride={true}
+                        />
+                    ) : (
+                        <WfoImpactLevelBadge
+                            impactedObjectImpact={defaultSendingLevel}
+                        />
+                    )}
+                </EuiToolTip>
             ),
         },
         isCustomerInformed: {

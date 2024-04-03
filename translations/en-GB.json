@@ -81,9 +81,6 @@
                             "customers": "Customers",
                             "relation": "Relation to subscription",
                             "contacts": "Contacts",
-                            "acceptedImpact": "Accepted impact",
-                            "minl": "Minimal impact notification level",
-                            "sendingLevel": "Sending level",
                             "informCustomer": "Inform customer",
                             "contactsModal": "Customer contacts",
                             "customer": "Customer",
@@ -94,7 +91,11 @@
                             "imsCircuitId": "IMS circuit ID",
                             "imsCircuitName": "IMS name",
                             "extraInformation": "Extra info",
-                            "impact": "Impact"
+                            "impact": "Impact",
+                            "effectiveNotificationDescription": "<p>Is the customer minimal impact notification level (MINL) - if defined.</p><br></br><p>If not defined the default notification level is applied.</p><br></br><p>For KNAW the MINL is: not set or Reduced Redundancy</p><br></br>* = Customer has set a custom MINL",
+                            "effectiveImpactDescription": "<p>Set by NOC manual impact override - if defined.</p><br></br>If not defined the default IMS impact calculated impact is applied",
+                            "effectiveNotification": "Effective notification",
+                            "effectiveImpact": "Effective impact"
                         }
                     },
                     "notificationLog": {
