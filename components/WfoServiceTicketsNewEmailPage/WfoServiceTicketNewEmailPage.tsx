@@ -24,6 +24,7 @@ import { EmailServiceTicketPayload, EmailType } from '@/types';
 
 export const WfoServiceTicketNewEmailPage = () => {
     const t = useTranslations('cim.serviceTickets.toasts');
+    const translate = useCallback((text: string) => t(text), [t]);
     const { showToastMessage } = useShowToastMessage();
     const { serviceTicketId, newEmailType } = useParams<{
         serviceTicketId: string;
@@ -51,22 +52,27 @@ export const WfoServiceTicketNewEmailPage = () => {
                 .then(() => {
                     showToastMessage(
                         ToastTypes.SUCCESS,
-                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${t('ticketFormSubmitted')}`,
-                        t('success'),
+                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${translate('ticketFormSubmitted')}`,
+                        translate('success'),
                     );
                     router.push(`${PATH_SERVICE_TICKETS}/${serviceTicketId}`);
                 })
                 .catch(() => {
                     showToastMessage(
                         ToastTypes.ERROR,
-                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${t('ticketFormFailed')}`,
-                        t('error'),
+                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${translate('ticketFormError')}`,
+                        translate('error'),
                     );
                 });
         },
-        //translations cause unnecessary rerender
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        [sendEmail, serviceTicketId],
+        [
+            newEmailType,
+            router,
+            sendEmail,
+            serviceTicketId,
+            showToastMessage,
+            translate,
+        ],
     );
 
     const handleCancel = () =>

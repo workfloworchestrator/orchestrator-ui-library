@@ -16,6 +16,7 @@ import { CreateServiceTicketPayload, ServiceTicketUserInput } from '@/types';
 
 export const WfoServiceTicketCreatePage = () => {
     const t = useTranslations('cim.serviceTickets');
+    const translate = useCallback((text: string) => t(text), [t]);
     const { showToastMessage } = useShowToastMessage();
     const [createTicket] = useCreateTicketMutation();
     const router = useRouter();
@@ -33,22 +34,20 @@ export const WfoServiceTicketCreatePage = () => {
                 .then(() => {
                     showToastMessage(
                         ToastTypes.SUCCESS,
-                        t('toasts.successfullyCreated'),
-                        t('toasts.success'),
+                        translate('toasts.successfullyCreated'),
+                        translate('toasts.success'),
                     );
                     router.replace(PATH_SERVICE_TICKETS);
                 })
                 .catch(() => {
                     showToastMessage(
                         ToastTypes.ERROR,
-                        t('toasts.failedToCreate'),
-                        t('toasts.error'),
+                        translate('toasts.failedToCreate'),
+                        translate('toasts.error'),
                     );
                 });
         },
-        //translations cause unnecessary rerender
-        //eslint-disable-next-line react-hooks/exhaustive-deps
-        [createTicket],
+        [createTicket, router, showToastMessage, translate],
     );
     const handleCancel = () => router.replace(PATH_SERVICE_TICKETS);
 
