@@ -10,6 +10,8 @@
             "lastUpdateTime": "Laatst aangepast",
             "newServiceTicket": "Nieuw service ticket",
             "serviceTicketPageTitle": "Service tickets",
+            "nonClosedWarningTitle": "Niet gesloten service tickets",
+            "nonClosedWarningMessage": "Er zijn service tickets die niet gesloten zijn en waarvan is de startdatum meer dan 24 uur.",
             "tabs": {
                 "active": "Actief",
                 "completed": "Voltooid"

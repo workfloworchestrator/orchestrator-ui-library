@@ -10,6 +10,8 @@
             "lastUpdateTime": "Updated on",
             "newServiceTicket": "New service ticket",
             "serviceTicketPageTitle": "Service tickets",
+            "nonClosedWarningTitle": "Non-closed service tickets",
+            "nonClosedWarningMessage": "There are service tickets that are not closed with start date in past-24h existing.",
             "tabs": {
                 "active": "Active",
                 "completed": "Completed"

@@ -20,6 +20,7 @@ import {
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { WfoNonClosedTicketsCallOut } from '@/components/WfoServiceTicketsListPage/WfoNonClosedTicketsCallOut';
 import {
     ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY,
     CIM_CREATE_SERVICE_TICKET_ENDPOINT,
@@ -122,15 +123,14 @@ export const WfoServiceTicketListPage = () => {
                 </EuiFlexItem>
             </EuiFlexGroup>
             <EuiSpacer size="m" />
-
             <WfoFilterTabs
                 tabs={defaultServiceTicketsListTabs}
                 translationNamespace="cim.serviceTickets.tabs"
                 selectedTab={selectedServiceTicketListTab}
                 onChangeTab={handleChangeServiceTicketListTab}
             />
-            <EuiSpacer size="xxl" />
-
+            <WfoNonClosedTicketsCallOut filters={alwaysOnFilters} />
+            <EuiSpacer size="xl" />
             <WfoServiceTicketsList
                 alwaysOnFilters={alwaysOnFilters}
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
