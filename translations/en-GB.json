@@ -92,7 +92,7 @@
                             "imsCircuitName": "IMS name",
                             "extraInformation": "Extra info",
                             "impact": "Impact",
-                            "effectiveNotificationDescription": "<p>Is the customer minimal impact notification level (MINL) - if defined.</p><br></br><p>If not defined the default notification level is applied.</p><br></br><p>For KNAW the MINL is: not set or Reduced Redundancy</p><br></br>* = Customer has set a custom MINL",
+                            "effectiveNotificationDescription": "<p>Is the customer minimal impact notification level (MINL) - if defined.</p><br></br><p>If not defined the default notification level is applied.</p>",
                             "effectiveImpactDescription": "<p>Set by NOC manual impact override - if defined.</p><br></br>If not defined the default IMS impact calculated impact is applied",
                             "effectiveNotification": "Effective notification",
                             "effectiveImpact": "Effective impact"
