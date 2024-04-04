@@ -142,7 +142,7 @@
             "goToGrafana": "Ga naar Grafana",
             "goToNetworkdashboard": "Ga naar SURF Networkdashboard",
             "statistics": "Statistieken",
-            "networkdashboard": "Networkdashboard URL (Customer subscriptions)"
+            "networkdashboard": "Netwerkdashboard URL (Customer subscriptions)"
         }
     }
 }
