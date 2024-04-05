@@ -1,47 +1,49 @@
 import React from 'react';
 
-import { OrchestratorComponentOverride } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    OrchestratorComponentOverride,
+    ValueOverrideFunction,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoIpamData } from '@/components';
+import { WfoImsData } from '@/components/WfoSubscriptionDetail/WfoImsData';
+
+const ipamRenderFunction: ValueOverrideFunction = (data) => (
+    <WfoIpamData data={data} />
+);
+const imsRenderFunction: ValueOverrideFunction = (data) => (
+    <WfoImsData data={data} />
+);
 
 export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDetail'] =
     {
         valueOverrides: {
-            corelinkIpv4IpamId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            corelinkIpv6IpamId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            customerPtpIpv4IpamId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            customerPtpIpv4PrimaryIpamId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            customerPtpIpv4SecondaryIpamIds: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            customerPtpIpv6IpamId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            customerPtpIpv6PrimaryIpamId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            customerPtpIpv6SecondaryIpamIds: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            ipamPrefixId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-            ipv4IpamAddressId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            ipv6IpamAddressId: (fieldValue) => (
-                <WfoIpamData data={fieldValue} />
-            ),
-            nodeIpv4IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-            nodeIpv6IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-            ptpIpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-            ptpIpv4IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
-            ptpIpv6IpamId: (fieldValue) => <WfoIpamData data={fieldValue} />,
+            // IPAM
+            corelinkIpv4IpamId: ipamRenderFunction,
+            corelinkIpv6IpamId: ipamRenderFunction,
+            customerPtpIpv4IpamId: ipamRenderFunction,
+            customerPtpIpv4PrimaryIpamId: ipamRenderFunction,
+            customerPtpIpv4SecondaryIpamIds: ipamRenderFunction,
+            customerPtpIpv6IpamId: ipamRenderFunction,
+            customerPtpIpv6PrimaryIpamId: ipamRenderFunction,
+            customerPtpIpv6SecondaryIpamIds: ipamRenderFunction,
+            ipamPrefixId: ipamRenderFunction,
+            ipv4IpamAddressId: ipamRenderFunction,
+            ipv6IpamAddressId: ipamRenderFunction,
+            nodeIpv4IpamId: ipamRenderFunction,
+            nodeIpv6IpamId: ipamRenderFunction,
+            ptpIpamId: ipamRenderFunction,
+            ptpIpv4IpamId: ipamRenderFunction,
+            ptpIpv6IpamId: ipamRenderFunction,
+
+            // IMS
+            imsAggregatePortId: imsRenderFunction,
+            imsCircuitId: imsRenderFunction,
+            imsCorelinkTrunkId: imsRenderFunction,
+            imsNodeId: imsRenderFunction,
+            imsPortId: imsRenderFunction,
+            imsPortId1: imsRenderFunction,
+            imsPortId2: imsRenderFunction,
+            imsProtectionCircuitId: imsRenderFunction,
         },
     };
