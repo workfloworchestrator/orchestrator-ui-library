@@ -20,9 +20,13 @@ export const WfoIpamData: FC<WfoIpamDataProps> = ({ data }) => {
         setIsExpanded(updatedIsExpanded);
 
         if (updatedIsExpanded) {
-            getIpamDetail(data.value.toString());
+            getIpamDetail(data.value?.toString() ?? '');
         }
     };
+
+    if (!data.value) {
+        return null;
+    }
 
     return (
         <WfoExpandableField
