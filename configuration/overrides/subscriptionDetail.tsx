@@ -5,14 +5,16 @@ import {
     ValueOverrideFunction,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoIpamData } from '@/components';
-import { WfoImsData } from '@/components/WfoSubscriptionDetail/WfoImsData';
+import { ImsResourceType, WfoImsData, WfoIpamData } from '@/components';
 
 const ipamRenderFunction: ValueOverrideFunction = (data) => (
     <WfoIpamData data={data} />
 );
-const imsRenderFunction: ValueOverrideFunction = (data) => (
-    <WfoImsData data={data} />
+
+const imsRenderFunction: (
+    imsResourceType: ImsResourceType,
+) => ValueOverrideFunction = (imsResourceType) => (data) => (
+    <WfoImsData data={data} imsResourceType={imsResourceType} />
 );
 
 export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDetail'] =
@@ -37,13 +39,7 @@ export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDeta
             ptpIpv6IpamId: ipamRenderFunction,
 
             // IMS
-            imsAggregatePortId: imsRenderFunction,
-            imsCircuitId: imsRenderFunction,
-            imsCorelinkTrunkId: imsRenderFunction,
-            imsNodeId: imsRenderFunction,
-            imsPortId: imsRenderFunction,
-            imsPortId1: imsRenderFunction,
-            imsPortId2: imsRenderFunction,
-            imsProtectionCircuitId: imsRenderFunction,
+            imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),
+            imsNodeId: imsRenderFunction(ImsResourceType.NODE),
         },
     };

@@ -25,4 +25,10 @@ export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 
-export const IPAM_ADDRESS_BY_ID = '/surf/ipam/address_by_id';
+// IPAM
+export const IPAM_ADDRESS_BY_ID_PATH = '/surf/ipam/address_by_id';
+
+// IMS
+export const IMS_BASE_PATH = '/surf/ims';
+export const IMS_NODE_BY_ID_PATH = `${IMS_BASE_PATH}/node_by_id`;
+export const IMS_SERVICE_BY_IMS_SERVICE_ID_PATH = `${IMS_BASE_PATH}/service_by_ims_service_id`;
