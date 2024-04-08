@@ -6,7 +6,7 @@ ARG RANDOM_STRING_FORCE_REBUILD
 ### IMAGE FOR OKTETO
 ### with commit-sha of ui-library as
 ### a variable
-FROM builder as dev-builder
+FROM builder as dev
 ENV NEXT_PUBLIC_USE_THEME_TOGGLE true
 
 RUN apk update && apk add git
@@ -24,15 +24,8 @@ WORKDIR /usr/src/app/orchestrator-ui-library
 RUN npm ci
 RUN npm run build
 
-FROM node:18-alpine as dev-app
-ENV NEXT_TELEMETRY_DISABLED 1
-
-COPY --from=dev-builder /usr/src/app/orchestrator-ui-library/apps/wfo-ui-surf/.next/standalone /app
-COPY --from=dev-builder /usr/src/app/orchestrator-ui-library/apps/wfo-ui-surf/.next/static /app/.next/static
-
-WORKDIR /app
 EXPOSE 3000
-CMD ["node", "server.js"]
+CMD cd apps/wfo-ui-surf && npm start
 
 ####################################
 ### IMAGE FOR PRODUCTION/DEVELOPMENT
