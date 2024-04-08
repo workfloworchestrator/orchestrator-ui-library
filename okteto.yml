@@ -2,7 +2,7 @@ build:
   orchestrator-ui:
     context: .
     dockerfile: Dockerfile
-    target: dev
+    target: dev-app
     args:
       COMMIT_SHA: ${COMMIT_UI_LIBRARY}
       RANDOM_STRING_FORCE_REBUILD: ${RANDOM_STRING_FORCE_REBUILD}
