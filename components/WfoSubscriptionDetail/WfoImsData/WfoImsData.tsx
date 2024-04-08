@@ -10,6 +10,7 @@ import {
 
 import {
     WfoImsCircuitDetail,
+    WfoImsDataWrapperProps,
     WfoImsNodeDetail,
 } from '@/components/WfoSubscriptionDetail/WfoImsData/WfoImsDataWrappers';
 import { SurfConfigContext } from '@/contexts';
@@ -45,7 +46,7 @@ export const WfoImsData: FC<WfoImsDataProps> = ({ data, imsResourceType }) => {
 
     const imsLink = `${imsBaseUrl}/form/${imsResourceType}/${data.value}`;
 
-    const ImsDataWrapperComponent =
+    const ImsDataWrapperComponent: FC<WfoImsDataWrapperProps> =
         imsResourceType === ImsResourceType.CIRCUIT
             ? WfoImsCircuitDetail
             : WfoImsNodeDetail;
