@@ -33,9 +33,7 @@ FROM builder as prod-builder
 ENV NEXT_TELEMETRY_DISABLED 1
 ENV NEXT_PUBLIC_USE_THEME_TOGGLE true
 
-COPY . /app
-
-WORKDIR /app
+COPY . .
 
 RUN npm ci
 RUN npm run build
