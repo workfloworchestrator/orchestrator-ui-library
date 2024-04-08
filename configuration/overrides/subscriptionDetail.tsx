@@ -5,10 +5,17 @@ import {
     ValueOverrideFunction,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ImsResourceType, WfoImsData, WfoIpamData } from '@/components';
+import {
+    ImsResourceType,
+    IpamResourceType,
+    WfoImsData,
+    WfoIpamData,
+} from '@/components';
 
-const ipamRenderFunction: ValueOverrideFunction = (data) => (
-    <WfoIpamData data={data} />
+const ipamRenderFunction: (
+    ipamResourceType: IpamResourceType,
+) => ValueOverrideFunction = (ipamResourceType) => (data) => (
+    <WfoIpamData data={data} ipamResourceType={ipamResourceType} />
 );
 
 const imsRenderFunction: (
@@ -20,23 +27,32 @@ const imsRenderFunction: (
 export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDetail'] =
     {
         valueOverrides: {
-            // IPAM
-            corelinkIpv4IpamId: ipamRenderFunction,
-            corelinkIpv6IpamId: ipamRenderFunction,
-            customerPtpIpv4IpamId: ipamRenderFunction,
-            customerPtpIpv4PrimaryIpamId: ipamRenderFunction,
-            customerPtpIpv4SecondaryIpamIds: ipamRenderFunction,
-            customerPtpIpv6IpamId: ipamRenderFunction,
-            customerPtpIpv6PrimaryIpamId: ipamRenderFunction,
-            customerPtpIpv6SecondaryIpamIds: ipamRenderFunction,
-            ipamPrefixId: ipamRenderFunction,
-            ipv4IpamAddressId: ipamRenderFunction,
-            ipv6IpamAddressId: ipamRenderFunction,
-            nodeIpv4IpamId: ipamRenderFunction,
-            nodeIpv6IpamId: ipamRenderFunction,
-            ptpIpamId: ipamRenderFunction,
-            ptpIpv4IpamId: ipamRenderFunction,
-            ptpIpv6IpamId: ipamRenderFunction,
+            // IPAM - Address
+            corelinkIpv4IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            corelinkIpv6IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            ipv4IpamAddressId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            ipv6IpamAddressId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            nodeIpv6IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            nodeIpv4IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
+
+            // IPAM - Prefix
+            customerPtpIpv4IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
+            customerPtpIpv4PrimaryIpamId: ipamRenderFunction(
+                IpamResourceType.PREFIX,
+            ),
+            customerPtpIpv4SecondaryIpamIds: ipamRenderFunction(
+                IpamResourceType.PREFIX,
+            ),
+            customerPtpIpv6IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
+            customerPtpIpv6PrimaryIpamId: ipamRenderFunction(
+                IpamResourceType.PREFIX,
+            ),
+            customerPtpIpv6SecondaryIpamIds: ipamRenderFunction(
+                IpamResourceType.PREFIX,
+            ),
+            ipamPrefixId: ipamRenderFunction(IpamResourceType.PREFIX),
+            ptpIpv4IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
+            ptpIpv6IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
 
             // IMS
             imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),

@@ -11,6 +11,7 @@ export type WfoImsDataWrapperProps = {
         dataFetchTrigger: (imsId: string) => void,
     ) => React.ReactNode;
 };
+
 export const WfoImsNodeDetail: FC<WfoImsDataWrapperProps> = ({ children }) => {
     const [getImsNodeDetail, { data }] = useLazyGetImsNodeByIdQuery();
 

@@ -30,15 +30,15 @@ export const WfoImsData: FC<WfoImsDataProps> = ({ data, imsResourceType }) => {
 
     const [isExpanded, setIsExpanded] = useState(false);
 
-    const handleExpand = (dataFetchTrigger: (imsId: string) => void) => {
-        return (updatedIsExpanded: boolean) => {
+    const handleExpand =
+        (dataFetchTrigger: (imsId: string) => void) =>
+        (updatedIsExpanded: boolean) => {
             setIsExpanded(updatedIsExpanded);
 
             if (updatedIsExpanded && data.value) {
                 dataFetchTrigger(data.value.toString());
             }
         };
-    };
 
     if (!data.value) {
         return null;

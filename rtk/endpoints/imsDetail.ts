@@ -27,8 +27,8 @@ const imsDetailApi = orchestratorApi.injectEndpoints({
 });
 
 export const {
-    useGetImsNodeByIdQuery,
     useLazyGetImsNodeByIdQuery,
-    useGetImsServiceByImsServiceIdQuery,
     useLazyGetImsServiceByImsServiceIdQuery,
+    useGetImsNodeByIdQuery,
+    useGetImsServiceByImsServiceIdQuery,
 } = imsDetailApi;

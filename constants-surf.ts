@@ -26,7 +26,9 @@ export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 
 // IPAM
-export const IPAM_ADDRESS_BY_ID_PATH = '/surf/ipam/address_by_id';
+export const IPAM_BASE_PATH = '/surf/ipam';
+export const IPAM_ADDRESS_BY_ID_PATH = `${IPAM_BASE_PATH}/address_by_id`;
+export const IPAM_PREFIX_BY_ID_PATH = `${IPAM_BASE_PATH}/prefix_by_id`;
 
 // IMS
 export const IMS_BASE_PATH = '/surf/ims';
