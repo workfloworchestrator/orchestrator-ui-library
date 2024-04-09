@@ -29,20 +29,21 @@ export const WfoNonClosedTicketsCallOut = ({
 
     const now = new Date();
     const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    const openProcessStates = [
+        ServiceTicketProcessState.OPEN,
+        ServiceTicketProcessState.OPEN_RELATED,
+        ServiceTicketProcessState.OPEN_ACCEPTED,
+    ];
 
-    if (!data) return null;
-
-    const nonClosedTickets = data.filter(
-        (ticket) =>
-            [
-                ServiceTicketProcessState.OPEN,
-                ServiceTicketProcessState.OPEN_RELATED,
-                ServiceTicketProcessState.OPEN_ACCEPTED,
-            ].includes(ticket.process_state) &&
-            oneDayAgo > new Date(ticket.start_date),
-    );
-
-    if (nonClosedTickets.length > 0) {
+    const nonClosedTickets =
+        data?.filter(
+            (ticket) =>
+                openProcessStates.includes(ticket.process_state) &&
+                oneDayAgo > new Date(ticket.start_date),
+        ) ?? [];
+    if (nonClosedTickets.length < 1) {
+        return null;
+    } else {
         return (
             <>
                 <EuiSpacer size="s" />

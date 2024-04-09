@@ -11,7 +11,7 @@
             "newServiceTicket": "Nieuw service ticket",
             "serviceTicketPageTitle": "Service tickets",
             "nonClosedWarningTitle": "Niet gesloten service tickets",
-            "nonClosedWarningMessage": "Er zijn service tickets die niet gesloten zijn en waarvan is de startdatum meer dan 24 uur.",
+            "nonClosedWarningMessage": "Er zijn open service tickets waarvan de startdatum meer dan 24 uur in het verleden ligt.",
             "tabs": {
                 "active": "Actief",
                 "completed": "Voltooid"
