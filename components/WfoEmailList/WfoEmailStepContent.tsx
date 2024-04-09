@@ -14,42 +14,53 @@ import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-component
 
 import { getStyles } from '@/components/WfoEmailList/styles';
 import { WfoCustomersContactsModal } from '@/components/WfoServiceTicketDetailPage/WfoCustomersContactsModal';
-import { CustomerWithContacts, Email } from '@/types';
+import { CustomerWithContacts, CustomerWithEmailsMesssages } from '@/types';
 
 interface WfoEmailStepContentProps {
-    emails: Email[];
+    customersWithEmails: CustomerWithEmailsMesssages[];
 }
 
-export const WfoEmailStepContent = ({ emails }: WfoEmailStepContentProps) => {
+export const WfoEmailStepContent = ({
+    customersWithEmails,
+}: WfoEmailStepContentProps) => {
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.sentEmails',
     );
     const { theme } = useOrchestratorTheme();
     const { recipientButtonStyle } = getStyles(theme);
 
-    const [selectedEmail, setSelectedEmail] = useState<Email>(emails[0]);
+    const [selectedCustomerId, setSelectedCustomerId] = useState<string>(
+        customersWithEmails[0].customer.customer_id,
+    );
     const [isContactsModalOpen, setIsContactsModalOpen] =
         useState<CustomerWithContacts>();
 
-    const onChange = (selectedOption: Email) => {
-        setSelectedEmail(selectedOption);
+    const onChange = (selectedOption: CustomerWithEmailsMesssages) => {
+        setSelectedCustomerId(selectedOption.customer.customer_id);
     };
 
     const handleCloseContactsModal = () => {
         setIsContactsModalOpen(undefined);
     };
 
-    const mapEmailToOption = (email: Email) => ({
-        value: email,
+    const mapEmailToOption = (
+        customerWithEmails: CustomerWithEmailsMesssages,
+    ) => ({
+        value: customerWithEmails,
         inputDisplay: (
             <EuiText css={{ overflowX: 'hidden' }}>
-                {email?.customer.customer_name ?? ''}
+                {customerWithEmails.customer.customer_name}
             </EuiText>
         ),
     });
 
+    const selectedCustomerWithEmails = customersWithEmails.find(
+        (customerWithEmails) =>
+            customerWithEmails.customer.customer_id === selectedCustomerId,
+    );
+
     const RecipientsButton = () => {
-        const recipentsLength = selectedEmail?.to.length ?? 0;
+        const recipentsLength = selectedCustomerWithEmails?.to.length ?? 0;
         const recipientsButtonText =
             recipentsLength > 1
                 ? `${t('showAll')} ${recipentsLength} ${t('recipients')}`
@@ -59,8 +70,10 @@ export const WfoEmailStepContent = ({ emails }: WfoEmailStepContentProps) => {
             <EuiText
                 onClick={() =>
                     setIsContactsModalOpen({
-                        name: selectedEmail.customer.customer_name ?? '',
-                        contacts: selectedEmail.to ?? [],
+                        name:
+                            selectedCustomerWithEmails?.customer
+                                .customer_name ?? '',
+                        contacts: selectedCustomerWithEmails?.to ?? [],
                     })
                 }
                 color={theme.colors.primaryText}
@@ -70,7 +83,9 @@ export const WfoEmailStepContent = ({ emails }: WfoEmailStepContentProps) => {
             </EuiText>
         );
     };
-
+    if (!selectedCustomerWithEmails) {
+        return null;
+    }
     return (
         <EuiPanel
             color="subdued"
@@ -88,8 +103,8 @@ export const WfoEmailStepContent = ({ emails }: WfoEmailStepContentProps) => {
                     <EuiSpacer size="s" />
                     <EuiSuperSelect
                         fullWidth
-                        options={emails.map(mapEmailToOption)}
-                        valueOfSelected={selectedEmail}
+                        options={customersWithEmails.map(mapEmailToOption)}
+                        valueOfSelected={selectedCustomerWithEmails}
                         onChange={onChange}
                         hasDividers={true}
                     />
@@ -100,18 +115,27 @@ export const WfoEmailStepContent = ({ emails }: WfoEmailStepContentProps) => {
                     <EuiSpacer size="xs" />
                     <RecipientsButton />
                 </EuiFlexItem>
-                <EuiPanel
-                    paddingSize={'none'}
-                    css={{
-                        height: theme.breakpoint.m,
-                        overflow: 'auto',
-                        maxWidth: theme.breakpoint.m,
-                    }}
-                    className="eui-scrollBar"
-                    dangerouslySetInnerHTML={{
-                        __html: selectedEmail?.message ?? '',
-                    }}
-                />
+                <EuiFlexItem>
+                    {selectedCustomerWithEmails.messages.map(
+                        (message, index) => (
+                            <div key={index}>
+                                <EuiPanel
+                                    paddingSize={'none'}
+                                    css={{
+                                        height: theme.breakpoint.m,
+                                        overflow: 'auto',
+                                        maxWidth: theme.breakpoint.m,
+                                    }}
+                                    className="eui-scrollBar"
+                                    dangerouslySetInnerHTML={{
+                                        __html: message ?? '',
+                                    }}
+                                />
+                                <EuiSpacer size="m" />
+                            </div>
+                        ),
+                    )}
+                </EuiFlexItem>
             </EuiFlexGroup>
             {isContactsModalOpen && (
                 <WfoCustomersContactsModal

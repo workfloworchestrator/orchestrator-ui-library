@@ -6,7 +6,9 @@ import {
 import {
     BackgroundJobLog,
     CimAppSettings,
+    CustomerWithEmailsMesssages,
     DescriptionListItem,
+    Email,
     IMSCircuit,
     Impact,
     ImpactNotificationLevel,
@@ -225,4 +227,29 @@ export const getUniqueCustomers = (
         uniqueCustomersMap.set(customer.customer_id, customer);
     });
     return Array.from(uniqueCustomersMap.values());
+};
+
+export const getUniqueCustomersFromEmails = (emails: Email[]) => {
+    const uniqueCustomersMap = new Map();
+    emails.map((email) => {
+        uniqueCustomersMap.set(email.customer.customer_id, {
+            customer: email.customer,
+            to: email.to,
+            messages: [],
+        });
+    });
+    const uniqueCustomersArray: CustomerWithEmailsMesssages[] = Array.from(
+        uniqueCustomersMap.values(),
+    );
+
+    emails.map((email) => {
+        const customer = uniqueCustomersArray.find(
+            (customer) =>
+                customer.customer.customer_id === email.customer.customer_id,
+        );
+        if (customer) {
+            customer.messages.push(email.message);
+        }
+    });
+    return uniqueCustomersArray;
 };

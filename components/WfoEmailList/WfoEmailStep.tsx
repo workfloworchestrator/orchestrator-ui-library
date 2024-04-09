@@ -14,6 +14,7 @@ import {
 import { WfoAvatar } from '@/components/WfoAvatar/WfoAvatar';
 import { WfoEmailStepContent } from '@/components/WfoEmailList/WfoEmailStepContent';
 import { getStyles } from '@/components/WfoEmailList/styles';
+import { getUniqueCustomersFromEmails } from '@/components/WfoServiceTicketDetailPage/utils';
 import { EmailListItem } from '@/types';
 
 export interface WfoEmailStepProps {
@@ -49,6 +50,8 @@ export const WfoEmailStep = React.forwardRef(
         const sortedEmails = step.emails.toSorted((a, b) =>
             a.customer.customer_name.localeCompare(b.customer.customer_name),
         );
+        const uniqueCustomersWithEmails =
+            getUniqueCustomersFromEmails(sortedEmails);
 
         return (
             <div ref={ref}>
@@ -96,7 +99,9 @@ export const WfoEmailStep = React.forwardRef(
                         </EuiFlexGroup>
                     </EuiFlexGroup>
                     {hasStepContent && isExpanded && (
-                        <WfoEmailStepContent emails={sortedEmails} />
+                        <WfoEmailStepContent
+                            customersWithEmails={uniqueCustomersWithEmails}
+                        />
                     )}
                 </EuiPanel>
             </div>

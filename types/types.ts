@@ -366,3 +366,9 @@ export enum CimCacheTags {
     cimSettings = 'cimSettings',
     serviceTickets = 'serviceTickets',
 }
+
+export interface CustomerWithEmailsMesssages {
+    customer: ImpactedCustomer;
+    to: ImpactedCustomerContact[];
+    messages: string[];
+}
