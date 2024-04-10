@@ -140,7 +140,7 @@
         "detail": {
             "externalLinks": "Externe links",
             "goToGrafana": "Ga naar Grafana",
-            "goToNetworkdashboard": "Ga naar SURF Networkdashboard",
+            "goToNetworkdashboard": "Ga naar SURF Netwerkdashboard",
             "statistics": "Statistieken",
             "networkdashboard": "Netwerkdashboard URL (Customer subscriptions)"
         }
