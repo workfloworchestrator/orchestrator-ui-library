@@ -11,7 +11,6 @@ import {
     WfoImsData,
     WfoIpamData,
 } from '@/components';
-
 import { WfoExternalLinks } from '@/components/WfoSubscriptionDetail/WfoExternalLinks';
 
 const ipamRenderFunction: (
