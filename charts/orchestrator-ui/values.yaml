@@ -58,6 +58,7 @@ resources:
 
 env:
   CIM_API_PATH: "/cim"
+  NEXT_PUBLIC_USE_THEME_TOGGLE: "true"
 
 opa:
   enabled: false

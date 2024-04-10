@@ -19,6 +19,8 @@ env:
   CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
   OPA_CLIENT_ID: "orchestrator-client.automation.surf.net"
   OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
+  NEXT_PUBLIC_USE_WEBSOCKET: "true"
+  ORCHESTRATOR_WEBSOCKET_URL: "wss://orchestrator.dev.automation.surf.net/api/ws/events"
 
 ingress:
   tls:

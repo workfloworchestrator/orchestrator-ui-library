@@ -31,7 +31,6 @@ CMD cd apps/wfo-ui-surf && npm start
 ### IMAGE FOR PRODUCTION/DEVELOPMENT
 FROM builder as prod-builder
 ENV NEXT_TELEMETRY_DISABLED 1
-ENV NEXT_PUBLIC_USE_THEME_TOGGLE true
 
 COPY . /app
 WORKDIR /app
