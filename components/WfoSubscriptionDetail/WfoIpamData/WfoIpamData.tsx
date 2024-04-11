@@ -2,6 +2,7 @@ import React, { FC, useState } from 'react';
 
 import {
     FieldValue,
+    ValueOverrideFunction,
     WfoExpandableField,
     WfoJsonCodeBlock,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -61,3 +62,10 @@ export const WfoIpamData: FC<WfoIpamDataProps> = ({
         </IpamDataWrapperComponent>
     );
 };
+
+export const ipamRenderFunction: (
+    ipamResourceType: IpamResourceType,
+    // eslint-disable-next-line react/display-name
+) => ValueOverrideFunction = (ipamResourceType) => (data) => (
+    <WfoIpamData data={data} ipamResourceType={ipamResourceType} />
+);

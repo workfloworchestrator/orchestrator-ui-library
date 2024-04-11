@@ -21,6 +21,7 @@ import {
     ColorModes,
     ConfirmationDialogContextWrapper,
     Environment,
+    OrchestratorComponentOverride,
     OrchestratorConfig,
     OrchestratorConfigProvider,
     StoreProvider,
@@ -37,7 +38,6 @@ import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
 } from '@/configuration';
-import { orchestratorComponentOverride } from '@/configuration/overrides';
 import {
     IP_PREFIXES,
     ISSUE_LIST,
@@ -47,6 +47,7 @@ import {
 } from '@/constants-surf';
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
 import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
+import { subscriptionDetail } from '@/pages/subscriptions/[subscriptionId]';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 import { ApiName, SurfConfig } from '@/types';
 
@@ -181,6 +182,10 @@ function CustomApp({
             apiBaseUrl: surfConfig.cimApiBaseUrl,
         },
     ];
+
+    const orchestratorComponentOverride: OrchestratorComponentOverride = {
+        subscriptionDetail,
+    };
 
     return (
         <WfoErrorBoundary>
