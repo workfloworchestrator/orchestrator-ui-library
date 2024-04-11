@@ -61,7 +61,7 @@ deploy:
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set env.NEXTAUTH_ISSUER="https://keycloak-${OKTETO_NAMESPACE}.test.automation.surf.net/realms/development"
         --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
-        --set env.ORCHESTRATOR_WEBSOCKET_URL="wss://${URL_P}.test.automation.surf.net/api/ws/events"
+        --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL}"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-false}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
         --set env.CIM_API_HOST="${CIM_API_HOST}"
