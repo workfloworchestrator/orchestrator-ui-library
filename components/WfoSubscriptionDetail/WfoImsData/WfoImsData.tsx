@@ -91,7 +91,10 @@ export const getComponentForImsResourceType = (
 
 export const imsRenderFunction: (
     imsResourceType: ImsResourceType,
-    // eslint-disable-next-line react/display-name
-) => ValueOverrideFunction = (imsResourceType) => (data) => (
-    <WfoImsData data={data} imsResourceType={imsResourceType} />
-);
+) => ValueOverrideFunction = (imsResourceType) => {
+    const ImsDataComponent = (data: FieldValue) => (
+        <WfoImsData data={data} imsResourceType={imsResourceType} />
+    );
+
+    return ImsDataComponent;
+};

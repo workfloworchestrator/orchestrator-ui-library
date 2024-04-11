@@ -65,7 +65,9 @@ export const WfoIpamData: FC<WfoIpamDataProps> = ({
 
 export const ipamRenderFunction: (
     ipamResourceType: IpamResourceType,
-    // eslint-disable-next-line react/display-name
-) => ValueOverrideFunction = (ipamResourceType) => (data) => (
-    <WfoIpamData data={data} ipamResourceType={ipamResourceType} />
-);
+) => ValueOverrideFunction = (ipamResourceType) => {
+    const IpamDataComponent = (data: FieldValue) => (
+        <WfoIpamData data={data} ipamResourceType={ipamResourceType} />
+    );
+    return IpamDataComponent;
+};
