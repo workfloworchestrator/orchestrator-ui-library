@@ -7,7 +7,6 @@ ARG RANDOM_STRING_FORCE_REBUILD
 ### with commit-sha of ui-library as
 ### a variable
 FROM builder as dev
-ENV USE_THEME_TOGGLE true
 
 RUN apk update && apk add git
 
