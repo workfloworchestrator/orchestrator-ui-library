@@ -42,6 +42,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 
 COPY --from=prod-builder /app/.next/standalone /app
 COPY --from=prod-builder /app/.next/static /app/.next/static
+COPY --from=prod-builder /app/public /app/public
 
 WORKDIR /app
 EXPOSE 3000
