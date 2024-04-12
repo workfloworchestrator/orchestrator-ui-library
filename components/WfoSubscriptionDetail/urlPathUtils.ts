@@ -28,7 +28,7 @@ export const getGrafanaPath = (subscription: SubscriptionDetail) => {
         }
         return `d/v6yLvaQmk/surfnet8-subscription-id?orgId=1&refresh=30s&var-datasource=SURFnet-Subscriptions&var-measurement=NetworkMeasurements_bps_5min&var-subid=${subscription.subscriptionId}`;
     }
-    return null;
+    return undefined;
 };
 
 export const getNetworkDashboardPath = (subscription: SubscriptionDetail) => {
@@ -43,5 +43,5 @@ export const getNetworkDashboardPath = (subscription: SubscriptionDetail) => {
     ) {
         return `subscription/${subscription.subscriptionId}`;
     }
-    return null;
+    return undefined;
 };

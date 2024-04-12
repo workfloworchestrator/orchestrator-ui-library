@@ -7,23 +7,46 @@ import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoKeyValueTableDataType,
+    WfoSubscriptionDetailGeneralConfiguration,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getGrafanaPath, getNetworkDashboardPath } from '@/components';
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 
+export const getExternalLinksSectionConfig = (
+    subscriptionDetail: SubscriptionDetail,
+): WfoSubscriptionDetailGeneralConfiguration | null => {
+    const grafanaPath = getGrafanaPath(subscriptionDetail);
+    const networkDashboardPath = getNetworkDashboardPath(subscriptionDetail);
+
+    if (!grafanaPath && !networkDashboardPath) {
+        return null;
+    }
+
+    return {
+        id: 'externalLinks',
+        node: (
+            <WfoExternalLinks
+                grafanaPath={grafanaPath}
+                networkDashboardPath={networkDashboardPath}
+            />
+        ),
+    };
+};
+
 export type WfoExternalLinksProps = {
-    subscriptionDetail: SubscriptionDetail;
+    grafanaPath?: string;
+    networkDashboardPath?: string;
 };
 
 export const WfoExternalLinks: FC<WfoExternalLinksProps> = ({
-    subscriptionDetail,
+    grafanaPath,
+    networkDashboardPath,
 }) => {
     const t = useTranslations('subscriptions.detail');
     const { grafanaBaseUrl, networkDashboardBaseUrl } =
         useContext(SurfConfigContext);
 
-    const grafanaPath = getGrafanaPath(subscriptionDetail);
     const grafanaKeyValue: WfoKeyValueTableDataType | null = grafanaPath
         ? {
               key: t('statistics'),
@@ -38,7 +61,6 @@ export const WfoExternalLinks: FC<WfoExternalLinksProps> = ({
           }
         : null;
 
-    const networkDashboardPath = getNetworkDashboardPath(subscriptionDetail);
     const networkDashboardKeyValue: WfoKeyValueTableDataType | null =
         networkDashboardPath
             ? {
@@ -58,6 +80,10 @@ export const WfoExternalLinks: FC<WfoExternalLinksProps> = ({
         ...(grafanaKeyValue ? [grafanaKeyValue] : []),
         ...(networkDashboardKeyValue ? [networkDashboardKeyValue] : []),
     ];
+
+    if (!keyValues.length) {
+        return null;
+    }
 
     return (
         <SubscriptionKeyValueBlock
