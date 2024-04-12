@@ -10,14 +10,15 @@ import {
 
 import {
     WfoImsCircuitDetail,
-    WfoImsDataWrapperProps,
     WfoImsNodeDetail,
+    WfoImsPortDetail,
 } from '@/components/WfoSubscriptionDetail/WfoImsData/WfoImsDataWrappers';
 import { SurfConfigContext } from '@/contexts';
 
 export enum ImsResourceType {
     CIRCUIT = 'circuit',
     NODE = 'node',
+    PORT = 'port',
 }
 
 export type WfoImsDataProps = {
@@ -46,10 +47,12 @@ export const WfoImsData: FC<WfoImsDataProps> = ({ data, imsResourceType }) => {
 
     const imsLink = `${imsBaseUrl}/form/${imsResourceType}/${data.value}`;
 
-    const ImsDataWrapperComponent: FC<WfoImsDataWrapperProps> =
-        imsResourceType === ImsResourceType.CIRCUIT
-            ? WfoImsCircuitDetail
-            : WfoImsNodeDetail;
+    const ImsDataWrapperComponent =
+        getComponentForImsResourceType(imsResourceType);
+
+    if (!ImsDataWrapperComponent) {
+        return null;
+    }
 
     return (
         <ImsDataWrapperComponent>
@@ -68,4 +71,19 @@ export const WfoImsData: FC<WfoImsDataProps> = ({ data, imsResourceType }) => {
             )}
         </ImsDataWrapperComponent>
     );
+};
+
+export const getComponentForImsResourceType = (
+    imsResourceType: ImsResourceType,
+) => {
+    switch (imsResourceType) {
+        case ImsResourceType.CIRCUIT:
+            return WfoImsCircuitDetail;
+        case ImsResourceType.NODE:
+            return WfoImsNodeDetail;
+        case ImsResourceType.PORT:
+            return WfoImsPortDetail;
+        default:
+            return null;
+    }
 };

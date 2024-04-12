@@ -56,8 +56,12 @@ export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDeta
             ptpIpv6IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
 
             // IMS
+            imsCorelinkTrunk_id: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsNodeId: imsRenderFunction(ImsResourceType.NODE),
+            ims_port_id_1: imsRenderFunction(ImsResourceType.PORT),
+            ims_port_id_2: imsRenderFunction(ImsResourceType.PORT),
+            ims_aggregate_port_id: imsRenderFunction(ImsResourceType.PORT),
         },
         generalSectionConfigurationOverride: (
             defaultSections,
