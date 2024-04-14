@@ -17,10 +17,10 @@ RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.gi
 RUN cd orchestrator-ui-library && git checkout ${COMMIT_SHA} && git log -1
 
 WORKDIR /usr/src/app/orchestrator-ui-library
-COPY package.json package-lock.json apps/wfo-ui-surf/
+COPY package.json package-lock.json ./apps/wfo-ui-surf/
 RUN npm ci
 
-COPY . orchestrator-ui-library/apps/wfo-ui-surf
+COPY . ./apps/wfo-ui-surf
 
 RUN npm run build
 
