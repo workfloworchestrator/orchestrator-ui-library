@@ -16,27 +16,32 @@ ARG COMMIT_SHA
 RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.git
 RUN cd orchestrator-ui-library && git checkout ${COMMIT_SHA} && git log -1
 
+WORKDIR /usr/src/app/orchestrator-ui-library
+COPY package.json package-lock.json apps/wfo-ui-surf/
+RUN npm ci
+
 COPY . orchestrator-ui-library/apps/wfo-ui-surf
 
-WORKDIR /usr/src/app/orchestrator-ui-library
-
-RUN npm ci
 RUN npm run build
 
 EXPOSE 3000
 CMD cd apps/wfo-ui-surf && npm start
 
 ####################################
-### IMAGE FOR PRODUCTION/DEVELOPMENT
+### PRODUCTION/DEVELOPMENT - Builder
 FROM builder as prod-builder
 ENV NEXT_TELEMETRY_DISABLED 1
 
-COPY . /app
 WORKDIR /app
-
+COPY package.json package-lock.json ./
 RUN npm ci
+
+COPY . .
+
 RUN npm run build
 
+####################################
+### PRODUCTION/DEVELOPMENT - App
 FROM node:18-alpine as prod-app
 ENV NEXT_TELEMETRY_DISABLED 1
 
