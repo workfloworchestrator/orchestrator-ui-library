@@ -11,7 +11,7 @@ import {
     imsRenderFunction,
     ipamRenderFunction,
 } from '@/components';
-import { WfoExternalLinks } from '@/components/WfoSubscriptionDetail/WfoExternalLinks';
+import { getExternalLinksSectionConfig } from '@/components/WfoSubscriptionDetail/WfoExternalLinks';
 
 // Page
 const SubscriptionDetailPage = () => <WfoSubscriptionDetailPage />;
@@ -58,16 +58,12 @@ export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDeta
         ) => {
             const [firstSection, ...otherSections] = defaultSections;
 
+            const externalLinksSection =
+                getExternalLinksSectionConfig(subscriptionDetail);
+
             return [
                 firstSection,
-                {
-                    id: 'externalLinks',
-                    node: (
-                        <WfoExternalLinks
-                            subscriptionDetail={subscriptionDetail}
-                        />
-                    ),
-                },
+                ...(externalLinksSection ? [externalLinksSection] : []),
                 ...otherSections,
             ];
         },
