@@ -8,10 +8,10 @@ import {
 import {
     ImsResourceType,
     IpamResourceType,
+    getExternalLinksSectionConfig,
     imsRenderFunction,
     ipamRenderFunction,
 } from '@/components';
-import { getExternalLinksSectionConfig } from '@/components/WfoSubscriptionDetail/WfoExternalLinks';
 
 // Page
 const SubscriptionDetailPage = () => <WfoSubscriptionDetailPage />;
