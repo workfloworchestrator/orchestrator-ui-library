@@ -47,7 +47,7 @@ import {
 } from '@/constants-surf';
 import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
 import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
-import { subscriptionDetail } from '@/pages/subscriptions/[subscriptionId]';
+import { subscriptionDetailOverrides } from '@/pages/subscriptions/[subscriptionId]';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 import { ApiName, SurfConfig } from '@/types';
 
@@ -184,7 +184,7 @@ function CustomApp({
     ];
 
     const orchestratorComponentOverride: OrchestratorComponentOverride = {
-        subscriptionDetail,
+        subscriptionDetail: subscriptionDetailOverrides,
     };
 
     return (

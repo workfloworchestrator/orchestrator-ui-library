@@ -18,7 +18,7 @@ const SubscriptionDetailPage = () => <WfoSubscriptionDetailPage />;
 export default SubscriptionDetailPage;
 
 // Overrides
-export const subscriptionDetail: OrchestratorComponentOverride['subscriptionDetail'] =
+export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscriptionDetail'] =
     {
         valueOverrides: {
             // IPAM - Address
