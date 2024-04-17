@@ -131,7 +131,9 @@
                     "restartOpenRelate": "Restart open relate",
                     "backgroundJobLogs": "Background job logs",
                     "activeBackgroundJobs": "Active background jobs",
-                    "noCustomersToInform": "No customers to inform"
+                    "noCustomersToInform": "No customers to inform",
+                    "noAcceptedImpact": "Impact not accepted",
+                    "and": "and"
                 }
             }
         }

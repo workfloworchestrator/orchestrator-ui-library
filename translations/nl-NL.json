@@ -131,7 +131,9 @@
                     "restartOpenRelate": "Herstart OPEN relate actie",
                     "backgroundJobLogs": "Background job logs",
                     "activeBackgroundJobs": "Actieve background jobs",
-                    "noCustomersToInform": "Geen klanten om te informeren"
+                    "noCustomersToInform": "Geen klanten om te informeren",
+                    "noAcceptedImpact": "Impact niet geacepteerd",
+                    "and": "en"
                 }
             }
         }

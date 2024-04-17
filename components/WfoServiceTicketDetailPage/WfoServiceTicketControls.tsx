@@ -73,7 +73,7 @@ export const WfoServiceTicketControls = ({
                         hasNoInformCustomers={hasNoInformCustomers}
                     />
                     <WfoServiceTicketDropdownButton
-                        isDisabled={hasNoInformCustomers}
+                        hasNoInformCustomers={hasNoInformCustomers}
                         processState={processState}
                         type={type}
                     />

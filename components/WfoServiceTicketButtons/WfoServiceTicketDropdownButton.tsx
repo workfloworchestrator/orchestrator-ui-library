@@ -11,20 +11,37 @@ import { ServiceTicketProcessState, ServiceTicketType } from '@/types';
 interface WfoServiceTicketDropdownButtonProps {
     processState: ServiceTicketProcessState;
     type: ServiceTicketType;
-    isDisabled?: boolean;
+    hasNoInformCustomers?: boolean;
 }
 
 export const WfoServiceTicketDropdownButton = ({
     processState,
     type,
-    isDisabled = false,
+    hasNoInformCustomers = false,
 }: WfoServiceTicketDropdownButtonProps) => {
     const t = useTranslations('cim.serviceTickets.detail');
+
+    const isImpactNotAccepted =
+        processState === ServiceTicketProcessState.OPEN_RELATED ||
+        processState === ServiceTicketProcessState.NEW;
+
+    const isDisabled = hasNoInformCustomers || isImpactNotAccepted;
+    const getToolTipContent = () => {
+        if (hasNoInformCustomers && isImpactNotAccepted) {
+            return `${t('buttons.noAcceptedImpact')} ${t('buttons.and')} ${t('buttons.noCustomersToInform').toLowerCase()}`;
+        } else if (hasNoInformCustomers) {
+            return t('buttons.noCustomersToInform');
+        } else if (isImpactNotAccepted) {
+            return t('buttons.noAcceptedImpact');
+        } else {
+            return '';
+        }
+    };
 
     return (
         <EuiToolTip
             position="bottom"
-            content={t('buttons.noCustomersToInform')}
+            content={getToolTipContent()}
             css={{ display: isDisabled ? 'block' : 'none' }}
         >
             <WfoDropdownButton
