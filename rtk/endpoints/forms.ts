@@ -6,7 +6,7 @@ import {
 import { CIM_FORMS_ENDPOINT } from '@/constants-surf';
 import { ApiName, EmailServiceTicketPayload } from '@/types';
 
-const formsApi = orchestratorApi.injectEndpoints({
+const surfFormsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         cimForm: build.mutation<
             EmailServiceTicketPayload,
@@ -28,4 +28,4 @@ const formsApi = orchestratorApi.injectEndpoints({
     }),
 });
 
-export const { useCimFormMutation } = formsApi;
+export const { useCimFormMutation } = surfFormsApi;

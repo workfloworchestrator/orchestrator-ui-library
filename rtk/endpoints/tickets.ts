@@ -12,7 +12,6 @@ import {
     CimCacheTags,
     CreateServiceTicketPayload,
     ServiceTicketDefinition,
-    ServiceTicketWithDetails,
 } from '@/types';
 
 const ticketsApi = orchestratorApi
@@ -42,6 +41,7 @@ const ticketsApi = orchestratorApi
                           )
                         : response;
                 },
+                providesTags: [CimCacheTags.serviceTickets],
             }),
             createTicket: build.mutation<
                 ServiceTicketDefinition[],

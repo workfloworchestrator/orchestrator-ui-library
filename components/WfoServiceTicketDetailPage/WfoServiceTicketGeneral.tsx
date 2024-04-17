@@ -29,6 +29,7 @@ import { acceptImpactEnabledValues } from '@/components/WfoServiceTicketDetailPa
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useAcceptImpactMutation } from '@/rtk/endpoints/ticketDetail';
 import {
+    ImpactNotificationLevel,
     InformedCustomersWithIndex,
     ServiceTicketType,
     ServiceTicketWithDetails,
@@ -55,6 +56,9 @@ export const WfoServiceTicketGeneral = ({
         useState(false);
     const customersToInform = uniqueInformCustomers.length;
     const { data: cimSettings } = useGetAppSettingsQuery();
+    const defaultSendingLevel = cimSettings
+        ? cimSettings.defaultSendingLevel
+        : ImpactNotificationLevel.NEVER;
     const [acceptImpact, { isLoading }] = useAcceptImpactMutation();
     const { showToastMessage } = useShowToastMessage();
 
@@ -157,7 +161,7 @@ export const WfoServiceTicketGeneral = ({
             value: (
                 <>
                     <WfoImpactLevelBadge
-                        impactedObjectImpact={cimSettings!.defaultSendingLevel}
+                        impactedObjectImpact={defaultSendingLevel}
                         size={'xs'}
                     />
                     <EuiButtonIcon

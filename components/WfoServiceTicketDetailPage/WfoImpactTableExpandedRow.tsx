@@ -25,7 +25,11 @@ import {
 import { getImpactTableExpandedRowData } from '@/components/WfoServiceTicketDetailPage/utils';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
-import { CustomerWithContacts, ImpactTableExpandedRowColumns } from '@/types';
+import {
+    CustomerWithContacts,
+    ImpactNotificationLevel,
+    ImpactTableExpandedRowColumns,
+} from '@/types';
 
 import { WfoImpactLevelBadge } from '../WfoBadges/WfoImpactLevelBadge';
 import { WfoCustomersContactsModal } from './WfoCustomersContactsModal';
@@ -50,7 +54,9 @@ export const WfoImpactTableExpandedRow = ({
     const { dropDownTableStyle } = getWfoBasicTableStyles(theme);
 
     const { data: cimSettings } = useGetAppSettingsQuery();
-    const defaultSendingLevel = cimSettings!.defaultSendingLevel;
+    const defaultSendingLevel = cimSettings
+        ? cimSettings.defaultSendingLevel
+        : ImpactNotificationLevel.NEVER;
 
     const { data: serviceTicket } = useGetTicketDetailQuery({
         serviceTicketId: serviceTicketId,
@@ -195,48 +201,50 @@ export const WfoImpactTableExpandedRow = ({
     );
 
     return (
-        <>
-            <EuiFlexGroup
-                gutterSize={'xs'}
-                direction="column"
-                alignItems={'flexStart'}
-                css={{ backgroundColor: theme.colors.lightestShade }}
-            >
-                <EuiFlexItem>
-                    <WfoBasicTable
-                        data={impactCustomerTableData.expandedRowData}
-                        columns={columns}
-                        customTableStyle={dropDownTableStyle}
-                    />
-                </EuiFlexItem>
-                <EuiFlexItem>
-                    <ShowImsInformationButton />
-                </EuiFlexItem>
-            </EuiFlexGroup>
-            {isContactsModalOpen && (
-                <WfoCustomersContactsModal
-                    customerWithContacts={isContactsModalOpen}
-                    handleClose={handleCloseContactsModal}
-                />
-            )}
-            {isImsModalOpen && (
-                <EuiModal
-                    onClose={handleCloseImsModal}
-                    style={{
-                        width: '1500px',
-                        maxWidth: '1500px',
-                        padding: theme.size.m,
-                    }}
-                    title={t('imsInformationModalTitle')}
+        cimSettings && (
+            <>
+                <EuiFlexGroup
+                    gutterSize={'xs'}
+                    direction="column"
+                    alignItems={'flexStart'}
+                    css={{ backgroundColor: theme.colors.lightestShade }}
                 >
-                    <EuiModalHeader>
-                        <EuiText size="s">
-                            <b>{t('imsInformationModalTitle')}</b>
-                        </EuiText>
-                    </EuiModalHeader>
-                    <WfoImsCircuitsTable imsCircuits={imsCircuts} />
-                </EuiModal>
-            )}
-        </>
+                    <EuiFlexItem>
+                        <WfoBasicTable
+                            data={impactCustomerTableData.expandedRowData}
+                            columns={columns}
+                            customTableStyle={dropDownTableStyle}
+                        />
+                    </EuiFlexItem>
+                    <EuiFlexItem>
+                        <ShowImsInformationButton />
+                    </EuiFlexItem>
+                </EuiFlexGroup>
+                {isContactsModalOpen && (
+                    <WfoCustomersContactsModal
+                        customerWithContacts={isContactsModalOpen}
+                        handleClose={handleCloseContactsModal}
+                    />
+                )}
+                {isImsModalOpen && (
+                    <EuiModal
+                        onClose={handleCloseImsModal}
+                        style={{
+                            width: '1500px',
+                            maxWidth: '1500px',
+                            padding: theme.size.m,
+                        }}
+                        title={t('imsInformationModalTitle')}
+                    >
+                        <EuiModalHeader>
+                            <EuiText size="s">
+                                <b>{t('imsInformationModalTitle')}</b>
+                            </EuiText>
+                        </EuiModalHeader>
+                        <WfoImsCircuitsTable imsCircuits={imsCircuts} />
+                    </EuiModal>
+                )}
+            </>
+        )
     );
 };
