@@ -2,11 +2,12 @@ import { SubscriptionDetail } from '@orchestrator-ui/orchestrator-ui-components'
 
 enum ProductType {
     PORT = 'Port',
+    CORELINK = 'Corelink',
     LIGHTPATH = 'LightPath',
     IP = 'IP',
     L2VPN = 'L2VPN',
     L3VPN = 'L3VPN',
-    FIREWALL = 'Firewall',
+    FW = 'FW',
     NODE = 'Node',
     WIRELESS = 'Wireless',
 }
@@ -14,11 +15,12 @@ enum ProductType {
 export const getGrafanaPath = (subscription: SubscriptionDetail) => {
     if (
         (subscription.product.productType === ProductType.PORT ||
+            subscription.product.productType === ProductType.CORELINK ||
             subscription.product.productType === ProductType.LIGHTPATH ||
             subscription.product.productType === ProductType.IP ||
             subscription.product.productType === ProductType.L2VPN ||
             subscription.product.productType === ProductType.L3VPN ||
-            subscription.product.productType === ProductType.FIREWALL ||
+            subscription.product.productType === ProductType.FW ||
             subscription.product.productType === ProductType.NODE) &&
         subscription.product.tag !== 'MSC'
     ) {
@@ -38,7 +40,7 @@ export const getNetworkDashboardPath = (subscription: SubscriptionDetail) => {
         subscription.product.productType === ProductType.IP ||
         subscription.product.productType === ProductType.L2VPN ||
         subscription.product.productType === ProductType.L3VPN ||
-        subscription.product.productType === ProductType.FIREWALL ||
+        subscription.product.productType === ProductType.FW ||
         subscription.product.productType === ProductType.WIRELESS
     ) {
         return `subscription/${subscription.subscriptionId}`;
