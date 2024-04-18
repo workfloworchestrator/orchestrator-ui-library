@@ -14,6 +14,8 @@ env:
   NEXTAUTH_URL: "https://orchestrator.dev.automation.surf.net/api/auth"
   NEXTAUTH_ISSUER: "https://sso.dev.automation.surf.net/realms/development"
   NEXTAUTH_WELL_KNOWN_OVERRIDE: "https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration"
+  GRAFANA_BASE_URL: "https://grafana.surf.net"
+  NETWORK_DASHBOARD_BASE_URL: "https://netwerkdashboard.dev.automation.surf.net"
   FRONTEND_URL: "https://orchestrator.dev.automation.surf.net"
   CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
   OPA_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
