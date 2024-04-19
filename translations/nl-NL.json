@@ -146,5 +146,12 @@
             "statistics": "Statistieken",
             "networkdashboard": "Netwerkdashboard URL (Customer subscriptions)"
         }
+    },
+    "startPage": {
+        "corelinksInMaintenance": {
+            "buttonText": "Toon alle in-maintenance corelinks",
+            "headerTitle": "Totaal aantal in-maintenance corelinks",
+            "listTitle": "Meest recente in-maintenance corelinks"
+        }
     }
 }

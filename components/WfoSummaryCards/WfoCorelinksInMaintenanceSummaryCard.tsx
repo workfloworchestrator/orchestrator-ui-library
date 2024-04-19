@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import {
     GraphqlQueryVariables,
     PATH_SUBSCRIPTIONS,
@@ -13,6 +15,8 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const WfoCorelinksInMaintenanceSummaryCard = () => {
+    const t = useTranslations('startPage.corelinksInMaintenance');
+
     const subscriptionQueryVariables: GraphqlQueryVariables<Subscription> = {
         first: 5,
         after: 0,
@@ -33,19 +37,18 @@ export const WfoCorelinksInMaintenanceSummaryCard = () => {
         subscriptionQueryVariables,
     );
 
-    // Todo: add translations
     return (
         <WfoSummaryCard
-            headerTitle={'Todo Corelinks in Maintenance'}
+            headerTitle={t('headerTitle')}
             headerValue={data?.pageInfo.totalItems ?? 0}
             headerStatus={SummaryCardStatus.Neutral}
-            listTitle={'TodoListTitle'}
+            listTitle={t('listTitle')}
             listItems={optionalArrayMapper(
                 data?.subscriptions,
                 mapSubscriptionSummaryToSummaryCardListItem,
             )}
             button={{
-                name: 'Todo',
+                name: t('buttonText'),
                 url: `${PATH_SUBSCRIPTIONS}?sortBy=field-startDate_order-DESC&queryString="maintenance_mode+true"&activeTab=ACTIVE`,
             }}
             isLoading={isLoading}

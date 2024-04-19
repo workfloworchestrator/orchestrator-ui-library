@@ -146,5 +146,12 @@
             "statistics": "Statistics",
             "networkdashboard": "Networkdashboard URL (Customer subscriptions)"
         }
+    },
+    "startPage": {
+        "corelinksInMaintenance": {
+            "buttonText": "Show all in-maintenance corelinks",
+            "headerTitle": "Total in-maintenance corelinks",
+            "listTitle": "Most recent in-maintenance corelinks"
+        }
     }
 }
