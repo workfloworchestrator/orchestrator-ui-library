@@ -19,7 +19,7 @@ env:
   FRONTEND_URL: "https://orchestrator.dev.automation.surf.net"
   CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
   OPA_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
-  OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
+  OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.dev.automation.surf.net/api/v1/opa/public-bundle"
   USE_WEB_SOCKETS: "true"
   ORCHESTRATOR_WEBSOCKET_URL: "wss://orchestrator.dev.automation.surf.net/api/ws/events"
 
