@@ -128,31 +128,39 @@ function CustomApp({
             id: '9',
             isSelected: router.pathname === ORCHESTRATOR_V1,
             href: ORCHESTRATOR_V1,
-            onClick: (e) => {
-                e.preventDefault();
-                window.open(ORCHESTRATOR_V1, '_blank');
-            },
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={ORCHESTRATOR_V1}
+                    target="_blank"
+                    translationString="Orchestrator V1"
+                />
+            ),
         },
         {
             name: 'LIR Prefixes - Orch-V1-prod',
             id: '10',
             isSelected: router.pathname === IP_PREFIXES,
             href: IP_PREFIXES,
-            onClick: (e) => {
-                e.preventDefault();
-
-                window.open(IP_PREFIXES, '_blank');
-            },
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={IP_PREFIXES}
+                    target="_blank"
+                    translationString="LIR Prefixes"
+                />
+            ),
         },
         {
             name: 'Known issues UI V2',
             id: '11',
             isSelected: router.pathname === ISSUE_LIST,
             href: ISSUE_LIST,
-            onClick: (e) => {
-                e.preventDefault();
-                window.open(ISSUE_LIST, '_blank');
-            },
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={ISSUE_LIST}
+                    target="_blank"
+                    translationString="Known issues UI V2"
+                />
+            ),
         },
     ];
 
