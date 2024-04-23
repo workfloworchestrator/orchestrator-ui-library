@@ -9,16 +9,7 @@ Note: the command below can only be executed when the app is not part of the mon
 
 ```bash
 npm update @orchestrator-ui/orchestrator-ui-components
-```
-
-```bash
 npm update @orchestrator-ui/eslint-config-custom
-```
-
-```bash
 npm update @orchestrator-ui/jest-config
-```
-
-```bash
 npm update @orchestrator-ui/tsconfig
 ```
