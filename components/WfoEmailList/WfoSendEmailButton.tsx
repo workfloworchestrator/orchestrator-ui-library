@@ -7,6 +7,7 @@ import { EuiFlexGroup, EuiFlexItem, EuiPanel, EuiText } from '@elastic/eui';
 import {
     WfoPlusCircleFill,
     useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { EmailListItem } from '@/types';
@@ -19,7 +20,7 @@ export const WfoSendEmailButton = ({
     emailListItem: EmailListItem;
 }) => {
     const { theme } = useOrchestratorTheme();
-    const { sendEmailButtonStyle } = getStyles(theme);
+    const { sendEmailButtonStyle } = useWithOrchestratorTheme(getStyles);
     const router = useRouter();
 
     const navigateToNewEmailPage = () => {

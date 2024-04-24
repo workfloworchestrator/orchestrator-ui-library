@@ -10,7 +10,10 @@ import {
     EuiSuperSelect,
     EuiText,
 } from '@elastic/eui';
-import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    useOrchestratorTheme,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getStyles } from '@/components/WfoEmailList/styles';
 import { WfoCustomersContactsModal } from '@/components/WfoServiceTicketDetailPage/WfoCustomersContactsModal';
@@ -27,7 +30,7 @@ export const WfoEmailStepContent = ({
         'cim.serviceTickets.detail.tabDetails.sentEmails',
     );
     const { theme } = useOrchestratorTheme();
-    const { recipientButtonStyle } = getStyles(theme);
+    const { recipientButtonStyle } = useWithOrchestratorTheme(getStyles);
 
     const [selectedCustomerId, setSelectedCustomerId] = useState<string>(
         customersWithEmails[0].customer.customer_id,

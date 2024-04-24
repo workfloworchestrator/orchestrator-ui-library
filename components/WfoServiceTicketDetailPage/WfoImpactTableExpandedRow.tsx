@@ -20,6 +20,7 @@ import {
     WfoXCircleFill,
     getWfoBasicTableStyles,
     useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getImpactTableExpandedRowData } from '@/components/WfoServiceTicketDetailPage/utils';
@@ -51,7 +52,9 @@ export const WfoImpactTableExpandedRow = ({
     const [isContactsModalOpen, setIsContactsModalOpen] =
         useState<CustomerWithContacts>();
     const [isImsModalOpen, setIsImsModalOpen] = useState<boolean | undefined>();
-    const { dropDownTableStyle } = getWfoBasicTableStyles(theme);
+    const { dropDownTableStyle } = useWithOrchestratorTheme(
+        getWfoBasicTableStyles,
+    );
 
     const { data: cimSettings } = useGetAppSettingsQuery();
     const defaultSendingLevel = cimSettings

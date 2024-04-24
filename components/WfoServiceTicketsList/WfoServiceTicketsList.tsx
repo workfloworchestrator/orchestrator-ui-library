@@ -16,6 +16,7 @@ import {
     getSortDirectionFromString,
     getWfoBasicTableStyles,
     useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { sortData } from '@/components/WfoServiceTicketDetailPage/utils';
@@ -84,7 +85,9 @@ export const WfoServiceTicketsList = ({
     });
 
     const t = useTranslations('cim.serviceTickets');
-    const { getStatusColumnStyle } = getWfoBasicTableStyles(theme);
+    const { getStatusColumnStyle } = useWithOrchestratorTheme(
+        getWfoBasicTableStyles,
+    );
 
     const { data, isFetching } = useGetCimTicketsQuery({
         filters: alwaysOnFilters,

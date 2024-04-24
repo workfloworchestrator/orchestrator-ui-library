@@ -8,7 +8,7 @@ import {
     WfoChevronUp,
     WfoContactEnvelopeFill,
     formatDate,
-    useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoAvatar } from '@/components/WfoAvatar/WfoAvatar';
@@ -30,7 +30,6 @@ export const WfoEmailStep = React.forwardRef(
         const t = useTranslations(
             'cim.serviceTickets.detail.tabDetails.sentEmails',
         );
-        const { theme } = useOrchestratorTheme();
         const { isExpanded, step } = emailListItem;
 
         const {
@@ -40,7 +39,7 @@ export const WfoEmailStep = React.forwardRef(
             stepDurationStyle,
             stepRowStyle,
             getStepToggleExpandStyle,
-        } = getStyles(theme);
+        } = useWithOrchestratorTheme(getStyles);
 
         const hasStepContent = step.emails?.length > 0;
         const sentOn = `${t('sentOn')} ${formatDate(step.executed)} ${t(

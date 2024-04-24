@@ -11,6 +11,7 @@ import {
     WfoTableColumns,
     getWfoBasicTableStyles,
     useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -53,7 +54,9 @@ export const WfoImpactTable = ({
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
     const { theme } = useOrchestratorTheme();
-    const { expandableTableStyle } = getWfoBasicTableStyles(theme);
+    const { expandableTableStyle } = useWithOrchestratorTheme(
+        getWfoBasicTableStyles,
+    );
 
     const [itemIdToExpandedRowMap, setItemIdToExpandedRowMap] = useState<
         Record<string, ReactNode>
