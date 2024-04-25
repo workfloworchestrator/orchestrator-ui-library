@@ -16,10 +16,8 @@ import {
 import {
     ApiName,
     CimCacheTags,
-    CreateServiceTicketPayload,
     EmailServiceTicketPayload,
     EmailType,
-    ServiceTicketDefinition,
     ServiceTicketWithDetails,
 } from '@/types';
 
@@ -204,6 +202,23 @@ const ticketDetailApi = orchestratorApi
                     },
                 ],
             }),
+            deleteTicket: build.mutation<
+                ServiceTicketWithDetails,
+                { serviceTicketId: string }
+            >({
+                query: ({ serviceTicketId }) => ({
+                    url: `${CIM_TICKETS_ENDPOINT}/${serviceTicketId}`,
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                invalidatesTags: () => [CimCacheTags.serviceTickets],
+            }),
         }),
     });
 
@@ -215,4 +230,5 @@ export const {
     useAcceptImpactMutation,
     useRestartOpenRelateMutation,
     useSendEmailMutation,
+    useDeleteTicketMutation,
 } = ticketDetailApi;

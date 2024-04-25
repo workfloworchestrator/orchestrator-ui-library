@@ -50,6 +50,7 @@ export type ServiceTicketDefinition = {
     title_nl: string;
     title_en?: string;
     transition_action?: ServiceTicketTransition;
+    isDeletable?: boolean;
 };
 
 export type ServiceTicketListItem = Pick<

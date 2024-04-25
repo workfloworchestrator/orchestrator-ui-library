@@ -19,6 +19,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { sortData } from '@/components/WfoServiceTicketDetailPage/utils';
+import { WfoDeleteServiceTicketButton } from '@/components/WfoServiceTicketsList/WfoDeleteServiceTicketButton';
 import { WfoTransitionActionBadge } from '@/components/WfoServiceTicketsList/WfoTransitionActionBadge';
 import { useGetCimTicketsQuery } from '@/rtk';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
@@ -161,6 +162,20 @@ export const WfoServiceTicketsList = ({
             name: t('lastUpdateTime'),
             width: '150',
             render: formatDate,
+        },
+        isDeletable: {
+            field: 'isDeletable',
+            name: '',
+            width: '36px',
+            render: (_, object) => {
+                return (
+                    <WfoDeleteServiceTicketButton
+                        transitionAction={object.transition_action}
+                        processState={object.process_state}
+                        serviceTicketId={object._id}
+                    />
+                );
+            },
         },
     };
 

@@ -12,6 +12,7 @@
             "serviceTicketPageTitle": "Service tickets",
             "nonClosedWarningTitle": "Non-closed service tickets",
             "nonClosedWarningMessage": "There are service tickets that are not closed with start date in past-24h.",
+            "deleteQuestion": "Are you sure you want to delete this service ticket?",
             "tabs": {
                 "active": "Active",
                 "completed": "Completed"
@@ -24,6 +25,8 @@
                 "openRelateFailed": "Failed to restart Open Relate",
                 "openRelateSuccess": "Open Relate has been restarted successfully",
                 "backendProblem": "Couldn't query CIM backend",
+                "ticketDeleted": "Service ticket deleted successfully",
+                "failedToDeleteTicket": "Failed to delete service ticket",
                 "error": "Error",
                 "success": "Success"
             },

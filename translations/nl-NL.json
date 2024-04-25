@@ -12,6 +12,7 @@
             "serviceTicketPageTitle": "Service tickets",
             "nonClosedWarningTitle": "Niet gesloten service tickets",
             "nonClosedWarningMessage": "Er zijn open service tickets waarvan de startdatum meer dan 24 uur in het verleden ligt.",
+            "deleteQuestion": "Todo- Are you sure you want to delete this service ticket?",
             "tabs": {
                 "active": "Actief",
                 "completed": "Voltooid"
@@ -24,6 +25,8 @@
                 "openRelateFailed": "Herstarten Open Relate actie mislukt",
                 "openRelateSuccess": "Herstarten Open Relate actie was succesvol",
                 "backendProblem": "CIM backend onbereikbaar",
+                "ticketDeleted": "Service ticket is succesvol verwijderd",
+                "failedToDeleteTicket": "Verwijderen van servicekaart mislukt.",
                 "error": "Error",
                 "success:": "Succes"
             },
