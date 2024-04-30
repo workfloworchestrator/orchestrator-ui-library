@@ -30,15 +30,17 @@ deploy:
         fi
     - name: Set URL prefix
       command: >
-        if [ -n "$URL_PREFIX" ]; then
-          echo "${URL_PREFIX}"
+        if [ -n "$PREVIEW_PREFIX" ]; then
+          echo "URL: ${PREVIEW_PREFIX}"
+          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
+        elif [ -n "$URL_PREFIX" ]; then
+          echo "URL_PREFIX is ${URL_PREFIX}"
           echo "URL: ${URL_PREFIX}-${OKTETO_NAMESPACE}"
           echo "URL_P=${URL_PREFIX}-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         else
-          echo "${URL_PREFIX}"
-          echo "URL: ${PREVIEW_PREFIX}"
-          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
-
+          echo "URL_PREFIX is ''"
+          echo "URL: ${OKTETO_NAMESPACE}"
+          echo "URL_P=${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         fi
     - name: Deploy
       command: >
@@ -58,11 +60,11 @@ deploy:
         --set env.ORCHESTRATOR_GRAPHQL_HOST="${BACKEND_URL}"
         --set env.ORCHESTRATOR_API_PATH="${ORCHESTRATOR_API_PATH:-/api}"
         --set env.ORCHESTRATOR_GRAPHQL_PATH="${ORCHESTRATOR_GRAPHQL_PATH:-/api/graphql}"
-        --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL}"
         --set-string env.AUTH_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.NEXTAUTH_CLIENT_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set env.NEXTAUTH_ISSUER="https://keycloak-${OKTETO_NAMESPACE}.test.automation.surf.net/realms/development"
+        --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL}"
         --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-false}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"

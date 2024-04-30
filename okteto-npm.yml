@@ -35,8 +35,6 @@ deploy:
           echo "URL_PREFIX is ''"
           echo "URL: ${OKTETO_NAMESPACE}"
           echo "URL_P=${OKTETO_NAMESPACE}" >> $OKTETO_ENV
-
-
         fi
     - name: Deploy
       command: >
