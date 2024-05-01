@@ -37,11 +37,15 @@ export const WfoCorelinksInMaintenanceSummaryCard = () => {
         subscriptionQueryVariables,
     );
 
+    if (!data?.pageInfo.totalItems) {
+        return null;
+    }
+
     return (
         <WfoSummaryCard
             headerTitle={t('headerTitle')}
             headerValue={data?.pageInfo.totalItems ?? 0}
-            headerStatus={SummaryCardStatus.Neutral}
+            headerStatus={SummaryCardStatus.Error}
             listTitle={t('listTitle')}
             listItems={optionalArrayMapper(
                 data?.subscriptions,
