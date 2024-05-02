@@ -13,7 +13,6 @@ export const DEFAULT_ORCHESTRATOR_API_BASE_URL = 'http://localhost:8080/api';
 export const DEFAULT_ORCHESTRATOR_WEBSOCKET_URL = 'ws://localhost:8080';
 
 export const ENGINE_STATUS_ENDPOINT = '/settings/status';
-export const PROCESS_STATUS_COUNTS_ENDPOINT = '/processes/status-counts';
 export const PROCESSES_ENDPOINT = '/processes';
 export const SUBSCRIPTION_ACTIONS_ENDPOINT = '/subscriptions/workflows';
 export const SUBSCRIPTION_PROCESSES_ENDPOINT =
@@ -37,8 +36,6 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         orchestratorApiBaseUrl,
         engineStatusEndpoint: orchestratorApiBaseUrl + ENGINE_STATUS_ENDPOINT,
         graphqlEndpointCore: orchestratorGraphqlBaseUrl,
-        processStatusCountsEndpoint:
-            orchestratorApiBaseUrl + PROCESS_STATUS_COUNTS_ENDPOINT,
         processesEndpoint: orchestratorApiBaseUrl + PROCESSES_ENDPOINT,
         environmentName:
             process.env.ENVIRONMENT_NAME ?? Environment.DEVELOPMENT,
