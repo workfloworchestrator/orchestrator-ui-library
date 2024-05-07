@@ -14,7 +14,6 @@ export const DEFAULT_ORCHESTRATOR_WEBSOCKET_URL = 'ws://localhost:8080';
 
 export const ENGINE_STATUS_ENDPOINT = '/settings/status';
 export const PROCESSES_ENDPOINT = '/processes';
-export const SUBSCRIPTION_ACTIONS_ENDPOINT = '/subscriptions/workflows';
 export const SUBSCRIPTION_PROCESSES_ENDPOINT =
     '/processes/process-subscriptions-by-subscription-id';
 export const DEFAULT_WORKFLOW_INFORMATION_LINK_URL =
@@ -39,8 +38,6 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         processesEndpoint: orchestratorApiBaseUrl + PROCESSES_ENDPOINT,
         environmentName:
             process.env.ENVIRONMENT_NAME ?? Environment.DEVELOPMENT,
-        subscriptionActionsEndpoint:
-            orchestratorApiBaseUrl + SUBSCRIPTION_ACTIONS_ENDPOINT,
         subscriptionProcessesEndpoint:
             orchestratorApiBaseUrl + SUBSCRIPTION_PROCESSES_ENDPOINT,
         orchestratorWebsocketUrl:

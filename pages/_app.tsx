@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import NoSSR from 'react-no-ssr';
-import { QueryClient, QueryClientProvider } from 'react-query';
-import { ReactQueryDevtools } from 'react-query/devtools';
-import { QueryClientConfig } from 'react-query/types/core/types';
 
 import { SessionProvider } from 'next-auth/react';
 import { NextAdapter } from 'next-query-params';
@@ -45,7 +42,6 @@ import {
     ORCHESTRATOR_V1_TICKETS,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
-import { SurfApiClientContextProvider } from '@/contexts/SurfApiClientContext';
 import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
 import { startPageOverrides } from '@/pages/index';
 import { subscriptionDetailOverrides } from '@/pages/subscriptions/[subscriptionId]';
@@ -59,15 +55,6 @@ type AppOwnProps = {
     surfConfig: SurfConfig;
 };
 
-const queryClientConfig: QueryClientConfig = {
-    defaultOptions: {
-        queries: {
-            cacheTime: 5 * 1000,
-            refetchOnWindowFocus: true,
-        },
-    },
-};
-
 function CustomApp({
     Component,
     pageProps,
@@ -75,7 +62,6 @@ function CustomApp({
     surfConfig,
 }: AppProps & AppOwnProps) {
     const router = useRouter();
-    const [queryClient] = useState(() => new QueryClient(queryClientConfig));
     const [environment] = useState<Environment | string>(
         orchestratorConfig.environmentName,
     );
@@ -219,62 +205,47 @@ function CustomApp({
                                         colorMode={themeMode}
                                         modify={defaultOrchestratorTheme}
                                     >
-                                        <SurfApiClientContextProvider>
-                                            <QueryClientProvider
-                                                client={queryClient}
-                                                contextSharing={true}
-                                            >
-                                                <TranslationsProvider>
-                                                    <Head>
-                                                        <link
-                                                            rel="icon"
-                                                            href="/favicon.png"
-                                                        />
-                                                        <title>
-                                                            Workflow
-                                                            Orchestrator
-                                                        </title>
-                                                    </Head>
-                                                    <main className="app">
-                                                        <ConfirmationDialogContextWrapper>
-                                                            <WfoPageTemplate
-                                                                getAppLogo={
-                                                                    getAppLogo
-                                                                }
-                                                                overrideMenuItems={
-                                                                    getMenuItems
-                                                                }
-                                                                onThemeSwitch={
-                                                                    handleThemeSwitch
-                                                                }
-                                                            >
-                                                                <QueryParamProvider
-                                                                    adapter={
-                                                                        NextAdapter
-                                                                    }
-                                                                    options={{
-                                                                        removeDefaultsFromUrl:
-                                                                            false,
-                                                                        enableBatching:
-                                                                            true,
-                                                                    }}
-                                                                >
-                                                                    <Component
-                                                                        {...pageProps}
-                                                                    />
-                                                                </QueryParamProvider>
-                                                            </WfoPageTemplate>
-                                                        </ConfirmationDialogContextWrapper>
-                                                        <WfoToastsList />
-                                                        <ReactQueryDevtools
-                                                            initialIsOpen={
-                                                                false
+                                        <TranslationsProvider>
+                                            <Head>
+                                                <link
+                                                    rel="icon"
+                                                    href="/favicon.png"
+                                                />
+                                                <title>
+                                                    Workflow Orchestrator
+                                                </title>
+                                            </Head>
+                                            <main className="app">
+                                                <ConfirmationDialogContextWrapper>
+                                                    <WfoPageTemplate
+                                                        getAppLogo={getAppLogo}
+                                                        overrideMenuItems={
+                                                            getMenuItems
+                                                        }
+                                                        onThemeSwitch={
+                                                            handleThemeSwitch
+                                                        }
+                                                    >
+                                                        <QueryParamProvider
+                                                            adapter={
+                                                                NextAdapter
                                                             }
-                                                        />
-                                                    </main>
-                                                </TranslationsProvider>
-                                            </QueryClientProvider>
-                                        </SurfApiClientContextProvider>
+                                                            options={{
+                                                                removeDefaultsFromUrl:
+                                                                    false,
+                                                                enableBatching:
+                                                                    true,
+                                                            }}
+                                                        >
+                                                            <Component
+                                                                {...pageProps}
+                                                            />
+                                                        </QueryParamProvider>
+                                                    </WfoPageTemplate>
+                                                </ConfirmationDialogContextWrapper>
+                                                <WfoToastsList />
+                                            </main>
+                                        </TranslationsProvider>
                                     </EuiProvider>
                                 </WfoAuthWithPolicy>
                             </SessionProvider>
