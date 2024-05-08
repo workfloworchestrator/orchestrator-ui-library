@@ -59,6 +59,8 @@ resources:
 env:
   CIM_API_PATH: "/cim"
   USE_THEME_TOGGLE: "true"
+  SHOW_WORKFLOW_INFORMATION_LINK: "true"
+  WORKFLOW_INFORMATION_LINK_URL: "https://confluence.ia.surf.nl/display/SURFNOC/"
 
 opa:
   enabled: false
