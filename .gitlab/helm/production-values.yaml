@@ -21,6 +21,7 @@ env:
   CIM_API_HOST: "https://orchestrator.automation.surf.net"
   OPA_CLIENT_ID: "orchestrator-client.automation.surf.net"
   OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
+  IMS_BASE_URL: "https://ims-01.surfnet.nl:4443"
 
 ingress:
   ingressClassName: nginx-production

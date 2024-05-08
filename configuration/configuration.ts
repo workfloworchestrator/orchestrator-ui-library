@@ -70,10 +70,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
             ? `${process.env.CIM_API_HOST}${process.env.CIM_API_PATH}`
             : DEFAULT_CIM_API_BASE_URL;
 
-    const imsBaseUrl =
-        process.env.IMS_API_HOST && process.env.IMS_API_PATH
-            ? `${process.env.IMS_API_HOST}${process.env.IMS_API_PATH}`
-            : DEFAULT_IMS_BASE_URL;
+    const imsBaseUrl = process.env.IMS_BASE_URL ?? DEFAULT_IMS_BASE_URL;
 
     return {
         cimApiBaseUrl,
