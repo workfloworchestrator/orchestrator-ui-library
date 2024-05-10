@@ -12,6 +12,7 @@ import {
     getInformedCustomersWithIndex,
     getUniqueCustomers,
 } from '@/components/WfoServiceTicketDetailPage/utils';
+import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
 import { ServiceTicketTabIds } from '@/types';
@@ -28,9 +29,12 @@ export const WfoServiceTicket = ({
         ServiceTicketTabIds.GENERAL_TAB,
     );
 
-    const { data: serviceTicket } = useGetTicketDetailQuery({
-        serviceTicketId: serviceTicketId,
-    });
+    const { data: serviceTicket } = useGetTicketDetailQuery(
+        {
+            serviceTicketId: serviceTicketId,
+        },
+        { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
+    );
     const { data: cimSettings } = useGetAppSettingsQuery();
 
     const informCustomersWithIndex = getInformedCustomersWithIndex(

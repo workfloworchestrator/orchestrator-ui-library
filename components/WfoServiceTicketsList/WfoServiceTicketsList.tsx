@@ -22,6 +22,7 @@ import {
 import { sortData } from '@/components/WfoServiceTicketDetailPage/utils';
 import { WfoDeleteServiceTicketButton } from '@/components/WfoServiceTicketsList/WfoDeleteServiceTicketButton';
 import { WfoTransitionActionBadge } from '@/components/WfoServiceTicketsList/WfoTransitionActionBadge';
+import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetCimTicketsQuery } from '@/rtk';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
@@ -89,9 +90,12 @@ export const WfoServiceTicketsList = ({
         getWfoBasicTableStyles,
     );
 
-    const { data, isFetching } = useGetCimTicketsQuery({
-        filters: alwaysOnFilters,
-    });
+    const { data, isLoading } = useGetCimTicketsQuery(
+        {
+            filters: alwaysOnFilters,
+        },
+        { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
+    );
 
     const serviceTicketColorMappings: ColorMappings = {
         [theme.colors.success]: [OPEN, NEW],
@@ -242,7 +246,7 @@ export const WfoServiceTicketsList = ({
     return (
         <WfoBasicTable
             data={pageOfItems ? pageOfItems : []}
-            isLoading={isFetching}
+            isLoading={isLoading}
             columns={tableColumns}
             pagination={pagination}
             onCriteriaChange={onCriteriaChange}

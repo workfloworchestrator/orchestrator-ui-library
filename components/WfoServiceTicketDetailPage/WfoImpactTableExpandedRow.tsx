@@ -24,6 +24,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getImpactTableExpandedRowData } from '@/components/WfoServiceTicketDetailPage/utils';
+import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
 import {
@@ -61,9 +62,12 @@ export const WfoImpactTableExpandedRow = ({
         ? cimSettings.defaultSendingLevel
         : ImpactNotificationLevel.NEVER;
 
-    const { data: serviceTicket } = useGetTicketDetailQuery({
-        serviceTicketId: serviceTicketId,
-    });
+    const { data: serviceTicket } = useGetTicketDetailQuery(
+        {
+            serviceTicketId: serviceTicketId,
+        },
+        { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
+    );
     const impactedObject = serviceTicket!.impacted_objects[impactedObjectIndex];
     const imsCircuts = impactedObject.ims_circuits;
 
