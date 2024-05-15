@@ -10,7 +10,7 @@ env:
   ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
   AUTH_ACTIVE: "true"
   NEXTAUTH_SECRET: "EcABWGo8ZL07Ki9e9uJEvC7D7Bf0wFoExaLyiUs/+h8="
-  NEXTAUTH_ID: "conext"
+  NEXTAUTH_ID: "connext"
   NEXTAUTH_CLIENT_ID: "orchestrator-client.automation.surf.net"
   NEXTAUTH_URL: "https://orchestrator.automation.surf.net/api/auth"
   NEXTAUTH_ISSUER: "https://connect.surfconext.nl"
