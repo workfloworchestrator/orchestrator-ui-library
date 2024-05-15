@@ -95,7 +95,7 @@ export function SendEmailsForm({
     const setFormCallback = (json: FormNotCompleteResponse) => {
         setForm({
             stepUserInput: json.form,
-            hasNext: json.hasNext ?? false,
+            hasNext: json.meta?.hasNext ?? false,
         });
     };
 

@@ -52,7 +52,7 @@ export function CreateServiceTicketForm(props: IProps) {
     const setFormCallback = (data: FormNotCompleteResponse) =>
         setForm({
             stepUserInput: data.form,
-            hasNext: data.hasNext ?? false,
+            hasNext: data.meta?.hasNext ?? false,
         });
 
     useEffect(() => {
