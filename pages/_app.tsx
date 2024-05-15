@@ -41,6 +41,10 @@ import {
     ISSUE_LIST,
     ORCHESTRATOR_V1,
     ORCHESTRATOR_V1_TICKETS,
+    PATH_NMS,
+    PATH_NMS_CHASSIS,
+    PATH_NMS_CUSTOMERS,
+    PATH_NMS_SERVICES,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
@@ -111,8 +115,68 @@ function CustomApp({
         ...defaultMenuItems,
         ...getServiceTicketMenuItems(environment),
         {
-            name: 'Orchestrator V1 - production',
+            name: 'NMS',
             id: '9',
+            isSelected:
+                router.pathname.substring(0, PATH_NMS.length) === PATH_NMS,
+            href: PATH_NMS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_NMS_CHASSIS}
+                    translationString="NMS"
+                    isSelected={
+                        router.pathname.substring(0, PATH_NMS.length) ===
+                        PATH_NMS
+                    }
+                />
+            ),
+            items: [
+                {
+                    name: 'Chassis',
+                    id: '9.1',
+                    href: PATH_NMS_CHASSIS,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_NMS_CHASSIS}
+                            translationString="Chassis"
+                            isSelected={router.pathname === PATH_NMS_CHASSIS}
+                            isSubItem={true}
+                        />
+                    ),
+                },
+                {
+                    name: 'Services',
+                    id: '9.2',
+                    isSelected: router.pathname === PATH_NMS_SERVICES,
+                    href: PATH_NMS_SERVICES,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_NMS_SERVICES}
+                            translationString="Services"
+                            isSelected={router.pathname === PATH_NMS_SERVICES}
+                            isSubItem={true}
+                        />
+                    ),
+                },
+                {
+                    name: 'Customers',
+                    id: '9.3',
+                    href: PATH_NMS_CUSTOMERS,
+                    isSelected: router.pathname === PATH_NMS_CUSTOMERS,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_NMS_CUSTOMERS}
+                            translationString="Customers"
+                            isSelected={router.pathname === PATH_NMS_CUSTOMERS}
+                            isSubItem={true}
+                        />
+                    ),
+                },
+            ],
+        },
+        {
+            name: 'Orchestrator V1 - production',
+            id: '10',
             isSelected: router.pathname === ORCHESTRATOR_V1,
             href: ORCHESTRATOR_V1,
             renderItem: () => (
@@ -125,7 +189,7 @@ function CustomApp({
         },
         {
             name: 'LIR Prefixes - Orch-V1-prod',
-            id: '10',
+            id: '11',
             isSelected: router.pathname === IP_PREFIXES,
             href: IP_PREFIXES,
             renderItem: () => (
@@ -138,7 +202,7 @@ function CustomApp({
         },
         {
             name: 'Known issues UI V2',
-            id: '11',
+            id: '12',
             isSelected: router.pathname === ISSUE_LIST,
             href: ISSUE_LIST,
             renderItem: () => (

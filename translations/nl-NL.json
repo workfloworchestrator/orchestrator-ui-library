@@ -141,6 +141,18 @@
             }
         }
     },
+    "nms": {
+        "title": "Network Management System",
+        "tabs": {
+            "chassis": "Chassis",
+            "services": "Services",
+            "customers": "Klanten"
+        },
+        "chassis": {
+            "name": "Naam",
+            "location": "Locatie"
+        }
+    },
     "subscriptions": {
         "detail": {
             "externalLinks": "Externe links",

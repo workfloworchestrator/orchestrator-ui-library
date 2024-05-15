@@ -9,6 +9,10 @@ export const ISSUE_LIST =
 
 // Endpoints
 export const PATH_SERVICE_TICKETS = '/service-tickets';
+export const PATH_NMS = '/nms';
+export const PATH_NMS_CHASSIS = '/nms/chassis';
+export const PATH_NMS_SERVICES = '/nms/services';
+export const PATH_NMS_CUSTOMERS = '/nms/customers';
 export const CIM_TICKETS_ENDPOINT = '/tickets';
 export const CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT = '/objects';
 export const CIM_ACCEPT_IMPACT_ENDPOINT = '/accept';
@@ -23,6 +27,7 @@ export const CIM_RESTART_OPEN_RELATE_ENDPOINT = '/restart-open-relate-job';
 export const ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY = 'activeTicketsTable';
 export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
+export const NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY = 'nmsChassisListTable';
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 export const SERVICE_TICKET_POLLING_INTERVAL = 3000;
 

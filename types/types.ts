@@ -373,3 +373,8 @@ export interface CustomerWithEmailsMesssages {
     to: ImpactedCustomerContact[];
     messages: string[];
 }
+
+export type NmsChassisListItem = {
+    name: string;
+    location: string;
+};
