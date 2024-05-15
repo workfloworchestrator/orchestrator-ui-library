@@ -9,6 +9,7 @@ import {
     WfoMenuItemLink,
     WfoPageTemplate,
     WfoPageTemplateProps,
+    menuItemIsAllowed,
     usePolicy,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -188,15 +189,9 @@ export const WfoSurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     />
                 ),
             },
-        ].filter(({ href }) => {
-            if (!href) {
-                return true;
-            }
-
-            const policyResource = urlPolicyMap.get(href);
-
-            return policyResource ? isAllowed(policyResource) : true;
-        });
+        ].filter(({ href }) =>
+            menuItemIsAllowed(href, urlPolicyMap, isAllowed),
+        );
 
     return (
         <WfoPageTemplate {...props} overrideMenuItems={getMenuItems}>
