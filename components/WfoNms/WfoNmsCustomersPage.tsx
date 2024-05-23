@@ -1,15 +1,12 @@
 import React from 'react';
 
-import { EuiTitle } from '@elastic/eui';
-
+import { WfoNmsCustomersList } from '@/components/WfoNms/WfoNmsCustomersList';
 import { WfoNmsPageLayout } from '@/components/WfoNms/WfoNmsPageLayout';
 
 export const WfoNmsCustomersPage = () => {
     return (
         <WfoNmsPageLayout>
-            <EuiTitle>
-                <h1>Customers page</h1>
-            </EuiTitle>
+            <WfoNmsCustomersList />
         </WfoNmsPageLayout>
     );
 };
