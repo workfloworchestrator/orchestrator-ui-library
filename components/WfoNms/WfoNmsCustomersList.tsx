@@ -8,7 +8,7 @@ import {
 } from '@elastic/eui';
 import { EuiSelectableOption } from '@elastic/eui/src/components/selectable/selectable_option';
 import {
-    useGetNmsCustomersQuery,
+    useGetCustomersWithSubscriptionCountQuery,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -18,7 +18,7 @@ interface OptionData {
 
 export const WfoNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
-    const { data, isLoading } = useGetNmsCustomersQuery();
+    const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
 
     const options: EuiSelectableOption<OptionData>[] =
         data?.map((customer) => {
