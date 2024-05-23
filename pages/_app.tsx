@@ -25,7 +25,6 @@ import {
     WfoErrorBoundary,
     WfoMenuItemLink,
     WfoPageTemplate,
-    WfoRouteChangeListener,
     WfoToastsList,
     defaultOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -264,7 +263,6 @@ function CustomApp({
                         customApis={customApis}
                     >
                         <NoSSR>
-                            <WfoRouteChangeListener />
                             <SessionProvider session={pageProps.session}>
                                 <WfoAuthWithPolicy>
                                     <EuiProvider
