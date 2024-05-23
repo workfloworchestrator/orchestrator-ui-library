@@ -28,6 +28,7 @@ export const ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY = 'activeTicketsTable';
 export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
 export const NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY = 'nmsChassisListTable';
+export const NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY = 'nmsServicesListTable';
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 export const SERVICE_TICKET_POLLING_INTERVAL = 3000;
 

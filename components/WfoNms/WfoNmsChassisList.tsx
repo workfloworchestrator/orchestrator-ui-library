@@ -90,6 +90,7 @@ export type WfoNmsChassisListProps = {
 
 export const WfoNmsChassisList = ({
     dataDisplayParams,
+    localStorageKey,
 }: WfoNmsChassisListProps) => {
     const t = useTranslations('nms.chassis');
 
@@ -125,7 +126,7 @@ export const WfoNmsChassisList = ({
             pagination={pagination}
             dataSorting={{ field: 'name', sortOrder: SortOrder.ASC }}
             isLoading={false}
-            localStorageKey={'test'}
+            localStorageKey={localStorageKey}
             onUpdateDataSort={() => {}}
             onUpdatePage={() => {}}
             onUpdateQueryString={() => {}}

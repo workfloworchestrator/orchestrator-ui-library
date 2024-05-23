@@ -151,6 +151,11 @@
         "chassis": {
             "name": "Naam",
             "location": "Locatie"
+        },
+        "services": {
+            "description": "Beschrijving",
+            "status": "Status",
+            "productType": "Product Type"
         }
     },
     "subscriptions": {

@@ -1,7 +1,10 @@
 /** CIM */
 import { ReactNode } from 'react';
 
-import { Process } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    Process,
+    ProductDefinition,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 export enum WfoServiceTicketListTabType {
     ACTIVE = 'ACTIVE',
@@ -378,3 +381,24 @@ export type NmsChassisListItem = {
     name: string;
     location: string;
 };
+
+export type NmsService = {
+    description: string;
+    subscriptionId?: string;
+    status?: string;
+    product: Pick<ProductDefinition, 'productType'>;
+};
+
+export type NmsServiceListItem = Omit<NmsService, 'product'> & {
+    productType: string;
+};
+
+export type NmsCustomersItems = {
+    fullname: string;
+};
+
+export enum NmsServiceStatus {
+    UP = 'UP',
+    DOWN = 'DOWN',
+    NOT_AVAILABLE = 'NA',
+}
