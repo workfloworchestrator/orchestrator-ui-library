@@ -45,14 +45,19 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
         if (envName === Environment.PRODUCTION) {
             return [
                 {
-                    name: 'Service Tickets V1 - prod',
+                    name: 'Service Tickets V1',
                     id: '8',
                     isSelected: router.pathname === ORCHESTRATOR_V1_TICKETS,
                     href: ORCHESTRATOR_V1_TICKETS,
-                    onClick: (e) => {
-                        e.preventDefault();
-                        router.push(ORCHESTRATOR_V1_TICKETS);
-                    },
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={ORCHESTRATOR_V1_TICKETS}
+                            translationString="Service Tickets"
+                            isSelected={
+                                router.pathname === ORCHESTRATOR_V1_TICKETS
+                            }
+                        />
+                    ),
                 },
             ];
         } else {
