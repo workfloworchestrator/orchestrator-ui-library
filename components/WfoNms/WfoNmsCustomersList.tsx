@@ -4,8 +4,8 @@ import {
     EuiFlexGroup,
     EuiHighlight,
     EuiSelectable,
+    EuiSelectableOption,
     EuiText,
-    EuiSelectableOption
 } from '@elastic/eui';
 import {
     useGetCustomersWithSubscriptionCountQuery,
