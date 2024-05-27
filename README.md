@@ -13,3 +13,31 @@ npm update @orchestrator-ui/eslint-config-custom
 npm update @orchestrator-ui/jest-config
 npm update @orchestrator-ui/tsconfig
 ```
+
+# Releasing to Development
+
+Any commit on the `main` branch will trigger a deploy to Development, this includes merging pull requests
+
+# Releasing to Production
+
+A deploy to Production is triggered when a new tag is created.
+
+Bump version in package.json and create tag:
+
+```bash
+npm version major
+```
+
+```bash
+npm version minor
+```
+
+```bash
+npm version patch
+```
+
+Push the tag:
+
+```bash
+git push --follow-tags
+```
