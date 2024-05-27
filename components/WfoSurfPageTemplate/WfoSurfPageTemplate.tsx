@@ -30,9 +30,7 @@ const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [ORCHESTRATOR_V1_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_NMS, PolicyResourceSurf.NMS],
-    [ORCHESTRATOR_V1, PolicyResourceSurf.ORCHESTRATOR_LEGACY],
-    [IP_PREFIXES, PolicyResourceSurf.LIR_PREFIXES_LEGACY],
-    [ISSUE_LIST, PolicyResourceSurf.KNOWN_ISSUES],
+    [IP_PREFIXES, PolicyResourceSurf.LIR_PREFIXES],
 ]);
 
 export const WfoSurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
