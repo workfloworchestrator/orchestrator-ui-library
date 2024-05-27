@@ -9,7 +9,7 @@ import {
     useWfoSession,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoCorelinksInMaintenanceSummaryCard } from '@/components/WfoSummaryCards/WfoCorelinksInMaintenanceSummaryCard';
+import { SurfCorelinksInMaintenanceSummaryCard } from '@/components/SurfSummaryCards/SurfCorelinksInMaintenanceSummaryCard';
 
 // Page
 export function Index() {
@@ -31,7 +31,7 @@ export default Index;
 // Overrides
 export const startPageOverrides: OrchestratorComponentOverride['startPage'] = {
     summaryCardConfigurationOverride: (defaultSummaryCards) => [
-        <WfoCorelinksInMaintenanceSummaryCard key="corelinksInMaintenanceSummaryCard" />,
+        <SurfCorelinksInMaintenanceSummaryCard key="corelinksInMaintenanceSummaryCard" />,
         ...defaultSummaryCards,
     ],
 };

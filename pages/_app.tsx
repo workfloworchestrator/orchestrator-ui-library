@@ -22,8 +22,8 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
-import { WfoAuthWithPolicy } from '@/components/WfoAuthWithPolicy/WfoAuthWithPolicy';
-import { WfoSurfPageTemplate } from '@/components/WfoSurfPageTemplate/WfoSurfPageTemplate';
+import { SurfAuthWithPolicy } from '@/components/SurfAuthWithPolicy/SurfAuthWithPolicy';
+import { SurfPageTemplate } from '@/components/SurfPageTemplate/SurfPageTemplate';
 import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
@@ -97,7 +97,7 @@ function CustomApp({
                     >
                         <NoSSR>
                             <SessionProvider session={pageProps.session}>
-                                <WfoAuthWithPolicy>
+                                <SurfAuthWithPolicy>
                                     <EuiProvider
                                         colorMode={themeMode}
                                         modify={defaultOrchestratorTheme}
@@ -114,7 +114,7 @@ function CustomApp({
                                             </Head>
                                             <main className="app">
                                                 <ConfirmationDialogContextWrapper>
-                                                    <WfoSurfPageTemplate
+                                                    <SurfPageTemplate
                                                         getAppLogo={getAppLogo}
                                                         onThemeSwitch={
                                                             handleThemeSwitch
@@ -135,13 +135,13 @@ function CustomApp({
                                                                 {...pageProps}
                                                             />
                                                         </QueryParamProvider>
-                                                    </WfoSurfPageTemplate>
+                                                    </SurfPageTemplate>
                                                 </ConfirmationDialogContextWrapper>
                                                 <WfoToastsList />
                                             </main>
                                         </TranslationsProvider>
                                     </EuiProvider>
-                                </WfoAuthWithPolicy>
+                                </SurfAuthWithPolicy>
                             </SessionProvider>
                         </NoSSR>
                     </StoreProvider>

@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { WfoServiceTicketListPage } from '../../components/WfoServiceTicketsListPage';
+import { SurfServiceTicketListPage } from '../../components/SurfServiceTickets/SurfServiceTicketsListPage';
 
-export const ActiveServiceTicketsPage = () => <WfoServiceTicketListPage />;
+export const ActiveServiceTicketsPage = () => <SurfServiceTicketListPage />;
 
 export default ActiveServiceTicketsPage;

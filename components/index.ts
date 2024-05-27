@@ -1,1 +1,1 @@
-export * from './WfoSubscriptionDetail';
+export * from './SurfSubscriptionDetail';
