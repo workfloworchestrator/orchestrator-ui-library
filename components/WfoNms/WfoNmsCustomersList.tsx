@@ -5,8 +5,8 @@ import {
     EuiHighlight,
     EuiSelectable,
     EuiText,
+    EuiSelectableOption
 } from '@elastic/eui';
-import { EuiSelectableOption } from '@elastic/eui/src/components/selectable/selectable_option';
 import {
     useGetCustomersWithSubscriptionCountQuery,
     useOrchestratorTheme,
