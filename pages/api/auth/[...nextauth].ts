@@ -16,11 +16,9 @@ type WfoJwt = JWT & {
     idToken: string;
 };
 
-// Todo avoid process.env
-// const authActive = process.env.AUTH_ACTIVE?.toLowerCase() != 'false';
 const authActive =
     getEnvironmentVariable({ key: 'AUTH_ACTIVE' })?.toLowerCase() != 'false';
-// Auth related environment variables, these are conditionally required
+
 const {
     NEXTAUTH_CLIENT_ID,
     NEXTAUTH_CLIENT_SECRET,
@@ -28,10 +26,7 @@ const {
     NEXTAUTH_ISSUER,
     NEXTAUTH_WELL_KNOWN_OVERRIDE,
 } = getMultipleEnvironmentVariables({
-    NEXTAUTH_CLIENT_ID: {
-        key: 'NEXTAUTH_CLIENT_ID',
-        isRequired: authActive,
-    },
+    NEXTAUTH_CLIENT_ID: { key: 'NEXTAUTH_CLIENT_ID', isRequired: authActive },
     NEXTAUTH_CLIENT_SECRET: {
         key: 'NEXTAUTH_CLIENT_SECRET',
         isRequired: authActive,

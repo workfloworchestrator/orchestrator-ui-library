@@ -9,6 +9,8 @@ export type EnvironmentVariablesRecord = Record<
     EnvironmentVariableQuery
 >;
 
+// By convention, only this function should be used to access the process.env object
+// It trows an error if the variable is not set
 export function getEnvironmentVariable({
     key,
     isRequired = true,
@@ -22,6 +24,7 @@ export function getEnvironmentVariable({
     return value;
 }
 
+// Fetching multiple environment variables. It collects all missing variables and throws an error if any are missing
 export function getMultipleEnvironmentVariables<
     T extends EnvironmentVariablesRecord,
 >(theInput: T): Record<keyof T, string | null> {
