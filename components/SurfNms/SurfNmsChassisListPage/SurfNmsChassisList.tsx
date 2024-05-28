@@ -88,7 +88,7 @@ export type WfoNmsChassisListProps = {
     ) => WfoTableColumns<NmsChassisListItem>;
 };
 
-export const WfoNmsChassisList = ({
+export const SurfNmsChassisList = ({
     dataDisplayParams,
     localStorageKey,
 }: WfoNmsChassisListProps) => {

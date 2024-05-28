@@ -16,7 +16,7 @@ interface OptionData {
     secondaryContent?: string;
 }
 
-export const WfoNmsCustomersList = () => {
+export const SurfNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
     const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
 

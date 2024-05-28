@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { WfoNmsChassisPage } from '@/components/SurfNms/SurfNmsChassisListPage/WfoNmsChassisPage';
+import { SurfNmsChassisPage } from '@/components/SurfNms/SurfNmsChassisListPage/SurfNmsChassisPage';
 
-export const ChassisPage = () => <WfoNmsChassisPage />;
+export const ChassisPage = () => <SurfNmsChassisPage />;
 
 export default ChassisPage;

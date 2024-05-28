@@ -41,7 +41,7 @@ export const nmsTabs: NmsTab[] = [
     },
 ];
 
-export const WfoNmsPageLayout = ({
+export const SurfNmsPageLayout = ({
     children,
     tabs = nmsTabs,
 }: NmsLayoutProps) => {

@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { WfoNmsCustomersPage } from '@/components/SurfNms/SurfNmsCustomersListPage/WfoNmsCustomersPage';
+import { SurfNmsCustomersPage } from '@/components/SurfNms/SurfNmsCustomersListPage/SurfNmsCustomersPage';
 
-export const CustomersPage = () => <WfoNmsCustomersPage />;
+export const CustomersPage = () => <SurfNmsCustomersPage />;
 
 export default CustomersPage;

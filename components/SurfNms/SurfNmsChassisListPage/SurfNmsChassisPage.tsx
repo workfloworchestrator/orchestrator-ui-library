@@ -8,12 +8,12 @@ import {
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoNmsChassisList } from '@/components/SurfNms/SurfNmsChassisListPage/WfoNmsChassisList';
-import { WfoNmsPageLayout } from '@/components/SurfNms/WfoNmsPageLayout';
+import { SurfNmsChassisList } from '@/components/SurfNms/SurfNmsChassisListPage/SurfNmsChassisList';
+import { SurfNmsPageLayout } from '@/components/SurfNms/SurfNmsPageLayout';
 import { NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY } from '@/constants-surf';
 import { NmsChassisListItem } from '@/types';
 
-export const WfoNmsChassisPage = () => {
+export const SurfNmsChassisPage = () => {
     const localStorageKey = NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY;
     const [tableDefaults, setTableDefaults] =
         useState<StoredTableConfig<NmsChassisListItem>>();
@@ -41,13 +41,13 @@ export const WfoNmsChassisPage = () => {
         });
 
     return (
-        <WfoNmsPageLayout>
-            <WfoNmsChassisList
+        <SurfNmsPageLayout>
+            <SurfNmsChassisList
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
                 localStorageKey={localStorageKey}
                 dataDisplayParams={dataDisplayParams}
                 setDataDisplayParam={setDataDisplayParam}
             />
-        </WfoNmsPageLayout>
+        </SurfNmsPageLayout>
     );
 };
