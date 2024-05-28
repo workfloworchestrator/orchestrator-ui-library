@@ -7,24 +7,56 @@ import {
     WfoUserProfile,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-const token_endpoint_auth_method = process.env.NEXTAUTH_CLIENT_SECRET
-    ? 'client_secret_basic'
-    : 'none';
+import {
+    getEnvironmentVariable,
+    getMultipleEnvironmentVariables,
+} from '@/utils/getEnvironmentVariables';
 
 type WfoJwt = JWT & {
     idToken: string;
 };
 
-const authActive = process.env.AUTH_ACTIVE?.toLowerCase() != 'false';
+// Todo avoid process.env
+// const authActive = process.env.AUTH_ACTIVE?.toLowerCase() != 'false';
+const authActive =
+    getEnvironmentVariable({ key: 'AUTH_ACTIVE' })?.toLowerCase() != 'false';
+// Auth related environment variables, these are conditionally required
+const {
+    NEXTAUTH_CLIENT_ID,
+    NEXTAUTH_CLIENT_SECRET,
+    NEXTAUTH_ID,
+    NEXTAUTH_ISSUER,
+    NEXTAUTH_WELL_KNOWN_OVERRIDE,
+} = getMultipleEnvironmentVariables({
+    NEXTAUTH_CLIENT_ID: {
+        key: 'NEXTAUTH_CLIENT_ID',
+        isRequired: authActive,
+    },
+    NEXTAUTH_CLIENT_SECRET: {
+        key: 'NEXTAUTH_CLIENT_SECRET',
+        isRequired: authActive,
+    },
+    NEXTAUTH_ID: { key: 'NEXTAUTH_ID', isRequired: authActive },
+    NEXTAUTH_ISSUER: { key: 'NEXTAUTH_ISSUER', isRequired: authActive },
+    NEXTAUTH_WELL_KNOWN_OVERRIDE: {
+        key: 'NEXTAUTH_WELL_KNOWN_OVERRIDE',
+        isRequired: authActive,
+    },
+});
+
+const token_endpoint_auth_method = NEXTAUTH_CLIENT_SECRET
+    ? 'client_secret_basic'
+    : 'none';
+
 const wfoProvider: OAuthConfig<WfoUserProfile> = {
-    id: process.env.NEXTAUTH_ID || '',
-    name: process.env.NEXTAUTH_ID || '',
+    id: NEXTAUTH_ID || '',
+    name: NEXTAUTH_ID || '',
     type: 'oauth',
-    clientId: process.env.NEXTAUTH_CLIENT_ID || '',
-    clientSecret: process.env.NEXTAUTH_CLIENT_SECRET || undefined,
+    clientId: NEXTAUTH_CLIENT_ID || '',
+    clientSecret: NEXTAUTH_CLIENT_SECRET || undefined,
     wellKnown:
-        process.env.NEXTAUTH_WELL_KNOWN_OVERRIDE ??
-        `${process.env.NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
+        NEXTAUTH_WELL_KNOWN_OVERRIDE ??
+        `${NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
     authorization: { params: { scope: 'openid profile' } },
     idToken: true,
     checks: ['pkce', 'state'],
@@ -85,8 +117,8 @@ export const authOptions: AuthOptions = {
 
             // The well-known configuration is not available in the signOut callback
             const wellKnownUrl = new URL(
-                process.env.NEXTAUTH_WELL_KNOWN_OVERRIDE ??
-                    `${process.env.NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
+                NEXTAUTH_WELL_KNOWN_OVERRIDE ??
+                    `${NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
             );
             const wellKnown = await fetch(wellKnownUrl);
             const { end_session_endpoint } = await wellKnown.json();
