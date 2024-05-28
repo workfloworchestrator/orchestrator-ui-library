@@ -25,6 +25,7 @@ export const SurfNmsCustomersList = () => {
             return {
                 label: customer.fullname,
                 searchableLabel: customer.shortcode + customer.fullname,
+                title: '',
                 data: {
                     secondaryContent: customer.shortcode ?? '',
                 },
@@ -36,15 +37,10 @@ export const SurfNmsCustomersList = () => {
         searchValue: string,
     ) => {
         return (
-            <EuiFlexGroup alignItems="center">
+            <EuiFlexGroup gutterSize="s" alignItems="center">
                 <EuiText color={theme.colors.primaryText}>
                     <EuiHighlight search={searchValue}>
-                        {option.label}
-                    </EuiHighlight>
-                </EuiText>
-                <EuiText size="s">
-                    <EuiHighlight search={searchValue}>
-                        {option.secondaryContent ?? ''}
+                        {`${option.secondaryContent ?? ''} - ${option.label}`}
                     </EuiHighlight>
                 </EuiText>
             </EuiFlexGroup>
