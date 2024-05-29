@@ -1,59 +1,33 @@
 import process from 'process';
 
-export type EnvironmentVariableQuery = {
-    key: string;
-    isRequired?: boolean;
-};
-export type EnvironmentVariablesRecord = Record<
-    string,
-    EnvironmentVariableQuery
->;
+// By convention, only this function should be used to access the process.env object.
+// It trows an error if any of variables is not set
+export function getEnvironmentVariables<T>(
+    envVars: (keyof T)[],
+): Record<keyof T, string> {
+    const missingEnvironmentVariables: string[] = [];
 
-// By convention, only this function should be used to access the process.env object
-// It trows an error if the variable is not set
-export function getEnvironmentVariable({
-    key,
-    isRequired = true,
-}: EnvironmentVariableQuery) {
-    const value = process.env[key];
+    const environmentVariablesWithValues = envVars.reduce(
+        (acc, currentKey) => {
+            const value = process.env[currentKey.toString()];
 
-    if (isRequired && value === undefined) {
-        throw new Error(`Missing environment variable: ${key}`);
-    }
-
-    return value;
-}
-
-// Fetching multiple environment variables. It collects all missing variables and throws an error if any are missing
-export function getMultipleEnvironmentVariables<
-    T extends EnvironmentVariablesRecord,
->(theInput: T): Record<keyof T, string | null> {
-    const listOfMissingVars: string[] = [];
-
-    const theOutputWithMissingVars = Object.entries(theInput).reduce(
-        (acc, [key, value]) => {
-            try {
-                const retrievedEnvVar = getEnvironmentVariable(value);
-                return {
-                    ...acc,
-                    [key]: retrievedEnvVar,
-                };
-            } catch (_) {
-                listOfMissingVars.push(value.key);
-                return {
-                    ...acc,
-                    [key]: null,
-                };
+            if (value === undefined) {
+                missingEnvironmentVariables.push(currentKey.toString());
             }
+
+            return {
+                ...acc,
+                [currentKey]: value || '',
+            };
         },
-        {} as Record<keyof T, string | null>,
+        {} as Record<keyof T, string>,
     );
 
-    if (listOfMissingVars.length > 0) {
+    if (missingEnvironmentVariables.length > 0) {
         throw new Error(
-            `Missing required environment variables: ${listOfMissingVars.join(', ')}`,
+            `Missing required environment variables: ${missingEnvironmentVariables.join(', ')}`,
         );
     }
 
-    return theOutputWithMissingVars;
+    return environmentVariablesWithValues;
 }

@@ -7,47 +7,37 @@ import {
     WfoUserProfile,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    getEnvironmentVariable,
-    getMultipleEnvironmentVariables,
-} from '@/utils/getEnvironmentVariables';
+import { getEnvironmentVariables } from '@/utils';
 
 type WfoJwt = JWT & {
     idToken: string;
 };
 
-const authActive =
-    getEnvironmentVariable({ key: 'AUTH_ACTIVE' })?.toLowerCase() != 'false';
-
 const {
+    AUTH_ACTIVE,
     NEXTAUTH_CLIENT_ID,
     NEXTAUTH_CLIENT_SECRET,
     NEXTAUTH_ID,
     NEXTAUTH_ISSUER,
     NEXTAUTH_WELL_KNOWN_OVERRIDE,
-} = getMultipleEnvironmentVariables({
-    NEXTAUTH_CLIENT_ID: { key: 'NEXTAUTH_CLIENT_ID', isRequired: authActive },
-    NEXTAUTH_CLIENT_SECRET: {
-        key: 'NEXTAUTH_CLIENT_SECRET',
-        isRequired: authActive,
-    },
-    NEXTAUTH_ID: { key: 'NEXTAUTH_ID', isRequired: authActive },
-    NEXTAUTH_ISSUER: { key: 'NEXTAUTH_ISSUER', isRequired: authActive },
-    NEXTAUTH_WELL_KNOWN_OVERRIDE: {
-        key: 'NEXTAUTH_WELL_KNOWN_OVERRIDE',
-        isRequired: authActive,
-    },
-});
+} = getEnvironmentVariables([
+    'AUTH_ACTIVE',
+    'NEXTAUTH_CLIENT_ID',
+    'NEXTAUTH_CLIENT_SECRET',
+    'NEXTAUTH_ID',
+    'NEXTAUTH_ISSUER',
+    'NEXTAUTH_WELL_KNOWN_OVERRIDE',
+]);
 
 const token_endpoint_auth_method = NEXTAUTH_CLIENT_SECRET
     ? 'client_secret_basic'
     : 'none';
 
 const wfoProvider: OAuthConfig<WfoUserProfile> = {
-    id: NEXTAUTH_ID || '',
-    name: NEXTAUTH_ID || '',
+    id: NEXTAUTH_ID,
+    name: NEXTAUTH_ID,
     type: 'oauth',
-    clientId: NEXTAUTH_CLIENT_ID || '',
+    clientId: NEXTAUTH_CLIENT_ID,
     clientSecret: NEXTAUTH_CLIENT_SECRET || undefined,
     wellKnown:
         NEXTAUTH_WELL_KNOWN_OVERRIDE ??
@@ -82,7 +72,7 @@ const wfoProvider: OAuthConfig<WfoUserProfile> = {
 };
 
 export const authOptions: AuthOptions = {
-    providers: authActive ? [wfoProvider] : [],
+    providers: AUTH_ACTIVE ? [wfoProvider] : [],
     callbacks: {
         async jwt({ token, account, profile }) {
             // The "account" is only available right after signing in -- adding useful data to the token
