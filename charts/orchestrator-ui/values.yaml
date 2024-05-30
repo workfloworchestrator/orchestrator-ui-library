@@ -57,6 +57,8 @@ resources:
     memory: 1000Mi
 
 env:
+  ORCHESTRATOR_API_PATH: "/api"
+  ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
   CIM_API_PATH: "/cim"
   USE_THEME_TOGGLE: "true"
   SHOW_WORKFLOW_INFORMATION_LINK: "true"

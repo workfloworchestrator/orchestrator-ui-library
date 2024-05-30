@@ -3,26 +3,27 @@ image:
 
 env:
   ENVIRONMENT_NAME: "Production"
-  PROCESS_DETAIL_REFETCH_INTERVAL: "3000"
   ORCHESTRATOR_API_HOST: "https://orchestrator.automation.surf.net"
-  ORCHESTRATOR_API_PATH: "/api"
   ORCHESTRATOR_GRAPHQL_HOST: "https://orchestrator.automation.surf.net"
-  ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
-  AUTH_ACTIVE: "true"
-  NEXTAUTH_SECRET: "EcABWGo8ZL07Ki9e9uJEvC7D7Bf0wFoExaLyiUs/+h8="
-  NEXTAUTH_ID: "connext"
-  NEXTAUTH_CLIENT_ID: "orchestrator-client.automation.surf.net"
-  NEXTAUTH_URL: "https://orchestrator.automation.surf.net/api/auth"
-  NEXTAUTH_ISSUER: "https://connect.surfconext.nl"
-  NEXTAUTH_WELL_KNOWN_OVERRIDE: "https://oidc-proxy.automation.surf.net/api/v1/auth/.well-known/openid-configuration"
+  ORCHESTRATOR_WEBSOCKET_URL: "wss://orchestrator.automation.surf.net/api/ws/events"
+  CIM_API_HOST: "https://orchestrator.automation.surf.net"
+  IMS_BASE_URL: "https://ims-01.surfnet.nl:4443"
+  USE_WEB_SOCKETS: "true"
+  GRAPHQL_ENDPOINT_SURF: "https://api.automation.surf.net/cim/graphql"
   GRAFANA_BASE_URL: "https://grafana.surf.net"
   NETWORK_DASHBOARD_BASE_URL: "https://netwerkdashboard.surf.nl"
-  FRONTEND_URL: "https://orchestrator.automation.surf.net"
-  CIM_API_HOST: "https://orchestrator.automation.surf.net"
-  OPA_CLIENT_ID: "orchestrator-client.automation.surf.net"
+
+  OAUTH2_ACTIVE: "true"
+  NEXTAUTH_PROVIDER_ID: "connext"
+  NEXTAUTH_PROVIDER_NAME: "SURFconext"
+  OAUTH2_CLIENT_ID: "orchestrator-client.automation.surf.net"
+  OIDC_CONF_FULL_WELL_KNOWN_URL: "https://oidc-proxy.automation.surf.net/api/v1/auth/.well-known/openid-configuration"
   OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.automation.surf.net/api/v1/opa/public-bundle"
-  IMS_BASE_URL: "https://ims-01.surfnet.nl:4443"
-  GRAPHQL_ENDPOINT_SURF: "https://api.automation.surf.net/cim/graphql"
+  OPA_CLIENT_ID: "orchestrator-client.automation.surf.net"
+
+  NEXTAUTH_URL: "https://orchestrator.automation.surf.net/api/auth"
+  NEXTAUTH_SECRET: "EcABWGo8ZL07Ki9e9uJEvC7D7Bf0wFoExaLyiUs/+h8="
+  FRONTEND_URL: "https://orchestrator.automation.surf.net"
 
 ingress:
   ingressClassName: nginx-production

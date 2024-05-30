@@ -3,27 +3,27 @@ image:
 
 env:
   ENVIRONMENT_NAME: "Development"
-  PROCESS_DETAIL_REFETCH_INTERVAL: "3000"
   ORCHESTRATOR_API_HOST: "https://orchestrator.dev.automation.surf.net"
-  ORCHESTRATOR_API_PATH: "/api"
   ORCHESTRATOR_GRAPHQL_HOST: "https://orchestrator.dev.automation.surf.net"
-  ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
-  AUTH_ACTIVE: "true"
-  NEXTAUTH_ID: "keycloak"
-  NEXTAUTH_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
-  NEXTAUTH_URL: "https://orchestrator.dev.automation.surf.net/api/auth"
-  NEXTAUTH_ISSUER: "https://sso.dev.automation.surf.net/realms/development"
-  NEXTAUTH_WELL_KNOWN_OVERRIDE: "https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration"
+  ORCHESTRATOR_WEBSOCKET_URL: "wss://orchestrator.dev.automation.surf.net/api/ws/events"
+  CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
+  IMS_BASE_URL: "https://ims-01.surfnet.nl:4445"
+  USE_WEB_SOCKETS: "true"
+  GRAPHQL_ENDPOINT_SURF: "https://api.dev.automation.surf.net/cim/graphql"
   GRAFANA_BASE_URL: "https://grafana.surf.net"
   NETWORK_DASHBOARD_BASE_URL: "https://netwerkdashboard.dev.automation.surf.net"
-  FRONTEND_URL: "https://orchestrator.dev.automation.surf.net"
-  CIM_API_HOST: "https://orchestrator.dev.automation.surf.net"
+
+  OAUTH2_ACTIVE: "true"
+  NEXTAUTH_PROVIDER_ID: "keycloak"
+  NEXTAUTH_PROVIDER_NAME: "Keycloak"
+  OAUTH2_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
+  OIDC_CONF_FULL_WELL_KNOWN_URL: "https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration"
   OPA_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
   OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.dev.automation.surf.net/api/v1/opa/public-bundle"
-  USE_WEB_SOCKETS: "true"
-  ORCHESTRATOR_WEBSOCKET_URL: "wss://orchestrator.dev.automation.surf.net/api/ws/events"
-  IMS_BASE_URL: "https://ims-01.surfnet.nl:4445"
-  GRAPHQL_ENDPOINT_SURF: "https://api.dev.automation.surf.net/cim/graphql"
+
+  NEXTAUTH_URL: "https://orchestrator.dev.automation.surf.net/api/auth"
+  NEXTAUTH_SECRET: "Todo!"
+  FRONTEND_URL: "https://orchestrator.dev.automation.surf.net"
 
 ingress:
   tls:
