@@ -24,8 +24,9 @@ export function getEnvironmentVariables<T>(
     );
 
     if (missingEnvironmentVariables.length > 0) {
-        console.error(
-            `ERROR: Missing required environment variables: ${missingEnvironmentVariables.join(', ')}`,
+        // eslint-disable-next-line no-console
+        console.warn(
+            `Warning: Missing required environment variables: ${missingEnvironmentVariables.join(', ')}`,
         );
     }
 
