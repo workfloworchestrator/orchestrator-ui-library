@@ -112,6 +112,7 @@ deploy:
         --set env.CIM_API_HOST="${CIM_API_HOST}"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         --set env.NEXTAUTH_WELL_KNOWN_OVERRIDE="${NEXTAUTH_WELL_KNOWN_OVERRIDE}"
 <<<<<<< HEAD
@@ -122,6 +123,9 @@ deploy:
 >>>>>>> cbb9b17 (Fixes)
         --set env.OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
 >>>>>>> 0d207fd (Fix client secret)
+=======
+        --set env.OPA_PUBLIC_BUNDLE_URL="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
+>>>>>>> a92d74c (Typo)
         --set env.OPA_CLIENT_ID="orchestrator-client.test.automation.surf.net"
         --set env.IMS_BASE_URL="${IMS_BASE_URL}"
         --set env.NEXTAUTH_CLIENT_ID="orchestrator-client.test.automation.surf.net"
