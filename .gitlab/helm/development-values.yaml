@@ -22,6 +22,8 @@ env:
   OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.dev.automation.surf.net/api/v1/opa/public-bundle"
   USE_WEB_SOCKETS: "true"
   ORCHESTRATOR_WEBSOCKET_URL: "wss://orchestrator.dev.automation.surf.net/api/ws/events"
+  IMS_BASE_URL: "https://ims-01.surfnet.nl:4445"
+  GRAPHQL_ENDPOINT_SURF: "https://api.dev.automation.surf.net/cim/graphql"
 
 ingress:
   tls:
