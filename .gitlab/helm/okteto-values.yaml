@@ -1,6 +1,8 @@
 env:
-  NEXTAUTH_ID: "keycloak"
-  NEXTAUTH_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
+  NEXTAUTH_PROVIDER_ID: "keycloak"
+  NEXTAUTH_PROVIDER_NAME: "Keycloak"
+  OAUTH2_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
+  GRAFANA_BASE_URL: "https://grafana.surf.net"
 
 ingress:
   enabled: true
