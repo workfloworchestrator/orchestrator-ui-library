@@ -22,7 +22,7 @@ env:
   OPA_PUBLIC_BUNDLE_URL: "https://oidc-proxy.dev.automation.surf.net/api/v1/opa/public-bundle"
 
   NEXTAUTH_URL: "https://orchestrator.dev.automation.surf.net/api/auth"
-  NEXTAUTH_SECRET: "Todo!"
+  NEXTAUTH_SECRET: "None"
   FRONTEND_URL: "https://orchestrator.dev.automation.surf.net"
 
 ingress:
