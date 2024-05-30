@@ -89,6 +89,7 @@ deploy:
         --set env.ORCHESTRATOR_API_PATH="${ORCHESTRATOR_API_PATH:-/api}"
         --set env.ORCHESTRATOR_GRAPHQL_PATH="${ORCHESTRATOR_GRAPHQL_PATH:-/api/graphql}"
 <<<<<<< HEAD
+<<<<<<< HEAD
         --set env.IMS_BASE_URL="${BACKEND_URL}"
         --set env.GRAPHQL_ENDPOINT_SURF="${BACKEND_URL}/cim/graphql"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
@@ -102,11 +103,14 @@ deploy:
         --set env.NEXTAUTH_SECRET="${NEXTAUTH_SECRET}"
         --set env.NEXTAUTH_ISSUER="${NEXTAUTH_ISSUER}"
 >>>>>>> 9094032 (Make auth variables different on dev)
+=======
+>>>>>>> cbb9b17 (Fixes)
         --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL}"
         --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-false}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
         --set env.CIM_API_HOST="${CIM_API_HOST}"
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
         --set env.NEXTAUTH_WELL_KNOWN_OVERRIDE="${NEXTAUTH_WELL_KNOWN_OVERRIDE}"
@@ -114,12 +118,19 @@ deploy:
 >>>>>>> 9094032 (Make auth variables different on dev)
         --set env.OPA_PUBLIC_BUNDLE_URL="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
 =======
+=======
+>>>>>>> cbb9b17 (Fixes)
         --set env.OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
 >>>>>>> 0d207fd (Fix client secret)
         --set env.OPA_CLIENT_ID="orchestrator-client.test.automation.surf.net"
         --set env.IMS_BASE_URL="${IMS_BASE_URL}"
         --set env.NEXTAUTH_CLIENT_ID="orchestrator-client.test.automation.surf.net"
         --set env.NEXTAUTH_ID="keycloak"
+        --set env.NEXTAUTH_CLIENT_SECRET="${NEXTAUTH_CLIENT_SECRET}"
+        --set env.NEXTAUTH_SECRET="${NEXTAUTH_SECRET}"
+        --set env.NEXTAUTH_ISSUER="${NEXTAUTH_ISSUER}"
+        --set env.NEXTAUTH_WELL_KNOWN_OVERRIDE="${NEXTAUTH_WELL_KNOWN_OVERRIDE}"        
+        --set-string env.AUTH_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.GRAPHQL_ENDPOINT_SURF="${GRAPHQL_ENDPOINT_SURF}"
         --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
