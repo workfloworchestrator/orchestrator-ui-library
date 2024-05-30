@@ -166,6 +166,11 @@
             "productType": "Product Type"
         }
     },
+    "lirPrefixes": {
+        "lirPrefixesPageTitle": "LIR prefixes",
+        "selectPrefixState": "Select prefix state",
+        "selectRootPrefixes": "Select root prefixes"
+    },
     "subscriptions": {
         "detail": {
             "externalLinks": "External links",

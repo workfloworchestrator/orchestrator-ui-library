@@ -19,6 +19,7 @@ import {
     ISSUE_LIST,
     ORCHESTRATOR_V1,
     ORCHESTRATOR_V1_TICKETS,
+    PATH_LIR_PREFIXES,
     PATH_NMS,
     PATH_NMS_CHASSIS,
     PATH_NMS_CUSTOMERS,
@@ -154,8 +155,21 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 ],
             },
             {
-                name: 'Orchestrator V1 - production',
+                name: 'LIR Prefixes',
                 id: '10',
+                isSelected: router.pathname === PATH_LIR_PREFIXES,
+                href: PATH_LIR_PREFIXES,
+                renderItem: () => (
+                    <WfoMenuItemLink
+                        path={PATH_LIR_PREFIXES}
+                        translationString="LIR Prefixes"
+                        isSelected={router.pathname === PATH_LIR_PREFIXES}
+                    />
+                ),
+            },
+            {
+                name: 'Orchestrator V1 - production',
+                id: '11',
                 isSelected: router.pathname === ORCHESTRATOR_V1,
                 href: ORCHESTRATOR_V1,
                 renderItem: () => (
@@ -168,20 +182,20 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
             },
             {
                 name: 'LIR Prefixes - Orch-V1-prod',
-                id: '11',
+                id: '12',
                 isSelected: router.pathname === IP_PREFIXES,
                 href: IP_PREFIXES,
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={IP_PREFIXES}
                         target="_blank"
-                        translationString="LIR Prefixes"
+                        translationString="LIR Prefixes - V1-prod"
                     />
                 ),
             },
             {
                 name: 'Known issues UI V2',
-                id: '12',
+                id: '13',
                 isSelected: router.pathname === ISSUE_LIST,
                 href: ISSUE_LIST,
                 renderItem: () => (

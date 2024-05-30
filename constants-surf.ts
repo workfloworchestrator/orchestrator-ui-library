@@ -13,6 +13,7 @@ export const PATH_NMS = '/nms';
 export const PATH_NMS_CHASSIS = '/nms/chassis';
 export const PATH_NMS_SERVICES = '/nms/services';
 export const PATH_NMS_CUSTOMERS = '/nms/customers';
+export const PATH_LIR_PREFIXES = '/lir-prefixes';
 export const CIM_TICKETS_ENDPOINT = '/tickets';
 export const CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT = '/objects';
 export const CIM_ACCEPT_IMPACT_ENDPOINT = '/accept';
