@@ -24,8 +24,8 @@ export function getEnvironmentVariables<T>(
     );
 
     if (missingEnvironmentVariables.length > 0) {
-        throw new Error(
-            `Missing required environment variables: ${missingEnvironmentVariables.join(', ')}`,
+        console.error(
+            `ERROR: Missing required environment variables: ${missingEnvironmentVariables.join(', ')}`,
         );
     }
 
