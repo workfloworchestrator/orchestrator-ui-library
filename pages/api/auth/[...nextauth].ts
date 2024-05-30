@@ -14,34 +14,32 @@ type WfoJwt = JWT & {
 };
 
 const {
-    AUTH_ACTIVE,
-    NEXTAUTH_CLIENT_ID,
-    NEXTAUTH_CLIENT_SECRET,
-    NEXTAUTH_ID,
-    NEXTAUTH_ISSUER,
-    NEXTAUTH_WELL_KNOWN_OVERRIDE,
+    OAUTH2_ACTIVE,
+    OAUTH2_CLIENT_ID,
+    OAUTH2_CLIENT_SECRET,
+    NEXTAUTH_PROVIDER_ID,
+    NEXTAUTH_PROVIDER_NAME,
+    OIDC_CONF_FULL_WELL_KNOWN_URL,
 } = getEnvironmentVariables([
-    'AUTH_ACTIVE',
-    'NEXTAUTH_CLIENT_ID',
-    'NEXTAUTH_CLIENT_SECRET',
-    'NEXTAUTH_ID',
-    'NEXTAUTH_ISSUER',
-    'NEXTAUTH_WELL_KNOWN_OVERRIDE',
+    'OAUTH2_ACTIVE',
+    'OAUTH2_CLIENT_ID',
+    'OAUTH2_CLIENT_SECRET',
+    'NEXTAUTH_PROVIDER_ID',
+    'NEXTAUTH_PROVIDER_NAME',
+    'OIDC_CONF_FULL_WELL_KNOWN_URL',
 ]);
 
-const token_endpoint_auth_method = NEXTAUTH_CLIENT_SECRET
+const token_endpoint_auth_method = OAUTH2_CLIENT_SECRET
     ? 'client_secret_basic'
     : 'none';
 
 const wfoProvider: OAuthConfig<WfoUserProfile> = {
-    id: NEXTAUTH_ID,
-    name: NEXTAUTH_ID,
+    id: NEXTAUTH_PROVIDER_ID,
+    name: NEXTAUTH_PROVIDER_NAME,
     type: 'oauth',
-    clientId: NEXTAUTH_CLIENT_ID,
-    clientSecret: NEXTAUTH_CLIENT_SECRET || undefined,
-    wellKnown:
-        NEXTAUTH_WELL_KNOWN_OVERRIDE ??
-        `${NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
+    clientId: OAUTH2_CLIENT_ID,
+    clientSecret: OAUTH2_CLIENT_SECRET || undefined,
+    wellKnown: OIDC_CONF_FULL_WELL_KNOWN_URL,
     authorization: { params: { scope: 'openid profile' } },
     idToken: true,
     checks: ['pkce', 'state'],
@@ -72,7 +70,7 @@ const wfoProvider: OAuthConfig<WfoUserProfile> = {
 };
 
 export const authOptions: AuthOptions = {
-    providers: AUTH_ACTIVE ? [wfoProvider] : [],
+    providers: OAUTH2_ACTIVE ? [wfoProvider] : [],
     callbacks: {
         async jwt({ token, account, profile }) {
             // The "account" is only available right after signing in -- adding useful data to the token
@@ -101,10 +99,7 @@ export const authOptions: AuthOptions = {
             const wfoToken = token as WfoJwt;
 
             // The well-known configuration is not available in the signOut callback
-            const wellKnownUrl = new URL(
-                NEXTAUTH_WELL_KNOWN_OVERRIDE ??
-                    `${NEXTAUTH_ISSUER || ''}/.well-known/openid-configuration`,
-            );
+            const wellKnownUrl = new URL(OIDC_CONF_FULL_WELL_KNOWN_URL);
             const wellKnown = await fetch(wellKnownUrl);
             const { end_session_endpoint } = await wellKnown.json();
 

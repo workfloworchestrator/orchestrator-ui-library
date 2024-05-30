@@ -18,7 +18,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         USE_WEB_SOCKETS,
         WORKFLOW_INFORMATION_LINK_URL,
         SHOW_WORKFLOW_INFORMATION_LINK,
-        AUTH_ACTIVE,
+        OAUTH2_ACTIVE,
     } = getEnvironmentVariables([
         'USE_THEME_TOGGLE',
         'ENVIRONMENT_NAME',
@@ -30,7 +30,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         'USE_WEB_SOCKETS',
         'WORKFLOW_INFORMATION_LINK_URL',
         'SHOW_WORKFLOW_INFORMATION_LINK',
-        'AUTH_ACTIVE',
+        'OAUTH2_ACTIVE',
     ]);
 
     const graphqlEndpointCore = `${ORCHESTRATOR_GRAPHQL_HOST}${ORCHESTRATOR_GRAPHQL_PATH}`;
@@ -41,7 +41,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         graphqlEndpointCore,
         environmentName: ENVIRONMENT_NAME ?? Environment.DEVELOPMENT,
         orchestratorWebsocketUrl: ORCHESTRATOR_WEBSOCKET_URL,
-        authActive: AUTH_ACTIVE?.toLowerCase() != 'false',
+        authActive: OAUTH2_ACTIVE?.toLowerCase() != 'false',
         useWebSockets: USE_WEB_SOCKETS?.toLowerCase() === 'true',
         useThemeToggle: USE_THEME_TOGGLE?.toLowerCase() === 'true',
         workflowInformationLinkUrl: WORKFLOW_INFORMATION_LINK_URL,
