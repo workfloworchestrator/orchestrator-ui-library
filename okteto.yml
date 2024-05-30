@@ -28,6 +28,7 @@ deploy:
           echo "OIDC_CONF_FULL_WELL_KNOWN_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
 =======
           echo "NEXTAUTH_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}" >> $OKTETO_ENV
+          echo "NEXTAUTH_CLIENT_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}" >> $OKTETO_ENV
           echo "NEXTAUTH_ISSUER=https://keycloak-${OKTETO_NAMESPACE}.test.automation.surf.net/realms/development" >> $OKTETO_ENV
           echo "NEXTAUTH_WELL_KNOWN_OVERRIDE=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
 <<<<<<< HEAD
@@ -50,6 +51,7 @@ deploy:
 >>>>>>> 9094032 (Make auth variables different on dev)
 =======
           echo "NEXTAUTH_SECRET=${NEXTAUTH_SECRET_DEV}" >> $OKTETO_ENV
+          echo "NEXTAUTH_CLIENT_SECRET=${NEXTAUTH_SECRET_DEV}" >> $OKTETO_ENV
           echo "NEXTAUTH_ISSUER=https://sso.dev.automation.surf.net/realms/development" >> $OKTETO_ENV
           echo "NEXTAUTH_WELL_KNOWN_OVERRIDE=https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
 >>>>>>> c188fe3 (Fix typos)
@@ -96,7 +98,7 @@ deploy:
         --set env.OIDC_CONF_FULL_WELL_KNOWN_URL="${OIDC_CONF_FULL_WELL_KNOWN_URL}"
 =======
         --set-string env.AUTH_ACTIVE="${AUTH_ACTIVE:-true}"
-        --set env.NEXTAUTH_CLIENT_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
+        --set env.NEXTAUTH_CLIENT_SECRET="${NEXTAUTH_CLIENT_SECRET}"
         --set env.NEXTAUTH_SECRET="${NEXTAUTH_SECRET}"
         --set env.NEXTAUTH_ISSUER="${NEXTAUTH_ISSUER}"
 >>>>>>> 9094032 (Make auth variables different on dev)
@@ -108,8 +110,12 @@ deploy:
 <<<<<<< HEAD
 =======
         --set env.NEXTAUTH_WELL_KNOWN_OVERRIDE="${NEXTAUTH_WELL_KNOWN_OVERRIDE}"
+<<<<<<< HEAD
 >>>>>>> 9094032 (Make auth variables different on dev)
         --set env.OPA_PUBLIC_BUNDLE_URL="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
+=======
+        --set env.OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
+>>>>>>> 0d207fd (Fix client secret)
         --set env.OPA_CLIENT_ID="orchestrator-client.test.automation.surf.net"
         --set env.IMS_BASE_URL="${IMS_BASE_URL}"
         --set env.NEXTAUTH_CLIENT_ID="orchestrator-client.test.automation.surf.net"
@@ -118,3 +124,4 @@ deploy:
         --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui
+
