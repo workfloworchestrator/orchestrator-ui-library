@@ -5,9 +5,8 @@ import { OAuthConfig } from 'next-auth/providers';
 import {
     WfoSession,
     WfoUserProfile,
+    getEnvironmentVariables,
 } from '@orchestrator-ui/orchestrator-ui-components';
-
-import { getEnvironmentVariables } from '@/utils';
 
 type WfoJwt = JWT & {
     idToken: string;

@@ -1,10 +1,10 @@
 import {
     Environment,
     OrchestratorConfig,
+    getEnvironmentVariables,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfConfig } from '@/types';
-import { getEnvironmentVariables } from '@/utils';
 
 export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
     const {
