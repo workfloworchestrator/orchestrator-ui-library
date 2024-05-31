@@ -37,8 +37,8 @@ import { ApiName, SurfConfig } from '@/types';
 import '../font/inter.css';
 
 type AppOwnProps = {
-    orchestratorConfig: OrchestratorConfig;
-    surfConfig: SurfConfig;
+    orchestratorConfig: OrchestratorConfig | null;
+    surfConfig: SurfConfig | null;
 };
 
 function CustomApp({
@@ -73,7 +73,7 @@ function CustomApp({
     const customApis = [
         {
             apiName: ApiName.CIM,
-            apiBaseUrl: surfConfig.cimApiBaseUrl,
+            apiBaseUrl: surfConfig?.cimApiBaseUrl ?? '',
         },
     ];
 
@@ -155,10 +155,14 @@ CustomApp.getInitialProps = async (
     context: AppContext,
 ): Promise<AppOwnProps & AppInitialProps> => {
     const ctx = await App.getInitialProps(context);
+    const isServer = typeof window === 'undefined';
+
+    // The orchestratorConfig and surfConfig are only available on the server
+    // in environment variables.
     return {
         ...ctx,
-        orchestratorConfig: getInitialOrchestratorConfig(),
-        surfConfig: getInitialSurfConfig(),
+        orchestratorConfig: isServer ? getInitialOrchestratorConfig() : null,
+        surfConfig: isServer ? getInitialSurfConfig() : null,
     };
 };
 

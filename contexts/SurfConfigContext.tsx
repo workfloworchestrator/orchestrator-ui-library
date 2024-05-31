@@ -11,7 +11,7 @@ export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
     };
 };
 
-export const SurfConfigContext = createContext<SurfConfig>({
+const emptySurfConfig: SurfConfig = {
     cimApiBaseUrl: '',
     imsBaseUrl: '',
     openPolicyAgent: {
@@ -21,10 +21,12 @@ export const SurfConfigContext = createContext<SurfConfig>({
     cimGraphqlEndpoint: '',
     grafanaBaseUrl: '',
     networkDashboardBaseUrl: '',
-});
+};
+
+export const SurfConfigContext = createContext<SurfConfig>(emptySurfConfig);
 
 export type SurfConfigProviderProps = {
-    initialOrchestratorConfig: SurfConfig;
+    initialOrchestratorConfig: SurfConfig | null;
     children: ReactNode;
 };
 
@@ -32,7 +34,9 @@ export const SurfConfigProvider: FC<SurfConfigProviderProps> = ({
     initialOrchestratorConfig,
     children,
 }) => {
-    const { surfConfig } = useSurfConfig(initialOrchestratorConfig);
+    const { surfConfig } = useSurfConfig(
+        initialOrchestratorConfig ?? emptySurfConfig,
+    );
 
     return (
         <SurfConfigContext.Provider value={surfConfig}>
