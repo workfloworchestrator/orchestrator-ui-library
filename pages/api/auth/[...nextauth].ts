@@ -29,6 +29,8 @@ const {
     'OIDC_CONF_FULL_WELL_KNOWN_URL',
 ]);
 
+const isOauth2Enabled = OAUTH2_ACTIVE?.toLowerCase() != 'false';
+
 const token_endpoint_auth_method = OAUTH2_CLIENT_SECRET
     ? 'client_secret_basic'
     : 'none';
@@ -70,7 +72,7 @@ const wfoProvider: OAuthConfig<WfoUserProfile> = {
 };
 
 export const authOptions: AuthOptions = {
-    providers: OAUTH2_ACTIVE ? [wfoProvider] : [],
+    providers: isOauth2Enabled ? [wfoProvider] : [],
     callbacks: {
         async jwt({ token, account, profile }) {
             // The "account" is only available right after signing in -- adding useful data to the token
