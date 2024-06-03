@@ -3,6 +3,7 @@ env:
   NEXTAUTH_PROVIDER_NAME: "Keycloak"
   OAUTH2_CLIENT_ID: "orchestrator-client.test.automation.surf.net"
   GRAFANA_BASE_URL: "https://grafana.surf.net"
+  NEXTAUTH_SECRET: djbfer4378yf87vndfuyfg4987crnqe
 
 ingress:
   enabled: true
@@ -11,3 +12,6 @@ ingress:
   annotations:
   extraWhitelistSourceRange:
     - 10.0.0.0/8
+
+secretProviderClass:
+  enabled: false
