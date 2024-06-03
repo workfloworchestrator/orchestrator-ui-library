@@ -62,9 +62,12 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- end }}
+          {{- if .Values.secretProviderClass.enabled }}
           volumeMounts:
             - mountPath: /mnt/secrets
               name: secret-volume
+          {{- end }}
+      {{- if .Values.secretProviderClass.enabled }}
       volumes:
         - name: secret-volume
           csi:
@@ -74,3 +77,4 @@ spec:
               secretProviderClass: {{ .Release.Name }}-secretproviderclass
             nodePublishSecretRef:
               name: {{ .Values.secretProviderClass.nodePublishSecretRefNname }}
+      {{- end }}
