@@ -66,8 +66,6 @@ deploy:
         --set image.pullPolicy="Always"
         --set ingress.environmentUrl="${URL_P}.test.automation.surf.net"
         --set healthChecks.enabled=false
-
-        # Environment variables
         --set env.ENVIRONMENT_NAME="${ENVIRONMENT_NAME:-Development}"
         --set env.ORCHESTRATOR_API_HOST="${BACKEND_URL}"
         --set env.ORCHESTRATOR_API_PATH="${ORCHESTRATOR_API_PATH:-/api}"
@@ -84,8 +82,6 @@ deploy:
         --set env.GRAPHQL_ENDPOINT_SURF="${BACKEND_URL}/cim/graphql"
         --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL:-https://grafana.surf.net}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
-
-        # Auth variables
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"   
         --set-string env.NEXTAUTH_PROVIDER_ID="keycloak"
         --set-string env.NEXTAUTH_PROVIDER_NAME="Keycloak"
@@ -94,8 +90,6 @@ deploy:
         --set env.OIDC_CONF_FULL_WELL_KNOWN_URL={OIDC_CONF_FULL_WELL_KNOWN_URL}
         --set env.OPA_PUBLIC_BUNDLE_URL={OPA_PUBLIC_BUNDLE_URL}
         --set env.OPA_CLIENT_ID={OPA_CLIENT_ID}
-
-        # Required by the Nextauth middleware
         --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"        
         --set env.NEXTAUTH_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui
