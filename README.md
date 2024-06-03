@@ -22,7 +22,7 @@ Any commit on the `main` branch will trigger a deploy to Development, this inclu
 
 A deploy to Production is triggered when a new tag is created.
 
-Bump version in package.json and create tag:
+1. Bump version in package.json and create tag. Execute one of the following commands:
 
 ```bash
 npm version major
@@ -36,7 +36,7 @@ npm version minor
 npm version patch
 ```
 
-Push the tag:
+2. Push the tag:
 
 ```bash
 git push --follow-tags
