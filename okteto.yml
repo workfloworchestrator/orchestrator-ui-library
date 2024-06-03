@@ -85,7 +85,7 @@ deploy:
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"   
         --set-string env.NEXTAUTH_PROVIDER_ID="keycloak"
         --set-string env.NEXTAUTH_PROVIDER_NAME="Keycloak"
-        --set env.OAUTH2_CLIENT_ID="${OAUTH2_CLIENT_ID}""
+        --set env.OAUTH2_CLIENT_ID="${OAUTH2_CLIENT_ID}"
         --set env.OAUTH2_CLIENT_SECRET="${OAUTH2_CLIENT_SECRET}"
         --set env.OIDC_CONF_FULL_WELL_KNOWN_URL="{OIDC_CONF_FULL_WELL_KNOWN_URL}"
         --set env.OPA_PUBLIC_BUNDLE_URL="{OPA_PUBLIC_BUNDLE_URL}"
