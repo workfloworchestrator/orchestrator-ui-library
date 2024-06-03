@@ -11,6 +11,7 @@ env:
 >>>>>>> adf1e3d (Remove values from okteto-values that are already in the okteto.yml)
 =======
 env:
+  GRAFANA_BASE_URL: "https://grafana.surf.net"
 
 >>>>>>> 530e64b (Fix okteto-values)
 ingress:
