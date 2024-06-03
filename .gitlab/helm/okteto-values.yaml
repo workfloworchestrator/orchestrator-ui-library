@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 env:
   NEXTAUTH_PROVIDER_ID: "keycloak"
   NEXTAUTH_PROVIDER_NAME: "Keycloak"
@@ -8,6 +9,10 @@ env:
 
 =======
 >>>>>>> adf1e3d (Remove values from okteto-values that are already in the okteto.yml)
+=======
+env:
+
+>>>>>>> 530e64b (Fix okteto-values)
 ingress:
   enabled: true
   tls:
