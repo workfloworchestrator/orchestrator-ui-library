@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 env:
   NEXTAUTH_PROVIDER_ID: "keycloak"
   NEXTAUTH_PROVIDER_NAME: "Keycloak"
@@ -5,6 +6,8 @@ env:
   GRAFANA_BASE_URL: "https://grafana.surf.net"
   NEXTAUTH_SECRET: djbfer4378yf87vndfuyfg4987crnqe
 
+=======
+>>>>>>> adf1e3d (Remove values from okteto-values that are already in the okteto.yml)
 ingress:
   enabled: true
   tls:
