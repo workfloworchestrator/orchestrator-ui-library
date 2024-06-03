@@ -155,14 +155,16 @@ CustomApp.getInitialProps = async (
     context: AppContext,
 ): Promise<AppOwnProps & AppInitialProps> => {
     const ctx = await App.getInitialProps(context);
-    const isServer = typeof window === 'undefined';
+    const isServerside = typeof window === 'undefined';
 
     // The orchestratorConfig and surfConfig are only available on the server
     // in environment variables.
     return {
         ...ctx,
-        orchestratorConfig: isServer ? getInitialOrchestratorConfig() : null,
-        surfConfig: isServer ? getInitialSurfConfig() : null,
+        orchestratorConfig: isServerside
+            ? getInitialOrchestratorConfig()
+            : null,
+        surfConfig: isServerside ? getInitialSurfConfig() : null,
     };
 };
 
