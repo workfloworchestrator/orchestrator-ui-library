@@ -31,3 +31,10 @@ ingress:
     - 10.0.0.0/8
   annotations:
     cert-manager.io/issuer: letsencrypt
+
+secretProviderClass:
+  name: surf-prd-kv
+  keyVaultName: surf-prd-kv
+  tenantId: 0cd9bc36-9c09-4562-8d35-e911c1f68a7a
+  nodePublishSecretRefNname: kv-sp-secret
+  environment: production
