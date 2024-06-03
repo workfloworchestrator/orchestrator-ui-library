@@ -41,20 +41,18 @@ import { SurfImpactTable } from './SurfImpactTable';
 
 interface WfoSubscriptionGeneralProps {
     serviceTicketDetail: ServiceTicketWithDetails;
-    uniqueInformCustomers: object[];
     informCustomersWithIndex: InformedCustomersWithIndex[];
 }
 
 export const SurfServiceTicketGeneral = ({
     serviceTicketDetail,
-    uniqueInformCustomers,
     informCustomersWithIndex,
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
-    const customersToInform = uniqueInformCustomers.length;
+    const customersToInform = serviceTicketDetail.customers_to_inform.length;
     const { data: cimSettings } = useGetAppSettingsQuery();
     const defaultSendingLevel = cimSettings
         ? cimSettings.defaultSendingLevel

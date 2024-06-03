@@ -221,6 +221,7 @@ export interface ServiceTicketWithDetails extends ServiceTicketDefinition {
     background_logs: BackgroundJobLog[];
     email_logs: EmailLog[];
     priority: string;
+    customers_to_inform: Array<ImpactedCustomer>;
 }
 
 export interface ImsInfo {

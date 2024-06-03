@@ -17,7 +17,6 @@ import {
     ImpactedCustomer,
     ImpactedCustomerRelation,
     ImpactedObject,
-    InformedCustomersWithIndex,
     ServiceTicketProcessState,
     ServiceTicketWithDetails,
 } from '@/types';
@@ -214,19 +213,6 @@ export const getInformedCustomersWithIndex = (
                 impactedObjectIndex: index,
             };
         });
-};
-
-export const getUniqueCustomers = (
-    informedCustomersWithIndex: InformedCustomersWithIndex[],
-) => {
-    const onlyInformCustomers = informedCustomersWithIndex.flatMap(
-        (item) => item.informedCustomers,
-    );
-    const uniqueCustomersMap = new Map();
-    onlyInformCustomers.map((customer) => {
-        uniqueCustomersMap.set(customer.customer_id, customer);
-    });
-    return Array.from(uniqueCustomersMap.values());
 };
 
 export const getUniqueCustomersFromEmails = (emails: Email[]) => {

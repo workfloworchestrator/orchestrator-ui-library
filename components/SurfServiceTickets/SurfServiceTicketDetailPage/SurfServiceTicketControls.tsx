@@ -12,20 +12,14 @@ import { SurfRestartOpenRelateButton } from '@/components/SurfServiceTickets/Sur
 import { SurfServiceTicketAbortButton } from '@/components/SurfServiceTickets/SurfServiceTicketButtons/SurfServiceTicketAbortButton';
 import { SurfServiceTicketDropdownButton } from '@/components/SurfServiceTickets/SurfServiceTicketButtons/SurfServiceTicketDropdownButton';
 import { useRestartOpenRelateMutation } from '@/rtk/endpoints/ticketDetail';
-import {
-    ImpactedCustomer,
-    ServiceTicketProcessState,
-    ServiceTicketWithDetails,
-} from '@/types';
+import { ServiceTicketProcessState, ServiceTicketWithDetails } from '@/types';
 
 interface WfoServiceTicketControlsProps {
     serviceTicketDetail: ServiceTicketWithDetails;
-    uniqueInformCustomers: ImpactedCustomer[];
 }
 
 export const SurfServiceTicketControls = ({
     serviceTicketDetail,
-    uniqueInformCustomers,
 }: WfoServiceTicketControlsProps) => {
     const { showToastMessage } = useShowToastMessage();
     const t = useTranslations('cim.serviceTickets.toasts');
@@ -58,7 +52,8 @@ export const SurfServiceTicketControls = ({
                 console.error(err);
             });
 
-    const hasNoInformCustomers = uniqueInformCustomers.length === 0;
+    const hasNoInformCustomers =
+        serviceTicketDetail.customers_to_inform.length === 0;
     const showRestartOpenRelateButton =
         processState === ServiceTicketProcessState.NEW &&
         backgroundLogs.length > 0;

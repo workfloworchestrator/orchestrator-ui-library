@@ -8,10 +8,7 @@ import { SurfServiceTicketDetailTabs } from '@/components/SurfServiceTickets/Sur
 import { SurfServiceTicketGeneral } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketGeneral';
 import { SurfServiceTicketNotificationLog } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketNotificationLog';
 import { SurfServiceTicketSentEmails } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketSentEmails';
-import {
-    getInformedCustomersWithIndex,
-    getUniqueCustomers,
-} from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
+import { getInformedCustomersWithIndex } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
 import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
@@ -41,7 +38,6 @@ export const SurfServiceTicket = ({
         serviceTicket,
         cimSettings,
     );
-    const uniqueCustomersArray = getUniqueCustomers(informCustomersWithIndex);
 
     return (
         <>
@@ -59,7 +55,6 @@ export const SurfServiceTicket = ({
                         </EuiFlexItem>
                         <SurfServiceTicketControls
                             serviceTicketDetail={serviceTicket}
-                            uniqueInformCustomers={uniqueCustomersArray}
                         />
                     </EuiFlexGroup>
                     <SurfServiceTicketDetailTabs
@@ -72,7 +67,6 @@ export const SurfServiceTicket = ({
                     {selectedTabId === ServiceTicketTabIds.GENERAL_TAB && (
                         <SurfServiceTicketGeneral
                             serviceTicketDetail={serviceTicket}
-                            uniqueInformCustomers={uniqueCustomersArray}
                             informCustomersWithIndex={informCustomersWithIndex}
                         />
                     )}
