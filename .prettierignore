@@ -9,5 +9,7 @@ packages/*/CHANGELOG.md
 /.changeset/*.md
 !/.changeset/README.md
 
+*.yaml
+
 .next
 node_modules
