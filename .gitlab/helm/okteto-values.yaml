@@ -1,3 +1,6 @@
+env:
+  NEXTAUTH_PROVIDER_ID: "keycloak"
+
 ingress:
   enabled: true
   tls:
