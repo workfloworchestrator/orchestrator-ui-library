@@ -17,16 +17,24 @@ deploy:
       command: >
         if [ $LOCAL_BACKEND = "true" ]; then
           echo "BACKEND_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
-          echo "CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "ORCHESTRATOR_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/api/ws/events" >> $OKTETO_ENV
+          echo "CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
+          echo "OAUTH2_CLIENT_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}" >> $OKTETO_ENV
           echo "OIDC_CONF_FULL_WELL_KNOWN_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
+          echo "OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle" >> $OKTETO_ENV
+          echo "OPA_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
         else
           echo "BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
-          echo "CIM_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "ORCHESTRATOR_WEBSOCKET_URL=wss://orchestrator.dev.automation.surf.net/api/ws/events" >> $OKTETO_ENV
+          echo "CIM_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "NETWORK_DASHBOARD_BASE_URL=https://netwerkdashboard.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
+          echo "OAUTH2_CLIENT_SECRET=${NEXTAUTH_SECRET_DEV}" >> $OKTETO_ENV
           echo "OIDC_CONF_FULL_WELL_KNOWN_URL=https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
+          echo "OPA_PUBLIC_BUNDLE_URL=https://localhost/api/v1/opa/public-bundle" >> $OKTETO_ENV
+          echo "OPA_CLIENT_ID=orchestrator-client" >> $OKTETO_ENV
         fi
     - name: Set URL prefix
       command: >
@@ -46,32 +54,39 @@ deploy:
       command: >
         helm upgrade --install --debug --wait
         -f .gitlab/helm/okteto-values.yaml
-        --set image.repository=${OKTETO_BUILD_ORCHESTRATOR_UI_IMAGE}
-        --set image.setTag=false
+        --set image.repository="${OKTETO_BUILD_ORCHESTRATOR_UI_IMAGE}"
+        --set image.setTag="false"
         --set nameOverride="${DEPLOY_NAME:-orchestrator-ui}"
         --set configMapName="${DEPLOY_NAME:-orchestrator-ui}"
         --set secret.secretName="${DEPLOY_NAME}"
         --set image.pullPolicy="Always"
         --set ingress.environmentUrl="${URL_P}.test.automation.surf.net"
-        --set healthChecks.enabled=false
+        --set healthChecks.enabled="false"
         --set env.ENVIRONMENT_NAME="${ENVIRONMENT_NAME:-Development}"
-        --set-string env.PROCESS_DETAIL_REFETCH_INTERVAL="${PROCESS_DETAIL_REFETCH_INTERVAL:-3000}"
         --set env.ORCHESTRATOR_API_HOST="${BACKEND_URL}"
-        --set env.ORCHESTRATOR_GRAPHQL_HOST="${BACKEND_URL}"
         --set env.ORCHESTRATOR_API_PATH="${ORCHESTRATOR_API_PATH:-/api}"
+        --set env.ORCHESTRATOR_GRAPHQL_HOST="${BACKEND_URL}"
         --set env.ORCHESTRATOR_GRAPHQL_PATH="${ORCHESTRATOR_GRAPHQL_PATH:-/api/graphql}"
-        --set env.IMS_BASE_URL="${BACKEND_URL}"
-        --set env.GRAPHQL_ENDPOINT_SURF="${BACKEND_URL}/cim/graphql"
-        --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
-        --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"
-        --set env.OAUTH2_CLIENT_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
-        --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
-        --set env.OIDC_CONF_FULL_WELL_KNOWN_URL="${OIDC_CONF_FULL_WELL_KNOWN_URL}"
         --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL}"
-        --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"
+        --set env.CIM_API_HOST="${CIM_API_HOST}"
+        --set env.CIM_API_PATH="${CIM_API_PATH:-/cim}"
+        --set env.IMS_BASE_URL="${BACKEND_URL}"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-false}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
-        --set env.CIM_API_HOST="${CIM_API_HOST}"
-        --set env.OPA_PUBLIC_BUNDLE_URL="https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle"
-        --set env.OPA_CLIENT_ID="orchestrator-client.test.automation.surf.net"
+        --set-string env.SHOW_WORKFLOW_INFORMATION_LINK="${SHOW_WORKFLOW_INFORMATION_LINK:-true}"
+        --set env.WORKFLOW_INFORMATION_LINK_URL="${WORKFLOW_INFORMATION_LINK_URL:-https://confluence.ia.surf.nl/display/SURFNOC/}"
+        --set env.GRAPHQL_ENDPOINT_SURF="${BACKEND_URL}/cim/graphql"
+        --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL:-https://grafana.surf.net}"
+        --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
+        --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"   
+        --set env.NEXTAUTH_PROVIDER_ID="keycloak"
+        --set env.NEXTAUTH_PROVIDER_NAME="Keycloak"
+        --set env.OAUTH2_CLIENT_ID="${OAUTH2_CLIENT_ID}"
+        --set env.OAUTH2_CLIENT_SECRET="${OAUTH2_CLIENT_SECRET}"
+        --set env.OIDC_CONF_FULL_WELL_KNOWN_URL="${OIDC_CONF_FULL_WELL_KNOWN_URL}"
+        --set env.OPA_PUBLIC_BUNDLE_URL="${OPA_PUBLIC_BUNDLE_URL}"
+        --set env.OPA_CLIENT_ID="${OPA_CLIENT_ID}"
+        --set env.NEXTAUTH_URL="https://${URL_P}.test.automation.surf.net/api/auth"        
+        --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui
+
