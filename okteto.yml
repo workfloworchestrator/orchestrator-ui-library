@@ -59,13 +59,13 @@ deploy:
         helm upgrade --install --debug --wait
         -f .gitlab/helm/okteto-values.yaml
         --set image.repository="${OKTETO_BUILD_ORCHESTRATOR_UI_IMAGE}"
-        --set image.setTag=false
+        --set image.setTag="false"
         --set nameOverride="${DEPLOY_NAME:-orchestrator-ui}"
         --set configMapName="${DEPLOY_NAME:-orchestrator-ui}"
         --set secret.secretName="${DEPLOY_NAME}"
         --set image.pullPolicy="Always"
         --set ingress.environmentUrl="${URL_P}.test.automation.surf.net"
-        --set healthChecks.enabled=false
+        --set healthChecks.enabled="false"
         --set env.ENVIRONMENT_NAME="${ENVIRONMENT_NAME:-Development}"
         --set env.ORCHESTRATOR_API_HOST="${BACKEND_URL}"
         --set env.ORCHESTRATOR_API_PATH="${ORCHESTRATOR_API_PATH:-/api}"
