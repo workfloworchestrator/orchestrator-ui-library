@@ -10,6 +10,7 @@ packages/*/CHANGELOG.md
 !/.changeset/README.md
 
 *.yaml
+*.yml
 
 .next
 node_modules
