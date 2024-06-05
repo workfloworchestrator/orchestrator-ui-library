@@ -1,33 +1,42 @@
 import React, { useState } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { EuiComboBox, EuiSpacer, EuiText } from '@elastic/eui';
 
-interface LirPrefixFilter {
-    name: string;
-    count: number;
-    selected: boolean;
-}
+import { LirPrefixFilter } from '@/types';
+
 type FilterCallback = (filters: LirPrefixFilter[]) => void;
 
-interface IProps {
-    items: LirPrefixFilter[];
+interface SurfLirPrefixFilterProps {
+    filters: LirPrefixFilter[];
     filterBy: FilterCallback;
     label?: string;
+    isLoading?: boolean;
 }
 
-export const SurfLirPrefixFilter = ({ items, filterBy, label }: IProps) => {
+export const SurfLirPrefixFilter = ({
+    filters,
+    filterBy,
+    label,
+    isLoading,
+}: SurfLirPrefixFilterProps) => {
+    const t = useTranslations('lirPrefixes');
     const transformFilterToComboOption = (filter: LirPrefixFilter) => ({
         label: filter.name,
         name: filter.name,
     });
-    const selectedFilterNames = items
-        .filter((f) => f.selected)
-        .map((f) => f.name);
-    const optionsStatic = items.map(transformFilterToComboOption);
+    console.log('filters', filters);
+    const selectedFilterNames = filters
+        .filter((filter) => filter.selected)
+        .map((filter) => filter.name);
+    const optionsStatic = filters.map(transformFilterToComboOption);
     const defaultSelection = optionsStatic.filter((f) => {
         return selectedFilterNames.includes(f.name);
     });
+
     const [selectedOptions, setSelected] = useState(defaultSelection);
+
     if (defaultSelection.length > 0 && selectedOptions.length === 0) {
         setSelected(defaultSelection);
     }
@@ -38,7 +47,7 @@ export const SurfLirPrefixFilter = ({ items, filterBy, label }: IProps) => {
     };
 
     return (
-        <React.Fragment>
+        <>
             {optionsStatic.length && (
                 <>
                     <EuiText>
@@ -46,9 +55,12 @@ export const SurfLirPrefixFilter = ({ items, filterBy, label }: IProps) => {
                     </EuiText>
                     <EuiSpacer size="s" />
                     <EuiComboBox
+                        isLoading={isLoading}
                         fullWidth={true}
                         aria-label="Filter by prefix"
-                        placeholder="Select prefixes"
+                        placeholder={
+                            isLoading ? t('loading') : t('selectPrefixes')
+                        }
                         options={optionsStatic}
                         selectedOptions={selectedOptions}
                         onChange={onChange}
@@ -57,6 +69,6 @@ export const SurfLirPrefixFilter = ({ items, filterBy, label }: IProps) => {
                     />
                 </>
             )}
-        </React.Fragment>
+        </>
     );
 };

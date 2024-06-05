@@ -169,7 +169,18 @@
     "lirPrefixes": {
         "lirPrefixesPageTitle": "LIR prefixes",
         "selectPrefixState": "Select prefix state",
-        "selectRootPrefixes": "Select root prefixes"
+        "selectRootPrefixes": "Select root prefixes",
+        "selectPrefixes": "Select prefixes",
+        "loading": "Loading...",
+        "customer": "Customer",
+        "subscriptionId": "Sub ID",
+        "description": "Description",
+        "family": "Fam",
+        "prefixLen": "Len",
+        "prefix": "Prefix",
+        "parent": "Parent",
+        "state": "State",
+        "startDate": "Start date"
     },
     "subscriptions": {
         "detail": {

@@ -30,13 +30,17 @@ export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
 export const NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY = 'nmsChassisListTable';
 export const NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY = 'nmsServicesListTable';
+export const LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY = 'lirPrefixesTable';
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 export const SERVICE_TICKET_POLLING_INTERVAL = 3000;
+export const LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER = 1000;
 
 // IPAM
 export const IPAM_BASE_PATH = '/surf/ipam';
 export const IPAM_ADDRESS_BY_ID_PATH = `${IPAM_BASE_PATH}/address_by_id`;
 export const IPAM_PREFIX_BY_ID_PATH = `${IPAM_BASE_PATH}/prefix_by_id`;
+export const IPAM_PREFIX_FILTERS_PATH = `${IPAM_BASE_PATH}/prefix_filters`;
+export const IPAM_PREFIX_SUBSCRIPTIONS_PATH = `${IPAM_BASE_PATH}/prefix_subscriptions/`;
 
 // IMS
 export const IMS_BASE_PATH = '/surf/ims';

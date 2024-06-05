@@ -22,11 +22,11 @@ import {
 import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
 import { SurfTransitionActionBadge } from '@/components/SurfBadges/SurfTransitionActionBadge';
 import { SurfDeleteServiceTicketButton } from '@/components/SurfServiceTickets/SurfServiceTicketButtons/SurfDeleteServiceTicketButton';
-import { sortData } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
 import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetCimTicketsQuery } from '@/rtk';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
+import { paginateData, sortData } from '@/utils/listPageUtils';
 
 const SERVICE_TICKET_FIELD_JIRA_ID: keyof ServiceTicketDefinition =
     'jira_ticket_id';
@@ -206,34 +206,13 @@ export const SurfServiceTicketsList = ({
         }
     };
 
-    const paginateServiceTickets = (
-        serviceTickets: ServiceTicketDefinition[],
-        pageIndex: number,
-        pageSize: number,
-    ) => {
-        let pageOfItems;
-        if (!pageIndex && !pageSize) {
-            pageOfItems = serviceTickets;
-        } else {
-            const startIndex = pageIndex * pageSize;
-            pageOfItems = serviceTickets.slice(
-                startIndex,
-                Math.min(startIndex + pageSize, serviceTickets.length),
-            );
-        }
-        return {
-            pageOfItems,
-            totalItemCount: serviceTickets.length,
-        };
-    };
-
     const sortedData = sortData(data ? [...data] : [], dataSorting);
-
-    const { pageOfItems, totalItemCount } = paginateServiceTickets(
-        sortedData ? sortedData : [],
-        pageIndex,
-        pageSize,
-    );
+    const { pageOfItems, totalItemCount } =
+        paginateData<ServiceTicketDefinition>(
+            sortedData ? sortedData : [],
+            pageIndex,
+            pageSize,
+        );
 
     const pagination = {
         pageIndex: pageIndex,

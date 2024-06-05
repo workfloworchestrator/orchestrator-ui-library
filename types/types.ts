@@ -4,6 +4,7 @@ import { ReactNode } from 'react';
 import {
     Process,
     ProductDefinition,
+    SubscriptionDetail,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 export interface CreateServiceTicketPayload {
@@ -397,6 +398,37 @@ export enum NmsServiceStatus {
     UP = 'UP',
     DOWN = 'DOWN',
     NOT_AVAILABLE = 'NA',
+}
+
+export type IpPrefixSubscription = {
+    customer_id: string;
+    subscription_id: string;
+    id: number;
+    prefix: string;
+    description: string;
+    state: number;
+    parent: string;
+    version: number;
+    prefixlen: number;
+    family: number;
+    network_address_as_int: number;
+    start_date: number;
+};
+
+export type IpPrefixSubscriptionListItem = Pick<
+    IpPrefixSubscription,
+    'prefix' | 'description' | 'state' | 'parent' | 'family'
+> & {
+    customerId: string;
+    subscriptionId: string;
+    prefixLen: number;
+    startDate: number;
+};
+
+export interface LirPrefixFilter {
+    name: string;
+    selected: boolean;
+    count: number;
 }
 
 export enum NmsChassisDetailTab {
