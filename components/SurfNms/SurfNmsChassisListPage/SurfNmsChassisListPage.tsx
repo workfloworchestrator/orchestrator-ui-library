@@ -13,7 +13,7 @@ import { SurfNmsPageLayout } from '@/components/SurfNms/SurfNmsPageLayout';
 import { NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY } from '@/constants-surf';
 import { NmsChassisListItem } from '@/types';
 
-export const SurfNmsChassisPage = () => {
+export const SurfNmsChassisListPage = () => {
     const localStorageKey = NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY;
     const [tableDefaults, setTableDefaults] =
         useState<StoredTableConfig<NmsChassisListItem>>();
