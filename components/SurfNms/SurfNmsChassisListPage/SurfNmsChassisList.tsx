@@ -9,13 +9,13 @@ import {
     DataDisplayParams,
     FilterQuery,
     GraphQLPageInfo,
-    PATH_WORKFLOWS,
     SortOrder,
     TableColumnKeys,
     WfoTableColumns,
     WfoTableWithFilter,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { NmsChassisListItem } from '@/types';
 
 const data: { chassis: NmsChassisListItem[]; pageInfo: GraphQLPageInfo } = {
@@ -100,7 +100,7 @@ export const SurfNmsChassisList = ({
             name: t('name'),
             width: '20%',
             render: (value) => (
-                <Link href={`${PATH_WORKFLOWS}/${value}`}>{value}</Link>
+                <Link href={`${PATH_NMS_CHASSIS}/${value}`}>{value}</Link>
             ),
         },
         location: {
