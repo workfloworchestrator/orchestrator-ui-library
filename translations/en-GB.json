@@ -180,7 +180,9 @@
         "prefix": "Prefix",
         "parent": "Parent",
         "state": "State",
-        "startDate": "Start date"
+        "startDate": "Start date",
+        "createLirPrefix": "Create",
+        "freeIpPrefix": "Free space - generated"
     },
     "subscriptions": {
         "detail": {

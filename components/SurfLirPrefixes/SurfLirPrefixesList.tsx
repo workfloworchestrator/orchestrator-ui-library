@@ -9,6 +9,7 @@ import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
+    PATH_START_NEW_WORKFLOW,
     PATH_SUBSCRIPTIONS,
     SortOrder,
     TableColumnKeys,
@@ -24,20 +25,12 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { mapApiLirPrefixResultToLirPrefixListItems } from '@/components/SurfLirPrefixes/lirPrefixesObjectMappers';
-import {
-    familyFullName,
-    filterIpPrefixSubscriptionsByStateOrRootPrefix,
-} from '@/components/SurfLirPrefixes/utils';
+import { familyFullName } from '@/components/SurfLirPrefixes/utils';
 import {
     LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
     LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
 } from '@/constants-surf';
-import { usePrefixSubscriptionsQuery } from '@/rtk/endpoints/lirPrefixes';
-import {
-    IpPrefixSubscription,
-    IpPrefixSubscriptionListItem,
-    LirPrefixFilter,
-} from '@/types';
+import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
 import { paginateData, sortData } from '@/utils/listPageUtils';
 
 const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
@@ -56,8 +49,8 @@ const LIR_PREFIX_FIELD_START_DATE: keyof IpPrefixSubscriptionListItem =
     'startDate';
 
 interface SurfLirPrefixesListProps {
-    rootPrefixFilters: LirPrefixFilter[];
-    prefixStateFilters: LirPrefixFilter[];
+    filteredPrefixSubscriptions: IpPrefixSubscription[];
+    lirPrefixesLoading: boolean;
     alwaysOnFilters?: FilterQuery<IpPrefixSubscription>[];
     defaultHiddenColumns: TableColumnKeys<IpPrefixSubscription> | undefined;
     localStorageKey: string;
@@ -74,13 +67,11 @@ interface SurfLirPrefixesListProps {
 }
 
 export const SurfLirPrefixesList = ({
-    rootPrefixFilters,
-    prefixStateFilters,
+    filteredPrefixSubscriptions,
     dataDisplayParams,
+    lirPrefixesLoading,
 }: SurfLirPrefixesListProps) => {
     const t = useTranslations('lirPrefixes');
-    const { data: prefixSubscriptions, isFetching: lirPrefixesLoading } =
-        usePrefixSubscriptionsQuery();
     const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
     const [pageIndex, setPageIndex] = useState(0);
     const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
@@ -91,18 +82,11 @@ export const SurfLirPrefixesList = ({
         sortOrder: SortOrder.DESC,
     });
 
-    const filteredPrefixSubscriptions =
-        filterIpPrefixSubscriptionsByStateOrRootPrefix(
-            rootPrefixFilters,
-            prefixStateFilters,
-            prefixSubscriptions,
-        );
-
     const getCustomerFullNameFromId = (customerId: string): string => {
         const customer = customers?.find(
             (customer) => customer.customerId === customerId,
         );
-        return customer?.fullname ?? '';
+        return customer?.fullname ?? 'N/A';
     };
 
     const columns: WfoTableColumns<IpPrefixSubscriptionListItem> = {
@@ -122,12 +106,17 @@ export const SurfLirPrefixesList = ({
             name: t('subscriptionId'),
             width: '90',
             render: (value) => {
-                return (
-                    value && (
-                        <Link href={`${PATH_SUBSCRIPTIONS}/${value}`}>
-                            <WfoFirstPartUUID UUID={value} />
-                        </Link>
-                    )
+                return value ? (
+                    <Link href={`${PATH_SUBSCRIPTIONS}/${value}`}>
+                        <WfoFirstPartUUID UUID={value} />
+                    </Link>
+                ) : (
+                    <Link
+                        href={`${PATH_START_NEW_WORKFLOW}/create_ip_prefix?productId=a1f3cf7d-c3c5-469b-9aab-e8cafb262ad7`}
+                        target="_blank"
+                    >
+                        <p>{t('createLirPrefix')}</p>
+                    </Link>
                 );
             },
         },
@@ -135,6 +124,7 @@ export const SurfLirPrefixesList = ({
             field: LIR_PREFIX_FIELD_DESCRIPTION,
             name: t('description'),
             width: '175',
+            render: (value) => (value ? value : t('freeIpPrefix')),
         },
         family: {
             field: LIR_PREFIX_FIELD_FAMILY,
@@ -217,7 +207,7 @@ export const SurfLirPrefixesList = ({
     };
 
     return (
-        <WfoTableWithFilter
+        <WfoTableWithFilter<IpPrefixSubscriptionListItem>
             data={
                 pageOfItems
                     ? mapApiLirPrefixResultToLirPrefixListItems(pageOfItems)

@@ -26,7 +26,7 @@ export const filterIpPrefixSubscriptionsByStateOrRootPrefix = (
         return filteredByStates ?? [];
     } else {
         return (
-            ipPrefixSubscriptions?.filter((item) =>
+            filteredByStates?.filter((item) =>
                 rootPrefixFilters.some((filter) => item.parent === filter.name),
             ) ?? []
         );

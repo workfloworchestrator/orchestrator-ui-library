@@ -15,16 +15,22 @@ import {
     StoredTableConfig,
     ipamStates,
     useDataDisplayParams,
+    useFreeSubnetsQuery,
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfLirPrefixFilter } from '@/components/SurfLirPrefixes/SurfLirPrefixFilter';
 import { SurfLirPrefixesList } from '@/components/SurfLirPrefixes/SurfLirPrefixesList';
+import { filterIpPrefixSubscriptionsByStateOrRootPrefix } from '@/components/SurfLirPrefixes/utils';
 import {
     DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
     LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
 } from '@/constants-surf';
-import { useGetIpamFiltersQuery } from '@/rtk/endpoints/lirPrefixes';
+import {
+    useGetAllFreeSubnetsQuery,
+    useGetIpamFiltersQuery,
+    usePrefixSubscriptionsQuery,
+} from '@/rtk/endpoints/lirPrefixes';
 import { IpPrefixSubscription, LirPrefixFilter } from '@/types';
 
 const prefixStates = ipamStates
@@ -51,7 +57,6 @@ export const SurfLirPrefixesPage = () => {
     const t = useTranslations('lirPrefixes');
     const { data: ipamFilters, isFetching: ipamFiltersLoading } =
         useGetIpamFiltersQuery();
-
     const [prefixStatesFilters, setPrefixStatesFilters] = useState([
         prefixStates[1],
     ]);
@@ -59,6 +64,15 @@ export const SurfLirPrefixesPage = () => {
         LirPrefixFilter[]
     >([]);
 
+    const { data: freePrefixes } = useGetAllFreeSubnetsQuery(
+        {
+            networkAddressesWithPrefixLen:
+                ipamFilters?.map((ipamFilter) => ipamFilter.prefix) ?? [],
+        },
+        { skip: ipamFiltersLoading },
+    );
+    console.log('freePrefixes', freePrefixes);
+    console.log('ipamFilters', ipamFilters);
     console.log('prefixStatesFilters', prefixStatesFilters);
     console.log('rootPrefixesFilters', rootPrefixesFilters);
 
@@ -92,6 +106,20 @@ export const SurfLirPrefixesPage = () => {
             },
         });
 
+    const { data: prefixSubscriptions, isFetching: lirPrefixesLoading } =
+        usePrefixSubscriptionsQuery();
+
+    const allPrefixes = prefixSubscriptions?.concat(freePrefixes ?? []);
+
+    console.log('prefixSubscriptions', prefixSubscriptions);
+
+    const filteredPrefixSubscriptions =
+        filterIpPrefixSubscriptionsByStateOrRootPrefix(
+            rootPrefixesFilters,
+            prefixStatesFilters,
+            allPrefixes,
+        );
+
     return (
         <>
             <EuiPageHeader pageTitle={t('lirPrefixesPageTitle')} />
@@ -116,8 +144,10 @@ export const SurfLirPrefixesPage = () => {
             </EuiFlexGroup>
             <EuiSpacer />
             <SurfLirPrefixesList
-                rootPrefixFilters={rootPrefixesFilters}
-                prefixStateFilters={prefixStatesFilters}
+                // rootPrefixFilters={rootPrefixesFilters}
+                // prefixStateFilters={prefixStatesFilters}
+                filteredPrefixSubscriptions={filteredPrefixSubscriptions}
+                lirPrefixesLoading={lirPrefixesLoading}
                 localStorageKey={LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY}
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
                 dataDisplayParams={dataDisplayParams}
