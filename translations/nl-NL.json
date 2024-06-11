@@ -150,7 +150,15 @@
         },
         "chassis": {
             "name": "Naam",
-            "location": "Locatie"
+            "location": "Locatie",
+            "detail": {
+                "tabs": {
+                    "ports": "Poorten",
+                    "general": "Algemeen",
+                    "services": "Services",
+                    "customers": "Klanten"
+                }
+            }
         },
         "services": {
             "description": "Beschrijving",

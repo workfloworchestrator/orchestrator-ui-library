@@ -150,7 +150,15 @@
         },
         "chassis": {
             "name": "Name",
-            "location": "Location"
+            "location": "Location",
+            "detail": {
+                "tabs": {
+                    "ports": "Ports",
+                    "general": "General",
+                    "services": "Services",
+                    "customers": "Customers"
+                }
+            }
         },
         "services": {
             "description": "Description",
