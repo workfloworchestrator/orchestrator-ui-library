@@ -1,9 +1,4 @@
 import {
-    SortOrder,
-    WfoDataSorting,
-} from '@orchestrator-ui/orchestrator-ui-components';
-
-import {
     BackgroundJobLog,
     CimAppSettings,
     CustomerWithEmailsMesssages,

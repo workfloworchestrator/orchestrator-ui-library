@@ -13,11 +13,11 @@ import {
     PATH_SUBSCRIPTIONS,
     SortOrder,
     TableColumnKeys,
+    WfoBasicTable,
     WfoDataSorting,
     WfoDateTime,
     WfoFirstPartUUID,
     WfoTableColumns,
-    WfoTableWithFilter,
     getSortDirectionFromString,
     ipamStates,
     parseDate,
@@ -26,10 +26,7 @@ import {
 
 import { mapApiLirPrefixResultToLirPrefixListItems } from '@/components/SurfLirPrefixes/lirPrefixesObjectMappers';
 import { familyFullName } from '@/components/SurfLirPrefixes/utils';
-import {
-    LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
-    LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
-} from '@/constants-surf';
+import { LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER } from '@/constants-surf';
 import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
 import { paginateData, sortData } from '@/utils/listPageUtils';
 
@@ -51,19 +48,22 @@ const LIR_PREFIX_FIELD_START_DATE: keyof IpPrefixSubscriptionListItem =
 interface SurfLirPrefixesListProps {
     filteredPrefixSubscriptions: IpPrefixSubscription[];
     lirPrefixesLoading: boolean;
-    alwaysOnFilters?: FilterQuery<IpPrefixSubscription>[];
-    defaultHiddenColumns: TableColumnKeys<IpPrefixSubscription> | undefined;
+    alwaysOnFilters?: FilterQuery<IpPrefixSubscriptionListItem>[];
+    defaultHiddenColumns:
+        | TableColumnKeys<IpPrefixSubscriptionListItem>
+        | undefined;
     localStorageKey: string;
-    dataDisplayParams: DataDisplayParams<IpPrefixSubscription>;
+    dataDisplayParams: DataDisplayParams<IpPrefixSubscriptionListItem>;
     setDataDisplayParam: <
-        DisplayParamKey extends keyof DataDisplayParams<IpPrefixSubscription>,
+        DisplayParamKey extends
+            keyof DataDisplayParams<IpPrefixSubscriptionListItem>,
     >(
         prop: DisplayParamKey,
-        value: DataDisplayParams<IpPrefixSubscription>[DisplayParamKey],
+        value: DataDisplayParams<IpPrefixSubscriptionListItem>[DisplayParamKey],
     ) => void;
     overrideDefaultTableColumns?: (
-        defaultTableColumns: WfoTableColumns<IpPrefixSubscription>,
-    ) => WfoTableColumns<IpPrefixSubscription>;
+        defaultTableColumns: WfoTableColumns<IpPrefixSubscriptionListItem>,
+    ) => WfoTableColumns<IpPrefixSubscriptionListItem>;
 }
 
 export const SurfLirPrefixesList = ({
@@ -76,7 +76,7 @@ export const SurfLirPrefixesList = ({
     const [pageIndex, setPageIndex] = useState(0);
     const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
     const [dataSorting, setDataSorting] = useState<
-        WfoDataSorting<IpPrefixSubscription>
+        WfoDataSorting<IpPrefixSubscriptionListItem>
     >({
         field: 'description',
         sortOrder: SortOrder.DESC,
@@ -94,6 +94,7 @@ export const SurfLirPrefixesList = ({
             field: LIR_PREFIX_FIELD_CUSTOMER_ID,
             name: t('customer'),
             width: '175',
+            sortable: false,
             render: (value) =>
                 !customers ? (
                     <EuiLoadingSpinner />
@@ -171,7 +172,7 @@ export const SurfLirPrefixesList = ({
     const onCriteriaChange = ({
         page,
         sort,
-    }: Criteria<IpPrefixSubscription>) => {
+    }: Criteria<IpPrefixSubscriptionListItem>) => {
         if (page) {
             const { index: pageIndex, size: pageSize } = page;
             setPageIndex(pageIndex);
@@ -189,16 +190,19 @@ export const SurfLirPrefixesList = ({
         }
     };
 
-    const sortedData = sortData<IpPrefixSubscription>(
-        filteredPrefixSubscriptions ? [...filteredPrefixSubscriptions] : [],
+    const mappedData = mapApiLirPrefixResultToLirPrefixListItems(
+        filteredPrefixSubscriptions,
+    );
+    const sortedData = sortData<IpPrefixSubscriptionListItem>(
+        mappedData,
         dataSorting,
     );
-    const { pageOfItems, totalItemCount } = paginateData<IpPrefixSubscription>(
-        sortedData ? sortedData : [],
-        pageIndex,
-        pageSize,
-    );
-
+    const { pageOfItems, totalItemCount } =
+        paginateData<IpPrefixSubscriptionListItem>(
+            sortedData,
+            pageIndex,
+            pageSize,
+        );
     const pagination = {
         pageIndex: pageIndex,
         pageSize: pageSize,
@@ -207,28 +211,16 @@ export const SurfLirPrefixesList = ({
     };
 
     return (
-        <WfoTableWithFilter<IpPrefixSubscriptionListItem>
-            data={
-                pageOfItems
-                    ? mapApiLirPrefixResultToLirPrefixListItems(pageOfItems)
-                    : []
-            }
-            tableColumns={columns}
+        <WfoBasicTable<IpPrefixSubscriptionListItem> //TODO: Switch to WfoTableWithFilter when GraphQL is implemented
+            data={pageOfItems}
+            columns={columns}
             pagination={pagination}
             dataSorting={dataSorting}
             isLoading={lirPrefixesLoading}
-            localStorageKey={LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY}
             onCriteriaChange={onCriteriaChange}
-            onUpdateDataSort={(currentSort) => {
+            onUpdateDataSorting={(currentSort) => {
                 setDataSorting(currentSort);
             }}
-            onUpdatePage={(page) => {
-                setPageIndex(page?.index ?? 0);
-                setPageSize(page?.size ?? 0);
-            }}
-            onUpdateQueryString={() => {}}
-            defaultHiddenColumns={[]}
-            queryString={''}
         />
     );
 };

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { EuiComboBox, EuiSpacer, EuiText } from '@elastic/eui';
+import { EuiComboBoxOptionOption } from '@elastic/eui/src/components/combo_box/types';
 
 import { LirPrefixFilter } from '@/types';
 
@@ -26,7 +27,11 @@ export const SurfLirPrefixFilter = ({
         label: filter.name,
         name: filter.name,
     });
-    console.log('filters', filters);
+    const transformComboOptionToFilter = (option: EuiComboBoxOptionOption) => ({
+        name: option.name ?? '',
+        selected: true,
+        count: 0,
+    });
     const selectedFilterNames = filters
         .filter((filter) => filter.selected)
         .map((filter) => filter.name);
@@ -35,15 +40,16 @@ export const SurfLirPrefixFilter = ({
         return selectedFilterNames.includes(f.name);
     });
 
-    const [selectedOptions, setSelected] = useState(defaultSelection);
+    const [selectedOptions, setSelected] =
+        useState<EuiComboBoxOptionOption[]>(defaultSelection);
 
     if (defaultSelection.length > 0 && selectedOptions.length === 0) {
         setSelected(defaultSelection);
     }
 
-    const onChange = (selectedOptions: any[]) => {
+    const onChange = (selectedOptions: EuiComboBoxOptionOption[]) => {
         setSelected(selectedOptions);
-        filterBy(selectedOptions);
+        filterBy(selectedOptions.map(transformComboOptionToFilter));
     };
 
     return (

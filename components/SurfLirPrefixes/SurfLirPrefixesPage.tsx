@@ -15,7 +15,6 @@ import {
     StoredTableConfig,
     ipamStates,
     useDataDisplayParams,
-    useFreeSubnetsQuery,
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -23,7 +22,7 @@ import { SurfLirPrefixFilter } from '@/components/SurfLirPrefixes/SurfLirPrefixF
 import { SurfLirPrefixesList } from '@/components/SurfLirPrefixes/SurfLirPrefixesList';
 import { filterIpPrefixSubscriptionsByStateOrRootPrefix } from '@/components/SurfLirPrefixes/utils';
 import {
-    DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
+    DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE,
     LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
 } from '@/constants-surf';
 import {
@@ -31,7 +30,7 @@ import {
     useGetIpamFiltersQuery,
     usePrefixSubscriptionsQuery,
 } from '@/rtk/endpoints/lirPrefixes';
-import { IpPrefixSubscription, LirPrefixFilter } from '@/types';
+import { IpPrefixSubscriptionListItem, LirPrefixFilter } from '@/types';
 
 const prefixStates = ipamStates
     .filter((s) => s)
@@ -64,24 +63,22 @@ export const SurfLirPrefixesPage = () => {
         LirPrefixFilter[]
     >([]);
 
-    const { data: freePrefixes } = useGetAllFreeSubnetsQuery(
-        {
-            networkAddressesWithPrefixLen:
-                ipamFilters?.map((ipamFilter) => ipamFilter.prefix) ?? [],
-        },
-        { skip: ipamFiltersLoading },
-    );
-    console.log('freePrefixes', freePrefixes);
-    console.log('ipamFilters', ipamFilters);
-    console.log('prefixStatesFilters', prefixStatesFilters);
-    console.log('rootPrefixesFilters', rootPrefixesFilters);
+    const { data: freePrefixes, isFetching: freePrefixesFetching } =
+        useGetAllFreeSubnetsQuery(
+            {
+                networkAddressesWithPrefixLen:
+                    ipamFilters?.map((ipamFilter) => ipamFilter.prefix) ?? [],
+            },
+            { skip: ipamFiltersLoading },
+        );
 
     const [tableDefaults, setTableDefaults] =
-        useState<StoredTableConfig<IpPrefixSubscription>>();
+        useState<StoredTableConfig<IpPrefixSubscriptionListItem>>();
 
-    const getStoredTableConfig = useStoredTableConfig<IpPrefixSubscription>(
-        LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
-    );
+    const getStoredTableConfig =
+        useStoredTableConfig<IpPrefixSubscriptionListItem>(
+            LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
+        );
 
     useEffect(() => {
         const storedConfig = getStoredTableConfig();
@@ -92,14 +89,14 @@ export const SurfLirPrefixesPage = () => {
     }, [getStoredTableConfig]);
 
     const { dataDisplayParams, setDataDisplayParam } =
-        useDataDisplayParams<IpPrefixSubscription>({
+        useDataDisplayParams<IpPrefixSubscriptionListItem>({
             // TODO: Improvement: A default pageSize value is set to avoid a graphql error when the query is executed
             // the fist time before the useEffect has populated the tableDefaults. Better is to create a way for
             // the query to wait for the values to be available
             // https://github.com/workfloworchestrator/orchestrator-ui/issues/261
             pageSize:
                 tableDefaults?.selectedPageSize ||
-                DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
+                DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE,
             sortBy: {
                 field: 'description',
                 order: SortOrder.DESC,
@@ -110,8 +107,6 @@ export const SurfLirPrefixesPage = () => {
         usePrefixSubscriptionsQuery();
 
     const allPrefixes = prefixSubscriptions?.concat(freePrefixes ?? []);
-
-    console.log('prefixSubscriptions', prefixSubscriptions);
 
     const filteredPrefixSubscriptions =
         filterIpPrefixSubscriptionsByStateOrRootPrefix(
@@ -144,10 +139,8 @@ export const SurfLirPrefixesPage = () => {
             </EuiFlexGroup>
             <EuiSpacer />
             <SurfLirPrefixesList
-                // rootPrefixFilters={rootPrefixesFilters}
-                // prefixStateFilters={prefixStatesFilters}
                 filteredPrefixSubscriptions={filteredPrefixSubscriptions}
-                lirPrefixesLoading={lirPrefixesLoading}
+                lirPrefixesLoading={lirPrefixesLoading || freePrefixesFetching}
                 localStorageKey={LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY}
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
                 dataDisplayParams={dataDisplayParams}

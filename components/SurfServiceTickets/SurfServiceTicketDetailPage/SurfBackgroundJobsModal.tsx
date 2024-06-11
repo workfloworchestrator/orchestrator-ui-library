@@ -24,9 +24,9 @@ import {
 import {
     makeDescriptionListItem,
     mapBackgroundLogToColumns,
-    sortData,
 } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
 import { BackgroundJobLog, BackgroundJobLogColumns } from '@/types';
+import { sortData } from '@/utils/listPageUtils';
 
 interface WfoBackgroundJobsModalProps {
     data: BackgroundJobLog[];
