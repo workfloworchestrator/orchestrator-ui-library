@@ -7,11 +7,9 @@ import { EuiComboBoxOptionOption } from '@elastic/eui/src/components/combo_box/t
 
 import { LirPrefixFilter } from '@/types';
 
-type FilterCallback = (filters: LirPrefixFilter[]) => void;
-
 interface SurfLirPrefixFilterProps {
     filters: LirPrefixFilter[];
-    filterBy: FilterCallback;
+    filterBy: (filters: LirPrefixFilter[]) => void;
     label?: string;
     isLoading?: boolean;
 }
