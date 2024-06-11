@@ -1,34 +1,51 @@
 import React from 'react';
 
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/router';
+import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import { EuiPageHeader, EuiSpacer, EuiTab, EuiTabs } from '@elastic/eui';
+import { EuiPageHeader, EuiSpacer } from '@elastic/eui';
+import type { WfoFilterTab } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoFilterTabs } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { NmsChassisDetailTabs } from '../types';
+import { NmsChassisDetailTab } from '@/types';
 
 export const SurfNmsChassisDetailPage = () => {
-    const router = useRouter();
-    const t = useTranslations('nms');
-    const currentPath = router.pathname;
+    const t = useTranslations('nms.chassis.detail');
+    const [activeTab, setActiveTab] = useQueryParam<string, string>(
+        'activeTab',
+        withDefault(StringParam, NmsChassisDetailTab.PORTS),
+    );
 
-    const tabs: string[] = [];
+    const chassisDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
+        {
+            id: NmsChassisDetailTab.PORTS,
+            translationKey: 'ports',
+        },
+        {
+            id: NmsChassisDetailTab.GENERAL,
+            translationKey: 'general',
+        },
+        {
+            id: NmsChassisDetailTab.SERVICES,
+            translationKey: 'services',
+        },
+        {
+            id: NmsChassisDetailTab.CUSTOMERS,
+            translationKey: 'customers',
+        },
+    ];
 
     return (
         <>
             <EuiPageHeader pageTitle={t('title')} />
             <EuiSpacer size="m" />
-            <EuiTabs>
-                {tabs.map(({ id, translationKey: name, path }) => (
-                    <EuiTab
-                        key={id}
-                        isSelected={path === currentPath}
-                        onClick={() => router.push(path)}
-                    >
-                        {t(`tabs.${name}`)}
-                    </EuiTab>
-                ))}
-            </EuiTabs>
+            <WfoFilterTabs
+                tabs={chassisDetailPageTabs}
+                selectedTab={activeTab}
+                translationNamespace="nms.chassis.detail.tabs"
+                onChangeTab={(selectedTab) => setActiveTab(selectedTab)}
+            />
+            Tab: {activeTab}
             <EuiSpacer size="xxl" />
         </>
     );
