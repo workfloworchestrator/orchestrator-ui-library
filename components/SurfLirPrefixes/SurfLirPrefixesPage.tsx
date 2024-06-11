@@ -33,7 +33,7 @@ import {
 import { IpPrefixSubscriptionListItem, LirPrefixFilter } from '@/types';
 
 const prefixStates = ipamStates
-    .filter((s) => s)
+    .filter((state) => state)
     .map((state) => ({
         name: state ?? '',
         selected: state === 'Allocated',

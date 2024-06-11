@@ -1,5 +1,8 @@
 // URLs
-import { IPAM_ENDPOINT } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    IPAM_ENDPOINT,
+    PATH_START_NEW_WORKFLOW,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 export const IP_PREFIXES =
     'https://orchestrator-v1.automation.surf.net/prefixes';
@@ -37,13 +40,16 @@ export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 export const DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE = 100;
 export const SERVICE_TICKET_POLLING_INTERVAL = 3000;
 export const LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER = 1000;
+const CREATE_IP_PREFIX_PATH = 'create_ip_prefix';
+const IP_PREFIX_PRODUCT_ID = 'a1f3cf7d-c3c5-469b-9aab-e8cafb262ad7';
+export const LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX = `${PATH_START_NEW_WORKFLOW}/${CREATE_IP_PREFIX_PATH}?productId=${IP_PREFIX_PRODUCT_ID}`;
 
 // IPAM
 export const IPAM_BASE_PATH = '/surf/ipam';
 export const IPAM_ADDRESS_BY_ID_PATH = `${IPAM_BASE_PATH}/address_by_id`;
 export const IPAM_PREFIX_BY_ID_PATH = `${IPAM_BASE_PATH}/prefix_by_id`;
 export const IPAM_PREFIX_FILTERS_PATH = `${IPAM_BASE_PATH}/prefix_filters`;
-export const IPAM_PREFIX_SUBSCRIPTIONS_PATH = `${IPAM_BASE_PATH}/prefix_subscriptions/`;
+export const IPAM_PREFIX_SUBSCRIPTIONS_PATH = `${IPAM_BASE_PATH}/prefix_subscriptions`;
 export const IPAM_FREE_SUBNETS_ENDPOINT = `${IPAM_ENDPOINT}/free_subnets`;
 
 // IMS

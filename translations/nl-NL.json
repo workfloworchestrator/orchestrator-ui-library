@@ -182,7 +182,8 @@
         "state": "State",
         "startDate": "Starttijd",
         "createLirPrefix": "Maak",
-        "freeIpPrefix": "Vrije ruimte - gegenereerd"
+        "freeIpPrefix": "Vrije ruimte - gegenereerd",
+        "filterByPrefix": "Filter op prefix"
     },
     "subscriptions": {
         "detail": {

@@ -34,8 +34,8 @@ export const SurfLirPrefixFilter = ({
         .filter((filter) => filter.selected)
         .map((filter) => filter.name);
     const optionsStatic = filters.map(transformFilterToComboOption);
-    const defaultSelection = optionsStatic.filter((f) => {
-        return selectedFilterNames.includes(f.name);
+    const defaultSelection = optionsStatic.filter((filter) => {
+        return selectedFilterNames.includes(filter.name);
     });
 
     const [selectedOptions, setSelected] =
@@ -61,7 +61,7 @@ export const SurfLirPrefixFilter = ({
                     <EuiComboBox
                         isLoading={isLoading}
                         fullWidth={true}
-                        aria-label="Filter by prefix"
+                        aria-label={t('filterByPrefix')}
                         placeholder={
                             isLoading ? t('loading') : t('selectPrefixes')
                         }

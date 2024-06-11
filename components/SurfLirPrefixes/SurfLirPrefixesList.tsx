@@ -9,7 +9,6 @@ import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
-    PATH_START_NEW_WORKFLOW,
     PATH_SUBSCRIPTIONS,
     SortOrder,
     TableColumnKeys,
@@ -26,7 +25,10 @@ import {
 
 import { mapApiLirPrefixResultToLirPrefixListItems } from '@/components/SurfLirPrefixes/lirPrefixesObjectMappers';
 import { familyFullName } from '@/components/SurfLirPrefixes/utils';
-import { LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER } from '@/constants-surf';
+import {
+    LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
+    LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX,
+} from '@/constants-surf';
 import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
 import { paginateData, sortData } from '@/utils/listPageUtils';
 
@@ -113,7 +115,7 @@ export const SurfLirPrefixesList = ({
                     </Link>
                 ) : (
                     <Link
-                        href={`${PATH_START_NEW_WORKFLOW}/create_ip_prefix?productId=a1f3cf7d-c3c5-469b-9aab-e8cafb262ad7`}
+                        href={LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}
                         target="_blank"
                     >
                         <p>{t('createLirPrefix')}</p>
