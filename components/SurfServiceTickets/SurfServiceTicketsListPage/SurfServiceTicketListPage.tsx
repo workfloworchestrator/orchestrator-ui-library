@@ -28,7 +28,7 @@ import {
     DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
-import { ServiceTicketDefinition, WfoServiceTicketListTabType } from '@/types';
+import { ServiceTicketDefinition, WfoServiceTicketListTab } from '@/types';
 
 import { SurfServiceTicketsList } from './SurfServiceTicketsList';
 import { getServiceTicketListTabTypeFromString } from './getServiceTicketListTabTypeFromString';
@@ -40,7 +40,7 @@ export const SurfServiceTicketListPage = () => {
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',
-        withDefault(StringParam, WfoServiceTicketListTabType.ACTIVE),
+        withDefault(StringParam, WfoServiceTicketListTab.ACTIVE),
     );
 
     const [tableDefaults, setTableDefaults] =
@@ -50,7 +50,7 @@ export const SurfServiceTicketListPage = () => {
         getServiceTicketListTabTypeFromString(activeTab);
 
     const localStorageKey =
-        selectedServiceTicketListTab === WfoServiceTicketListTabType.ACTIVE
+        selectedServiceTicketListTab === WfoServiceTicketListTab.ACTIVE
             ? ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY
             : COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY;
 
@@ -87,7 +87,7 @@ export const SurfServiceTicketListPage = () => {
     };
 
     const handleChangeServiceTicketListTab = (
-        updatedServiceTicketListTab: WfoServiceTicketListTabType,
+        updatedServiceTicketListTab: WfoServiceTicketListTab,
     ) => {
         setActiveTab(updatedServiceTicketListTab);
         setDataDisplayParam('pageIndex', 0);

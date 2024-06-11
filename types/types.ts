@@ -6,11 +6,6 @@ import {
     ProductDefinition,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-export enum WfoServiceTicketListTabType {
-    ACTIVE = 'ACTIVE',
-    COMPLETED = 'COMPLETED',
-}
-
 export interface CreateServiceTicketPayload {
     ims_pw_id: string;
     jira_ticket_id: string;
@@ -402,4 +397,21 @@ export enum NmsServiceStatus {
     UP = 'UP',
     DOWN = 'DOWN',
     NOT_AVAILABLE = 'NA',
+}
+
+export enum NmsChassisDetailTab {
+    PORTS = 'ports',
+    GENERAL = 'general',
+    SERVICES = 'services',
+    CUSTOMERS = 'customers',
+}
+
+export enum NmsChassisListTab {
+    SERVICES = 'services',
+    CUSTOMERS = 'customers',
+}
+
+export enum WfoServiceTicketListTab {
+    ACTIVE = 'ACTIVE',
+    COMPLETED = 'COMPLETED',
 }

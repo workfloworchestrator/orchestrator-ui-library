@@ -3,15 +3,15 @@ import { WfoFilterTab } from '@orchestrator-ui/orchestrator-ui-components';
 import {
     ServiceTicketDefinition,
     ServiceTicketProcessState,
-    WfoServiceTicketListTabType,
+    WfoServiceTicketListTab,
 } from '../../../types';
 
 export const defaultServiceTicketsListTabs: WfoFilterTab<
-    WfoServiceTicketListTabType,
+    WfoServiceTicketListTab,
     ServiceTicketDefinition
 >[] = [
     {
-        id: WfoServiceTicketListTabType.ACTIVE,
+        id: WfoServiceTicketListTab.ACTIVE,
         translationKey: 'active',
         alwaysOnFilters: [
             {
@@ -37,7 +37,7 @@ export const defaultServiceTicketsListTabs: WfoFilterTab<
         ],
     },
     {
-        id: WfoServiceTicketListTabType.COMPLETED,
+        id: WfoServiceTicketListTab.COMPLETED,
         translationKey: 'completed',
         alwaysOnFilters: [
             {

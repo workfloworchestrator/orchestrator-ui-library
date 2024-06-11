@@ -17,7 +17,7 @@ interface NmsLayoutProps {
     tabs?: NmsTab[];
 }
 
-export interface NmsTab {
+interface NmsTab {
     id: number;
     translationKey: string;
     path: string;

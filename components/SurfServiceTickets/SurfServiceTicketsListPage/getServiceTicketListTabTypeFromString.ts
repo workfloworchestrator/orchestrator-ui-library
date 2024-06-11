@@ -1,17 +1,17 @@
-import { WfoServiceTicketListTabType } from '../../../types';
+import { WfoServiceTicketListTab } from '@/types';
 
 export const getServiceTicketListTabTypeFromString = (
     tabId?: string,
-): WfoServiceTicketListTabType | undefined => {
+): WfoServiceTicketListTab | undefined => {
     if (!tabId) {
         return undefined;
     }
 
     switch (tabId.toUpperCase()) {
-        case WfoServiceTicketListTabType.ACTIVE.toString():
-            return WfoServiceTicketListTabType.ACTIVE;
-        case WfoServiceTicketListTabType.COMPLETED.toString():
-            return WfoServiceTicketListTabType.COMPLETED;
+        case WfoServiceTicketListTab.ACTIVE.toString():
+            return WfoServiceTicketListTab.ACTIVE;
+        case WfoServiceTicketListTab.COMPLETED.toString():
+            return WfoServiceTicketListTab.COMPLETED;
 
         default:
             return undefined;
