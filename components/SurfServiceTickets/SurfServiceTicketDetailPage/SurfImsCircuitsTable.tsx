@@ -30,7 +30,7 @@ export const SurfImsCircuitsTable = ({
         ims_circuit_id: {
             field: 'ims_circuit_id',
             name: t('imsCircuitId'),
-            width: '20',
+            width: '20px',
             render: (value) => (
                 <EuiText color={theme.colors.primary} size={'xs'}>
                     <EuiLink href={imsLink + value} target="_blank">
@@ -42,14 +42,14 @@ export const SurfImsCircuitsTable = ({
         ims_circuit_name: {
             field: 'ims_circuit_name',
             name: t('imsCircuitName'),
-            width: '70',
+            width: '70px',
             truncateText: false,
             render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
         extra_information: {
             field: 'extra_information',
             name: t('extraInformation'),
-            width: '70',
+            width: '70px',
             truncateText: false,
 
             render: (value) => (
@@ -61,7 +61,7 @@ export const SurfImsCircuitsTable = ({
         impact: {
             field: 'impact',
             name: t('impact'),
-            width: '16',
+            width: '16px',
             render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
     };
