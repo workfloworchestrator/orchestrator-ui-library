@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiLink, EuiText } from '@elastic/eui';
+import { EuiLink, EuiText, EuiTextBlockTruncate } from '@elastic/eui';
 import {
     WfoBasicTable,
     WfoTableColumns,
@@ -30,10 +30,10 @@ export const SurfImsCircuitsTable = ({
         ims_circuit_id: {
             field: 'ims_circuit_id',
             name: t('imsCircuitId'),
-            width: '5%',
+            width: '20',
             render: (value) => (
                 <EuiText color={theme.colors.primary} size={'xs'}>
-                    <EuiLink href={imsLink + value}>
+                    <EuiLink href={imsLink + value} target="_blank">
                         <b>{value}</b>
                     </EuiLink>
                 </EuiText>
@@ -42,29 +42,31 @@ export const SurfImsCircuitsTable = ({
         ims_circuit_name: {
             field: 'ims_circuit_name',
             name: t('imsCircuitName'),
-            width: '40%',
+            width: '70',
+            truncateText: false,
             render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
         extra_information: {
             field: 'extra_information',
             name: t('extraInformation'),
-            width: '40%',
-            render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
+            width: '70',
+            truncateText: false,
+
+            render: (value) => (
+                <EuiText className="eui-textBreakWord" size={'xs'}>
+                    {value}
+                </EuiText>
+            ),
         },
         impact: {
             field: 'impact',
             name: t('impact'),
-            width: '5%',
+            width: '16',
             render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
     };
 
     return (
-        <>
-            <WfoBasicTable
-                data={imsCircuits}
-                columns={imsCircuitsTableColumns}
-            />
-        </>
+        <WfoBasicTable data={imsCircuits} columns={imsCircuitsTableColumns} />
     );
 };

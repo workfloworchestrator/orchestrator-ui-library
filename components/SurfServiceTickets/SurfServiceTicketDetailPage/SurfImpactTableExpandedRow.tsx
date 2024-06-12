@@ -4,10 +4,13 @@ import { useTranslations } from 'next-intl';
 
 import {
     EuiButtonEmpty,
+    EuiButtonIcon,
     EuiFlexGroup,
     EuiFlexItem,
-    EuiModal,
-    EuiModalHeader,
+    EuiFocusTrap,
+    EuiOverlayMask,
+    EuiPanel,
+    EuiPortal,
     EuiText,
     EuiToolTip,
 } from '@elastic/eui';
@@ -234,22 +237,37 @@ export const SurfImpactTableExpandedRow = ({
                     />
                 )}
                 {isImsModalOpen && (
-                    <EuiModal
-                        onClose={handleCloseImsModal}
-                        style={{
-                            width: '1500px',
-                            maxWidth: '1500px',
-                            padding: theme.size.m,
-                        }}
-                        title={t('imsInformationModalTitle')}
-                    >
-                        <EuiModalHeader>
-                            <EuiText size="s">
-                                <b>{t('imsInformationModalTitle')}</b>
-                            </EuiText>
-                        </EuiModalHeader>
-                        <SurfImsCircuitsTable imsCircuits={imsCircuts} />
-                    </EuiModal>
+                    <EuiPortal>
+                        <EuiOverlayMask>
+                            <EuiFocusTrap onClickOutside={handleCloseImsModal}>
+                                <EuiPanel css={{ marginInline: '10vw' }}>
+                                    <EuiFlexGroup justifyContent="spaceBetween">
+                                        <EuiText
+                                            size="s"
+                                            css={{ marginLeft: theme.size.m }}
+                                        >
+                                            <b>
+                                                {t('imsInformationModalTitle')}
+                                            </b>
+                                        </EuiText>
+                                        <EuiButtonIcon
+                                            iconType="cross"
+                                            onClick={handleCloseImsModal}
+                                            onKeyDown={handleCloseImsModal}
+                                            color="text"
+                                            css={{
+                                                float: 'right',
+                                                marginBottom: theme.size.m,
+                                            }}
+                                        />
+                                    </EuiFlexGroup>
+                                    <SurfImsCircuitsTable
+                                        imsCircuits={imsCircuts}
+                                    />
+                                </EuiPanel>
+                            </EuiFocusTrap>
+                        </EuiOverlayMask>
+                    </EuiPortal>
                 )}
             </>
         )
