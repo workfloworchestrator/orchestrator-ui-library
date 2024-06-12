@@ -34,7 +34,7 @@ export const SurfDeleteServiceTicketButton = ({
     const deleteAction = () =>
         showConfirmDialog({
             question: t('deleteQuestion'),
-            confirmAction: () =>
+            onConfirm: () =>
                 deleteTicket({ serviceTicketId })
                     .unwrap()
                     .then(() => {

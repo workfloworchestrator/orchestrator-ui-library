@@ -46,7 +46,7 @@ export const SurfServiceTicketAbortButton = ({
             question: isCloseWithoutInform
                 ? t('closeTicketWithoutSendingQuestion')
                 : t('abortServiceTicketQuestion'),
-            confirmAction: isCloseWithoutInform
+            onConfirm: isCloseWithoutInform
                 ? closeServiceTicketWithoutInform
                 : abortServiceTicket,
         });
