@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiLink, EuiText, EuiTextBlockTruncate } from '@elastic/eui';
+import { EuiLink, EuiText } from '@elastic/eui';
 import {
     WfoBasicTable,
     WfoTableColumns,
