@@ -51,10 +51,7 @@ export const SurfNmsChassisDetailPage = () => {
 
     return (
         <>
-            <EuiFlexGroup
-                style={{ marginBottom: 10 }}
-                justifyContent="spaceBetween"
-            >
+            <EuiFlexGroup justifyContent="spaceBetween">
                 <EuiFlexItem grow={true}>
                     <EuiText>
                         <h2>{chassisDetails.name}</h2>
@@ -75,6 +72,7 @@ export const SurfNmsChassisDetailPage = () => {
                     />
                 </EuiFlexItem>
             </EuiFlexGroup>
+            <EuiSpacer size="m" />
             <WfoFilterTabs
                 tabs={chassisDetailPageTabs}
                 selectedTab={activeTab}
