@@ -1,6 +1,6 @@
 import { SortOrder } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { sortData } from './utils';
+import { sortData } from '@/utils/listPageUtils';
 
 describe('utils', () => {
     describe('sortData()', () => {
