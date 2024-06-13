@@ -4,7 +4,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const sortData = <T>(data: T[], dataSorting: WfoDataSorting<T>) => {
-    return data?.toSorted((a: T, b: T) => {
+    return data?.sort((a: T, b: T) => {
         const aValue = a[dataSorting.field];
         const bValue = b[dataSorting.field];
 
