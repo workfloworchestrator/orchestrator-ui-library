@@ -10,17 +10,19 @@ import {
     EuiSpacer,
 } from '@elastic/eui';
 import {
-    IpPrefix,
     SortOrder,
     StoredTableConfig,
-    ipamStates,
     useDataDisplayParams,
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfLirPrefixFilter } from '@/components/SurfLirPrefixes/SurfLirPrefixFilter';
 import { SurfLirPrefixesList } from '@/components/SurfLirPrefixes/SurfLirPrefixesList';
-import { filterIpPrefixSubscriptionsByStateOrRootPrefix } from '@/components/SurfLirPrefixes/utils';
+import {
+    filterIpPrefixSubscriptionsByStateOrRootPrefix,
+    getPrefixStatesFromIpamStates,
+    getRootPrefixesFilters,
+} from '@/components/SurfLirPrefixes/utils';
 import {
     DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE,
     LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
@@ -32,25 +34,7 @@ import {
 } from '@/rtk/endpoints/lirPrefixes';
 import { IpPrefixSubscriptionListItem, LirPrefixFilter } from '@/types';
 
-const prefixStates = ipamStates
-    .filter((state) => state)
-    .map((state) => ({
-        name: state ?? '',
-        selected: state === 'Allocated',
-        count: 0,
-    }));
-
-const getRootPrefixesFilters = (
-    ipamFilters: IpPrefix[] | undefined,
-): LirPrefixFilter[] => {
-    return (
-        ipamFilters?.map((ipPrefix) => ({
-            name: ipPrefix.prefix,
-            selected: true,
-            count: 0,
-        })) || [{ name: '', selected: false, count: 0 }]
-    );
-};
+const prefixStates = getPrefixStatesFromIpamStates();
 
 export const SurfLirPrefixesPage = () => {
     const t = useTranslations('lirPrefixes');
@@ -106,7 +90,10 @@ export const SurfLirPrefixesPage = () => {
     const { data: prefixSubscriptions, isFetching: lirPrefixesLoading } =
         usePrefixSubscriptionsQuery();
 
-    const allPrefixes = prefixSubscriptions?.concat(freePrefixes ?? []);
+    const allPrefixes = [
+        ...(prefixSubscriptions ?? []),
+        ...(freePrefixes ?? []),
+    ];
 
     const filteredPrefixSubscriptions =
         filterIpPrefixSubscriptionsByStateOrRootPrefix(

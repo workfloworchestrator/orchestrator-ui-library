@@ -17,20 +17,25 @@ import {
     WfoDateTime,
     WfoFirstPartUUID,
     WfoTableColumns,
-    getSortDirectionFromString,
     ipamStates,
     parseDate,
     useGetCustomersWithSubscriptionCountQuery,
+    useGetWorkflowOptionsQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { mapApiLirPrefixResultToLirPrefixListItems } from '@/components/SurfLirPrefixes/lirPrefixesObjectMappers';
 import { familyFullName } from '@/components/SurfLirPrefixes/utils';
 import {
+    IP_PREFIX_PRODUCT_TYPE,
     LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
     LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX,
 } from '@/constants-surf';
 import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
-import { paginateData, sortData } from '@/utils/listPageUtils';
+import {
+    getSortDirectionFromEuiTableSort,
+    paginateData,
+    sortData,
+} from '@/utils/listPageUtils';
 
 const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
     'customerId';
@@ -75,6 +80,12 @@ export const SurfLirPrefixesList = ({
 }: SurfLirPrefixesListProps) => {
     const t = useTranslations('lirPrefixes');
     const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
+    const { data: workflowOptions, isFetching: workflowOptionsLoading } =
+        useGetWorkflowOptionsQuery();
+    const ipPrefixProductId = workflowOptions?.startOptions.find(
+        (workflowOption) =>
+            workflowOption.productType === IP_PREFIX_PRODUCT_TYPE,
+    )?.productId;
     const [pageIndex, setPageIndex] = useState(0);
     const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
     const [dataSorting, setDataSorting] = useState<
@@ -113,9 +124,14 @@ export const SurfLirPrefixesList = ({
                     <Link href={`${PATH_SUBSCRIPTIONS}/${value}`}>
                         <WfoFirstPartUUID UUID={value} />
                     </Link>
+                ) : workflowOptionsLoading ? (
+                    <EuiLoadingSpinner />
                 ) : (
                     <Link
-                        href={LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}
+                        href={
+                            LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX +
+                            ipPrefixProductId
+                        }
                         target="_blank"
                     >
                         <p>{t('createLirPrefix')}</p>
@@ -182,9 +198,7 @@ export const SurfLirPrefixesList = ({
         }
         if (sort) {
             const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromString(
-                sortDirection,
-            ) as SortOrder;
+            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
             setDataSorting({
                 field: sortField,
                 sortOrder: sortOrder,

@@ -4,7 +4,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const sortData = <T>(data: T[], dataSorting: WfoDataSorting<T>) => {
-    return data?.sort((a: T, b: T) => {
+    return data?.toSorted((a: T, b: T) => {
         const aValue = a[dataSorting.field];
         const bValue = b[dataSorting.field];
 
@@ -28,19 +28,27 @@ export const paginateData = <T>(
     data: T[],
     pageIndex: number,
     pageSize: number,
-) => {
-    let pageOfItems;
+): { pageOfItems: T[]; totalItemCount: number } => {
     if (!pageIndex && !pageSize) {
-        pageOfItems = data;
+        return {
+            pageOfItems: data,
+            totalItemCount: data.length,
+        };
     } else {
         const startIndex = pageIndex * pageSize;
-        pageOfItems = data.slice(
+        const pageOfItems = data.slice(
             startIndex,
             Math.min(startIndex + pageSize, data.length),
         );
+        return {
+            pageOfItems,
+            totalItemCount: data.length,
+        };
     }
-    return {
-        pageOfItems,
-        totalItemCount: data.length,
-    };
+};
+
+export const getSortDirectionFromEuiTableSort = (
+    sortOrder: 'asc' | 'desc',
+): SortOrder => {
+    return sortOrder === 'asc' ? SortOrder.ASC : SortOrder.DESC;
 };

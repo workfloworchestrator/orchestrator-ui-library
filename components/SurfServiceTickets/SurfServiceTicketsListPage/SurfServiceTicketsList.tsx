@@ -13,7 +13,6 @@ import {
     WfoDataSorting,
     WfoTableColumns,
     formatDate,
-    getSortDirectionFromString,
     getWfoBasicTableStyles,
     useOrchestratorTheme,
     useWithOrchestratorTheme,
@@ -26,7 +25,11 @@ import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetCimTicketsQuery } from '@/rtk';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
-import { paginateData, sortData } from '@/utils/listPageUtils';
+import {
+    getSortDirectionFromEuiTableSort,
+    paginateData,
+    sortData,
+} from '@/utils/listPageUtils';
 
 const SERVICE_TICKET_FIELD_JIRA_ID: keyof ServiceTicketDefinition =
     'jira_ticket_id';
@@ -196,9 +199,7 @@ export const SurfServiceTicketsList = ({
         }
         if (sort) {
             const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromString(
-                sortDirection,
-            ) as SortOrder;
+            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
             setDataSorting({
                 field: sortField,
                 sortOrder: sortOrder,

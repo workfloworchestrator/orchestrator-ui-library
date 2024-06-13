@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { SurfLirPrefixesPage } from '@/components/SurfLirPrefixes/SurfLirPrefixesPage';
+import { SurfLirPrefixesPage } from '@/components';
 
 export const LirPrefixesPage = () => <SurfLirPrefixesPage />;
 

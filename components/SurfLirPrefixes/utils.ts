@@ -1,4 +1,7 @@
-import { ipamStates } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    IpPrefix,
+    ipamStates,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { IpPrefixSubscription, LirPrefixFilter } from '@/types';
 
@@ -32,3 +35,24 @@ export const filterIpPrefixSubscriptionsByStateOrRootPrefix = (
         );
     }
 };
+
+export const getRootPrefixesFilters = (
+    ipamFilters: IpPrefix[] | undefined,
+): LirPrefixFilter[] => {
+    return (
+        ipamFilters?.map((ipPrefix) => ({
+            name: ipPrefix.prefix,
+            selected: true,
+            count: 0,
+        })) || [{ name: '', selected: false, count: 0 }]
+    );
+};
+
+export const getPrefixStatesFromIpamStates = () =>
+    ipamStates
+        .filter((state) => state)
+        .map((state) => ({
+            name: state ?? '',
+            selected: state === ipamStates[1],
+            count: 0,
+        }));
