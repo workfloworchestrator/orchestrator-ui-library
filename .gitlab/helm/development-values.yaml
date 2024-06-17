@@ -1,6 +1,3 @@
-image:
-  setTag: true
-
 env:
   ENVIRONMENT_NAME: "Development"
   ORCHESTRATOR_API_HOST: "https://orchestrator.dev.automation.surf.net"

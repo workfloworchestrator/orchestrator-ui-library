@@ -5,11 +5,12 @@
 replicaCount: 1
 
 image:
-  repository: overriden-by-okteto
-  setTag: false
-  tag:
+  repository: git.ia.surfsara.nl:5050/netdev/automation/projects/orchestrator-ui/main
+  tag: latest
+  setTag: true
+  pullPolicy: IfNotPresent
   secrets:
-    - name: gitlab-registry-orchestrator-ui
+    - name: gitlab-registry
 
 deployToNewCluster: false
 
