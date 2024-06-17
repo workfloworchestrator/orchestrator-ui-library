@@ -4,8 +4,8 @@ import { ReactNode } from 'react';
 import {
     Process,
     ProductDefinition,
-    SubscriptionDetail,
 } from '@orchestrator-ui/orchestrator-ui-components';
+import { ProductType } from '@/components';
 
 export interface CreateServiceTicketPayload {
     ims_pw_id: string;
@@ -455,6 +455,21 @@ export enum WfoServiceTicketListTab {
     ACTIVE = 'ACTIVE',
     COMPLETED = 'COMPLETED',
 }
+
+export type NmsChassisDetail = {
+    id: string;
+    productType: ProductType;
+    subscriptionDescription: string;
+    name: string;
+    subscriptionId: string;
+    owner: string;
+    status: string;
+    inSync: boolean;
+    model: string;
+    loopbackAddress: string;
+    swLoad: string;
+    note: string;
+};
 
 export enum IpamState {
     FREE,

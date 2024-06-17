@@ -11,7 +11,6 @@ import {
 } from '@elastic/eui';
 import type { WfoFilterTab } from '@orchestrator-ui/orchestrator-ui-components';
 import {
-    NmsChassisDetail,
     PATH_SUBSCRIPTIONS,
     WfoFilterTabs,
     WfoSubscriptionActions,
@@ -20,7 +19,7 @@ import {
 
 import { ProductType } from '@/components';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
-import { NmsChassisDetailTab } from '@/types';
+import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
 
 export const SurfNmsChassisDetailPage = () => {
     const [activeTab, setActiveTab] = useQueryParam<string, string>(

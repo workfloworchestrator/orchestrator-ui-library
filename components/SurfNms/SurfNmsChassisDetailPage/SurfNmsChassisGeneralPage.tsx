@@ -1,23 +1,29 @@
-import React from 'react';
+import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiFlexGrid, EuiFlexItem } from '@elastic/eui';
 import {
-    NmsChassisDetail,
+    EuiFlexGrid,
+    EuiFlexItem,
+    EuiLink,
+    EuiSpacer,
+    EuiText,
+} from '@elastic/eui';
+import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
-    WfoJsonCodeBlock,
     WfoKeyValueTableDataType,
     WfoLoading,
-    WfoProductStatusBadge,
     WfoSubscriptionDetailGeneralConfiguration,
     WfoSubscriptionStatusBadge,
-    camelToHuman,
-    formatDate,
-    toOptionalArrayEntry,
+    WfoValueOnlyTable,
+    WfoValueOnlyTableDataType,
+    useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { SurfConfigContext } from '@/contexts';
+import { NmsChassisDetail } from '@/types';
 
 interface SurfNmsChassisGeneralPageProps {
     isLoading: boolean;
@@ -25,42 +31,38 @@ interface SurfNmsChassisGeneralPageProps {
     subscriptionDetail: SubscriptionDetail;
 }
 
+const GRAFANA_LINK_TITLE = 'Grafana';
+const NSO_LINK_TITLE = 'NSO';
+const IMS_LINK_TITLE = 'IMS';
+const SSH_TO_DEVICE_TITLE = 'SSH to device';
+
 export const SurfNmsChassisGeneralPage = ({
     isLoading,
     chassisDetail,
     subscriptionDetail,
 }: SurfNmsChassisGeneralPageProps) => {
-    const t = useTranslations('subscriptions.detail');
-
-    const hasCustomerDescriptions =
-        subscriptionDetail?.customerDescriptions.length > 0;
+    const { theme } = useOrchestratorTheme();
+    const t = useTranslations('nms.chassis.detail.general');
+    const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
 
     const getSubscriptionDetailBlockData = (): WfoKeyValueTableDataType[] => [
         {
-            key: 'Product Type',
+            key: t('productType'),
             value: chassisDetail.productType,
             textToCopy: chassisDetail.productType,
         },
         {
-            key: t('subscriptionId'),
-            value: subscriptionDetail.subscriptionId,
-            textToCopy: subscriptionDetail.subscriptionId,
-        },
-        {
-            key: t('productName'),
-            value: subscriptionDetail.product.name,
-        },
-        {
-            key: t('description'),
+            key: t('subscriptionDescription'),
             value: subscriptionDetail.description,
         },
         {
-            key: t('startDate'),
-            value: formatDate(subscriptionDetail.startDate),
+            key: t('subscriptionId'),
+            value: <EuiLink>{subscriptionDetail.subscriptionId}</EuiLink>,
+            textToCopy: subscriptionDetail.subscriptionId,
         },
         {
-            key: t('endDate'),
-            value: formatDate(subscriptionDetail.endDate),
+            key: t('owner'),
+            value: subscriptionDetail.description,
         },
         {
             key: t('status'),
@@ -75,89 +77,43 @@ export const SurfNmsChassisGeneralPage = ({
             value: <WfoInSyncField subscriptionDetail={subscriptionDetail} />,
         },
         {
-            key: t('customer'),
-            value:
-                subscriptionDetail && subscriptionDetail.customer
-                    ? `${subscriptionDetail.customer?.fullname}`
-                    : '-',
+            key: t('model'),
+            value: chassisDetail.model,
         },
         {
-            key: t('customerUuid'),
-            value:
-                subscriptionDetail && subscriptionDetail.customer
-                    ? `${subscriptionDetail.customer?.customerId}`
-                    : '-',
-            textToCopy: subscriptionDetail.customer?.customerId,
+            key: t('loopbackAddress'),
+            value: chassisDetail.loopbackAddress,
         },
-        ...toOptionalArrayEntry(
-            {
-                key: t('customerDescriptions'),
-                value:
-                    // <WfoCustomerDescriptionsField
-                    //     customerDescriptions={
-                    //         subscriptionDetail.customerDescriptions
-                    //     }
-                    // />
-                    '',
-            },
-            hasCustomerDescriptions,
-        ),
+        {
+            key: t('swLoad'),
+            value: chassisDetail.swLoad,
+        },
         {
             key: t('note'),
             value: (subscriptionDetail && subscriptionDetail.note) || '-',
         },
     ];
 
-    const getMetadataBlockData = (): WfoKeyValueTableDataType[] =>
-        Object.entries(subscriptionDetail?.metadata).map(([key, value]) => ({
-            key: camelToHuman(key),
-            value: <WfoJsonCodeBlock data={value} isBasicStyle />,
-        }));
-
-    const getFixedInputBlockData = (): WfoKeyValueTableDataType[] =>
-        subscriptionDetail?.fixedInputs.map((fixedInput) => ({
-            key: fixedInput.field,
-            value: fixedInput.value,
-        }));
-
-    const getProductInfoBlockData = (): WfoKeyValueTableDataType[] => {
-        const product = subscriptionDetail?.product;
+    const getExternalLinks = (): WfoValueOnlyTableDataType[] => {
         return [
             {
-                key: t('name'),
-                value: product.name,
+                value: (
+                    <EuiLink href={grafanaBaseUrl}>
+                        {GRAFANA_LINK_TITLE}
+                    </EuiLink>
+                ),
             },
             {
-                key: t('description'),
-                value: product.description,
+                value: <EuiLink href={''}>{NSO_LINK_TITLE}</EuiLink>,
             },
             {
-                key: t('productType'),
-                value: product.productType,
+                value: <EuiLink href={imsBaseUrl}>{IMS_LINK_TITLE}</EuiLink>,
             },
             {
-                key: t('tag'),
-                value: product.tag,
-            },
-            {
-                key: t('status'),
-                value: <WfoProductStatusBadge status={product.status} />,
-            },
-            {
-                key: t('created'),
-                value: formatDate(product.createdAt),
-            },
-            {
-                key: t('endDate'),
-                value: formatDate(product.endDate),
+                value: <EuiLink href={''}>{SSH_TO_DEVICE_TITLE}</EuiLink>,
             },
         ];
     };
-
-    const hasMetadata = subscriptionDetail
-        ? Object.entries(subscriptionDetail?.metadata).length > 0
-        : false;
-    const hasFixedInputs = subscriptionDetail?.fixedInputs.length > 0;
 
     const defaultConfiguration: WfoSubscriptionDetailGeneralConfiguration[] = [
         {
@@ -169,44 +125,25 @@ export const SurfNmsChassisGeneralPage = ({
                 />
             ),
         },
-        ...toOptionalArrayEntry(
-            {
-                id: 'metadata',
-                node: (
-                    <SubscriptionKeyValueBlock
-                        title={t('metadata')}
-                        keyValues={getMetadataBlockData()}
-                    />
-                ),
-            },
-            hasMetadata,
-        ),
-        ...toOptionalArrayEntry(
-            {
-                id: 'blockTitleFixedInputs',
-                node: (
-                    <SubscriptionKeyValueBlock
-                        title={t('blockTitleFixedInputs')}
-                        keyValues={getFixedInputBlockData()}
-                    />
-                ),
-            },
-            hasFixedInputs,
-        ),
         {
-            id: 'blockTitleProductInfo',
+            id: 'externalLinks',
             node: (
-                <SubscriptionKeyValueBlock
-                    title={t('blockTitleProductInfo')}
-                    keyValues={getProductInfoBlockData()}
-                />
+                <>
+                    <EuiText
+                        grow={false}
+                        css={{ fontWeight: theme.font.weight.semiBold }}
+                    >
+                        {t('externalLinks')}
+                    </EuiText>
+                    <EuiSpacer size={'m'} />
+                    <WfoValueOnlyTable
+                        values={getExternalLinks()}
+                        showCopyToClipboardIcon={true}
+                    />
+                </>
             ),
         },
     ];
-
-    // const configuration: WfoSubscriptionDetailGeneralConfiguration[] = subscriptionDetail ? defaultConfiguration : {
-    //
-    // };
 
     return isLoading ? (
         <WfoLoading />
