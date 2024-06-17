@@ -39,9 +39,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ .Values.configMapName }}-{{ .Release.Namespace }}
-          {{- if .Values.secret.secretName }}
+          {{- if .Values.secretProviderClass.enabled }}
             - secretRef:
-                name: {{ .Values.secret.secretName }}
+                name: {{ .Release.Namespace }}-{{ .Values.secret.secretName }}
            {{- end }}
           ports:
             - name: http
