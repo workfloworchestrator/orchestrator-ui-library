@@ -103,30 +103,6 @@ deploy preview:
         - if: $CI_COMMIT_BRANCH == "main"
           allow_failure: true
 
-deploy dev:
-    variables:
-        KUBE_INGRESS_BASE_DOMAIN: orchestrator.dev.automation.surf.net
-        DEPLOY_NAMESPACE: development
-    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-    stage: deploy
-    before_script:
-        - kubectl config use-context netdev/automation/gitlab-agent:${GITLAB_AGENT_NAME:-$STANDARD_AGENT_NAME}
-        - kubectl config set-context --current --namespace=$DEPLOY_NAMESPACE
-    script:
-        - *deploy_script
-    only:
-        refs:
-            - main
-    artifacts:
-        paths: [environment_url.txt]
-    environment:
-        name: development
-        url: https://$KUBE_INGRESS_BASE_DOMAIN
-    except:
-        refs:
-            - tags
-            - pipelines
-
 deploy production:
     variables:
         KUBE_INGRESS_BASE_DOMAIN: orchestrator.automation.surf.net
