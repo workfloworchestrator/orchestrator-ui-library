@@ -12,15 +12,14 @@ stages:
     - linting-and-prettier
     - unit-tests
     - build
-    - post-build-triggers
     - deploy
 
-versioning-test:
+build chart:
     stage: build
-    # TODO replace with master build
-    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/gitlab-oauth-token
+    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+    needs: ["build npm"]
     script:
-        - echo "Testing commands"
+        - echo "Build"
         - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
         - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
         - cat build.env
@@ -38,19 +37,18 @@ trigger request for dev deployment:
     ENVIRONMENT: dev
     APP_NAME: "${APP_NAME}"
     APP_VERSION: "${APP_VERSION}"
-  stage: post-build-triggers
+  stage: deploy
   trigger:
     project: automation-admins/kube-apps-configuration
-    # TODO replace with master branch
-    branch: terraform#48-gitops
+    branch: main
     strategy: depend
     forward:
       pipeline_variables: true
   allow_failure: false
   rules:
-    # - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
-    #   when: never
-    - if: $CI_COMMIT_BRANCH == "test"
+    - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
+      when: never
+    - if: $CI_COMMIT_BRANCH == "main"
 
 variables:
     DOCKER_DRIVER: overlay2
