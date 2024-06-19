@@ -65,11 +65,6 @@ build npm:
     stage: build
     script:
         - echo "Build"
-        - |
-            version=`git describe --tags`
-            version=${version#v}
-            apk add jq
-            cat package.json | jq ".version |= \"$version\"" | tee package.json
         - npm ci
         - npm run build
     rules:
