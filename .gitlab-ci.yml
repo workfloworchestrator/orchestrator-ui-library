@@ -32,24 +32,6 @@ build chart:
     rules:
         - if: $CI_COMMIT_BRANCH == "test"
 
-trigger request for dev deployment:
-  variables:
-    ENVIRONMENT: dev
-    APP_NAME: "${APP_NAME}"
-    APP_VERSION: "${APP_VERSION}"
-  stage: deploy
-  trigger:
-    project: automation-admins/kube-apps-configuration
-    branch: main
-    strategy: depend
-    forward:
-      pipeline_variables: true
-  allow_failure: false
-  rules:
-    - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
-      when: never
-    - if: $CI_COMMIT_BRANCH == "main"
-
 variables:
     DOCKER_DRIVER: overlay2
     DOCKER_TLS_CERTDIR: ''
@@ -142,30 +124,21 @@ deploy preview:
 
 deploy dev:
     variables:
-        KUBE_INGRESS_BASE_DOMAIN: orchestrator.dev.automation.surf.net
-        DEPLOY_NAMESPACE: development
-    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+        ENVIRONMENT: dev
+        APP_NAME: "${APP_NAME}"
+        APP_VERSION: "${APP_VERSION}"
     stage: deploy
-    before_script:
-        - kubectl config use-context netdev/automation/gitlab-agent:${GITLAB_AGENT_NAME:-$STANDARD_AGENT_NAME}
-        - kubectl config set-context --current --namespace=$DEPLOY_NAMESPACE
-    script:
-        # - echo $(auto-publish get_version_string)
-        # - auto-publish update_helm_chart_versions
-        # - auto-publish publish_helm_chart
-        - *deploy_script
-    only:
-        refs:
-            - main
-    artifacts:
-        paths: [environment_url.txt]
-    environment:
-        name: development
-        url: https://$KUBE_INGRESS_BASE_DOMAIN
-    except:
-        refs:
-            - tags
-            - pipelines
+    trigger:
+        project: automation-admins/kube-apps-configuration
+        branch: main
+        strategy: depend
+        forward:
+            pipeline_variables: true
+    allow_failure: false
+    rules:
+        - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
+          when: never
+        - if: $CI_COMMIT_BRANCH == "main"
 
 deploy production:
     variables:
