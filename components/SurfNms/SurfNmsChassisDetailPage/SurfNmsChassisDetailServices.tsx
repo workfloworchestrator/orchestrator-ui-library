@@ -64,7 +64,7 @@ export const SurfNmsChassisDetailServices = () => {
     return (
         <>
             <EuiSpacer />
-            <WfoGroupedTable<ChassisService> data={data} columns={columns} />
+            <WfoGroupedTable data={data} columns={columns} />
         </>
     );
 };
