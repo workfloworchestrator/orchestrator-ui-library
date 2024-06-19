@@ -22,7 +22,11 @@ versioning-test:
 
         - export APP_VERSION=`yq '.version' charts/orchestrator-ui/Chart.yaml`;
         - export APP_VERSION=${CI_COMMIT_TAG:-$APP_VERSION}
-        
+        - | 
+            if [[ -z $CI_COMMIT_TAG ]]; then
+                export APP_VERSION=${APP_VERSION}-${CI_COMMIT_BRANCH}
+            fi
+
         - yq -i '.appVersion = env(APP_VERSION) | .version = env(APP_VERSION)' charts/orchestrator-ui/Chart.yaml
         - cat charts/orchestrator-ui/Chart.yaml
         - cat charts/orchestrator-ui/values.yaml
