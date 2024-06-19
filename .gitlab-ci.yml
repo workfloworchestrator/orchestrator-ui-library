@@ -22,16 +22,20 @@ versioning-test:
         - echo "Testing commands"
         - auto-publish update_helm_chart_versions
         - auto-publish publish_helm_chart
-        - export APP_NAME=orchestrator-ui
-        - export APP_VERSION=`auto-publish get_version_string`
+        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
+        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
+        - cat build.env
+    artifacts:
+        reports:
+            dotenv: build.env
     rules:
         - if: $CI_COMMIT_BRANCH == "test"
 
 trigger request for dev deployment:
   variables:
     RELEASE: dev
-    APP_NAME: $APP_NAME
-    APP_VERSION: $APP_VERSION
+    APP_NAME: "${APP_NAME}"
+    APP_VERSION: "${APP_VERSION}"
   stage: post-build-triggers
   trigger:
     project: automation-admins/kube-apps-configuration
