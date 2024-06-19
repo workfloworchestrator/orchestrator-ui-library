@@ -19,25 +19,27 @@ versioning-test:
     image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
     script:
         - echo "Testing commands"
+        - auto-publish update_helm_chart_versions
+        - auto-publish publish_helm_chart
 
-        - export APP_VERSION=`yq '.version' charts/orchestrator-ui/Chart.yaml`;
-        - export APP_VERSION=${CI_COMMIT_TAG:-$APP_VERSION}
-        - | 
-            if [[ -z $CI_COMMIT_TAG ]]; then
-                export APP_VERSION=${APP_VERSION}-${CI_COMMIT_REF_SLUG}
-            fi
+        # - export APP_VERSION=`yq '.version' charts/orchestrator-ui/Chart.yaml`;
+        # - export APP_VERSION=${CI_COMMIT_TAG:-$APP_VERSION}
+        # - | 
+        #     if [[ -z $CI_COMMIT_TAG ]]; then
+        #         export APP_VERSION=${APP_VERSION}-${CI_COMMIT_REF_SLUG}
+        #     fi
 
-        - yq -i '.appVersion = env(APP_VERSION) | .version = env(APP_VERSION)' charts/orchestrator-ui/Chart.yaml
-        - cat charts/orchestrator-ui/Chart.yaml
-        - cat charts/orchestrator-ui/values.yaml
+        # - yq -i '.appVersion = env(APP_VERSION) | .version = env(APP_VERSION)' charts/orchestrator-ui/Chart.yaml
+        # - cat charts/orchestrator-ui/Chart.yaml
+        # - cat charts/orchestrator-ui/values.yaml
 
-        - export IMAGE_TAG=${CI_COMMIT_TAG:-$CI_COMMIT_SHA}
-        - yq -i '.image.tag = env(IMAGE_TAG)'  charts/orchestrator-ui/values.yaml
-        - echo .Values.image.tag = $IMAGE_TAG
+        # - export IMAGE_TAG=${CI_COMMIT_TAG:-$CI_COMMIT_SHA}
+        # - yq -i '.image.tag = env(IMAGE_TAG)'  charts/orchestrator-ui/values.yaml
+        # - echo .Values.image.tag = $IMAGE_TAG
 
-        - helm dep update charts/${CI_PROJECT_NAME}
-        - helm package charts/${CI_PROJECT_NAME}
-        - helm push ${CI_PROJECT_NAME}*.tgz oci://charts.automation.surf.net
+        # - helm dep update charts/${CI_PROJECT_NAME}
+        # - helm package charts/${CI_PROJECT_NAME}
+        # - helm push ${CI_PROJECT_NAME}*.tgz oci://charts.automation.surf.net
     rules:
         - if: $CI_COMMIT_BRANCH == "test"
 
