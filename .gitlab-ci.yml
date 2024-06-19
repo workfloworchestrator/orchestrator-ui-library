@@ -22,12 +22,6 @@ versioning-test:
         - echo "Testing commands"
         - auto-publish update_helm_chart_versions
         - auto-publish publish_helm_chart
-        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
-        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
-        - cat build.env
-    artifacts:
-        reports:
-            dotenv: build.env
     rules:
         - if: $CI_COMMIT_BRANCH == "test"
 
