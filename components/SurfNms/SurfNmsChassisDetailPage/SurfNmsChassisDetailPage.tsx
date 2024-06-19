@@ -20,6 +20,7 @@ import {
 import { ProductType } from '@/components';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
 import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
+import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 
 export const SurfNmsChassisDetailPage = () => {
     const [activeTab, setActiveTab] = useQueryParam<string, string>(
@@ -109,7 +110,7 @@ export const SurfNmsChassisDetailPage = () => {
                     />
                 )}
             {activeTab === NmsChassisDetailTab.SERVICES && (
-                <div>SERVICES TAB</div>
+                <SurfNmsChassisDetailServices />
             )}
             {activeTab === NmsChassisDetailTab.CUSTOMERS && (
                 <div>CUSTOMERS TAB</div>

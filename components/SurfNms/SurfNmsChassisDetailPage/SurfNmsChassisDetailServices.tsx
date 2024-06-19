@@ -1,0 +1,70 @@
+import React from 'react';
+
+import { EuiSpacer } from '@elastic/eui';
+import {
+    WfoGroupedTable,
+    WfoTableColumns,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+enum ServiceStatus {
+    UP = 'UP',
+    DOWN = 'DOWN',
+}
+
+// Todo incomplete
+enum ServiceGroup {
+    CORELINK = 'CORELINK',
+    FW = 'FW',
+    IPS = 'IPS',
+    L2VPN = 'L2VPN',
+}
+
+type ChassisService = {
+    serviceName: string;
+    status: ServiceStatus;
+};
+
+const data: Record<ServiceGroup, ChassisService[]> = {
+    CORELINK: [
+        {
+            serviceName: 'CoreLink01',
+            status: ServiceStatus.UP,
+        },
+        {
+            serviceName: 'CoreLink02',
+            status: ServiceStatus.DOWN,
+        },
+    ],
+    FW: [
+        {
+            serviceName: 'FW01',
+            status: ServiceStatus.UP,
+        },
+        {
+            serviceName: 'FW02',
+            status: ServiceStatus.DOWN,
+        },
+    ],
+    IPS: [],
+    L2VPN: [],
+};
+
+const columns: WfoTableColumns<ChassisService> = {
+    serviceName: {
+        field: 'serviceName',
+        name: 'Service Name',
+    },
+    status: {
+        field: 'status',
+        name: 'Status',
+    },
+};
+
+export const SurfNmsChassisDetailServices = () => {
+    return (
+        <>
+            <EuiSpacer />
+            <WfoGroupedTable<ChassisService> data={data} columns={columns} />
+        </>
+    );
+};
