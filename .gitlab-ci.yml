@@ -27,7 +27,7 @@ versioning-test:
     rules:
         - if: $CI_COMMIT_BRANCH == "test"
 
-trigger deployment merge request:
+trigger request for dev deployment:
   variables:
     RELEASE: development
   stage: post-build-triggers
