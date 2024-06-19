@@ -20,8 +20,14 @@ versioning-test:
     image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
     script:
         - echo "Testing commands"
+        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
+        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
+        - cat build.env
         - auto-publish update_helm_chart_versions
         - auto-publish publish_helm_chart
+    artifacts:
+        reports:
+            dotenv: build.env
     rules:
         - if: $CI_COMMIT_BRANCH == "test"
 
