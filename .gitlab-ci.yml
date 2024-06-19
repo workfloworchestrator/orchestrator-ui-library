@@ -20,10 +20,10 @@ versioning-test:
     script:
         - echo "Testing commands"
 
-        - export APP_VERSION=${CI_COMMIT_TAG:-$CI_COMMIT_BRANCH}
-        - yq -i '.appVersion = env(APP_VERSION) | .version = env(APP_VERSION)' charts/orchestrator-ui/Chart.yaml
-        - cat charts/orchestrator-ui/Chart.yaml
-        - cat charts/orchestrator-ui/values.yaml
+        # - export APP_VERSION=${CI_COMMIT_TAG:-$CI_COMMIT_BRANCH}
+        # - yq -i '.appVersion = env(APP_VERSION) | .version = env(APP_VERSION)' charts/orchestrator-ui/Chart.yaml
+        # - cat charts/orchestrator-ui/Chart.yaml
+        # - cat charts/orchestrator-ui/values.yaml
         - export IMAGE_TAG=${CI_COMMIT_TAG:-$CI_COMMIT_SHA}
         - yq -i '.image.tag = env(IMAGE_TAG)'  charts/orchestrator-ui/values.yaml
         - echo .Values.image.tag = $IMAGE_TAG
