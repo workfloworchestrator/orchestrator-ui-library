@@ -185,6 +185,19 @@ export const SurfLirPrefixesList = ({
             name: 'colorColumn',
             width: '0',
         },
+        prefix: {
+            field: LIR_PREFIX_FIELD_PREFIX,
+            name: t('prefix'),
+            width: '140',
+            filterable: false,
+        },
+        prefixLen: {
+            field: LIR_PREFIX_FIELD_PREFIXLEN,
+            name: t('prefixLen'),
+            width: '50',
+            filterable: false,
+            render: (value) => '/' + value,
+        },
         customerId: {
             field: LIR_PREFIX_FIELD_CUSTOMER_ID,
             name: t('customer'),
@@ -192,6 +205,20 @@ export const SurfLirPrefixesList = ({
             sortable: false,
             filterable: false,
             render: (value) => <CustomerIdToName customerId={value} />,
+        },
+        description: {
+            field: LIR_PREFIX_FIELD_DESCRIPTION,
+            name: t('description'),
+            width: '200',
+            filterable: false,
+            render: (value) => (value ? value : t('freeIpPrefix')),
+        },
+        state: {
+            field: LIR_PREFIX_FIELD_STATE,
+            name: t('state'),
+            width: '90',
+            filterable: false,
+            render: (value) => <SurfLirPrefixStateBadge state={value} />,
         },
         subscriptionId: {
             field: LIR_PREFIX_FIELD_SUBSCRIPTION_ID,
@@ -202,13 +229,6 @@ export const SurfLirPrefixesList = ({
                 <CreateOrViewLirPrefixLink subscriptionId={value} />
             ),
         },
-        description: {
-            field: LIR_PREFIX_FIELD_DESCRIPTION,
-            name: t('description'),
-            width: '200',
-            filterable: false,
-            render: (value) => (value ? value : t('freeIpPrefix')),
-        },
         family: {
             field: LIR_PREFIX_FIELD_FAMILY,
             name: t('family'),
@@ -216,33 +236,12 @@ export const SurfLirPrefixesList = ({
             filterable: false,
             render: (value) => familyFullName[value] || value,
         },
-        prefixLen: {
-            field: LIR_PREFIX_FIELD_PREFIXLEN,
-            name: t('prefixLen'),
-            width: '50',
-            filterable: false,
-            render: (value) => '/' + value,
-        },
-        prefix: {
-            field: LIR_PREFIX_FIELD_PREFIX,
-            name: t('prefix'),
-            width: '140',
-            filterable: false,
-            render: (value) => value.label,
-        },
         parent: {
             field: LIR_PREFIX_FIELD_PARENT,
             name: t('parent'),
             width: '140',
             filterable: false,
             render: (value) => value.label,
-        },
-        state: {
-            field: LIR_PREFIX_FIELD_STATE,
-            name: t('state'),
-            width: '90',
-            filterable: false,
-            render: (value) => <SurfLirPrefixStateBadge state={value} />,
         },
         startDate: {
             field: LIR_PREFIX_FIELD_START_DATE,
