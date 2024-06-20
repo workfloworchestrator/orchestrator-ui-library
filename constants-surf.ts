@@ -6,7 +6,6 @@ import {
 
 export const IP_PREFIXES =
     'https://orchestrator-v1.automation.surf.net/prefixes';
-export const ORCHESTRATOR_V1 = 'https://orchestrator-v1.automation.surf.net/';
 export const ORCHESTRATOR_V1_TICKETS =
     'https://orchestrator-v1.automation.surf.net/tickets';
 export const ISSUE_LIST =
