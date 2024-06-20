@@ -406,7 +406,7 @@ export type IpPrefixSubscription = {
     id: number;
     prefix: string;
     description: string;
-    state: number;
+    state: IpamState;
     parent: string;
     version: number;
     prefixlen: number;
@@ -419,6 +419,7 @@ export type IpPrefixSubscriptionListItem = Pick<
     IpPrefixSubscription,
     'prefix' | 'description' | 'state' | 'parent' | 'family'
 > & {
+    colorColumn: number;
     customerId: string;
     subscriptionId: string;
     prefixLen: number;
@@ -446,4 +447,13 @@ export enum NmsChassisListTab {
 export enum WfoServiceTicketListTab {
     ACTIVE = 'ACTIVE',
     COMPLETED = 'COMPLETED',
+}
+
+export enum IpamState {
+    FREE,
+    ALLOCATED,
+    UNKNOWN_STATE_1,
+    PLANNED,
+    UNKNOWN_STATE_2,
+    UNKNOWN_STATE_3,
 }

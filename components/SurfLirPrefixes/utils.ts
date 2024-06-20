@@ -3,7 +3,7 @@ import {
     ipamStates,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { IpPrefixSubscription, LirPrefixFilter } from '@/types';
+import { IpPrefixSubscription, IpamState, LirPrefixFilter } from '@/types';
 
 export const familyFullName = [
     'N/A',
@@ -53,6 +53,6 @@ export const getPrefixStatesFromIpamStates = () =>
         .filter((state) => state)
         .map((state) => ({
             name: state ?? '',
-            selected: state === ipamStates[1],
+            selected: state === ipamStates[IpamState.ALLOCATED],
             count: 0,
         }));

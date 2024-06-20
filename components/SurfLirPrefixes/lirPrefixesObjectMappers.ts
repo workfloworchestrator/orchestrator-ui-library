@@ -23,6 +23,7 @@ export const mapApiLirPrefixResultToLirPrefixListItems = (
         } = ipPrefixSubscription;
 
         return {
+            colorColumn: state,
             customerId: customer_id,
             subscriptionId: subscription_id,
             prefix,

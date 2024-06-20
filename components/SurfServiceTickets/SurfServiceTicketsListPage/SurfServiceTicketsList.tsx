@@ -99,12 +99,13 @@ export const SurfServiceTicketsList = ({
         { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
     );
 
-    const serviceTicketColorMappings: ColorMappings = {
-        [theme.colors.success]: [OPEN, NEW],
-        [theme.colors.warning]: [OPEN_ACCEPTED, OPEN_RELATED],
-        [theme.colors.primary]: [UPDATED],
-        [theme.colors.lightShade]: [CLOSED, ABORTED, CLOSED_WITHOUT_INFORM],
-    };
+    const serviceTicketColorMappings: ColorMappings<ServiceTicketProcessState> =
+        {
+            [theme.colors.success]: [OPEN, NEW],
+            [theme.colors.warning]: [OPEN_ACCEPTED, OPEN_RELATED],
+            [theme.colors.primary]: [UPDATED],
+            [theme.colors.lightShade]: [CLOSED, ABORTED, CLOSED_WITHOUT_INFORM],
+        };
 
     const tableColumns: WfoTableColumns<ServiceTicketDefinition> = {
         _id: {

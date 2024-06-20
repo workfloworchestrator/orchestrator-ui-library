@@ -1,12 +1,12 @@
 const DEFAULT_COLOR = 'lightShade';
 
-export type ColorMappings = {
-    [key: string]: string[];
+export type ColorMappings<T> = {
+    [key: string]: T[];
 };
 
-export const getColorForState = (
-    colorMappings: ColorMappings,
-    state: string,
+export const getColorForState = <T>(
+    colorMappings: ColorMappings<T>,
+    state: T,
 ): string => {
     for (const [colorName, states] of Object.entries(colorMappings)) {
         if (states.includes(state)) {
