@@ -4,10 +4,6 @@ import {
     PATH_START_NEW_WORKFLOW,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const IP_PREFIXES =
-    'https://orchestrator-v1.automation.surf.net/prefixes';
-export const ORCHESTRATOR_V1_TICKETS =
-    'https://orchestrator-v1.automation.surf.net/tickets';
 export const ISSUE_LIST =
     'https://confluence.ia.surf.nl/display/SURFNOC/Known+issues+Orchestrator-UI+V2';
 

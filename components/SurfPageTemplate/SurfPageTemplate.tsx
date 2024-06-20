@@ -13,9 +13,7 @@ import {
 
 import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 import {
-    IP_PREFIXES,
     ISSUE_LIST,
-    ORCHESTRATOR_V1_TICKETS,
     PATH_LIR_PREFIXES,
     PATH_NMS,
     PATH_NMS_CHASSIS,
@@ -25,10 +23,9 @@ import {
 } from '@/constants-surf';
 
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
-    [ORCHESTRATOR_V1_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_NMS, PolicyResourceSurf.NMS],
-    [IP_PREFIXES, PolicyResourceSurf.LIR_PREFIXES],
+    [PATH_LIR_PREFIXES, PolicyResourceSurf.LIR_PREFIXES],
 ]);
 
 export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
