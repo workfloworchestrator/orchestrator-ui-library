@@ -56,3 +56,27 @@ export const getPrefixStatesFromIpamStates = () =>
             selected: state === ipamStates[IpamState.ALLOCATED],
             count: 0,
         }));
+
+export function ipAddressToNumber(ipAddress: string) {
+    const octets = ipAddress.split('.');
+    if (octets.length === 4) {
+        return (
+            parseInt(octets[0], 10) * 16777216 +
+            parseInt(octets[1], 10) * 65536 +
+            parseInt(octets[2], 10) * 256 +
+            parseInt(octets[3], 10)
+        );
+    } else {
+        const hextets = ipAddress.split(':');
+        let power;
+        let result = 0;
+        for (power = 128 - 16; hextets.length > 0; power = power - 16) {
+            const hextet = parseInt(hextets[0], 16);
+            if (!isNaN(hextet)) {
+                result += hextet * 2 ** power;
+            }
+            hextets.shift();
+        }
+        return result;
+    }
+}

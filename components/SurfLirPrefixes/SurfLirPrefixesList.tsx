@@ -40,7 +40,7 @@ import { ColorMappings, getColorForState } from '@/utils';
 import {
     getSortDirectionFromEuiTableSort,
     paginateData,
-    sortData,
+    sortIpPrefixSubscriptionListItems,
 } from '@/utils/listPageUtils';
 
 const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
@@ -110,9 +110,9 @@ export const SurfLirPrefixesList = ({
         [theme.colors.warning]: [IpamState.PLANNED],
         [theme.colors.primary]: [IpamState.ALLOCATED],
         [theme.colors.lightShade]: [
-            IpamState.UNKNOWN_STATE_1,
-            IpamState.UNKNOWN_STATE_2,
-            IpamState.UNKNOWN_STATE_3,
+            IpamState.EXPIRED,
+            IpamState.RESERVED,
+            IpamState.SUSPEND,
         ],
     };
 
@@ -207,12 +207,14 @@ export const SurfLirPrefixesList = ({
             name: t('prefix'),
             width: '140',
             filterable: false,
+            render: (value) => value.ipAdressAsString,
         },
         parent: {
             field: LIR_PREFIX_FIELD_PARENT,
             name: t('parent'),
             width: '140',
             filterable: false,
+            render: (value) => value.ipAdressAsString,
         },
         state: {
             field: LIR_PREFIX_FIELD_STATE,
@@ -258,7 +260,7 @@ export const SurfLirPrefixesList = ({
     const mappedData = mapApiLirPrefixResultToLirPrefixListItems(
         filteredPrefixSubscriptions,
     );
-    const sortedData = sortData<IpPrefixSubscriptionListItem>(
+    const sortedData = sortIpPrefixSubscriptionListItems(
         mappedData,
         dataSorting,
     );

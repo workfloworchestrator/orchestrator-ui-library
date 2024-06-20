@@ -415,10 +415,17 @@ export type IpPrefixSubscription = {
     start_date: number;
 };
 
+export type SortableIpAddress = {
+    ipAdressAsString: string;
+    ipAdressAsInteger: number;
+};
+
 export type IpPrefixSubscriptionListItem = Pick<
     IpPrefixSubscription,
-    'prefix' | 'description' | 'state' | 'parent' | 'family'
+    'description' | 'state' | 'family'
 > & {
+    prefix: SortableIpAddress;
+    parent: SortableIpAddress;
     colorColumn: number;
     customerId: string;
     subscriptionId: string;
@@ -452,8 +459,8 @@ export enum WfoServiceTicketListTab {
 export enum IpamState {
     FREE,
     ALLOCATED,
-    UNKNOWN_STATE_1,
+    EXPIRED,
     PLANNED,
-    UNKNOWN_STATE_2,
-    UNKNOWN_STATE_3,
+    RESERVED,
+    SUSPEND,
 }
