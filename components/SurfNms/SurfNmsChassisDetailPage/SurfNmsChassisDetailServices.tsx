@@ -1,10 +1,9 @@
 import React from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
-import {
-    WfoGroupedTable,
-    WfoTableColumns,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoTableColumns } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { WfoGroupedTable } from '@/components/WfoGroupedTable';
 
 enum ServiceStatus {
     UP = 'UP',
