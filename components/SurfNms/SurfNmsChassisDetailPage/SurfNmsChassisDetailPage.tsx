@@ -1,6 +1,7 @@
 import React from 'react';
 
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
 import {
@@ -9,7 +10,10 @@ import {
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
-import type { WfoFilterTab } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    WfoError,
+    WfoFilterTab,
+} from '@orchestrator-ui/orchestrator-ui-components';
 import {
     PATH_SUBSCRIPTIONS,
     WfoFilterTabs,
@@ -23,6 +27,9 @@ import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 
 export const SurfNmsChassisDetailPage = () => {
+    const router = useRouter();
+    const { chassisId } = router.query;
+
     const [activeTab, setActiveTab] = useQueryParam<string, string>(
         'activeTab',
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
@@ -67,6 +74,10 @@ export const SurfNmsChassisDetailPage = () => {
         },
     ];
 
+    if (!chassisId || Array.isArray(chassisId)) {
+        return <WfoError />;
+    }
+
     return (
         <>
             <EuiFlexGroup justifyContent="spaceBetween">
@@ -110,7 +121,7 @@ export const SurfNmsChassisDetailPage = () => {
                     />
                 )}
             {activeTab === NmsChassisDetailTab.SERVICES && (
-                <SurfNmsChassisDetailServices />
+                <SurfNmsChassisDetailServices chassisId={chassisId} />
             )}
             {activeTab === NmsChassisDetailTab.CUSTOMERS && (
                 <div>CUSTOMERS TAB</div>

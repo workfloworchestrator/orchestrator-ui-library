@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
 import { WfoTableColumns } from '@orchestrator-ui/orchestrator-ui-components';
@@ -59,9 +59,16 @@ const columns: WfoTableColumns<ChassisService> = {
     },
 };
 
-export const SurfNmsChassisDetailServices = () => {
+export type SurfNmsChassisDetailServicesProps = {
+    chassisId: string;
+};
+
+export const SurfNmsChassisDetailServices: FC<
+    SurfNmsChassisDetailServicesProps
+> = ({ chassisId }) => {
     return (
         <>
+            <div>Debug - chassisId: {chassisId}</div>
             <EuiSpacer />
             <WfoGroupedTable data={data} columns={columns} />
         </>
