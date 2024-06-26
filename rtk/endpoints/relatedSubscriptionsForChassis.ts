@@ -1,13 +1,15 @@
 import {
     BaseGraphQlResult,
-    GraphQlResultPage,
-    GraphQlSinglePage,
     GraphqlFilter,
     GraphqlQueryVariables,
-    ProductDefinition,
     Subscription,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
+    RelatedSubscriptionForChassis,
+    RelatedSubscriptionsForChassisResult,
+} from '@/types';
 
 export const relatedSubscriptionsForChassisQuery = `
 query RelatedSubscriptions($subscriptionId: String!, $first: Int!, $after: Int!, $sortBy: [GraphqlSort!], $terminatedSubscriptionFilter: [GraphqlFilter!]) {
@@ -43,23 +45,6 @@ query RelatedSubscriptions($subscriptionId: String!, $first: Int!, $after: Int!,
     }
 }
 `;
-
-// Todo move to types.ts
-export type RelatedSubscriptionForChassis = Pick<
-    Subscription,
-    'subscriptionId' | 'description' | 'note'
-> & {
-    product: Pick<ProductDefinition, 'tag' | 'productType'>;
-};
-
-// Todo move to types.ts
-type RelatedSubscriptionsForChassisResult = {
-    subscriptions: GraphQlSinglePage<
-        Pick<Subscription, 'subscriptionId'> & {
-            inUseBySubscriptions: GraphQlResultPage<RelatedSubscriptionForChassis>;
-        }
-    >;
-};
 
 export type RelatedSubscriptionsForChassisResponse = {
     relatedSubscriptions: RelatedSubscriptionForChassis[];

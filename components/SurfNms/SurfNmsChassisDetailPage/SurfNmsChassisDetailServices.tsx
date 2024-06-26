@@ -11,10 +11,8 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoGroupedTable } from '@/components';
-import {
-    RelatedSubscriptionForChassis,
-    useGetRelatedSubscriptionsForChassisQuery,
-} from '@/rtk';
+import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
+import { RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;

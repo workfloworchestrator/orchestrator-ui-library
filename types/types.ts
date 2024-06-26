@@ -2,8 +2,11 @@
 import { ReactNode } from 'react';
 
 import {
+    GraphQlResultPage,
+    GraphQlSinglePage,
     Process,
     ProductDefinition,
+    Subscription,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
@@ -455,6 +458,21 @@ export enum NmsChassisListTab {
     SERVICES = 'services',
     CUSTOMERS = 'customers',
 }
+
+export type RelatedSubscriptionForChassis = Pick<
+    Subscription,
+    'subscriptionId' | 'description' | 'note'
+> & {
+    product: Pick<ProductDefinition, 'tag' | 'productType'>;
+};
+
+export type RelatedSubscriptionsForChassisResult = {
+    subscriptions: GraphQlSinglePage<
+        Pick<Subscription, 'subscriptionId'> & {
+            inUseBySubscriptions: GraphQlResultPage<RelatedSubscriptionForChassis>;
+        }
+    >;
+};
 
 export enum WfoServiceTicketListTab {
     ACTIVE = 'ACTIVE',
