@@ -33,17 +33,16 @@ export const SurfNmsChassisDetailServices: FC<
         return <WfoLoading />;
     }
 
-    const groupedData = data.relatedSubscriptions.reduce(
-        (acc, curr) => {
-            const group = curr.product.productType;
+    const groupedData = data.relatedSubscriptions.reduce<
+        Record<string, RelatedSubscriptionForChassis[]>
+    >((acc, curr) => {
+        const group = curr.product.productType;
 
-            return {
-                ...acc,
-                [group]: [...(acc[group] || []), curr],
-            };
-        },
-        {} as Record<string, RelatedSubscriptionForChassis[]>,
-    );
+        return {
+            ...acc,
+            [group]: [...(acc[group] || []), curr],
+        };
+    }, {});
 
     const columns: WfoTableColumns<RelatedSubscriptionForChassis> = {
         product: {
