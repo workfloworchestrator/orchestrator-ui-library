@@ -127,6 +127,7 @@ build chart:
     variables:
         APP_NAME: "${APP_NAME}"
         APP_VERSION: "${APP_VERSION}"
+        CI_APPLICATION_TAG: "${APP_VERSION}"
     stage: build
     image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
     needs: ["define build vars", "build image"]
@@ -149,7 +150,6 @@ request dev deployment:
         ENVIRONMENT: development
         APP_NAME: "${APP_NAME}"
         APP_VERSION: "${APP_VERSION}"
-        CI_APPLICATION_TAG: "${APP_VERSION}"
     stage: deploy
     allow_failure: false
     needs: ["define build vars", "build chart"]
