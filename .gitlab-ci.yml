@@ -55,6 +55,12 @@ include:
     auto-deploy publish_chart
     auto-deploy persist_environment_url
 
+test:
+    script: 
+        - git dscribe --tags
+    rules:
+        - if: $CI_COMMIT_BRANCH == "cicd-test"
+
 linting-and-prettier:
     stage: linting-and-prettier
     script:
