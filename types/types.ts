@@ -4,8 +4,9 @@ import { ReactNode } from 'react';
 import {
     Process,
     ProductDefinition,
-    SubscriptionDetail,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { ProductType } from '@/components';
 
 export interface CreateServiceTicketPayload {
     ims_pw_id: string;
@@ -406,7 +407,7 @@ export type IpPrefixSubscription = {
     id: number;
     prefix: string;
     description: string;
-    state: number;
+    state: IpamState;
     parent: string;
     version: number;
     prefixlen: number;
@@ -415,10 +416,18 @@ export type IpPrefixSubscription = {
     start_date: number;
 };
 
+export type SortableIpAddress = {
+    ipAdressAsString: string;
+    ipAdressAsInteger: number;
+};
+
 export type IpPrefixSubscriptionListItem = Pick<
     IpPrefixSubscription,
-    'prefix' | 'description' | 'state' | 'parent' | 'family'
+    'description' | 'state' | 'family'
 > & {
+    prefix: SortableIpAddress;
+    parent: SortableIpAddress;
+    colorColumn: number;
     customerId: string;
     subscriptionId: string;
     prefixLen: number;
@@ -446,4 +455,28 @@ export enum NmsChassisListTab {
 export enum WfoServiceTicketListTab {
     ACTIVE = 'ACTIVE',
     COMPLETED = 'COMPLETED',
+}
+
+export type NmsChassisDetail = {
+    id: string;
+    productType: ProductType;
+    subscriptionDescription: string;
+    name: string;
+    subscriptionId: string;
+    owner: string;
+    status: string;
+    inSync: boolean;
+    model: string;
+    loopbackAddress: string;
+    swLoad: string;
+    note: string;
+};
+
+export enum IpamState {
+    FREE,
+    ALLOCATED,
+    EXPIRED,
+    PLANNED,
+    RESERVED,
+    SUSPEND,
 }

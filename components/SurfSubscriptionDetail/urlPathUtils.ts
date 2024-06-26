@@ -1,6 +1,6 @@
 import { SubscriptionDetail } from '@orchestrator-ui/orchestrator-ui-components';
 
-enum ProductType {
+export enum ProductType {
     PORT = 'Port',
     CORELINK = 'Corelink',
     LIGHTPATH = 'LightPath',

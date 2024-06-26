@@ -157,6 +157,20 @@
                     "general": "General",
                     "services": "Services",
                     "customers": "Customers"
+                },
+                "general": {
+                    "subscriptionId": "Subscription ID",
+                    "blockTitleSubscriptionDetails": "Subscription details",
+                    "productType": "Product type",
+                    "subscriptionDescription": "Subscription description",
+                    "owner": "Owner",
+                    "status": "Status",
+                    "insync": "In sync",
+                    "model": "Model",
+                    "loopbackAddress": "Loopback address",
+                    "swLoad": "SW load",
+                    "note": "Note",
+                    "externalLinks": "External links"
                 }
             }
         },

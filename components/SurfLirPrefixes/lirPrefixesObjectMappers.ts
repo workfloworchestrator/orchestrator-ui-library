@@ -1,3 +1,4 @@
+import { ipAddressToNumber } from '@/components';
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
 
@@ -23,12 +24,19 @@ export const mapApiLirPrefixResultToLirPrefixListItems = (
         } = ipPrefixSubscription;
 
         return {
+            colorColumn: state,
             customerId: customer_id,
             subscriptionId: subscription_id,
-            prefix,
+            prefix: {
+                ipAdressAsInteger: ipAddressToNumber(prefix),
+                ipAdressAsString: prefix,
+            },
             description,
             state,
-            parent,
+            parent: {
+                ipAdressAsInteger: ipAddressToNumber(parent),
+                ipAdressAsString: parent,
+            },
             version,
             family,
             prefixLen: prefixlen,

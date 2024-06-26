@@ -4,11 +4,6 @@ import {
     PATH_START_NEW_WORKFLOW,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const IP_PREFIXES =
-    'https://orchestrator-v1.automation.surf.net/prefixes';
-export const ORCHESTRATOR_V1 = 'https://orchestrator-v1.automation.surf.net/';
-export const ORCHESTRATOR_V1_TICKETS =
-    'https://orchestrator-v1.automation.surf.net/tickets';
 export const ISSUE_LIST =
     'https://confluence.ia.surf.nl/display/SURFNOC/Known+issues+Orchestrator-UI+V2';
 
@@ -37,7 +32,8 @@ export const NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY = 'nmsChassisListTable';
 export const NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY = 'nmsServicesListTable';
 export const LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY = 'lirPrefixesTable';
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
-export const DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE = 100;
+// Page size '0' - show all rows
+export const DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE = 0;
 export const SERVICE_TICKET_POLLING_INTERVAL = 3000;
 export const LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER = 1000;
 export const IP_PREFIX_PRODUCT_TYPE = 'IP_PREFIX';

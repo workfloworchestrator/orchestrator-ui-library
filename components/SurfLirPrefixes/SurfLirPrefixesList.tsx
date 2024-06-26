@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 
-import { Criteria } from '@elastic/eui';
-import { EuiLoadingSpinner } from '@elastic/eui';
+import { Criteria, EuiLink, EuiLoadingSpinner, EuiText } from '@elastic/eui';
 import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
@@ -17,12 +15,15 @@ import {
     WfoDateTime,
     WfoFirstPartUUID,
     WfoTableColumns,
-    ipamStates,
+    getWfoBasicTableStyles,
     parseDate,
     useGetCustomersWithSubscriptionCountQuery,
     useGetWorkflowOptionsQuery,
+    useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfLirPrefixStateBadge } from '@/components/SurfBadges/SurfLirPrefixStateBadge';
 import { mapApiLirPrefixResultToLirPrefixListItems } from '@/components/SurfLirPrefixes/lirPrefixesObjectMappers';
 import { familyFullName } from '@/components/SurfLirPrefixes/utils';
 import {
@@ -30,11 +31,16 @@ import {
     LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
     LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX,
 } from '@/constants-surf';
-import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
+import {
+    IpPrefixSubscription,
+    IpPrefixSubscriptionListItem,
+    IpamState,
+} from '@/types';
+import { ColorMappings, getColorForState } from '@/utils';
 import {
     getSortDirectionFromEuiTableSort,
     paginateData,
-    sortData,
+    sortIpPrefixSubscriptionListItems,
 } from '@/utils/listPageUtils';
 
 const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
@@ -79,6 +85,10 @@ export const SurfLirPrefixesList = ({
     lirPrefixesLoading,
 }: SurfLirPrefixesListProps) => {
     const t = useTranslations('lirPrefixes');
+    const { theme } = useOrchestratorTheme();
+    const { getStatusColumnStyle } = useWithOrchestratorTheme(
+        getWfoBasicTableStyles,
+    );
     const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
     const { data: workflowOptions, isFetching: workflowOptionsLoading } =
         useGetWorkflowOptionsQuery();
@@ -95,88 +105,129 @@ export const SurfLirPrefixesList = ({
         sortOrder: SortOrder.DESC,
     });
 
-    const getCustomerFullNameFromId = (customerId: string): string => {
+    const lirPrefixColorMappings: ColorMappings<IpamState> = {
+        [theme.colors.success]: [IpamState.FREE],
+        [theme.colors.warning]: [IpamState.PLANNED],
+        [theme.colors.primary]: [IpamState.ALLOCATED],
+        [theme.colors.lightShade]: [
+            IpamState.EXPIRED,
+            IpamState.RESERVED,
+            IpamState.SUSPEND,
+        ],
+    };
+
+    const CustomerIdToName = ({ customerId }: { customerId: string }) => {
+        if (!customers) {
+            return <EuiLoadingSpinner />;
+        }
         const customer = customers?.find(
             (customer) => customer.customerId === customerId,
         );
-        return customer?.fullname ?? 'N/A';
+        return customer ? (
+            <EuiText size="s">
+                <p>{customer.fullname}</p>
+            </EuiText>
+        ) : (
+            <EuiText size="s" color={theme.colors.darkShade}>
+                <p>N/A</p>
+            </EuiText>
+        );
+    };
+
+    const CreateOrViewLirPrefixLink = ({
+        subscriptionId,
+    }: {
+        subscriptionId: string;
+    }) => {
+        if (!workflowOptionsLoading && subscriptionId) {
+            return (
+                <EuiLink href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}>
+                    <WfoFirstPartUUID UUID={subscriptionId} />
+                </EuiLink>
+            );
+        }
+        return !workflowOptionsLoading && !subscriptionId ? (
+            <EuiLink
+                href={LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX + ipPrefixProductId}
+                target="_blank"
+            >
+                <b>{t('createLirPrefix')}</b>
+            </EuiLink>
+        ) : (
+            <EuiLoadingSpinner />
+        );
     };
 
     const columns: WfoTableColumns<IpPrefixSubscriptionListItem> = {
+        colorColumn: {
+            field: 'colorColumn',
+            name: 'colorColumn',
+            width: '0',
+        },
         customerId: {
             field: LIR_PREFIX_FIELD_CUSTOMER_ID,
             name: t('customer'),
             width: '175',
             sortable: false,
-            render: (value) =>
-                !customers ? (
-                    <EuiLoadingSpinner />
-                ) : (
-                    getCustomerFullNameFromId(value)
-                ),
+            filterable: false,
+            render: (value) => <CustomerIdToName customerId={value} />,
         },
         subscriptionId: {
             field: LIR_PREFIX_FIELD_SUBSCRIPTION_ID,
             name: t('subscriptionId'),
             width: '90',
-            render: (value) => {
-                return value ? (
-                    <Link href={`${PATH_SUBSCRIPTIONS}/${value}`}>
-                        <WfoFirstPartUUID UUID={value} />
-                    </Link>
-                ) : workflowOptionsLoading ? (
-                    <EuiLoadingSpinner />
-                ) : (
-                    <Link
-                        href={
-                            LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX +
-                            ipPrefixProductId
-                        }
-                        target="_blank"
-                    >
-                        <p>{t('createLirPrefix')}</p>
-                    </Link>
-                );
-            },
+            filterable: false,
+            render: (value) => (
+                <CreateOrViewLirPrefixLink subscriptionId={value} />
+            ),
         },
         description: {
             field: LIR_PREFIX_FIELD_DESCRIPTION,
             name: t('description'),
-            width: '175',
+            width: '200',
+            filterable: false,
             render: (value) => (value ? value : t('freeIpPrefix')),
         },
         family: {
             field: LIR_PREFIX_FIELD_FAMILY,
             name: t('family'),
-            width: '75',
+            width: '50',
+            filterable: false,
             render: (value) => familyFullName[value] || value,
         },
         prefixLen: {
             field: LIR_PREFIX_FIELD_PREFIXLEN,
             name: t('prefixLen'),
-            width: '75',
+            width: '50',
+            filterable: false,
             render: (value) => '/' + value,
         },
         prefix: {
             field: LIR_PREFIX_FIELD_PREFIX,
             name: t('prefix'),
-            width: '150',
+            width: '140',
+            filterable: false,
+            render: (value) => value.ipAdressAsString,
         },
         parent: {
             field: LIR_PREFIX_FIELD_PARENT,
             name: t('parent'),
-            width: '150',
+            width: '140',
+            filterable: false,
+            render: (value) => value.ipAdressAsString,
         },
         state: {
             field: LIR_PREFIX_FIELD_STATE,
             name: t('state'),
             width: '90',
-            render: (value) => ipamStates[value] || value,
+            filterable: false,
+            render: (value) => <SurfLirPrefixStateBadge state={value} />,
         },
         startDate: {
             field: LIR_PREFIX_FIELD_START_DATE,
             name: t('startDate'),
             width: '100',
+            filterable: false,
             render: (value) => (
                 <WfoDateTime
                     dateOrIsoString={parseDate(
@@ -209,7 +260,7 @@ export const SurfLirPrefixesList = ({
     const mappedData = mapApiLirPrefixResultToLirPrefixListItems(
         filteredPrefixSubscriptions,
     );
-    const sortedData = sortData<IpPrefixSubscriptionListItem>(
+    const sortedData = sortIpPrefixSubscriptionListItems(
         mappedData,
         dataSorting,
     );
@@ -237,6 +288,10 @@ export const SurfLirPrefixesList = ({
             onUpdateDataSorting={(currentSort) => {
                 setDataSorting(currentSort);
             }}
+            getStatusColorForRow={(row) =>
+                getColorForState(lirPrefixColorMappings, row.state)
+            }
+            customTableStyle={getStatusColumnStyle(1)}
         />
     );
 };
