@@ -157,6 +157,12 @@
                     "general": "Algemeen",
                     "services": "Services",
                     "customers": "Klanten"
+                },
+                "services": {
+                    "service": "Service",
+                    "subscriptionId": "Subscription ID",
+                    "description": "Omschrijving",
+                    "note": "Notitie"
                 }
             }
         },

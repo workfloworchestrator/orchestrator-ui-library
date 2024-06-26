@@ -5,6 +5,7 @@ import {
     WfoBasicTable,
     WfoBasicTableColumns,
     WfoBasicTableColumnsWithControlColumns,
+    WfoBasicTableProps,
     WfoTableControlColumnConfig,
     getWfoBasicTableStyles,
     useWithOrchestratorTheme,
@@ -12,7 +13,15 @@ import {
 
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
-export type WfoGroupedTableProps<T extends object> = {
+export type WfoGroupedTableProps<T extends object> = Omit<
+    WfoBasicTableProps<T>,
+    | 'isExpandable'
+    | 'itemIdToExpandedRowMap'
+    | 'itemId'
+    | 'customTableStyle'
+    | 'data'
+    | 'columns'
+> & {
     data: Record<string, T[]>;
     columns:
         | WfoBasicTableColumnsWithControlColumns<T>
@@ -80,6 +89,8 @@ export const WfoGroupedTable = <T extends object>({
         groupName: {
             field: 'groupName',
             name: 'Group Name',
+            filterable: false,
+            sortable: false,
         },
     };
 

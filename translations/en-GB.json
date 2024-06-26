@@ -171,6 +171,12 @@
                     "swLoad": "SW load",
                     "note": "Note",
                     "externalLinks": "External links"
+                },
+                "services": {
+                    "service": "Service",
+                    "subscriptionId": "Subscription ID",
+                    "description": "Description",
+                    "note": "Notes"
                 }
             }
         },
