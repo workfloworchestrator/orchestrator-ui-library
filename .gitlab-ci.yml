@@ -1,5 +1,3 @@
-image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
-
 default:
     before_script:
         - echo "Logging in and setting up docker"
@@ -9,8 +7,6 @@ default:
         - docker buildx create --use --platform=linux/amd64 --name multi-platform-builder || true
 
 stages:
-    - linting-and-prettier
-    - unit-tests
     - pre-build
     - build
     - deploy
@@ -23,12 +19,6 @@ variables:
     DOCKER_BUILDKIT: 1
     STANDARD_AGENT_NAME: 'development'
 
-include:
-    - template: Jobs/Build.gitlab-ci.yml
-      rules:
-          - if: $CI_COMMIT_BRANCH == "main"
-          - if: $CI_COMMIT_TAG
-
 .deploy_script: &deploy_script |-
     auto-deploy ensure_namespace
     auto-deploy initialize_helm
@@ -39,7 +29,8 @@ include:
     auto-deploy persist_environment_url
 
 linting-and-prettier:
-    stage: linting-and-prettier
+    stage: pre-build
+    image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
     script:
         - echo "Linting and prettier"
         - npm ci
@@ -47,12 +38,13 @@ linting-and-prettier:
         - npm run lint
         - npm run prettier
     rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
         - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 unit-tests:
-    stage: unit-tests
+    stage: pre-build
+    image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
     script:
         - echo "Unit Tests"
         - npm ci
@@ -75,54 +67,95 @@ define build vars:
             # Necessary to forward the variables in the trigger step
             dotenv: build.env
     rules:
-        - if: $CI_COMMIT_BRANCH == "test"
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        - if: $CI_COMMIT_BRANCH == "main"
+        - if: $CI_COMMIT_TAG
 
-build npm:
+build app:
+    image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
     script:
-        - echo "Build"
+        - echo "Build application and image"
+        - apt update && apt -y install jq
+        - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
         - npm ci
         - npm run build
+    variables:
+        APP_NAME: "${APP_NAME}"
+        APP_VERSION: "${APP_VERSION}"
     stage: build
-    rules:
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-        - if: $CI_COMMIT_BRANCH == "test"
-    needs: ["define build vars"]
-
-build chart:
-    stage: build
-    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-    needs: ["build npm"]
-    script:
-        - echo "Build"
-        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
-        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
-        - cat build.env
-        - auto-publish update_helm_chart_versions
-        - auto-publish publish_helm_chart
+    needs: ["define build vars", "linting-and-prettier", "unit-tests"]
     artifacts:
         reports:
             # Necessary to forward the variables in the trigger step
             dotenv: build.env
     rules:
-        - if: $CI_COMMIT_BRANCH == "test"
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
-request dev deployment:
+build image:
+    image: "registry.gitlab.com/gitlab-org/cluster-integration/auto-build-image:v1.38.1"
+    script:
+        - echo "Build application and image"
+        - apk add jq
+        - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
+        - |-
+              if [[ -z "$CI_COMMIT_TAG" ]]; then
+                export CI_APPLICATION_REPOSITORY=${CI_APPLICATION_REPOSITORY:-$CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG}
+              else
+                export CI_APPLICATION_REPOSITORY=${CI_APPLICATION_REPOSITORY:-$CI_REGISTRY_IMAGE}
+              fi
+        - /build/build.sh
     variables:
-        ENVIRONMENT: development
+        DOCKER_TLS_CERTDIR: ""
+        DOCKER_BUILDKIT: 1
         APP_NAME: "${APP_NAME}"
         APP_VERSION: "${APP_VERSION}"
-    stage: deploy
+        CI_APPLICATION_TAG: "${APP_VERSION}"
+    services:
+        - name: 'docker:20.10.12-dind'
+          command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
+    stage: build
+    needs: ["define build vars", "linting-and-prettier", "unit-tests"]
+    rules:
+        - if: $CI_COMMIT_BRANCH == "main"
+        - if: $CI_COMMIT_TAG
+
+build chart:
+    script:
+        - echo "Build Helm chart"
+        - auto-publish update_helm_chart_versions
+        - auto-publish publish_helm_chart
+    variables:
+        APP_NAME: "${APP_NAME}"
+        APP_VERSION: "${APP_VERSION}"
+    stage: build
+    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+    needs: ["define build vars", "build image"]
+    artifacts:
+        reports:
+            # Necessary to forward the variables in the trigger step
+            dotenv: build.env
+    rules:
+        - if: $CI_COMMIT_BRANCH == "main"
+          when: on_success
+
+request dev deployment:
     trigger:
         project: automation-admins/kube-apps-configuration
         branch: main
         strategy: depend
         forward:
             pipeline_variables: true
+    variables:
+        ENVIRONMENT: development
+        APP_NAME: "${APP_NAME}"
+        APP_VERSION: "${APP_VERSION}"
+    stage: deploy
     allow_failure: false
+    needs: ["define build vars", "build chart"]
     rules:
         - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
           when: never
-        - if: $CI_COMMIT_BRANCH == "test"
+        - if: $CI_COMMIT_BRANCH == "main"
 
 deploy production:
     variables:
