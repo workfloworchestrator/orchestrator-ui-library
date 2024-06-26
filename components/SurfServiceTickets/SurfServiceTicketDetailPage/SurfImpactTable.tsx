@@ -3,10 +3,12 @@ import React, { ReactNode, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
+import { Criteria, EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
 import {
+    SortOrder,
     WfoBadge,
     WfoBasicTable,
+    WfoDataSorting,
     WfoPencil,
     WfoTableColumns,
     getWfoBasicTableStyles,
@@ -22,23 +24,28 @@ import {
     ServiceTicketProcessState,
     ServiceTicketWithDetails,
 } from '@/types';
+import {
+    getSortDirectionFromEuiTableSort,
+    sortImpactTableColumns,
+} from '@/utils/listPageUtils';
 
 import { SurfImpactOverrideModal } from './SurfImpactOverrideModal';
 import { SurfImpactTableExpandedRow } from './SurfImpactTableExpandedRow';
-import { getImsCalculatedImpact } from './utils';
+import { getImpactLevelPriority, getImsCalculatedImpact } from './utils';
 
-const SUBSCRIPTION_IMPACT_FIELD_ID: keyof ImpactTableColumns = 'subscriptionId';
-const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
+export const SUBSCRIPTION_IMPACT_FIELD_ID: keyof ImpactTableColumns =
+    'subscriptionId';
+export const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
     'subscriptionDescription';
-const SUBSCRIPTION_IMPACT_FIELD_AFFECTED_CUSTOMERS: keyof ImpactTableColumns =
+export const SUBSCRIPTION_IMPACT_FIELD_AFFECTED_CUSTOMERS: keyof ImpactTableColumns =
     'affectedCustomers';
-const SUBSCRIPTION_IMPACT_FIELD_INFORM_CUSTOMERS: keyof ImpactTableColumns =
+export const SUBSCRIPTION_IMPACT_FIELD_INFORM_CUSTOMERS: keyof ImpactTableColumns =
     'informedCustomers';
-const SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT: keyof ImpactTableColumns =
+export const SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT: keyof ImpactTableColumns =
     'imsCalculatedImpact';
-const SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE: keyof ImpactTableColumns =
+export const SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE: keyof ImpactTableColumns =
     'impactOverride';
-const SUBSCRIPTION_IMPACT_FIELD_SET_IMPACT_OVERRIDE: keyof ImpactTableColumns =
+export const SUBSCRIPTION_IMPACT_FIELD_SET_IMPACT_OVERRIDE: keyof ImpactTableColumns =
     'showImpactOverride';
 
 interface WfoImpactTableProps {
@@ -62,6 +69,12 @@ export const SurfImpactTable = ({
         Record<string, ReactNode>
     >({});
     const [currentModalItemIndex, setCurrentModalItemIndex] = useState(-1);
+    const [dataSorting, setDataSorting] = useState<
+        WfoDataSorting<ImpactTableColumns>
+    >({
+        field: SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS,
+        sortOrder: SortOrder.ASC,
+    });
 
     const showImpactOverride =
         serviceTicketDetail.process_state ===
@@ -160,7 +173,7 @@ export const SurfImpactTable = ({
             name: t('imsCalculatedImpact'),
             width: '75',
             render: (value) => (
-                <SurfImpactLevelBadge impactedObjectImpact={value} />
+                <SurfImpactLevelBadge impactedObjectImpact={value.label} />
             ),
             sortable: true,
         },
@@ -169,8 +182,8 @@ export const SurfImpactTable = ({
             name: t('nocManualOverride'),
             width: '75',
             render: (value) => {
-                return value ? (
-                    <SurfImpactLevelBadge impactedObjectImpact={value} />
+                return value.label ? (
+                    <SurfImpactLevelBadge impactedObjectImpact={value.label} />
                 ) : (
                     <EuiText color={theme.colors.darkShade}>-</EuiText>
                 );
@@ -212,14 +225,24 @@ export const SurfImpactTable = ({
             .filter((object) => object.subscription_id !== null)
             .map((object, index) => {
                 const informedCustomers = informCustomersWithIndex[index];
+                const imsCalculatedImpact = getImsCalculatedImpact(object);
                 return {
                     subscriptionId: object.subscription_id,
                     subscriptionDescription: object.subscription_description,
                     affectedCustomers: object.related_customers.length + 1,
                     informedCustomers:
                         informedCustomers.informedCustomers.length,
-                    imsCalculatedImpact: getImsCalculatedImpact(object),
-                    impactOverride: object.impact_override,
+                    imsCalculatedImpact: {
+                        label: imsCalculatedImpact,
+                        sortableValue:
+                            getImpactLevelPriority(imsCalculatedImpact),
+                    },
+                    impactOverride: {
+                        label: object.impact_override,
+                        sortableValue: getImpactLevelPriority(
+                            object.impact_override,
+                        ),
+                    },
                     showImpactOverride: showImpactOverride,
                     impactedObjectIndex: index,
                 };
@@ -230,17 +253,37 @@ export const SurfImpactTable = ({
         setCurrentModalItemIndex(-1);
     };
 
+    const onCriteriaChange = ({ sort }: Criteria<ImpactTableColumns>) => {
+        if (sort) {
+            const { field: sortField, direction: sortDirection } = sort;
+            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
+            setDataSorting({
+                field: sortField,
+                sortOrder: sortOrder,
+            });
+        }
+    };
+
+    const mappedData = mapImpactedObjectsToImpactTableColumns(
+        serviceTicketDetail.impacted_objects,
+    );
+
+    const sortedData = sortImpactTableColumns(mappedData, dataSorting);
+
     return (
         <>
             <WfoBasicTable
-                data={mapImpactedObjectsToImpactTableColumns(
-                    serviceTicketDetail.impacted_objects,
-                )}
+                data={sortedData}
                 columns={impactTableColumns}
                 isExpandable={true}
                 itemIdToExpandedRowMap={itemIdToExpandedRowMap}
                 itemId="subscriptionId"
                 customTableStyle={expandableTableStyle}
+                onCriteriaChange={onCriteriaChange}
+                onUpdateDataSorting={(currentSort) => {
+                    setDataSorting(currentSort);
+                }}
+                dataSorting={dataSorting}
             />
             {currentModalItemIndex >= 0 && (
                 <SurfImpactOverrideModal

@@ -11,6 +11,7 @@ default:
 stages:
     - linting-and-prettier
     - unit-tests
+    - pre-build
     - build
     - deploy
 
@@ -37,13 +38,6 @@ include:
     auto-deploy publish_chart
     auto-deploy persist_environment_url
 
-test:
-    stage: build
-    script: 
-        - git describe --tags
-    rules:
-        - if: $CI_COMMIT_BRANCH == "cicd-test"
-
 linting-and-prettier:
     stage: linting-and-prettier
     script:
@@ -68,14 +62,31 @@ unit-tests:
         - if: $CI_COMMIT_BRANCH == "main"
         - if: $CI_COMMIT_TAG
 
+define build vars:
+    stage: pre-build
+    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+    script:
+        - echo "Defining build vars"
+        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
+        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
+        - cat build.env
+    artifacts:
+        reports:
+            # Necessary to forward the variables in the trigger step
+            dotenv: build.env
+    rules:
+        - if: $CI_COMMIT_BRANCH == "test"
+
 build npm:
-    stage: build
     script:
         - echo "Build"
         - npm ci
         - npm run build
+    stage: build
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        - if: $CI_COMMIT_BRANCH == "test"
+    needs: ["define build vars"]
 
 build chart:
     stage: build
@@ -93,7 +104,7 @@ build chart:
             # Necessary to forward the variables in the trigger step
             dotenv: build.env
     rules:
-        - if: $CI_COMMIT_BRANCH == "cicd-test"
+        - if: $CI_COMMIT_BRANCH == "test"
 
 request dev deployment:
     variables:
@@ -111,7 +122,7 @@ request dev deployment:
     rules:
         - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
           when: never
-        - if: $CI_COMMIT_BRANCH == "cicd-test"
+        - if: $CI_COMMIT_BRANCH == "test"
 
 deploy production:
     variables:

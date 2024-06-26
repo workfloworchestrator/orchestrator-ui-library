@@ -26,7 +26,7 @@ export const acceptImpactEnabledValues: ServiceTicketProcessState[] = [
     ServiceTicketProcessState.OPEN_ACCEPTED,
 ];
 
-const impactLevelPriority = {
+export const impactLevelPriority = {
     [Impact.UNKNOWN]: -1,
     [Impact.NO_IMPACT]: 0,
     [Impact.REDUCED_REDUNDANCY]: 1,
@@ -41,8 +41,8 @@ const minlPriority = {
     [ImpactNotificationLevel.NEVER]: 4,
 };
 
-const getImpactLevelPriority = (impact: Impact) => {
-    return impactLevelPriority[impact];
+export const getImpactLevelPriority = (impact: Impact) => {
+    return impactLevelPriority[impact] ?? -1;
 };
 
 const getMinlPriority = (minl: ImpactNotificationLevel) => {

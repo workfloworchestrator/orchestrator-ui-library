@@ -3,7 +3,16 @@ import {
     WfoDataSorting,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { IpPrefixSubscriptionListItem, SortableIpAddress } from '@/types';
+import { LIR_PREFIX_FIELD_PARENT, LIR_PREFIX_FIELD_PREFIX } from '@/components';
+import {
+    SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT,
+    SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE,
+} from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfImpactTable';
+import {
+    ImpactTableColumns,
+    IpPrefixSubscriptionListItem,
+    SortableColumn,
+} from '@/types';
 
 const defaultComparator = <T>(a: T, b: T, dataSorting: WfoDataSorting<T>) => {
     const aValue = a[dataSorting.field];
@@ -23,13 +32,13 @@ const defaultComparator = <T>(a: T, b: T, dataSorting: WfoDataSorting<T>) => {
     return dataSorting.sortOrder === SortOrder.ASC ? -1 : 1;
 };
 
-const ipAddressComparator = (
-    a: SortableIpAddress,
-    b: SortableIpAddress,
-    dataSorting: WfoDataSorting<IpPrefixSubscriptionListItem>,
+const SortableColumnNumberComparator = <T, K>(
+    a: SortableColumn<K, number>,
+    b: SortableColumn<K, number>,
+    dataSorting: WfoDataSorting<T>,
 ) => {
-    const aValue = a.ipAdressAsInteger;
-    const bValue = b.ipAdressAsInteger;
+    const aValue = a.sortableValue;
+    const bValue = b.sortableValue;
     if (aValue === bValue) {
         return 0;
     }
@@ -40,27 +49,57 @@ const ipAddressComparator = (
 };
 
 export const sortData = <T>(data: T[], dataSorting: WfoDataSorting<T>) => {
-    return data?.sort((a: T, b: T) => {
-        return defaultComparator(a, b, dataSorting);
-    });
+    return [...data].sort((a: T, b: T) => defaultComparator(a, b, dataSorting));
 };
 
 export const sortIpPrefixSubscriptionListItems = (
     data: IpPrefixSubscriptionListItem[],
     dataSorting: WfoDataSorting<IpPrefixSubscriptionListItem>,
 ) => {
-    return data?.sort(
+    return [...data].sort(
         (a: IpPrefixSubscriptionListItem, b: IpPrefixSubscriptionListItem) => {
             switch (dataSorting.field) {
-                case 'prefix':
-                    return ipAddressComparator(a.prefix, b.prefix, dataSorting);
-                case 'parent':
-                    return ipAddressComparator(a.parent, b.parent, dataSorting);
+                case LIR_PREFIX_FIELD_PREFIX:
+                    return SortableColumnNumberComparator(
+                        a.prefix,
+                        b.prefix,
+                        dataSorting,
+                    );
+                case LIR_PREFIX_FIELD_PARENT:
+                    return SortableColumnNumberComparator(
+                        a.parent,
+                        b.parent,
+                        dataSorting,
+                    );
                 default:
                     return defaultComparator(a, b, dataSorting);
             }
         },
     );
+};
+
+export const sortImpactTableColumns = (
+    data: ImpactTableColumns[],
+    dataSorting: WfoDataSorting<ImpactTableColumns>,
+) => {
+    return data?.sort((a: ImpactTableColumns, b: ImpactTableColumns) => {
+        switch (dataSorting.field) {
+            case SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE:
+                return SortableColumnNumberComparator(
+                    a.impactOverride,
+                    b.impactOverride,
+                    dataSorting,
+                );
+            case SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT:
+                return SortableColumnNumberComparator(
+                    a.imsCalculatedImpact,
+                    b.imsCalculatedImpact,
+                    dataSorting,
+                );
+            default:
+                return defaultComparator(a, b, dataSorting);
+        }
+    });
 };
 
 export const paginateData = <T>(

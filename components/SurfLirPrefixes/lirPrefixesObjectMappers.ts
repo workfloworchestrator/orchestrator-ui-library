@@ -28,14 +28,14 @@ export const mapApiLirPrefixResultToLirPrefixListItems = (
             customerId: customer_id,
             subscriptionId: subscription_id,
             prefix: {
-                ipAdressAsInteger: ipAddressToNumber(prefix),
-                ipAdressAsString: prefix,
+                sortableValue: ipAddressToNumber(prefix),
+                label: prefix,
             },
             description,
             state,
             parent: {
-                ipAdressAsInteger: ipAddressToNumber(parent),
-                ipAdressAsString: parent,
+                sortableValue: ipAddressToNumber(parent),
+                label: parent,
             },
             version,
             family,

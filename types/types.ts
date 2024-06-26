@@ -146,13 +146,20 @@ export interface ImpactedObject {
     related_customers: ImpactedRelatedCustomer[];
 }
 
+export type SortableColumn<T, V> = {
+    label: T;
+    sortableValue: V;
+};
+
+export type ImpactColumn = SortableColumn<Impact, number>;
+
 export type ImpactTableColumns = {
     subscriptionId: string | null;
     subscriptionDescription: string;
-    impactOverride: Impact;
+    impactOverride: ImpactColumn;
     affectedCustomers: number; //think about 0 or null
     informedCustomers: number;
-    imsCalculatedImpact: Impact;
+    imsCalculatedImpact: ImpactColumn;
     showImpactOverride: boolean;
     impactedObjectIndex?: number;
 };
@@ -416,17 +423,14 @@ export type IpPrefixSubscription = {
     start_date: number;
 };
 
-export type SortableIpAddress = {
-    ipAdressAsString: string;
-    ipAdressAsInteger: number;
-};
+export type IpAddress = SortableColumn<string, number>;
 
 export type IpPrefixSubscriptionListItem = Pick<
     IpPrefixSubscription,
     'description' | 'state' | 'family'
 > & {
-    prefix: SortableIpAddress;
-    parent: SortableIpAddress;
+    prefix: IpAddress;
+    parent: IpAddress;
     colorColumn: number;
     customerId: string;
     subscriptionId: string;

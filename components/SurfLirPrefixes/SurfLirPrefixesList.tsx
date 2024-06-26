@@ -43,19 +43,23 @@ import {
     sortIpPrefixSubscriptionListItems,
 } from '@/utils/listPageUtils';
 
-const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
+export const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
     'customerId';
-const LIR_PREFIX_FIELD_SUBSCRIPTION_ID: keyof IpPrefixSubscriptionListItem =
+export const LIR_PREFIX_FIELD_SUBSCRIPTION_ID: keyof IpPrefixSubscriptionListItem =
     'subscriptionId';
-const LIR_PREFIX_FIELD_DESCRIPTION: keyof IpPrefixSubscriptionListItem =
+export const LIR_PREFIX_FIELD_DESCRIPTION: keyof IpPrefixSubscriptionListItem =
     'description';
-const LIR_PREFIX_FIELD_FAMILY: keyof IpPrefixSubscriptionListItem = 'family';
-const LIR_PREFIX_FIELD_PREFIXLEN: keyof IpPrefixSubscriptionListItem =
+export const LIR_PREFIX_FIELD_FAMILY: keyof IpPrefixSubscriptionListItem =
+    'family';
+export const LIR_PREFIX_FIELD_PREFIXLEN: keyof IpPrefixSubscriptionListItem =
     'prefixLen';
-const LIR_PREFIX_FIELD_PREFIX: keyof IpPrefixSubscriptionListItem = 'prefix';
-const LIR_PREFIX_FIELD_PARENT: keyof IpPrefixSubscriptionListItem = 'parent';
-const LIR_PREFIX_FIELD_STATE: keyof IpPrefixSubscriptionListItem = 'state';
-const LIR_PREFIX_FIELD_START_DATE: keyof IpPrefixSubscriptionListItem =
+export const LIR_PREFIX_FIELD_PREFIX: keyof IpPrefixSubscriptionListItem =
+    'prefix';
+export const LIR_PREFIX_FIELD_PARENT: keyof IpPrefixSubscriptionListItem =
+    'parent';
+export const LIR_PREFIX_FIELD_STATE: keyof IpPrefixSubscriptionListItem =
+    'state';
+export const LIR_PREFIX_FIELD_START_DATE: keyof IpPrefixSubscriptionListItem =
     'startDate';
 
 interface SurfLirPrefixesListProps {
@@ -207,14 +211,14 @@ export const SurfLirPrefixesList = ({
             name: t('prefix'),
             width: '140',
             filterable: false,
-            render: (value) => value.ipAdressAsString,
+            render: (value) => value.label,
         },
         parent: {
             field: LIR_PREFIX_FIELD_PARENT,
             name: t('parent'),
             width: '140',
             filterable: false,
-            render: (value) => value.ipAdressAsString,
+            render: (value) => value.label,
         },
         state: {
             field: LIR_PREFIX_FIELD_STATE,
