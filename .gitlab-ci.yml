@@ -56,8 +56,9 @@ include:
     auto-deploy persist_environment_url
 
 test:
+    stage: build
     script: 
-        - git dscribe --tags
+        - git describe --tags
     rules:
         - if: $CI_COMMIT_BRANCH == "cicd-test"
 
