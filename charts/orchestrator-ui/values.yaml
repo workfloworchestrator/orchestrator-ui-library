@@ -27,7 +27,7 @@ ingress:
   enabled: true
   environmentUrl:
   tls:
-    secretName: null
+    secretName: tls-secret-orchestrator-ui
   whitelistSourceRange:
     - 145.90.230.0/23
     - 145.101.60.0/23

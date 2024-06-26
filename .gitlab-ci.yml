@@ -14,24 +14,6 @@ stages:
     - build
     - deploy
 
-build chart:
-    stage: build
-    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-    needs: ["build npm"]
-    script:
-        - echo "Build"
-        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
-        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
-        - cat build.env
-        - auto-publish update_helm_chart_versions
-        - auto-publish publish_helm_chart
-    artifacts:
-        reports:
-            # Necessary to forward the variables in the trigger step
-            dotenv: build.env
-    rules:
-        - if: $CI_COMMIT_BRANCH == "test"
-
 variables:
     DOCKER_DRIVER: overlay2
     DOCKER_TLS_CERTDIR: ''
@@ -95,43 +77,27 @@ build npm:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
-deploy preview:
+build chart:
     stage: build
-    image: okteto/okteto:latest
-    variables:
-        PREVIEW_NAME: orchestrator-v2-latest
-    environment:
-        name: review/$CI_COMMIT_REF_SLUG
-        url: https://orchestrator.test.automation.surf.net
-    before_script:
-        - apk add --no-cache git
+    image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+    needs: ["build npm"]
     script:
-        # We cannot deploy a preview environment with the same name twice. Therefore we first destroy the existing
-        # preview environment
-        - okteto preview destroy --wait $PREVIEW_NAME || true
-        - sleep 60 # give the destroy command some extra time to complete....
-
-        # Get the latest commit-sha for the ui-library main branch
-        - LATEST_LIB_COMMIT=$(git ls-remote  https://github.com/workfloworchestrator/orchestrator-ui-library.git | grep refs/heads/main | cut -f 1)
-
-        # Deploy preview environment
-        - |
-            okteto preview deploy $PREVIEW_NAME \
-              -b $CI_COMMIT_BRANCH \
-              -v LOCAL_BACKEND=false \
-              -v DEPLOY_NAME=orchestrator-v2 \
-              -v AUTH_ACTIVE=false \
-              -v DEPLOY_KEYCLOAK=false \
-              -v PREVIEW_PREFIX=$PREVIEW_NAME \
-              -v COMMIT_UI_LIBRARY=$LATEST_LIB_COMMIT \
-              --scope global --wait
+        - echo "Build"
+        - echo "APP_NAME=$CI_PROJECT_NAME" >> build.env
+        - echo "APP_VERSION=`auto-publish get_version_string`" >> build.env
+        - cat build.env
+        - auto-publish update_helm_chart_versions
+        - auto-publish publish_helm_chart
+    artifacts:
+        reports:
+            # Necessary to forward the variables in the trigger step
+            dotenv: build.env
     rules:
-        - if: $CI_COMMIT_BRANCH == "main"
-          allow_failure: true
+        - if: $CI_COMMIT_BRANCH == "cicd-test"
 
-deploy dev:
+request dev deployment:
     variables:
-        ENVIRONMENT: dev
+        ENVIRONMENT: development
         APP_NAME: "${APP_NAME}"
         APP_VERSION: "${APP_VERSION}"
     stage: deploy
@@ -145,7 +111,7 @@ deploy dev:
     rules:
         - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
           when: never
-        - if: $CI_COMMIT_BRANCH == "main"
+        - if: $CI_COMMIT_BRANCH == "cicd-test"
 
 deploy production:
     variables:
