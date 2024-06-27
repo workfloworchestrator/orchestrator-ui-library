@@ -52,7 +52,7 @@ define build vars:
     - echo "Defining build vars"
     - echo APP_NAME=$CI_PROJECT_NAME >> build.env
     - echo APP_VERSION=`auto-publish get_version_string` >> build.env
-    - echo CI_IMAGE_TAG=`auto-publish get_version_string` >> build.env
+    - echo CI_APPLICATION_TAG=`auto-publish get_version_string` >> build.env
     - echo CI_APPLICATION_REPOSITORY=`auto-publish get_image_path` >> build.env
     - cat build.env
   artifacts:
