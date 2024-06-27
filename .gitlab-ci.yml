@@ -52,6 +52,8 @@ define build vars:
     - echo "Defining build vars"
     - echo APP_NAME=$CI_PROJECT_NAME >> build.env
     - echo APP_VERSION=`auto-publish get_version_string` >> build.env
+    - echo CI_IMAGE_TAG=`auto-publish get_version_string` >> build.env
+    - echo CI_APPLICATION_REPOSITORY=`auto-publish get_image_path` >> build.env
     - cat build.env
   artifacts:
     reports:
@@ -81,7 +83,6 @@ build app:
 build image:
   image: "registry.gitlab.com/gitlab-org/cluster-integration/auto-build-image:v1.38.1"
   script:
-    - export CI_APPLICATION_REPOSITORY=`$(auto-publish get_image_path)`
     - echo "Build application ($APP_NAME:$APP_VERSION)"
     - echo "Build image ($CI_APPLICATION_REPOSITORY:$CI_APPLICATION_TAG)"
     - apk add jq
@@ -93,7 +94,8 @@ build image:
     DOCKER_BUILDKIT: 1
     APP_NAME: "${APP_NAME}"
     APP_VERSION: "${APP_VERSION}"
-    CI_APPLICATION_TAG: "${APP_VERSION}"
+    CI_APPLICATION_REPOSITORY: "${CI_APPLICATION_REPOSITORY}"
+    CI_APPLICATION_TAG: "${CI_APPLICATION_TAG}"
   services:
     - name: 'docker:20.10.12-dind'
       command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
@@ -111,7 +113,8 @@ build chart:
   variables:
     APP_NAME: "${APP_NAME}"
     APP_VERSION: "${APP_VERSION}"
-    CI_APPLICATION_TAG: "${APP_VERSION}"
+    CI_APPLICATION_REPOSITORY: "${CI_APPLICATION_REPOSITORY}"
+    CI_APPLICATION_TAG: "${CI_APPLICATION_TAG}"
   stage: build
   image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
   needs: ["define build vars", "build image"]
