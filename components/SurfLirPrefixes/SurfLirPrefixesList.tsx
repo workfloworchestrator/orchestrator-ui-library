@@ -190,6 +190,7 @@ export const SurfLirPrefixesList = ({
             name: t('prefix'),
             width: '140',
             filterable: false,
+            render: (value) => value.label,
         },
         prefixLen: {
             field: LIR_PREFIX_FIELD_PREFIXLEN,
