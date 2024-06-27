@@ -119,10 +119,6 @@ build chart:
   stage: build
   image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
   needs: ["define build vars", "build image"]
-  artifacts:
-    reports:
-      # Necessary to forward the variables in the trigger step
-      dotenv: build.env
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
