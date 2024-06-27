@@ -22,9 +22,9 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
+import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
 import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
-import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 
 export const SurfNmsChassisDetailPage = () => {
     const router = useRouter();
