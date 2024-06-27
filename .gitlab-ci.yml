@@ -81,11 +81,12 @@ build app:
 build image:
   image: "registry.gitlab.com/gitlab-org/cluster-integration/auto-build-image:v1.38.1"
   script:
-    - echo "Build application and image ($APP_NAME:$APP_VERSION)"
+    - export CI_APPLICATION_REPOSITORY=`$(auto-publish get_image_path)`
+    - echo "Build application ($APP_NAME:$APP_VERSION)"
+    - echo "Build image ($CI_APPLICATION_REPOSITORY:$CI_APPLICATION_TAG)"
     - apk add jq
     - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
     - cat package.json
-    - export CI_APPLICATION_REPOSITORY=${CI_APPLICATION_REPOSITORY:-$CI_REGISTRY_IMAGE}
     - /build/build.sh
   variables:
     DOCKER_TLS_CERTDIR: ""
