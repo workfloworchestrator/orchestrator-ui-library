@@ -75,10 +75,6 @@ build app:
     APP_VERSION: "${APP_VERSION}"
   stage: build
   needs: ["define build vars", "linting-and-prettier", "unit-tests"]
-  artifacts:
-    reports:
-      # Necessary to forward the variables in the trigger step
-      dotenv: build.env
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
