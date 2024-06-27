@@ -1,5 +1,7 @@
 import React, { ReactNode, useState } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { EuiButtonIcon } from '@elastic/eui';
 import {
     WfoBasicTable,
@@ -40,6 +42,7 @@ export const WfoGroupedTable = <T extends object>({
 }: WfoGroupedTableProps<T>) => {
     const { expandableTableStyle, dropDownTableStyle } =
         useWithOrchestratorTheme(getWfoBasicTableStyles);
+    const t = useTranslations('wfoComponents');
 
     // EUI uses this Record to show expanded rows in the table. The key is the group name and the value is the component to be rendered in the expanded row
     const [itemIdToExpandedRowMap, setItemIdToExpandedRowMap] = useState<
@@ -78,7 +81,7 @@ export const WfoGroupedTable = <T extends object>({
                 return data[groupName].length > 0 ? (
                     <EuiButtonIcon
                         onClick={() => updateExpandedRowMap(groupName)}
-                        aria-label={isExpanded ? 'Collapse' : 'Expand'}
+                        aria-label={isExpanded ? t('collapse') : t('expand')}
                         iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
                     />
                 ) : (

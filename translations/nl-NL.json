@@ -208,5 +208,11 @@
             "headerTitle": "Totaal aantal in-maintenance corelinks",
             "listTitle": "Meest recente in-maintenance corelinks"
         }
+    },
+    "wfoComponents": {
+        "wfoGroupedTable": {
+            "collapse": "Inklappen",
+            "expand": "Uitklappen"
+        }
     }
 }

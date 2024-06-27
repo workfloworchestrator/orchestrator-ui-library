@@ -5,6 +5,8 @@ import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    PATH_SUBSCRIPTIONS,
     WfoFirstPartUUID,
     WfoLoading,
     WfoTableColumns,
@@ -24,7 +26,7 @@ export const SurfNmsChassisDetailServices: FC<
     const t = useTranslations('nms.chassis.detail.services');
 
     const { data, isFetching } = useGetRelatedSubscriptionsForChassisQuery({
-        first: 10000,
+        first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
         after: 0,
         subscriptionId: chassisId,
     });
@@ -35,12 +37,12 @@ export const SurfNmsChassisDetailServices: FC<
 
     const groupedData = data.relatedSubscriptions.reduce<
         Record<string, RelatedSubscriptionForChassis[]>
-    >((acc, curr) => {
-        const group = curr.product.productType;
+    >((groupedData, relatedSubscription) => {
+        const group = relatedSubscription.product.productType;
 
         return {
-            ...acc,
-            [group]: [...(acc[group] || []), curr],
+            ...groupedData,
+            [group]: [...(groupedData[group] || []), relatedSubscription],
         };
     }, {});
 
@@ -67,7 +69,7 @@ export const SurfNmsChassisDetailServices: FC<
             filterable: false,
             sortable: false,
             render: (value, record) => (
-                <Link href={`/subscriptions/${record.subscriptionId}`}>
+                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
                     {value}
                 </Link>
             ),
