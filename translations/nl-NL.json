@@ -183,7 +183,8 @@
         "startDate": "Starttijd",
         "createLirPrefix": "Maak",
         "freeIpPrefix": "Vrije ruimte - gegenereerd",
-        "filterByPrefix": "Filter op prefix"
+        "filterByPrefix": "Filter op prefix",
+        "search": "Zoek"
     },
     "subscriptions": {
         "detail": {

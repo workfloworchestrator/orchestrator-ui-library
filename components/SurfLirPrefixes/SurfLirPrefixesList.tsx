@@ -2,7 +2,14 @@ import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { Criteria, EuiLink, EuiLoadingSpinner, EuiText } from '@elastic/eui';
+import {
+    Criteria,
+    EuiFieldSearch,
+    EuiLink,
+    EuiLoadingSpinner,
+    EuiSpacer,
+    EuiText,
+} from '@elastic/eui';
 import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
@@ -16,6 +23,7 @@ import {
     WfoFirstPartUUID,
     WfoTableColumns,
     getWfoBasicTableStyles,
+    ipamStates,
     parseDate,
     useGetCustomersWithSubscriptionCountQuery,
     useGetWorkflowOptionsQuery,
@@ -109,6 +117,8 @@ export const SurfLirPrefixesList = ({
         sortOrder: SortOrder.DESC,
     });
 
+    const [searchQuery, setSearchQuery] = useState<string>('');
+
     const lirPrefixColorMappings: ColorMappings<IpamState> = {
         [theme.colors.success]: [IpamState.FREE],
         [theme.colors.warning]: [IpamState.PLANNED],
@@ -120,13 +130,20 @@ export const SurfLirPrefixesList = ({
         ],
     };
 
+    const getCustomerFromId = (customerId: string) => {
+        const customer = customers?.find(
+            (customer) => customer.customerId === customerId,
+        );
+        return customer;
+    };
+
     const CustomerIdToName = ({ customerId }: { customerId: string }) => {
         if (!customers) {
             return <EuiLoadingSpinner />;
         }
-        const customer = customers?.find(
-            (customer) => customer.customerId === customerId,
-        );
+
+        const customer = getCustomerFromId(customerId);
+
         return customer ? (
             <EuiText size="s">
                 <p>{customer.fullname}</p>
@@ -264,13 +281,42 @@ export const SurfLirPrefixesList = ({
     const mappedData = mapApiLirPrefixResultToLirPrefixListItems(
         filteredPrefixSubscriptions,
     );
+
     const sortedData = sortIpPrefixSubscriptionListItems(
         mappedData,
         dataSorting,
     );
+
+    const filteredData =
+        searchQuery && sortedData
+            ? sortedData.filter((prefix) => {
+                  const queryToLower = searchQuery.toLocaleLowerCase();
+                  const customer = prefix.customerId
+                      ? getCustomerFromId(prefix.customerId)
+                      : undefined;
+
+                  return (
+                      prefix.prefix.label.includes(queryToLower) ||
+                      customer?.fullname.toLowerCase().includes(queryToLower) ||
+                      (prefix.description !== null &&
+                          prefix.description
+                              .toLowerCase()
+                              .includes(queryToLower)) ||
+                      ipamStates[prefix.state]
+                          ?.toLowerCase()
+                          .includes(queryToLower) ||
+                      ipamStates[prefix.state]
+                          ?.toLowerCase()
+                          .includes('free') ||
+                      queryToLower ===
+                          familyFullName[prefix.family].toLowerCase()
+                  );
+              })
+            : sortedData;
+
     const { pageOfItems, totalItemCount } =
         paginateData<IpPrefixSubscriptionListItem>(
-            sortedData,
+            filteredData,
             pageIndex,
             pageSize,
         );
@@ -282,20 +328,31 @@ export const SurfLirPrefixesList = ({
     };
 
     return (
-        <WfoBasicTable<IpPrefixSubscriptionListItem> //TODO: Switch to WfoTableWithFilter when GraphQL is implemented
-            data={pageOfItems}
-            columns={columns}
-            pagination={pagination}
-            dataSorting={dataSorting}
-            isLoading={lirPrefixesLoading}
-            onCriteriaChange={onCriteriaChange}
-            onUpdateDataSorting={(currentSort) => {
-                setDataSorting(currentSort);
-            }}
-            getStatusColorForRow={(row) =>
-                getColorForState(lirPrefixColorMappings, row.state)
-            }
-            customTableStyle={getStatusColumnStyle(1)}
-        />
+        <>
+            <EuiFieldSearch
+                placeholder={t('search')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                isClearable={true}
+                fullWidth
+                isLoading={false}
+            />
+            <EuiSpacer size="m" />
+            <WfoBasicTable<IpPrefixSubscriptionListItem> //TODO: Switch to WfoTableWithFilter when GraphQL is implemented
+                data={pageOfItems}
+                columns={columns}
+                pagination={pagination}
+                dataSorting={dataSorting}
+                isLoading={lirPrefixesLoading}
+                onCriteriaChange={onCriteriaChange}
+                onUpdateDataSorting={(currentSort) => {
+                    setDataSorting(currentSort);
+                }}
+                getStatusColorForRow={(row) =>
+                    getColorForState(lirPrefixColorMappings, row.state)
+                }
+                customTableStyle={getStatusColumnStyle(1)}
+            />
+        </>
     );
 };

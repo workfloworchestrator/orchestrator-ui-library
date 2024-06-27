@@ -197,7 +197,8 @@
         "startDate": "Start date",
         "createLirPrefix": "Create",
         "freeIpPrefix": "Free space - generated",
-        "filterByPrefix": "Filter by prefix"
+        "filterByPrefix": "Filter by prefix",
+        "search": "Search"
     },
     "subscriptions": {
         "detail": {
