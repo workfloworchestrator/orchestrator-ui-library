@@ -85,6 +85,7 @@ export const SurfNmsChassisDetailServices: FC<
             <EuiSpacer />
             <WfoGroupedTable
                 data={groupedData}
+                groupNameLabel={t('serviceType')}
                 columns={columns}
                 isLoading={isFetching}
             />

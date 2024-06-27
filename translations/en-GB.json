@@ -176,7 +176,8 @@
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Description",
-                    "note": "Notes"
+                    "note": "Notes",
+                    "serviceType": "Service type"
                 }
             }
         },

@@ -23,6 +23,7 @@ export type WfoGroupedTableProps<T extends object> = Omit<
     | 'columns'
 > & {
     data: Record<string, T[]>;
+    groupNameLabel: string;
     columns:
         | WfoBasicTableColumnsWithControlColumns<T>
         | WfoBasicTableColumns<T>;
@@ -34,6 +35,7 @@ export type GroupType = {
 
 export const WfoGroupedTable = <T extends object>({
     data,
+    groupNameLabel,
     columns,
 }: WfoGroupedTableProps<T>) => {
     const { expandableTableStyle, dropDownTableStyle } =
@@ -88,7 +90,7 @@ export const WfoGroupedTable = <T extends object>({
     const groupNameColumn: WfoBasicTableColumns<GroupType> = {
         groupName: {
             field: 'groupName',
-            name: 'Group Name',
+            name: groupNameLabel,
             filterable: false,
             sortable: false,
         },

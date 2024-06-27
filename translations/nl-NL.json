@@ -162,7 +162,8 @@
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
-                    "note": "Notitie"
+                    "note": "Notitie",
+                    "serviceType": "Service type"
                 }
             }
         },
