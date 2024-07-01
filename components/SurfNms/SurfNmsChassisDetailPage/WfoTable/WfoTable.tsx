@@ -34,6 +34,7 @@ export const WfoTable = <T extends object>({
                             key={header.toString()}
                             css={[
                                 cellStyle,
+                                // remove this line to always have the headers fully readable
                                 setWidth(columnConfig[header].width),
                             ]}
                         >

@@ -12,6 +12,7 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
 
     const headerStyle = css({
         backgroundColor: theme.colors.lightShade,
+        fontSize: theme.size.m,
         textAlign: 'left',
         'tr>:first-child': {
             borderTopLeftRadius: radius,
@@ -38,6 +39,7 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
     const setWidth = (width?: CSSProperties['width']) =>
         width !== undefined &&
         css({
+            minWidth: width,
             maxWidth: width,
             overflow: 'hidden',
         });

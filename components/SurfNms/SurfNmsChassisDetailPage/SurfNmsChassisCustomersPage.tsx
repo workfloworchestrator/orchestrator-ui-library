@@ -53,10 +53,11 @@ export const SurfNmsChassisCustomersPage = () => {
     const columnConfig: WfoTableColumnConfig<MyType> = {
         age: {
             label: 'Age',
+            width: '150px',
         },
         name: {
             label: 'Name',
-            width: '100px',
+            width: 'fit-content',
         },
         comments: {
             label: 'Comments',
@@ -97,7 +98,9 @@ export const SurfNmsChassisCustomersPage = () => {
     return (
         <>
             <EuiSpacer />
-            <WfoTable data={data} columnConfig={columnConfig} />
+            <div css={{ overflowX: 'auto' }}>
+                <WfoTable data={data} columnConfig={columnConfig} />
+            </div>
         </>
     );
 };
