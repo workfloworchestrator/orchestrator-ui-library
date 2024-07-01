@@ -51,19 +51,47 @@ export const SurfNmsChassisCustomersPage = () => {
     ];
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
-        age: 'Age',
-        name: 'Name',
-        comments: 'Comments',
-        prop1: 'prop1',
-        prop2: 'prop2',
-        prop3: 'prop3',
-        prop4: 'prop4',
-        prop5: 'prop5',
-        prop6: 'prop6',
-        prop7: 'prop7',
-        prop8: 'prop8',
-        prop9: 'prop9',
-        prop10: 'prop10',
+        age: {
+            label: 'Age',
+        },
+        name: {
+            label: 'Name',
+            width: '100px',
+        },
+        comments: {
+            label: 'Comments',
+            width: 50, // same as '50px',
+        },
+        prop1: {
+            label: 'prop1',
+        },
+        prop2: {
+            label: 'prop2',
+        },
+        prop3: {
+            label: 'prop3',
+        },
+        prop4: {
+            label: 'prop4',
+        },
+        prop5: {
+            label: 'prop5',
+        },
+        prop6: {
+            label: 'prop6',
+        },
+        prop7: {
+            label: 'prop7',
+        },
+        prop8: {
+            label: 'prop8',
+        },
+        prop9: {
+            label: 'prop9',
+        },
+        prop10: {
+            label: 'prop10',
+        },
     };
 
     return (

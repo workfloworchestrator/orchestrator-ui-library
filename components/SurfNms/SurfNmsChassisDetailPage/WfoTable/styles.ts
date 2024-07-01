@@ -1,3 +1,5 @@
+import { CSSProperties } from 'react';
+
 import { css } from '@emotion/react';
 import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -33,10 +35,18 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         verticalAlign: 'middle',
     });
 
+    const setWidth = (width?: CSSProperties['width']) =>
+        width !== undefined &&
+        css({
+            maxWidth: width,
+            overflow: 'hidden',
+        });
+
     return {
         tableStyle,
         headerStyle,
         rowStyle,
         cellStyle,
+        setWidth,
     };
 };
