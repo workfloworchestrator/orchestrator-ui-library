@@ -1,0 +1,47 @@
+import React from 'react';
+
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage/WfoTable/styles';
+
+// Todo for now the string represents the visible name of the column, should be an object eventually
+export type WfoTableColumnConfig<T> = Record<keyof T, string>;
+
+export type WfoTableProps<T extends object> = {
+    data: T[];
+    columnConfig: WfoTableColumnConfig<T>;
+};
+
+export const WfoTable = <T extends object>({
+    data,
+    columnConfig,
+}: WfoTableProps<T>) => {
+    const { tableStyle, headerStyle, cellStyle, rowStyle } =
+        useWithOrchestratorTheme(getWfoTableStyles);
+    const tableHeaders = Object.keys(columnConfig) as Array<keyof T>;
+
+    return (
+        <table css={tableStyle}>
+            <thead css={headerStyle}>
+                <tr css={rowStyle}>
+                    {tableHeaders.map((header) => (
+                        <th key={header.toString()} css={cellStyle}>
+                            {columnConfig[header]}
+                        </th>
+                    ))}
+                </tr>
+            </thead>
+            <tbody>
+                {data.map((row, index) => (
+                    <tr key={index} css={rowStyle}>
+                        {tableHeaders.map((header) => (
+                            <td key={header.toString()} css={cellStyle}>
+                                {row[header]?.toString()}
+                            </td>
+                        ))}
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    );
+};

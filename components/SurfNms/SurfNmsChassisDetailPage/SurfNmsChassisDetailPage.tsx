@@ -26,6 +26,8 @@ import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetail
 import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
 import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
 
+import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
+
 export const SurfNmsChassisDetailPage = () => {
     const router = useRouter();
     const { chassisId } = router.query;
@@ -118,7 +120,7 @@ export const SurfNmsChassisDetailPage = () => {
                 <SurfNmsChassisDetailServices chassisId={chassisId} />
             )}
             {activeTab === NmsChassisDetailTab.CUSTOMERS && (
-                <div>CUSTOMERS TAB</div>
+                <SurfNmsChassisCustomersPage />
             )}
         </>
     );
