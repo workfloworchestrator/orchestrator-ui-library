@@ -72,14 +72,10 @@ gitlab:
   app:
   env:
 
-secret:
-  secretChecksum:
-  secretName: orchestrator-ui-secret
-
 secretProviderClass:
-  name: surf-dev-kv
-  keyVaultName: surf-dev-kv
+  name:
+  keyVaultName:
   tenantId: 0cd9bc36-9c09-4562-8d35-e911c1f68a7a
   nodePublishSecretRefNname: kv-sp-secret
-  environment: development
+  environment: # { development | production }
   enabled: true

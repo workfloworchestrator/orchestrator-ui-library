@@ -41,7 +41,7 @@ spec:
                 name: {{ .Values.configMapName }}-{{ .Release.Namespace }}
           {{- if .Values.secretProviderClass.enabled }}
             - secretRef:
-                name: {{ .Release.Namespace }}-{{ .Values.secret.secretName }}
+                name: {{ .Values.nameOverride }}
            {{- end }}
           ports:
             - name: http
