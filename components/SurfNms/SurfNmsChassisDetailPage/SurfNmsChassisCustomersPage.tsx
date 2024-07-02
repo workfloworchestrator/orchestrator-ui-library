@@ -13,6 +13,7 @@ import {
 type MyType = {
     name: string;
     age: number;
+    birthdate?: Date;
     comments?: string;
     prop1?: string;
     prop2?: string;
@@ -34,17 +35,18 @@ const data: MyType[] = [
     {
         name: 'Jane',
         age: 25,
+        birthdate: new Date(1990, 1, 1),
         comments: 'Some optional comment',
-        prop1: 'prop1',
-        prop2: 'prop2',
-        prop3: 'prop3',
-        prop4: 'prop4',
-        prop5: 'prop5',
-        prop6: 'prop6',
-        prop7: 'prop7',
-        prop8: 'prop8',
-        prop9: 'prop9',
-        prop10: 'prop10',
+        prop1: 'prop1data',
+        prop2: 'prop2data',
+        prop3: 'prop3data',
+        prop4: 'prop4data',
+        prop5: 'prop5data',
+        prop6: 'prop6data',
+        prop7: 'prop7data',
+        prop8: 'prop8data',
+        prop9: 'prop9data',
+        prop10: 'prop10data',
     },
     {
         name: 'Joe',
@@ -71,16 +73,27 @@ export const SurfNmsChassisCustomersPage = () => {
     const columnConfig: WfoTableColumnConfig<MyType> = {
         plus: {
             columnType: ColumnType.CONTROL,
+            width: '50px',
+            renderControl: (row) => {
+                return <div>+{row.age}+</div>;
+            },
         },
         age: {
             label: 'Age',
             columnType: ColumnType.DATA,
             width: '150px',
+            renderData: (cellValue) => cellValue,
+        },
+        birthdate: {
+            label: 'Birthdate',
+            columnType: ColumnType.DATA,
+            renderData: (cellValue) => cellValue?.toUTCString(),
         },
         name: {
             label: 'Name',
             columnType: ColumnType.DATA,
             width: 'fit-content',
+            renderData: (cellValue) => cellValue,
         },
         comments: {
             label: 'Comments',

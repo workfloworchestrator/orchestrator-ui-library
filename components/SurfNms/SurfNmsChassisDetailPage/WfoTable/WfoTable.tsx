@@ -9,7 +9,7 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 // DONE -- Make it possible to override header
 // DONE -- Add loading indicator
 // DONE-- Add non-data columns
-// -- Add custom rendering
+// DONE -- Add custom rendering
 // -- Add sorting (onSort and ARRAY of current set sorting)
 // -- Add filtering (onFilter and ARRAY of current set filters)
 // -- Add pagination
@@ -21,35 +21,45 @@ export enum ColumnType {
     CONTROL = 'control',
 }
 
-export type WfoTableColumnConfigItem = (
-    | WfoTableDataColumnConfigItem
-    | WfoTableControlColumnConfigItem
-) & {
-    width?: CSSProperties['width'];
-};
-
-export type WfoTableDataColumnConfigItem = {
+export type WfoTableDataColumnConfigItem<
+    T extends object,
+    Property extends keyof T,
+> = {
     label: string;
+    width?: CSSProperties['width'];
     columnType: ColumnType.DATA;
+    renderData?: (cellValue: T[Property], row: T) => ReactNode; // todo ReactNode?
 };
 
-export type WfoTableControlColumnConfigItem = {
+export type WfoTableControlColumnConfigItem<T extends object> = {
     label?: string;
+    width?: CSSProperties['width'];
     columnType: ColumnType.CONTROL;
+    renderControl: (row: T) => ReactNode; // todo ReactNode?
 };
 
-export type WfoTableColumnConfig<T> = Record<
-    keyof T | string,
-    WfoTableColumnConfigItem
->;
+export type WfoTableColumnConfig<T extends object> =
+    | {
+          [Property in keyof T]: WfoTableDataColumnConfigItem<T, Property>;
+      }
+    | {
+          [key: string]: WfoTableControlColumnConfigItem<T>;
+      };
 
 export type WfoTableProps<T extends object> = {
     data: T[];
     columnConfig: WfoTableColumnConfig<T>;
     isLoading?: boolean;
     overrideHeader?: (
-        tableHeaders: Array<keyof T>,
-        columnConfig: WfoTableColumnConfig<T>,
+        tableHeaderEntries: Array<
+            [
+                string,
+                (
+                    | WfoTableControlColumnConfigItem<T>
+                    | WfoTableDataColumnConfigItem<T, keyof T>
+                ),
+            ]
+        >,
     ) => ReactNode;
     className?: string;
 };
@@ -69,25 +79,33 @@ export const WfoTable = <T extends object>({
         rowStyle,
         setWidth,
     } = useWithOrchestratorTheme(getWfoTableStyles);
-    const tableHeaders = Object.keys(columnConfig) as Array<keyof T>;
+    const tableHeadersEntries: Array<
+        [
+            string,
+            (
+                | WfoTableControlColumnConfigItem<T>
+                | WfoTableDataColumnConfigItem<T, keyof T>
+            ),
+        ]
+    > = Object.entries(columnConfig);
 
     return (
         <table className={className} css={tableStyle}>
             {overrideHeader ? (
-                overrideHeader(tableHeaders, columnConfig)
+                overrideHeader(tableHeadersEntries)
             ) : (
                 <thead css={headerStyle}>
                     <tr css={rowStyle}>
-                        {tableHeaders.map((header) => (
+                        {tableHeadersEntries.map(([key, header]) => (
                             <th
-                                key={header.toString()}
+                                key={key}
                                 css={[
                                     cellStyle,
                                     // remove this line to always have the headers fully readable
-                                    setWidth(columnConfig[header].width),
+                                    setWidth(header.width),
                                 ]}
                             >
-                                {columnConfig[header].label}
+                                {header.label}
                             </th>
                         ))}
                     </tr>
@@ -96,17 +114,38 @@ export const WfoTable = <T extends object>({
             <tbody css={isLoading && bodyLoadingStyle}>
                 {data.map((row, index) => (
                     <tr key={index} css={rowStyle}>
-                        {tableHeaders.map((header) => (
-                            <td
-                                key={header.toString()}
-                                css={[
-                                    cellStyle,
-                                    setWidth(columnConfig[header].width),
-                                ]}
-                            >
-                                {row[header]?.toString()}
-                            </td>
-                        ))}
+                        {tableHeadersEntries.map(([key, columnConfig]) => {
+                            if (
+                                columnConfig.columnType === ColumnType.CONTROL
+                            ) {
+                                return (
+                                    <td
+                                        key={key}
+                                        css={[
+                                            cellStyle,
+                                            setWidth(columnConfig.width),
+                                        ]}
+                                    >
+                                        {columnConfig.renderControl(row)}
+                                    </td>
+                                );
+                            }
+
+                            // Currently there is not a good way to tell Typescript that in some cases
+                            // key is of type "keyof T"
+                            const result = row[key as keyof T];
+                            return (
+                                <td
+                                    key={key}
+                                    css={[
+                                        cellStyle,
+                                        setWidth(columnConfig.width),
+                                    ]}
+                                >
+                                    {result?.toString()}
+                                </td>
+                            );
+                        })}
                     </tr>
                 ))}
             </tbody>
