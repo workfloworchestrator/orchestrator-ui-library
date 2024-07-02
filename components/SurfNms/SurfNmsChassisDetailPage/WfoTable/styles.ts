@@ -1,10 +1,29 @@
 import { CSSProperties } from 'react';
 
-import { css } from '@emotion/react';
+import { css, keyframes } from '@emotion/react';
 import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const getWfoTableStyles = ({ theme }: WfoTheme) => {
     const radius = theme.border.radius.medium;
+
+    const tableLoadingLineKeyframes = keyframes({
+        from: {
+            left: 0,
+            width: 0,
+        },
+        '20%': {
+            left: 0,
+            width: '40%',
+        },
+        '80%': {
+            left: '60%',
+            width: '40%',
+        },
+        '100%': {
+            left: '100%',
+            width: 0,
+        },
+    });
 
     const tableStyle = css({
         width: '100%',
@@ -19,6 +38,19 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         },
         'tr>:last-child': {
             borderTopRightRadius: radius,
+        },
+    });
+
+    const bodyLoadingStyle = css({
+        position: 'relative',
+        overflow: 'hidden',
+
+        '&::before': {
+            position: 'absolute',
+            content: '""',
+            height: theme.border.width.thick,
+            backgroundColor: theme.colors.primary,
+            animation: `${tableLoadingLineKeyframes} 1s linear infinite`,
         },
     });
 
@@ -47,6 +79,7 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
     return {
         tableStyle,
         headerStyle,
+        bodyLoadingStyle,
         rowStyle,
         cellStyle,
         setWidth,

@@ -115,6 +115,7 @@ export const SurfNmsChassisCustomersPage = () => {
                 <WfoTable
                     data={data}
                     columnConfig={columnConfig}
+                    isLoading
                     overrideHeader={(tableHeaders) => (
                         <thead css={headerStyle}>
                             <tr css={rowStyle}>

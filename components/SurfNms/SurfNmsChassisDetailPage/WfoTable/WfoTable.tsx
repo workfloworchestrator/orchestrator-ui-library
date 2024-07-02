@@ -6,8 +6,8 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 
 // Todo list:
 // DONE -- Make it possible to override styles
-// -- Make it possible to override header
-// -- Add loading indicator
+// DONE -- Make it possible to override header
+// DONE -- Add loading indicator
 // -- Add non-data columns
 // -- Add sorting
 // -- Add filtering
@@ -24,6 +24,7 @@ export type WfoTableColumnConfig<T> = Record<keyof T, WfoTableConfigItem>;
 export type WfoTableProps<T extends object> = {
     data: T[];
     columnConfig: WfoTableColumnConfig<T>;
+    isLoading?: boolean;
     overrideHeader?: (
         tableHeaders: Array<keyof T>,
         columnConfig: WfoTableColumnConfig<T>,
@@ -34,11 +35,18 @@ export type WfoTableProps<T extends object> = {
 export const WfoTable = <T extends object>({
     data,
     columnConfig,
+    isLoading = false,
     overrideHeader,
     className,
 }: WfoTableProps<T>) => {
-    const { tableStyle, headerStyle, cellStyle, rowStyle, setWidth } =
-        useWithOrchestratorTheme(getWfoTableStyles);
+    const {
+        tableStyle,
+        headerStyle,
+        bodyLoadingStyle,
+        cellStyle,
+        rowStyle,
+        setWidth,
+    } = useWithOrchestratorTheme(getWfoTableStyles);
     const tableHeaders = Object.keys(columnConfig) as Array<keyof T>;
 
     return (
@@ -63,7 +71,7 @@ export const WfoTable = <T extends object>({
                     </tr>
                 </thead>
             )}
-            <tbody>
+            <tbody css={isLoading && bodyLoadingStyle}>
                 {data.map((row, index) => (
                     <tr key={index} css={rowStyle}>
                         {tableHeaders.map((header) => (
