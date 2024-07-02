@@ -1,6 +1,11 @@
 import React, { CSSProperties, ReactNode } from 'react';
 
-import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    type WfoDataSearch,
+    WfoDataSorting,
+    WfoTableHeaderCell,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage/WfoTable/styles';
 
@@ -10,8 +15,8 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 // DONE -- Add loading indicator
 // DONE-- Add non-data columns
 // DONE -- Add custom rendering
-// -- Add sorting (onSort and ARRAY of current set sorting)
-// -- Add filtering (onFilter and ARRAY of current set filters)
+// DONE -- Add sorting (onSort and ARRAY of current set sorting)
+// DONE -- Add filtering (onFilter and ARRAY of current set filters)
 // -- Add pagination
 // -- Hide columns
 // -- Rearrange columns with an array
@@ -50,6 +55,7 @@ export type WfoTableProps<T extends object> = {
     data: T[];
     columnConfig: WfoTableColumnConfig<T>;
     isLoading?: boolean;
+    dataSorting?: WfoDataSorting<T>[];
     overrideHeader?: (
         tableHeaderEntries: Array<
             [
@@ -61,6 +67,8 @@ export type WfoTableProps<T extends object> = {
             ]
         >,
     ) => ReactNode;
+    onUpdateDataSorting?: (updatedDataSorting: WfoDataSorting<T>) => void;
+    onUpdateDataSearch?: (updatedDataSearch: WfoDataSearch<T>) => void;
     className?: string;
 };
 
@@ -68,7 +76,10 @@ export const WfoTable = <T extends object>({
     data,
     columnConfig,
     isLoading = false,
+    dataSorting = [],
     overrideHeader,
+    onUpdateDataSorting,
+    onUpdateDataSearch,
     className,
 }: WfoTableProps<T>) => {
     const {
@@ -96,18 +107,62 @@ export const WfoTable = <T extends object>({
             ) : (
                 <thead css={headerStyle}>
                     <tr css={rowStyle}>
-                        {tableHeadersEntries.map(([key, header]) => (
-                            <th
-                                key={key}
-                                css={[
-                                    cellStyle,
-                                    // remove this line to always have the headers fully readable
-                                    setWidth(header.width),
-                                ]}
-                            >
-                                {header.label}
-                            </th>
-                        ))}
+                        {tableHeadersEntries.map(([key, columnConfig]) => {
+                            const dataSortingConfiguration = dataSorting.find(
+                                (dataSorting) => dataSorting.field === key,
+                            );
+
+                            if (columnConfig.columnType === ColumnType.DATA) {
+                                return (
+                                    <th
+                                        key={key}
+                                        css={[
+                                            cellStyle,
+                                            // remove this line to always have the headers fully readable
+                                            setWidth(columnConfig.width),
+                                        ]}
+                                    >
+                                        <WfoTableHeaderCell
+                                            fieldName={key}
+                                            sortOrder={
+                                                dataSortingConfiguration?.sortOrder
+                                            }
+                                            onSetSortOrder={(
+                                                updatedSortOrder,
+                                            ) =>
+                                                onUpdateDataSorting?.({
+                                                    // Currently there is not a good way to tell Typescript that in some cases
+                                                    // key is of type "keyof T"
+                                                    field: key as keyof T,
+                                                    sortOrder: updatedSortOrder,
+                                                })
+                                            }
+                                            onSearch={(searchText) =>
+                                                onUpdateDataSearch?.({
+                                                    field: key as keyof T,
+                                                    searchText,
+                                                })
+                                            }
+                                        >
+                                            {columnConfig.label?.toString()}
+                                        </WfoTableHeaderCell>
+                                    </th>
+                                );
+                            }
+
+                            // Control column
+                            return (
+                                <th
+                                    key={key}
+                                    css={[
+                                        cellStyle,
+                                        setWidth(columnConfig.width),
+                                    ]}
+                                >
+                                    {columnConfig.label?.toString() || ''}
+                                </th>
+                            );
+                        })}
                     </tr>
                 </thead>
             )}

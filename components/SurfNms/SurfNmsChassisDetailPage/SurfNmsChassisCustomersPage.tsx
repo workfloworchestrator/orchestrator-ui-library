@@ -1,7 +1,10 @@
 import React from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
-import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    SortOrder,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ColumnType,
@@ -147,7 +150,24 @@ export const SurfNmsChassisCustomersPage = () => {
             <EuiSpacer />
             {/* Basic Example */}
             <div css={{ overflowX: 'auto' }}>
-                <WfoTable data={data} columnConfig={columnConfig} />
+                <WfoTable
+                    data={data}
+                    columnConfig={columnConfig}
+                    dataSorting={[
+                        { field: 'name', sortOrder: SortOrder.DESC },
+                        { field: 'birthdate', sortOrder: SortOrder.ASC },
+                    ]}
+                    onUpdateDataSorting={({ field, sortOrder }) =>
+                        console.error(
+                            `Setting sort order in column "${field}" to "${sortOrder}"!`,
+                        )
+                    }
+                    onUpdateDataSearch={({ field, searchText }) =>
+                        console.error(
+                            `Searching in column "${field}" for "${searchText}"!`,
+                        )
+                    }
+                />
             </div>
 
             <EuiSpacer size="xxl" />
