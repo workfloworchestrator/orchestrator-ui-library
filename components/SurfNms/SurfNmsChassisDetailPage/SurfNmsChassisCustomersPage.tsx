@@ -1,54 +1,59 @@
 import React from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     WfoTable,
     WfoTableColumnConfig,
+    getWfoTableStyles,
 } from '@/components/SurfNms/SurfNmsChassisDetailPage/WfoTable';
 
-export const SurfNmsChassisCustomersPage = () => {
-    type MyType = {
-        name: string;
-        age: number;
-        comments?: string;
-        prop1?: string;
-        prop2?: string;
-        prop3?: string;
-        prop4?: string;
-        prop5?: string;
-        prop6?: string;
-        prop7?: string;
-        prop8?: string;
-        prop9?: string;
-        prop10?: string;
-    };
+type MyType = {
+    name: string;
+    age: number;
+    comments?: string;
+    prop1?: string;
+    prop2?: string;
+    prop3?: string;
+    prop4?: string;
+    prop5?: string;
+    prop6?: string;
+    prop7?: string;
+    prop8?: string;
+    prop9?: string;
+    prop10?: string;
+};
 
-    const data: MyType[] = [
-        {
-            name: 'John van der VeryLongName',
-            age: 30,
-        },
-        {
-            name: 'Jane',
-            age: 25,
-            comments: 'Some optional comment',
-            prop1: 'prop1',
-            prop2: 'prop2',
-            prop3: 'prop3',
-            prop4: 'prop4',
-            prop5: 'prop5',
-            prop6: 'prop6',
-            prop7: 'prop7',
-            prop8: 'prop8',
-            prop9: 'prop9',
-            prop10: 'prop10',
-        },
-        {
-            name: 'Joe',
-            age: 40,
-        },
-    ];
+const data: MyType[] = [
+    {
+        name: 'John van der VeryLongName',
+        age: 30,
+    },
+    {
+        name: 'Jane',
+        age: 25,
+        comments: 'Some optional comment',
+        prop1: 'prop1',
+        prop2: 'prop2',
+        prop3: 'prop3',
+        prop4: 'prop4',
+        prop5: 'prop5',
+        prop6: 'prop6',
+        prop7: 'prop7',
+        prop8: 'prop8',
+        prop9: 'prop9',
+        prop10: 'prop10',
+    },
+    {
+        name: 'Joe',
+        age: 40,
+    },
+];
+
+export const SurfNmsChassisCustomersPage = () => {
+    const { headerStyle, rowStyle, cellStyle } =
+        useWithOrchestratorTheme(getWfoTableStyles);
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
         age: {
@@ -98,8 +103,32 @@ export const SurfNmsChassisCustomersPage = () => {
     return (
         <>
             <EuiSpacer />
+            {/* Basic Example */}
             <div css={{ overflowX: 'auto' }}>
                 <WfoTable data={data} columnConfig={columnConfig} />
+            </div>
+
+            <EuiSpacer size="xxl" />
+
+            {/* Override header Example */}
+            <div css={{ overflowX: 'auto' }}>
+                <WfoTable
+                    data={data}
+                    columnConfig={columnConfig}
+                    overrideHeader={(tableHeaders) => (
+                        <thead css={headerStyle}>
+                            <tr css={rowStyle}>
+                                <th></th>
+                                <th
+                                    colSpan={tableHeaders.length - 1}
+                                    css={cellStyle}
+                                >
+                                    Test
+                                </th>
+                            </tr>
+                        </thead>
+                    )}
+                />
             </div>
         </>
     );
