@@ -4,6 +4,14 @@ import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-compo
 
 import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage/WfoTable/styles';
 
+// Todo list:
+// DONE -- Make it possible to override styles
+// -- Make it possible to override header
+// -- Add loading indicator
+// -- Add sorting
+// -- Add filtering
+// -- Add pagination
+
 export type WfoTableConfigItem = {
     label: string;
     width?: CSSProperties['width'];
@@ -15,18 +23,20 @@ export type WfoTableColumnConfig<T> = Record<keyof T, WfoTableConfigItem>;
 export type WfoTableProps<T extends object> = {
     data: T[];
     columnConfig: WfoTableColumnConfig<T>;
+    className?: string;
 };
 
 export const WfoTable = <T extends object>({
     data,
     columnConfig,
+    className,
 }: WfoTableProps<T>) => {
     const { tableStyle, headerStyle, cellStyle, rowStyle, setWidth } =
         useWithOrchestratorTheme(getWfoTableStyles);
     const tableHeaders = Object.keys(columnConfig) as Array<keyof T>;
 
     return (
-        <table css={tableStyle}>
+        <table className={className} css={tableStyle}>
             <thead css={headerStyle}>
                 <tr css={rowStyle}>
                     {tableHeaders.map((header) => (
