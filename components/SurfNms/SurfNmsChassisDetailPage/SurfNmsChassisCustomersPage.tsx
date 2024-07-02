@@ -4,6 +4,7 @@ import { EuiSpacer } from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
+    ColumnType,
     WfoTable,
     WfoTableColumnConfig,
     getWfoTableStyles,
@@ -49,6 +50,18 @@ const data: MyType[] = [
         name: 'Joe',
         age: 40,
     },
+    {
+        name: 'Jim',
+        age: 35,
+    },
+    {
+        name: 'Jill',
+        age: 30,
+    },
+    {
+        name: 'Jack',
+        age: 25,
+    },
 ];
 
 export const SurfNmsChassisCustomersPage = () => {
@@ -56,47 +69,63 @@ export const SurfNmsChassisCustomersPage = () => {
         useWithOrchestratorTheme(getWfoTableStyles);
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
+        plus: {
+            columnType: ColumnType.CONTROL,
+        },
         age: {
             label: 'Age',
+            columnType: ColumnType.DATA,
             width: '150px',
         },
         name: {
             label: 'Name',
+            columnType: ColumnType.DATA,
             width: 'fit-content',
         },
         comments: {
             label: 'Comments',
+            columnType: ColumnType.DATA,
             width: 50, // same as '50px',
         },
         prop1: {
             label: 'prop1',
+            columnType: ColumnType.DATA,
         },
         prop2: {
             label: 'prop2',
+            columnType: ColumnType.DATA,
         },
         prop3: {
             label: 'prop3',
+            columnType: ColumnType.DATA,
         },
         prop4: {
             label: 'prop4',
+            columnType: ColumnType.DATA,
         },
         prop5: {
             label: 'prop5',
+            columnType: ColumnType.DATA,
         },
         prop6: {
             label: 'prop6',
+            columnType: ColumnType.DATA,
         },
         prop7: {
             label: 'prop7',
+            columnType: ColumnType.DATA,
         },
         prop8: {
             label: 'prop8',
+            columnType: ColumnType.DATA,
         },
         prop9: {
             label: 'prop9',
+            columnType: ColumnType.DATA,
         },
         prop10: {
             label: 'prop10',
+            columnType: ColumnType.DATA,
         },
     };
 
@@ -115,7 +144,7 @@ export const SurfNmsChassisCustomersPage = () => {
                 <WfoTable
                     data={data}
                     columnConfig={columnConfig}
-                    isLoading
+                    isLoading={false}
                     overrideHeader={(tableHeaders) => (
                         <thead css={headerStyle}>
                             <tr css={rowStyle}>

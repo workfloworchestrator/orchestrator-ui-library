@@ -8,18 +8,40 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 // DONE -- Make it possible to override styles
 // DONE -- Make it possible to override header
 // DONE -- Add loading indicator
-// -- Add non-data columns
-// -- Add sorting
-// -- Add filtering
+// DONE-- Add non-data columns
+// -- Add custom rendering
+// -- Add sorting (onSort and ARRAY of current set sorting)
+// -- Add filtering (onFilter and ARRAY of current set filters)
 // -- Add pagination
+// -- Hide columns
+// -- Rearrange columns with an array
 
-export type WfoTableConfigItem = {
-    label: string;
+export enum ColumnType {
+    DATA = 'data',
+    CONTROL = 'control',
+}
+
+export type WfoTableColumnConfigItem = (
+    | WfoTableDataColumnConfigItem
+    | WfoTableControlColumnConfigItem
+) & {
     width?: CSSProperties['width'];
 };
 
-// Todo for now the string represents the visible name of the column, should be an object eventually
-export type WfoTableColumnConfig<T> = Record<keyof T, WfoTableConfigItem>;
+export type WfoTableDataColumnConfigItem = {
+    label: string;
+    columnType: ColumnType.DATA;
+};
+
+export type WfoTableControlColumnConfigItem = {
+    label?: string;
+    columnType: ColumnType.CONTROL;
+};
+
+export type WfoTableColumnConfig<T> = Record<
+    keyof T | string,
+    WfoTableColumnConfigItem
+>;
 
 export type WfoTableProps<T extends object> = {
     data: T[];
