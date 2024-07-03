@@ -65,6 +65,10 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         borderColor: theme.colors.lightShade,
     });
 
+    const expandedRowStyle = css({
+        backgroundColor: theme.colors.lightestShade,
+    });
+
     const cellStyle = css({
         paddingLeft: theme.size.m,
         paddingRight: theme.size.m,
@@ -86,6 +90,7 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         headerStyle,
         bodyLoadingStyle,
         rowStyle,
+        expandedRowStyle,
         cellStyle,
         setWidth,
     };

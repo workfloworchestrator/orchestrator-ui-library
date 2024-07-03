@@ -169,6 +169,12 @@ export const SurfNmsChassisCustomersPage = () => {
                     onChangeItemsPerPage: (pageSize) =>
                         console.error(`Changed items per page to ${pageSize}`),
                 }}
+                rowExpandingConfiguration={{
+                    uniqueRowId: 'name',
+                    uniqueRowIdToExpandedRowMap: {
+                        jane: <div>Hi, Jane!</div>,
+                    },
+                }}
                 onUpdateDataSorting={({ field, sortOrder }) =>
                     console.error(
                         `Setting sort order in column "${field}" to "${sortOrder}"!`,

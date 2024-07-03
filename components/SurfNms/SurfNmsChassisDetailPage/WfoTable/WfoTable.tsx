@@ -24,7 +24,8 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 // DONE -- Add pagination
 // DONE -- Hide columns
 // DONE -- Rearrange columns with an array
-// -- Expandable rows
+// DONE -- Expandable rows
+// -- No data message
 
 export type Pagination = {
     pageSize: number;
@@ -72,6 +73,10 @@ export type WfoTableProps<T extends object> = {
     columnOrder?: TableColumnKeys<T>;
     isLoading?: boolean;
     dataSorting?: WfoDataSorting<T>[];
+    rowExpandingConfiguration?: {
+        uniqueRowId: keyof WfoTableColumnConfig<T>;
+        uniqueRowIdToExpandedRowMap: Record<string, ReactNode>;
+    };
     pagination?: Pagination;
     overrideHeader?: (
         tableHeaderEntries: Array<
@@ -96,6 +101,7 @@ export const WfoTable = <T extends object>({
     columnOrder = [],
     isLoading = false,
     dataSorting = [],
+    rowExpandingConfiguration,
     pagination,
     overrideHeader,
     onUpdateDataSorting,
@@ -109,6 +115,7 @@ export const WfoTable = <T extends object>({
         bodyLoadingStyle,
         cellStyle,
         rowStyle,
+        expandedRowStyle,
         setWidth,
     } = useWithOrchestratorTheme(getWfoTableStyles);
     const tableHeadersEntries: Array<
@@ -209,45 +216,91 @@ export const WfoTable = <T extends object>({
                     )}
                     <tbody css={isLoading && bodyLoadingStyle}>
                         {data.map((row, index) => (
-                            <tr key={index} css={rowStyle}>
-                                {visibleColumns.map(([key, columnConfig]) => {
-                                    if (
-                                        columnConfig.columnType ===
-                                        ColumnType.CONTROL
-                                    ) {
-                                        return (
-                                            <td
+                            <>
+                                <tr key={index} css={rowStyle}>
+                                    {visibleColumns.map(
+                                        ([key, columnConfig]) => {
+                                            if (
+                                                columnConfig.columnType ===
+                                                ColumnType.CONTROL
+                                            ) {
+                                                return (
+                                                    <td
+                                                        key={key}
+                                                        css={[
+                                                            cellStyle,
+                                                            setWidth(
+                                                                columnConfig.width,
+                                                            ),
+                                                        ]}
+                                                    >
+                                                        {columnConfig.renderControl(
+                                                            row,
+                                                        )}
+                                                    </td>
+                                                );
+                                            }
+
+                                            // Currently there is not a good way to tell Typescript that in some cases
+                                            // key is of type "keyof T"
+                                            const result = row[key as keyof T];
+                                            return (
+                                                <td
+                                                    key={key}
+                                                    css={[
+                                                        cellStyle,
+                                                        setWidth(
+                                                            columnConfig.width,
+                                                        ),
+                                                    ]}
+                                                >
+                                                    {result?.toString()}
+                                                </td>
+                                            );
+                                        },
+                                    )}
+                                </tr>
+
+                                {/* Todo: it works, but it is unreadable code */}
+                                {rowExpandingConfiguration &&
+                                    Object.entries(
+                                        rowExpandingConfiguration.uniqueRowIdToExpandedRowMap,
+                                    )
+                                        .map(
+                                            ([key, value]): [
+                                                key: string,
+                                                value: ReactNode,
+                                            ] => [key.toLowerCase(), value],
+                                        )
+                                        .filter(
+                                            ([key]) =>
+                                                key ===
+                                                (
+                                                    row[
+                                                        rowExpandingConfiguration
+                                                            .uniqueRowId
+                                                    ] as string
+                                                ).toLowerCase(),
+                                        )
+                                        .map(([key, value]) => (
+                                            <tr
                                                 key={key}
                                                 css={[
-                                                    cellStyle,
-                                                    setWidth(
-                                                        columnConfig.width,
-                                                    ),
+                                                    rowStyle,
+                                                    expandedRowStyle,
                                                 ]}
                                             >
-                                                {columnConfig.renderControl(
-                                                    row,
-                                                )}
-                                            </td>
-                                        );
-                                    }
-
-                                    // Currently there is not a good way to tell Typescript that in some cases
-                                    // key is of type "keyof T"
-                                    const result = row[key as keyof T];
-                                    return (
-                                        <td
-                                            key={key}
-                                            css={[
-                                                cellStyle,
-                                                setWidth(columnConfig.width),
-                                            ]}
-                                        >
-                                            {result?.toString()}
-                                        </td>
-                                    );
-                                })}
-                            </tr>
+                                                <td
+                                                    colSpan={
+                                                        visibleColumns.length
+                                                    }
+                                                    css={[cellStyle]}
+                                                >
+                                                    {value}
+                                                </td>
+                                            </tr>
+                                        ))}
+                            </>
                         ))}
                     </tbody>
                 </table>
