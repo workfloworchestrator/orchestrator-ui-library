@@ -1,8 +1,9 @@
 import React, { CSSProperties, ReactNode } from 'react';
 
-import { EuiSpacer, EuiTablePagination } from '@elastic/eui';
+import { EuiSpacer, EuiTablePagination, useEuiScrollBar } from '@elastic/eui';
 import {
     DEFAULT_PAGE_SIZES,
+    type TableColumnKeys,
     type WfoDataSearch,
     WfoDataSorting,
     WfoTableHeaderCell,
@@ -20,7 +21,7 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 // DONE -- Add sorting (onSort and ARRAY of current set sorting)
 // DONE -- Add filtering (onFilter and ARRAY of current set filters)
 // DONE -- Add pagination
-// -- Hide columns
+// DONE -- Hide columns
 // -- Rearrange columns with an array
 
 export type Pagination = {
@@ -65,6 +66,7 @@ export type WfoTableColumnConfig<T extends object> =
 export type WfoTableProps<T extends object> = {
     data: T[];
     columnConfig: WfoTableColumnConfig<T>;
+    hiddenColumns?: TableColumnKeys<T>;
     isLoading?: boolean;
     dataSorting?: WfoDataSorting<T>[];
     pagination?: Pagination;
@@ -87,6 +89,7 @@ export type WfoTableProps<T extends object> = {
 export const WfoTable = <T extends object>({
     data,
     columnConfig,
+    hiddenColumns = [],
     isLoading = false,
     dataSorting = [],
     pagination,
@@ -96,6 +99,7 @@ export const WfoTable = <T extends object>({
     className,
 }: WfoTableProps<T>) => {
     const {
+        tableContainerStyle,
         tableStyle,
         headerStyle,
         bodyLoadingStyle,
@@ -113,122 +117,95 @@ export const WfoTable = <T extends object>({
         ]
     > = Object.entries(columnConfig);
 
+    const visibleColumns = tableHeadersEntries.filter(
+        ([columnId]) => !hiddenColumns.includes(columnId as keyof T),
+    );
+
     return (
         <>
-            <div css={{ overflowX: 'auto' }}>
+            <div css={[tableContainerStyle, useEuiScrollBar()]}>
                 <table className={className} css={tableStyle}>
                     {overrideHeader ? (
-                        overrideHeader(tableHeadersEntries)
+                        overrideHeader(visibleColumns)
                     ) : (
                         <thead css={headerStyle}>
                             <tr css={rowStyle}>
-                                {tableHeadersEntries.map(
-                                    ([key, columnConfig]) => {
-                                        const dataSortingConfiguration =
-                                            dataSorting.find(
-                                                (dataSorting) =>
-                                                    dataSorting.field === key,
-                                            );
+                                {visibleColumns.map(([key, columnConfig]) => {
+                                    const dataSortingConfiguration =
+                                        dataSorting.find(
+                                            (dataSorting) =>
+                                                dataSorting.field === key,
+                                        );
 
-                                        if (
-                                            columnConfig.columnType ===
-                                            ColumnType.DATA
-                                        ) {
-                                            return (
-                                                <th
-                                                    key={key}
-                                                    css={[
-                                                        cellStyle,
-                                                        // remove this line to always have the headers fully readable
-                                                        setWidth(
-                                                            columnConfig.width,
-                                                        ),
-                                                    ]}
-                                                >
-                                                    <WfoTableHeaderCell
-                                                        fieldName={key}
-                                                        sortOrder={
-                                                            dataSortingConfiguration?.sortOrder
-                                                        }
-                                                        onSetSortOrder={(
-                                                            updatedSortOrder,
-                                                        ) =>
-                                                            onUpdateDataSorting?.(
-                                                                {
-                                                                    // Currently there is not a good way to tell Typescript that in some cases
-                                                                    // key is of type "keyof T"
-                                                                    field: key as keyof T,
-                                                                    sortOrder:
-                                                                        updatedSortOrder,
-                                                                },
-                                                            )
-                                                        }
-                                                        onSearch={(
-                                                            searchText,
-                                                        ) =>
-                                                            onUpdateDataSearch?.(
-                                                                {
-                                                                    field: key as keyof T,
-                                                                    searchText,
-                                                                },
-                                                            )
-                                                        }
-                                                    >
-                                                        {columnConfig.label?.toString()}
-                                                    </WfoTableHeaderCell>
-                                                </th>
-                                            );
-                                        }
-
-                                        // Control column
+                                    if (
+                                        columnConfig.columnType ===
+                                        ColumnType.DATA
+                                    ) {
                                         return (
                                             <th
                                                 key={key}
                                                 css={[
                                                     cellStyle,
+                                                    // remove this line to always have the headers fully readable
                                                     setWidth(
                                                         columnConfig.width,
                                                     ),
                                                 ]}
                                             >
-                                                {columnConfig.label?.toString() ||
-                                                    ''}
+                                                <WfoTableHeaderCell
+                                                    fieldName={key}
+                                                    sortOrder={
+                                                        dataSortingConfiguration?.sortOrder
+                                                    }
+                                                    onSetSortOrder={(
+                                                        updatedSortOrder,
+                                                    ) =>
+                                                        onUpdateDataSorting?.({
+                                                            // Currently there is not a good way to tell Typescript that in some cases
+                                                            // key is of type "keyof T"
+                                                            field: key as keyof T,
+                                                            sortOrder:
+                                                                updatedSortOrder,
+                                                        })
+                                                    }
+                                                    onSearch={(searchText) =>
+                                                        onUpdateDataSearch?.({
+                                                            field: key as keyof T,
+                                                            searchText,
+                                                        })
+                                                    }
+                                                >
+                                                    {columnConfig.label?.toString()}
+                                                </WfoTableHeaderCell>
                                             </th>
                                         );
-                                    },
-                                )}
+                                    }
+
+                                    // Control column
+                                    return (
+                                        <th
+                                            key={key}
+                                            css={[
+                                                cellStyle,
+                                                setWidth(columnConfig.width),
+                                            ]}
+                                        >
+                                            {columnConfig.label?.toString() ||
+                                                ''}
+                                        </th>
+                                    );
+                                })}
                             </tr>
                         </thead>
                     )}
                     <tbody css={isLoading && bodyLoadingStyle}>
                         {data.map((row, index) => (
                             <tr key={index} css={rowStyle}>
-                                {tableHeadersEntries.map(
-                                    ([key, columnConfig]) => {
-                                        if (
-                                            columnConfig.columnType ===
-                                            ColumnType.CONTROL
-                                        ) {
-                                            return (
-                                                <td
-                                                    key={key}
-                                                    css={[
-                                                        cellStyle,
-                                                        setWidth(
-                                                            columnConfig.width,
-                                                        ),
-                                                    ]}
-                                                >
-                                                    {columnConfig.renderControl(
-                                                        row,
-                                                    )}
-                                                </td>
-                                            );
-                                        }
-
-                                        // Currently there is not a good way to tell Typescript that in some cases
-                                        // key is of type "keyof T"
-                                        const result = row[key as keyof T];
+                                {visibleColumns.map(([key, columnConfig]) => {
+                                    if (
+                                        columnConfig.columnType ===
+                                        ColumnType.CONTROL
+                                    ) {
                                         return (
                                             <td
                                                 key={key}
@@ -239,11 +216,28 @@ export const WfoTable = <T extends object>({
                                                     ),
                                                 ]}
                                             >
-                                                {result?.toString()}
+                                                {columnConfig.renderControl(
+                                                    row,
+                                                )}
                                             </td>
                                         );
-                                    },
-                                )}
+                                    }
+
+                                    // Currently there is not a good way to tell Typescript that in some cases
+                                    // key is of type "keyof T"
+                                    const result = row[key as keyof T];
+                                    return (
+                                        <td
+                                            key={key}
+                                            css={[
+                                                cellStyle,
+                                                setWidth(columnConfig.width),
+                                            ]}
+                                        >
+                                            {result?.toString()}
+                                        </td>
+                                    );
+                                })}
                             </tr>
                         ))}
                     </tbody>

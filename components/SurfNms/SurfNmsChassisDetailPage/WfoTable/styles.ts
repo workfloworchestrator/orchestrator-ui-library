@@ -25,6 +25,10 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         },
     });
 
+    const tableContainerStyle = css({
+        overflowX: 'auto',
+    });
+
     const tableStyle = css({
         width: '100%',
     });
@@ -77,6 +81,7 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         });
 
     return {
+        tableContainerStyle,
         tableStyle,
         headerStyle,
         bodyLoadingStyle,

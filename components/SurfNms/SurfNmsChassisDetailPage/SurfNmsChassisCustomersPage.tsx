@@ -106,6 +106,7 @@ export const SurfNmsChassisCustomersPage = () => {
         prop1: {
             label: 'prop1',
             columnType: ColumnType.DATA,
+            width: '25vw',
         },
         prop2: {
             label: 'prop2',
@@ -156,6 +157,7 @@ export const SurfNmsChassisCustomersPage = () => {
                     { field: 'name', sortOrder: SortOrder.DESC },
                     { field: 'birthdate', sortOrder: SortOrder.ASC },
                 ]}
+                hiddenColumns={['prop1']}
                 pagination={{
                     pageSize: 6,
                     pageIndex: 1,
@@ -184,6 +186,7 @@ export const SurfNmsChassisCustomersPage = () => {
             <WfoTable
                 data={data}
                 columnConfig={columnConfig}
+                hiddenColumns={['prop1']}
                 isLoading={false}
                 overrideHeader={(tableHeaders) => (
                     <thead css={headerStyle}>
