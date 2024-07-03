@@ -158,6 +158,7 @@ export const SurfNmsChassisCustomersPage = () => {
                     { field: 'birthdate', sortOrder: SortOrder.ASC },
                 ]}
                 hiddenColumns={['prop1']}
+                columnOrder={['prop2', 'prop1']}
                 pagination={{
                     pageSize: 6,
                     pageIndex: 1,

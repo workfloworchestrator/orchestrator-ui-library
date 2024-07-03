@@ -7,6 +7,7 @@ import {
     type WfoDataSearch,
     WfoDataSorting,
     WfoTableHeaderCell,
+    sortObjectKeys,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -22,7 +23,8 @@ import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage
 // DONE -- Add filtering (onFilter and ARRAY of current set filters)
 // DONE -- Add pagination
 // DONE -- Hide columns
-// -- Rearrange columns with an array
+// DONE -- Rearrange columns with an array
+// -- Expandable rows
 
 export type Pagination = {
     pageSize: number;
@@ -67,6 +69,7 @@ export type WfoTableProps<T extends object> = {
     data: T[];
     columnConfig: WfoTableColumnConfig<T>;
     hiddenColumns?: TableColumnKeys<T>;
+    columnOrder?: TableColumnKeys<T>;
     isLoading?: boolean;
     dataSorting?: WfoDataSorting<T>[];
     pagination?: Pagination;
@@ -90,6 +93,7 @@ export const WfoTable = <T extends object>({
     data,
     columnConfig,
     hiddenColumns = [],
+    columnOrder = [],
     isLoading = false,
     dataSorting = [],
     pagination,
@@ -115,7 +119,12 @@ export const WfoTable = <T extends object>({
                 | WfoTableDataColumnConfigItem<T, keyof T>
             ),
         ]
-    > = Object.entries(columnConfig);
+    > = Object.entries(
+        sortObjectKeys(
+            columnConfig,
+            columnOrder.map((value) => value.toString()),
+        ),
+    );
 
     const visibleColumns = tableHeadersEntries.filter(
         ([columnId]) => !hiddenColumns.includes(columnId as keyof T),
