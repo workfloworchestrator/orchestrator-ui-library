@@ -7,7 +7,7 @@ import {
     type WfoDataSearch,
     WfoDataSorting,
     WfoTableHeaderCell,
-    sortObjectKeys,
+    toObjectWithSortedKeys,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -120,7 +120,7 @@ export const WfoTable = <T extends object>({
             ),
         ]
     > = Object.entries(
-        sortObjectKeys(
+        toObjectWithSortedKeys(
             columnConfig,
             columnOrder.map((value) => value.toString()),
         ),
