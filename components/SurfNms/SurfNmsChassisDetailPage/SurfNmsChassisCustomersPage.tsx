@@ -149,50 +149,56 @@ export const SurfNmsChassisCustomersPage = () => {
         <>
             <EuiSpacer />
             {/* Basic Example */}
-            <div css={{ overflowX: 'auto' }}>
-                <WfoTable
-                    data={data}
-                    columnConfig={columnConfig}
-                    dataSorting={[
-                        { field: 'name', sortOrder: SortOrder.DESC },
-                        { field: 'birthdate', sortOrder: SortOrder.ASC },
-                    ]}
-                    onUpdateDataSorting={({ field, sortOrder }) =>
-                        console.error(
-                            `Setting sort order in column "${field}" to "${sortOrder}"!`,
-                        )
-                    }
-                    onUpdateDataSearch={({ field, searchText }) =>
-                        console.error(
-                            `Searching in column "${field}" for "${searchText}"!`,
-                        )
-                    }
-                />
-            </div>
+            <WfoTable
+                data={data}
+                columnConfig={columnConfig}
+                dataSorting={[
+                    { field: 'name', sortOrder: SortOrder.DESC },
+                    { field: 'birthdate', sortOrder: SortOrder.ASC },
+                ]}
+                pagination={{
+                    pageSize: 6,
+                    pageIndex: 1,
+                    totalItemCount: 10,
+                    pageSizeOptions: [1, 2, 3],
+                    onChangePage: (pageIndex) =>
+                        console.error(`Clicked on page #${pageIndex}`),
+                    onChangeItemsPerPage: (pageSize) =>
+                        console.error(`Changed items per page to ${pageSize}`),
+                }}
+                onUpdateDataSorting={({ field, sortOrder }) =>
+                    console.error(
+                        `Setting sort order in column "${field}" to "${sortOrder}"!`,
+                    )
+                }
+                onUpdateDataSearch={({ field, searchText }) =>
+                    console.error(
+                        `Searching in column "${field}" for "${searchText}"!`,
+                    )
+                }
+            />
 
             <EuiSpacer size="xxl" />
 
             {/* Override header Example */}
-            <div css={{ overflowX: 'auto' }}>
-                <WfoTable
-                    data={data}
-                    columnConfig={columnConfig}
-                    isLoading={false}
-                    overrideHeader={(tableHeaders) => (
-                        <thead css={headerStyle}>
-                            <tr css={rowStyle}>
-                                <th></th>
-                                <th
-                                    colSpan={tableHeaders.length - 1}
-                                    css={cellStyle}
-                                >
-                                    Test
-                                </th>
-                            </tr>
-                        </thead>
-                    )}
-                />
-            </div>
+            <WfoTable
+                data={data}
+                columnConfig={columnConfig}
+                isLoading={false}
+                overrideHeader={(tableHeaders) => (
+                    <thead css={headerStyle}>
+                        <tr css={rowStyle}>
+                            <th></th>
+                            <th
+                                colSpan={tableHeaders.length - 1}
+                                css={cellStyle}
+                            >
+                                Test
+                            </th>
+                        </tr>
+                    </thead>
+                )}
+            />
         </>
     );
 };
