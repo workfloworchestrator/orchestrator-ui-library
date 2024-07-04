@@ -104,44 +104,44 @@ export const SurfNmsChassisCustomersPage = () => {
             width: 50, // same as '50px',
         },
         prop1: {
-            label: 'prop1',
+            label: 'Prop1',
             columnType: ColumnType.DATA,
             width: '25vw',
         },
         prop2: {
-            label: 'prop2',
+            label: 'Prop2',
             columnType: ColumnType.DATA,
         },
         prop3: {
-            label: 'prop3',
+            label: 'Prop3',
             columnType: ColumnType.DATA,
         },
         prop4: {
-            label: 'prop4',
+            label: 'Prop4',
             columnType: ColumnType.DATA,
         },
         prop5: {
-            label: 'prop5',
+            label: 'Prop5',
             columnType: ColumnType.DATA,
         },
         prop6: {
-            label: 'prop6',
+            label: 'Prop6',
             columnType: ColumnType.DATA,
         },
         prop7: {
-            label: 'prop7',
+            label: 'Prop7',
             columnType: ColumnType.DATA,
         },
         prop8: {
-            label: 'prop8',
+            label: 'Prop8',
             columnType: ColumnType.DATA,
         },
         prop9: {
-            label: 'prop9',
+            label: 'Prop9',
             columnType: ColumnType.DATA,
         },
         prop10: {
-            label: 'prop10',
+            label: 'Prop10',
             columnType: ColumnType.DATA,
         },
     };
@@ -149,10 +149,17 @@ export const SurfNmsChassisCustomersPage = () => {
     return (
         <>
             <EuiSpacer />
-            {/* Basic Example */}
+
+            {/* Minimal Example */}
+            <WfoTable data={data} columnConfig={columnConfig} />
+
+            <EuiSpacer />
+
+            {/* All features */}
             <WfoTable
                 data={data}
                 columnConfig={columnConfig}
+                isLoading={false}
                 dataSorting={[
                     { field: 'name', sortOrder: SortOrder.DESC },
                     { field: 'birthdate', sortOrder: SortOrder.ASC },
@@ -193,8 +200,6 @@ export const SurfNmsChassisCustomersPage = () => {
             <WfoTable
                 data={data}
                 columnConfig={columnConfig}
-                hiddenColumns={['prop1']}
-                isLoading={false}
                 overrideHeader={(tableHeaders) => (
                     <thead css={headerStyle}>
                         <tr css={rowStyle}>
@@ -209,6 +214,14 @@ export const SurfNmsChassisCustomersPage = () => {
                     </thead>
                 )}
             />
+
+            <EuiSpacer />
+
+            {/* No data */}
+            <WfoTable data={[]} columnConfig={columnConfig} isLoading={true} />
+            <EuiSpacer />
+            <WfoTable data={[]} columnConfig={columnConfig} isLoading={false} />
+            <EuiSpacer />
         </>
     );
 };

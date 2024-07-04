@@ -76,6 +76,10 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         verticalAlign: 'middle',
     });
 
+    const emptyTableMessageStyle = css({
+        textAlign: 'center',
+    });
+
     const setWidth = (width?: CSSProperties['width']) =>
         width !== undefined &&
         css({
@@ -92,6 +96,7 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         rowStyle,
         expandedRowStyle,
         cellStyle,
+        emptyTableMessageStyle,
         setWidth,
     };
 };
