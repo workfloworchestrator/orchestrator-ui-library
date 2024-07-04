@@ -11,7 +11,7 @@ import {
     WfoTable,
     WfoTableColumnConfig,
     getWfoTableStyles,
-} from '@/components/SurfNms/SurfNmsChassisDetailPage/WfoTable';
+} from '@/components/WfoTable';
 
 type MyType = {
     name: string;

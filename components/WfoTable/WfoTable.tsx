@@ -13,7 +13,7 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getWfoTableStyles } from '@/components/SurfNms/SurfNmsChassisDetailPage/WfoTable/styles';
+import { getWfoTableStyles } from './styles';
 
 // Todo list:
 // DONE -- Make it possible to override styles
