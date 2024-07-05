@@ -31,6 +31,8 @@ import { getWfoTableStyles } from './styles';
 // DONE -- Expandable rows
 // DONE -- No data message
 // -- Add isSortable and isFilterable props to column config (data columns only)
+// -- Add hoverstate for rows
+// -- Nice to have: onRowClick
 
 export type Pagination = {
     pageSize: number;

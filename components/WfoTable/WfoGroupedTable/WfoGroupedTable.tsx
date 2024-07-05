@@ -27,9 +27,6 @@ export type WfoGroupedTableProps<T extends object> = Pick<
     groupNameLabel: string;
 };
 
-// Todo: Columns of the inner tables are not aligned
-// try to get a bunch of tr's as inner table instead of a whole new table
-
 export const WfoGroupedTable = <T extends object>({
     data,
     columnConfig,
@@ -38,31 +35,16 @@ export const WfoGroupedTable = <T extends object>({
     const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
     const t = useTranslations('wfoComponents');
-    const [uniqueRowIdToExpandedRowMap, setUniqueRowIdToExpandedRowMap] =
-        useState<Record<string, ReactNode>>({});
+    const [expandedRows, setExpandedRows] = useState<string[]>([]);
 
-    const updateExpandedRowMap = (groupName: string) => {
-        if (groupName in uniqueRowIdToExpandedRowMap) {
-            setUniqueRowIdToExpandedRowMap((prevState) => {
-                const temp = { ...prevState };
-                delete temp[groupName];
-                return temp;
-            });
-        } else {
-            setUniqueRowIdToExpandedRowMap((prevState) => {
-                // Todo: should not put html in the state, when data changes this does not get updated
-                return {
-                    ...prevState,
-                    [groupName]: (
-                        <WfoTableRows
-                            css={expandedRowStyle}
-                            data={data[groupName]}
-                            columnConfig={columnConfig}
-                        />
-                    ),
-                };
-            });
-        }
+    const updateExpandedRows = (groupName: string) => {
+        setExpandedRows((prevState) => {
+            if (prevState.includes(groupName)) {
+                return prevState.filter((value) => value !== groupName);
+            } else {
+                return [...prevState, groupName];
+            }
+        });
     };
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
@@ -84,7 +66,7 @@ export const WfoGroupedTable = <T extends object>({
                         {hasData ? (
                             <EuiButtonIcon
                                 onClick={() =>
-                                    updateExpandedRowMap(row.groupName)
+                                    updateExpandedRows(row.groupName)
                                 }
                                 aria-label={
                                     isExpanded ? t('collapse') : t('expand')
@@ -102,6 +84,19 @@ export const WfoGroupedTable = <T extends object>({
             },
         },
     };
+
+    const uniqueRowIdToExpandedRowMap = expandedRows.reduce<
+        Record<string, ReactNode>
+    >((accumulator, groupName) => {
+        accumulator[groupName] = (
+            <WfoTableRows
+                css={expandedRowStyle}
+                data={data[groupName]}
+                columnConfig={columnConfig}
+            />
+        );
+        return accumulator;
+    }, {});
 
     return (
         <WfoTable
