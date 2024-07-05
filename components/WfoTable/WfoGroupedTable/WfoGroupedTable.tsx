@@ -12,7 +12,7 @@ import {
     WfoTableProps,
     getWfoTableStyles,
 } from '@/components';
-import { WfoTableRows } from '@/components/WfoTable/WfoTableRows';
+import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
 export type GroupType = {
@@ -99,7 +99,7 @@ export const WfoGroupedTable = <T extends object>({
         Record<string, ReactNode>
     >((accumulator, groupName) => {
         accumulator[groupName] = (
-            <WfoTableRows
+            <WfoTableDataRows
                 css={expandedRowStyle}
                 data={data[groupName]}
                 columnConfig={columnConfig}

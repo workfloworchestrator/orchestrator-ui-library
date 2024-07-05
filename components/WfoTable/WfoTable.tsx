@@ -13,7 +13,7 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoTableRows } from '@/components/WfoTable/WfoTableRows';
+import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 
 import { getWfoTableStyles } from './styles';
 
@@ -250,7 +250,7 @@ export const WfoTable = <T extends object>({
                         </tbody>
                     ) : (
                         <tbody css={isLoading && bodyLoadingStyle}>
-                            <WfoTableRows
+                            <WfoTableDataRows
                                 data={data}
                                 columnConfig={columnConfig}
                                 hiddenColumns={hiddenColumns}

@@ -13,7 +13,7 @@ import {
     getWfoTableStyles,
 } from '@/components';
 
-export type WfoTableBodyProps<T extends object> = Pick<
+export type WfoTableDataRowsProps<T extends object> = Pick<
     WfoTableProps<T>,
     | 'data'
     | 'columnConfig'
@@ -25,7 +25,7 @@ export type WfoTableBodyProps<T extends object> = Pick<
 >;
 
 // Todo consider rename to WfoTableDataRows
-export const WfoTableRows = <T extends object>({
+export const WfoTableDataRows = <T extends object>({
     data,
     columnConfig,
     hiddenColumns = [],
@@ -33,7 +33,7 @@ export const WfoTableRows = <T extends object>({
     rowExpandingConfiguration,
     onRowClick,
     className,
-}: WfoTableBodyProps<T>) => {
+}: WfoTableDataRowsProps<T>) => {
     const { cellStyle, rowStyle, dataRowStyle, clickableStyle, setWidth } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
