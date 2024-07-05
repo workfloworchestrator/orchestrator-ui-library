@@ -13,6 +13,8 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { WfoTableRows } from '@/components/WfoTable/WfoTableRows';
+
 import { getWfoTableStyles } from './styles';
 
 // Todo list:
@@ -44,22 +46,26 @@ export enum ColumnType {
     CONTROL = 'control',
 }
 
+type CommonTableColumnConfigItemProps = {
+    numberOfColumnsToSpan?: number;
+    width?: CSSProperties['width'];
+};
+
 export type WfoTableDataColumnConfigItem<
     T extends object,
     Property extends keyof T,
-> = {
-    label: string;
-    width?: CSSProperties['width'];
+> = CommonTableColumnConfigItemProps & {
     columnType: ColumnType.DATA;
+    label: string;
     renderData?: (cellValue: T[Property], row: T) => ReactNode;
 };
 
-export type WfoTableControlColumnConfigItem<T extends object> = {
-    label?: string;
-    width?: CSSProperties['width'];
-    columnType: ColumnType.CONTROL;
-    renderControl: (row: T) => ReactNode;
-};
+export type WfoTableControlColumnConfigItem<T extends object> =
+    CommonTableColumnConfigItemProps & {
+        columnType: ColumnType.CONTROL;
+        label?: string;
+        renderControl: (row: T) => ReactNode;
+    };
 
 export type WfoTableColumnConfig<T extends object> =
     | {
@@ -118,7 +124,6 @@ export const WfoTable = <T extends object>({
         bodyLoadingStyle,
         cellStyle,
         rowStyle,
-        expandedRowStyle,
         emptyTableMessageStyle,
         setWidth,
     } = useWithOrchestratorTheme(getWfoTableStyles);
@@ -165,6 +170,9 @@ export const WfoTable = <T extends object>({
                                     ) {
                                         return (
                                             <th
+                                                colSpan={
+                                                    columnConfig.numberOfColumnsToSpan
+                                                }
                                                 key={key}
                                                 css={[
                                                     cellStyle,
@@ -207,6 +215,9 @@ export const WfoTable = <T extends object>({
                                     return (
                                         <th
                                             key={key}
+                                            colSpan={
+                                                columnConfig.numberOfColumnsToSpan
+                                            }
                                             css={[
                                                 cellStyle,
                                                 setWidth(columnConfig.width),
@@ -235,98 +246,15 @@ export const WfoTable = <T extends object>({
                         </tbody>
                     ) : (
                         <tbody css={isLoading && bodyLoadingStyle}>
-                            {data.map((row, index) => (
-                                <>
-                                    <tr key={index} css={rowStyle}>
-                                        {visibleColumns.map(
-                                            ([key, columnConfig]) => {
-                                                if (
-                                                    columnConfig.columnType ===
-                                                    ColumnType.CONTROL
-                                                ) {
-                                                    return (
-                                                        <td
-                                                            key={key}
-                                                            css={[
-                                                                cellStyle,
-                                                                setWidth(
-                                                                    columnConfig.width,
-                                                                ),
-                                                            ]}
-                                                        >
-                                                            {columnConfig.renderControl(
-                                                                row,
-                                                            )}
-                                                        </td>
-                                                    );
-                                                }
-
-                                                // Currently there is not a good way to tell Typescript that in some cases
-                                                // key is of type "keyof T"
-                                                const result =
-                                                    row[key as keyof T];
-                                                return (
-                                                    <td
-                                                        key={key}
-                                                        css={[
-                                                            cellStyle,
-                                                            setWidth(
-                                                                columnConfig.width,
-                                                            ),
-                                                        ]}
-                                                    >
-                                                        {columnConfig.renderData?.(
-                                                            result,
-                                                            row,
-                                                        ) ?? result?.toString()}
-                                                    </td>
-                                                );
-                                            },
-                                        )}
-                                    </tr>
-
-                                    {/* Todo: it works, but it is unreadable code */}
-                                    {rowExpandingConfiguration &&
-                                        Object.entries(
-                                            rowExpandingConfiguration.uniqueRowIdToExpandedRowMap,
-                                        )
-                                            .map(
-                                                ([key, value]): [
-                                                    key: string,
-                                                    value: ReactNode,
-                                                ] => [key.toLowerCase(), value],
-                                            )
-                                            .filter(
-                                                ([key]) =>
-                                                    key ===
-                                                    (
-                                                        row[
-                                                            rowExpandingConfiguration
-                                                                .uniqueRowId
-                                                        ] as string
-                                                    ).toLowerCase(),
-                                            )
-                                            // Todo consider to let the consumer do the <tr> <td> .... </td> </tr>
-                                            .map(([key, value]) => (
-                                                <tr
-                                                    key={key}
-                                                    css={[
-                                                        rowStyle,
-                                                        expandedRowStyle,
-                                                    ]}
-                                                >
-                                                    <td
-                                                        colSpan={
-                                                            visibleColumns.length
-                                                        }
-                                                        css={[cellStyle]}
-                                                    >
-                                                        {value}
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                </>
-                            ))}
+                            <WfoTableRows
+                                data={data}
+                                columnConfig={columnConfig}
+                                hiddenColumns={hiddenColumns}
+                                columnOrder={columnOrder}
+                                rowExpandingConfiguration={
+                                    rowExpandingConfiguration
+                                }
+                            />
                         </tbody>
                     )}
                 </table>

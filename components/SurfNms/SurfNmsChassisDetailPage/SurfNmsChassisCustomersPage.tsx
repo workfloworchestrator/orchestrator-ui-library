@@ -70,7 +70,7 @@ const data: MyType[] = [
 ];
 
 export const SurfNmsChassisCustomersPage = () => {
-    const { headerStyle, rowStyle, cellStyle } =
+    const { headerStyle, rowStyle, cellStyle, expandedRowStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
@@ -179,7 +179,16 @@ export const SurfNmsChassisCustomersPage = () => {
                 rowExpandingConfiguration={{
                     uniqueRowId: 'name',
                     uniqueRowIdToExpandedRowMap: {
-                        jane: <div>Hi, Jane!</div>,
+                        jane: (
+                            <tr css={[rowStyle, expandedRowStyle]}>
+                                <td
+                                    colSpan={Object.keys(columnConfig).length}
+                                    css={cellStyle}
+                                >
+                                    Hi, Jane
+                                </td>
+                            </tr>
+                        ),
                     },
                 }}
                 onUpdateDataSorting={({ field, sortOrder }) =>

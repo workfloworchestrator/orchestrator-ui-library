@@ -12,6 +12,7 @@ import {
     WfoTableProps,
     getWfoTableStyles,
 } from '@/components';
+import { WfoTableRows } from '@/components/WfoTable/WfoTableRows';
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
 export type GroupType = {
@@ -34,7 +35,7 @@ export const WfoGroupedTable = <T extends object>({
     columnConfig,
     groupNameLabel,
 }: WfoGroupedTableProps<T>) => {
-    const { headerStyle, rowStyle, cellStyle } =
+    const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
     const t = useTranslations('wfoComponents');
     const [uniqueRowIdToExpandedRowMap, setUniqueRowIdToExpandedRowMap] =
@@ -49,10 +50,12 @@ export const WfoGroupedTable = <T extends object>({
             });
         } else {
             setUniqueRowIdToExpandedRowMap((prevState) => {
+                // Todo: should not put html in the state, when data changes this does not get updated
                 return {
                     ...prevState,
                     [groupName]: (
-                        <WfoTable
+                        <WfoTableRows
+                            css={expandedRowStyle}
                             data={data[groupName]}
                             columnConfig={columnConfig}
                         />
@@ -62,11 +65,16 @@ export const WfoGroupedTable = <T extends object>({
         }
     };
 
+    const groups: GroupType[] = getObjectKeys(data).map((key) => ({
+        groupName: key,
+    }));
+    const numberOfColumnsInnerTable = Object.keys(columnConfig).length;
+
     const groupColumnConfig: WfoTableColumnConfig<GroupType> = {
         groupName: {
             columnType: ColumnType.CONTROL,
             label: groupNameLabel,
-            width: '50px',
+            numberOfColumnsToSpan: numberOfColumnsInnerTable,
             renderControl: (row) => {
                 const isExpanded = true;
                 const hasData = true;
@@ -95,18 +103,14 @@ export const WfoGroupedTable = <T extends object>({
         },
     };
 
-    const groups: GroupType[] = getObjectKeys(data).map((key) => ({
-        groupName: key,
-    }));
-
     return (
         <WfoTable
             data={groups}
             columnConfig={groupColumnConfig}
-            overrideHeader={(tableHeaders) => (
+            overrideHeader={() => (
                 <thead css={headerStyle}>
                     <tr css={rowStyle}>
-                        <th colSpan={tableHeaders.length - 1} css={cellStyle}>
+                        <th colSpan={numberOfColumnsInnerTable} css={cellStyle}>
                             Test
                         </th>
                     </tr>

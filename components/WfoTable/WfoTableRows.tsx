@@ -1,0 +1,110 @@
+import React, { ReactNode } from 'react';
+
+import {
+    toObjectWithSortedKeys,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
+    ColumnType,
+    WfoTableControlColumnConfigItem,
+    WfoTableDataColumnConfigItem,
+    WfoTableProps,
+    getWfoTableStyles,
+} from '@/components';
+
+export type WfoTableBodyProps<T extends object> = Pick<
+    WfoTableProps<T>,
+    | 'data'
+    | 'columnConfig'
+    | 'hiddenColumns'
+    | 'columnOrder'
+    | 'rowExpandingConfiguration'
+    | 'className'
+>;
+
+export const WfoTableRows = <T extends object>({
+    data,
+    columnConfig,
+    hiddenColumns = [],
+    columnOrder = [],
+    rowExpandingConfiguration,
+    className,
+}: WfoTableBodyProps<T>) => {
+    const { cellStyle, rowStyle, setWidth } =
+        useWithOrchestratorTheme(getWfoTableStyles);
+
+    const tableHeadersEntries: Array<
+        [
+            string,
+            (
+                | WfoTableControlColumnConfigItem<T>
+                | WfoTableDataColumnConfigItem<T, keyof T>
+            ),
+        ]
+    > = Object.entries(
+        toObjectWithSortedKeys(
+            columnConfig,
+            columnOrder.map((value) => value.toString()),
+        ),
+    );
+    const visibleColumns = tableHeadersEntries.filter(
+        ([columnId]) => !hiddenColumns.includes(columnId as keyof T),
+    );
+
+    return data.map((row, index) => (
+        <>
+            <tr className={className} key={index} css={rowStyle}>
+                {visibleColumns.map(([key, columnConfig]) => {
+                    if (columnConfig.columnType === ColumnType.CONTROL) {
+                        return (
+                            <td
+                                colSpan={
+                                    columnConfig.numberOfColumnsToSpan ?? 1
+                                }
+                                key={key}
+                                css={[cellStyle, setWidth(columnConfig.width)]}
+                            >
+                                {columnConfig.renderControl(row)}
+                            </td>
+                        );
+                    }
+
+                    // Currently there is not a good way to tell Typescript that in some cases
+                    // key is of type "keyof T"
+                    const result = row[key as keyof T];
+                    return (
+                        <td
+                            key={key}
+                            css={[cellStyle, setWidth(columnConfig.width)]}
+                        >
+                            {columnConfig.renderData?.(result, row) ??
+                                result?.toString()}
+                        </td>
+                    );
+                })}
+            </tr>
+
+            {/* Todo: it works, but it is unreadable code */}
+            {rowExpandingConfiguration &&
+                Object.entries(
+                    rowExpandingConfiguration.uniqueRowIdToExpandedRowMap,
+                )
+                    .map(([key, value]): [key: string, value: ReactNode] => [
+                        key.toLowerCase(),
+                        value,
+                    ])
+                    .filter(
+                        ([key]) =>
+                            key ===
+                            (
+                                row[
+                                    rowExpandingConfiguration.uniqueRowId
+                                ] as string
+                            ).toLowerCase(),
+                    )
+                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                    .map(([key, value]) => value)}
+        </>
+    ));
+};
