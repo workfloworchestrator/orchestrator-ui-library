@@ -217,6 +217,15 @@ export const SurfNmsChassisCustomersPage = () => {
 
             <EuiSpacer />
 
+            {/* Override header Example */}
+            <WfoTable
+                data={data}
+                columnConfig={columnConfig}
+                overrideHeader={() => null}
+            />
+
+            <EuiSpacer />
+
             {/* No data */}
             <WfoTable data={[]} columnConfig={columnConfig} isLoading={true} />
             <EuiSpacer />

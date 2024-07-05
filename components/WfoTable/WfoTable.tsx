@@ -28,6 +28,7 @@ import { getWfoTableStyles } from './styles';
 // DONE -- Rearrange columns with an array
 // DONE -- Expandable rows
 // DONE -- No data message
+// -- Add isSortable and isFilterable props to column config (data columns only)
 
 export type Pagination = {
     pageSize: number;
@@ -274,7 +275,10 @@ export const WfoTable = <T extends object>({
                                                             ),
                                                         ]}
                                                     >
-                                                        {result?.toString()}
+                                                        {columnConfig.renderData?.(
+                                                            result,
+                                                            row,
+                                                        ) ?? result?.toString()}
                                                     </td>
                                                 );
                                             },
@@ -302,6 +306,7 @@ export const WfoTable = <T extends object>({
                                                         ] as string
                                                     ).toLowerCase(),
                                             )
+                                            // Todo consider to let the consumer do the <tr> <td> .... </td> </tr>
                                             .map(([key, value]) => (
                                                 <tr
                                                     key={key}

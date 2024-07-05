@@ -13,9 +13,16 @@ import {
     WfoTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoGroupedTable } from '@/components';
+import {
+    ColumnType,
+    WfoGroupedTable,
+    WfoTableColumnConfig,
+} from '@/components';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { ExpandedRowParams, RelatedSubscriptionForChassis } from '@/types';
+
+// Todo: temporary rename to avoid name clash
+import { WfoGroupedTable as WfoGroupedTable2 } from '../../WfoTable/WfoGroupedTable/WfoGroupedTable';
 
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;
@@ -83,6 +90,42 @@ export const SurfNmsChassisDetailServices: FC<
         },
     };
 
+    const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
+        product: {
+            label: t('service'),
+            width: '100',
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value) => value.tag,
+        },
+        subscriptionId: {
+            label: t('subscriptionId'),
+            width: '120',
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+        },
+        description: {
+            label: t('description'),
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value, record) => (
+                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                    {value}
+                </Link>
+            ),
+        },
+        note: {
+            label: t('note'),
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+        },
+    };
+
     const renderExpandedRow = ({
         data,
         columns,
@@ -104,6 +147,13 @@ export const SurfNmsChassisDetailServices: FC<
                 columns={columns}
                 isLoading={isFetching}
                 renderExpandedRow={renderExpandedRow}
+            />
+
+            <EuiSpacer />
+            <WfoGroupedTable2
+                data={groupedData}
+                columnConfig={columnConfig}
+                groupNameLabel={t('serviceType')}
             />
         </>
     );
