@@ -20,18 +20,21 @@ export type WfoTableBodyProps<T extends object> = Pick<
     | 'hiddenColumns'
     | 'columnOrder'
     | 'rowExpandingConfiguration'
+    | 'onRowClick'
     | 'className'
 >;
 
+// Todo consider rename to WfoTableDataRows
 export const WfoTableRows = <T extends object>({
     data,
     columnConfig,
     hiddenColumns = [],
     columnOrder = [],
     rowExpandingConfiguration,
+    onRowClick,
     className,
 }: WfoTableBodyProps<T>) => {
-    const { cellStyle, rowStyle, setWidth } =
+    const { cellStyle, rowStyle, dataRowStyle, clickableStyle, setWidth } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
     const tableHeadersEntries: Array<
@@ -54,7 +57,12 @@ export const WfoTableRows = <T extends object>({
 
     return data.map((row, index) => (
         <>
-            <tr className={className} key={index} css={rowStyle}>
+            <tr
+                className={className}
+                key={index}
+                css={[rowStyle, dataRowStyle, onRowClick && clickableStyle]}
+                onClick={() => onRowClick?.(row)}
+            >
                 {visibleColumns.map(([key, columnConfig]) => {
                     if (columnConfig.columnType === ColumnType.CONTROL) {
                         return (

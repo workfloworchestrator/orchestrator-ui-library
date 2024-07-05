@@ -65,6 +65,12 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         borderColor: theme.colors.lightShade,
     });
 
+    const dataRowStyle = css({
+        '&:hover': {
+            backgroundColor: theme.colors.lightestShade,
+        },
+    });
+
     const expandedRowStyle = css({
         backgroundColor: theme.colors.lightestShade,
     });
@@ -78,6 +84,10 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
 
     const emptyTableMessageStyle = css({
         textAlign: 'center',
+    });
+
+    const clickableStyle = css({
+        cursor: 'pointer',
     });
 
     const setWidth = (width?: CSSProperties['width']) =>
@@ -94,9 +104,11 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
         headerStyle,
         bodyLoadingStyle,
         rowStyle,
+        dataRowStyle,
         expandedRowStyle,
         cellStyle,
         emptyTableMessageStyle,
+        clickableStyle,
         setWidth,
     };
 };

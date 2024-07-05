@@ -35,16 +35,20 @@ export const WfoGroupedTable = <T extends object>({
     const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
     const t = useTranslations('wfoComponents');
-    const [expandedRows, setExpandedRows] = useState<string[]>([]);
+    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
 
     const updateExpandedRows = (groupName: string) => {
-        setExpandedRows((prevState) => {
-            if (prevState.includes(groupName)) {
-                return prevState.filter((value) => value !== groupName);
-            } else {
+        const groupHasData = data[groupName].length > 0;
+
+        if (groupHasData) {
+            setExpandedRowIds((prevState) => {
+                if (prevState.includes(groupName)) {
+                    return prevState.filter((value) => value !== groupName);
+                }
+
                 return [...prevState, groupName];
-            }
-        });
+            });
+        }
     };
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
@@ -57,35 +61,41 @@ export const WfoGroupedTable = <T extends object>({
             columnType: ColumnType.CONTROL,
             label: groupNameLabel,
             numberOfColumnsToSpan: numberOfColumnsInnerTable,
-            renderControl: (row) => {
-                const isExpanded = true;
-                const hasData = true;
+            renderControl: ({ groupName }) => {
+                const isExpanded = expandedRowIds.includes(groupName);
+                const numberOfRows = data[groupName].length;
+                const hasData = numberOfRows > 0;
 
                 return (
                     <div css={{ display: 'flex', alignItems: 'center' }}>
-                        {hasData ? (
-                            <EuiButtonIcon
-                                onClick={() =>
-                                    updateExpandedRows(row.groupName)
-                                }
-                                aria-label={
-                                    isExpanded ? t('collapse') : t('expand')
-                                }
-                                iconType={
-                                    isExpanded ? 'arrowDown' : 'arrowRight'
-                                }
-                            />
-                        ) : (
-                            <EuiButtonIcon disabled iconType="arrowRight" />
-                        )}
-                        <div css={{ marginLeft: '12px' }}>{row.groupName}</div>
+                        <EuiButtonIcon
+                            disabled={!hasData}
+                            aria-label={
+                                isExpanded ? t('collapse') : t('expand')
+                            }
+                            iconType={
+                                hasData && isExpanded
+                                    ? 'arrowDown'
+                                    : 'arrowRight'
+                            }
+                            onClick={(
+                                event: React.MouseEvent<HTMLButtonElement>,
+                            ) => {
+                                updateExpandedRows(groupName);
+                                event.stopPropagation();
+                            }}
+                        />
+
+                        <div
+                            css={{ marginLeft: '12px' }}
+                        >{`${groupName} (${numberOfRows})`}</div>
                     </div>
                 );
             },
         },
     };
 
-    const uniqueRowIdToExpandedRowMap = expandedRows.reduce<
+    const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
         Record<string, ReactNode>
     >((accumulator, groupName) => {
         accumulator[groupName] = (
@@ -115,6 +125,7 @@ export const WfoGroupedTable = <T extends object>({
                 uniqueRowId: 'groupName',
                 uniqueRowIdToExpandedRowMap,
             }}
+            onRowClick={(row) => updateExpandedRows(row.groupName)}
         />
     );
 };

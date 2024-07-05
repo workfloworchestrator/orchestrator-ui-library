@@ -21,7 +21,7 @@ import { getWfoTableStyles } from './styles';
 // DONE -- Make it possible to override styles
 // DONE -- Make it possible to override header
 // DONE -- Add loading indicator
-// DONE-- Add non-data columns
+// DONE -- Add non-data columns
 // DONE -- Add custom rendering
 // DONE -- Add sorting (onSort and ARRAY of current set sorting)
 // DONE -- Add filtering (onFilter and ARRAY of current set filters)
@@ -30,9 +30,9 @@ import { getWfoTableStyles } from './styles';
 // DONE -- Rearrange columns with an array
 // DONE -- Expandable rows
 // DONE -- No data message
+// DONE -- Add hoverstate for rows
+// DONE -- Nice to have: onRowClick
 // -- Add isSortable and isFilterable props to column config (data columns only)
-// -- Add hoverstate for rows
-// -- Nice to have: onRowClick
 
 export type Pagination = {
     pageSize: number;
@@ -100,6 +100,7 @@ export type WfoTableProps<T extends object> = {
             ]
         >,
     ) => ReactNode;
+    onRowClick?: (row: T) => void;
     onUpdateDataSorting?: (updatedDataSorting: WfoDataSorting<T>) => void;
     onUpdateDataSearch?: (updatedDataSearch: WfoDataSearch<T>) => void;
     className?: string;
@@ -117,6 +118,7 @@ export const WfoTable = <T extends object>({
     overrideHeader,
     onUpdateDataSorting,
     onUpdateDataSearch,
+    onRowClick,
     className,
 }: WfoTableProps<T>) => {
     const {
@@ -256,6 +258,7 @@ export const WfoTable = <T extends object>({
                                 rowExpandingConfiguration={
                                     rowExpandingConfiguration
                                 }
+                                onRowClick={onRowClick}
                             />
                         </tbody>
                     )}

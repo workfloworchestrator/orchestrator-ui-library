@@ -191,6 +191,9 @@ export const SurfNmsChassisCustomersPage = () => {
                         ),
                     },
                 }}
+                onRowClick={(row) =>
+                    console.error(`Clicked on row ${row.name}`)
+                }
                 onUpdateDataSorting={({ field, sortOrder }) =>
                     console.error(
                         `Setting sort order in column "${field}" to "${sortOrder}"!`,
