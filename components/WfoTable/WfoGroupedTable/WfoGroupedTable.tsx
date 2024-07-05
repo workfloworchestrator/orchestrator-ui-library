@@ -12,7 +12,9 @@ import {
     WfoTableProps,
     getWfoTableStyles,
 } from '@/components';
+import { getWfoGroupedTableStyles } from '@/components/WfoTable/WfoGroupedTable/styles';
 import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
+import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
 export type GroupType = {
@@ -34,6 +36,10 @@ export const WfoGroupedTable = <T extends object>({
 }: WfoGroupedTableProps<T>) => {
     const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
+    const { innerTableHeaderStyle } = useWithOrchestratorTheme(
+        getWfoGroupedTableStyles,
+    );
+
     const t = useTranslations('wfoComponents');
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
 
@@ -99,11 +105,17 @@ export const WfoGroupedTable = <T extends object>({
         Record<string, ReactNode>
     >((accumulator, groupName) => {
         accumulator[groupName] = (
-            <WfoTableDataRows
-                css={expandedRowStyle}
-                data={data[groupName]}
-                columnConfig={columnConfig}
-            />
+            <>
+                <WfoTableHeaderRow
+                    css={innerTableHeaderStyle}
+                    columnConfig={columnConfig}
+                />
+                <WfoTableDataRows
+                    css={expandedRowStyle}
+                    data={data[groupName]}
+                    columnConfig={columnConfig}
+                />
+            </>
         );
         return accumulator;
     }, {});
@@ -116,7 +128,7 @@ export const WfoGroupedTable = <T extends object>({
                 <thead css={headerStyle}>
                     <tr css={rowStyle}>
                         <th colSpan={numberOfColumnsInnerTable} css={cellStyle}>
-                            Test
+                            {groupNameLabel}
                         </th>
                     </tr>
                 </thead>

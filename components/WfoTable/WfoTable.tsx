@@ -8,12 +8,12 @@ import {
     type TableColumnKeys,
     type WfoDataSearch,
     WfoDataSorting,
-    WfoTableHeaderCell,
     toObjectWithSortedKeys,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
+import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
 
 import { getWfoTableStyles } from './styles';
 
@@ -129,7 +129,6 @@ export const WfoTable = <T extends object>({
         cellStyle,
         rowStyle,
         emptyTableMessageStyle,
-        setWidth,
     } = useWithOrchestratorTheme(getWfoTableStyles);
     const t = useTranslations('common');
 
@@ -160,79 +159,14 @@ export const WfoTable = <T extends object>({
                         overrideHeader(visibleColumns)
                     ) : (
                         <thead css={headerStyle}>
-                            <tr css={rowStyle}>
-                                {visibleColumns.map(([key, columnConfig]) => {
-                                    const dataSortingConfiguration =
-                                        dataSorting.find(
-                                            (dataSorting) =>
-                                                dataSorting.field === key,
-                                        );
-
-                                    if (
-                                        columnConfig.columnType ===
-                                        ColumnType.DATA
-                                    ) {
-                                        return (
-                                            <th
-                                                colSpan={
-                                                    columnConfig.numberOfColumnsToSpan
-                                                }
-                                                key={key}
-                                                css={[
-                                                    cellStyle,
-                                                    // remove this line to always have the headers fully readable
-                                                    setWidth(
-                                                        columnConfig.width,
-                                                    ),
-                                                ]}
-                                            >
-                                                <WfoTableHeaderCell
-                                                    fieldName={key}
-                                                    sortOrder={
-                                                        dataSortingConfiguration?.sortOrder
-                                                    }
-                                                    onSetSortOrder={(
-                                                        updatedSortOrder,
-                                                    ) =>
-                                                        onUpdateDataSorting?.({
-                                                            // Currently there is not a good way to tell Typescript that in some cases
-                                                            // key is of type "keyof T"
-                                                            field: key as keyof T,
-                                                            sortOrder:
-                                                                updatedSortOrder,
-                                                        })
-                                                    }
-                                                    onSearch={(searchText) =>
-                                                        onUpdateDataSearch?.({
-                                                            field: key as keyof T,
-                                                            searchText,
-                                                        })
-                                                    }
-                                                >
-                                                    {columnConfig.label?.toString()}
-                                                </WfoTableHeaderCell>
-                                            </th>
-                                        );
-                                    }
-
-                                    // Control column
-                                    return (
-                                        <th
-                                            key={key}
-                                            colSpan={
-                                                columnConfig.numberOfColumnsToSpan
-                                            }
-                                            css={[
-                                                cellStyle,
-                                                setWidth(columnConfig.width),
-                                            ]}
-                                        >
-                                            {columnConfig.label?.toString() ||
-                                                ''}
-                                        </th>
-                                    );
-                                })}
-                            </tr>
+                            <WfoTableHeaderRow
+                                columnConfig={columnConfig}
+                                hiddenColumns={hiddenColumns}
+                                columnOrder={columnOrder}
+                                dataSorting={dataSorting}
+                                onUpdateDataSorting={onUpdateDataSorting}
+                                onUpdateDataSearch={onUpdateDataSearch}
+                            />
                         </thead>
                     )}
                     {data.length === 0 ? (
