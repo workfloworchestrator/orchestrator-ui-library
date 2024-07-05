@@ -23,7 +23,7 @@ export type GroupType = {
 
 export type WfoGroupedTableProps<T extends object> = Pick<
     WfoTableProps<T>,
-    'columnConfig'
+    'columnConfig' | 'isLoading'
 > & {
     data: Record<string, T[]>;
     groupNameLabel: string;

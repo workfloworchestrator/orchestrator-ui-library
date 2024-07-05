@@ -80,19 +80,26 @@ export const WfoTableHeaderRow = <T extends object>({
                                     sortOrder={
                                         dataSortingConfiguration?.sortOrder
                                     }
-                                    onSetSortOrder={(updatedSortOrder) =>
-                                        onUpdateDataSorting?.({
-                                            // Currently there is not a good way to tell Typescript that in some cases
-                                            // key is of type "keyof T"
-                                            field: key as keyof T,
-                                            sortOrder: updatedSortOrder,
-                                        })
+                                    onSetSortOrder={
+                                        columnConfig.isSortable
+                                            ? (updatedSortOrder) =>
+                                                  onUpdateDataSorting?.({
+                                                      // Currently there is not a good way to tell Typescript that in some cases
+                                                      // key is of type "keyof T"
+                                                      field: key as keyof T,
+                                                      sortOrder:
+                                                          updatedSortOrder,
+                                                  })
+                                            : undefined
                                     }
-                                    onSearch={(searchText) =>
-                                        onUpdateDataSearch?.({
-                                            field: key as keyof T,
-                                            searchText,
-                                        })
+                                    onSearch={
+                                        columnConfig.isFilterable
+                                            ? (searchText) =>
+                                                  onUpdateDataSearch?.({
+                                                      field: key as keyof T,
+                                                      searchText,
+                                                  })
+                                            : undefined
                                     }
                                 >
                                     {columnConfig.label?.toString()}

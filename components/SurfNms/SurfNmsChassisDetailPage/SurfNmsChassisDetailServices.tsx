@@ -7,22 +7,15 @@ import { EuiSpacer } from '@elastic/eui';
 import {
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     PATH_SUBSCRIPTIONS,
-    WfoBasicTable,
     WfoFirstPartUUID,
     WfoLoading,
-    WfoTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    WfoGroupedTable,
-    WfoTableColumnConfig,
-} from '@/components';
+import { ColumnType, WfoTableColumnConfig } from '@/components';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
-import { ExpandedRowParams, RelatedSubscriptionForChassis } from '@/types';
+import { RelatedSubscriptionForChassis } from '@/types';
 
-// Todo: temporary rename to avoid name clash
-import { WfoGroupedTable as WfoGroupedTable2 } from '../../WfoTable/WfoGroupedTable/WfoGroupedTable';
+import { WfoGroupedTable } from '../../WfoTable/WfoGroupedTable/WfoGroupedTable';
 
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;
@@ -43,7 +36,7 @@ export const SurfNmsChassisDetailServices: FC<
         return <WfoLoading />;
     }
 
-    const groupedData = data.relatedSubscriptions.reduce<
+    const groupedData = data?.relatedSubscriptions.reduce<
         Record<string, RelatedSubscriptionForChassis[]>
     >((groupedData, relatedSubscription) => {
         const group = relatedSubscription.product.productType;
@@ -53,42 +46,6 @@ export const SurfNmsChassisDetailServices: FC<
             [group]: [...(groupedData[group] || []), relatedSubscription],
         };
     }, {});
-
-    const columns: WfoTableColumns<RelatedSubscriptionForChassis> = {
-        product: {
-            field: 'product',
-            name: t('service'),
-            width: '100',
-            filterable: false,
-            sortable: false,
-            render: (value) => value.tag,
-        },
-        subscriptionId: {
-            field: 'subscriptionId',
-            name: t('subscriptionId'),
-            width: '120',
-            filterable: false,
-            sortable: false,
-            render: (value) => <WfoFirstPartUUID UUID={value} />,
-        },
-        description: {
-            field: 'description',
-            name: t('description'),
-            filterable: false,
-            sortable: false,
-            render: (value, record) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
-                    {value}
-                </Link>
-            ),
-        },
-        note: {
-            field: 'note',
-            name: t('note'),
-            filterable: false,
-            sortable: false,
-        },
-    };
 
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
@@ -126,34 +83,14 @@ export const SurfNmsChassisDetailServices: FC<
         },
     };
 
-    const renderExpandedRow = ({
-        data,
-        columns,
-        customTableStyle,
-    }: ExpandedRowParams<RelatedSubscriptionForChassis>) => (
-        <WfoBasicTable
-            data={data}
-            columns={columns}
-            customTableStyle={customTableStyle}
-        />
-    );
-
     return (
         <>
             <EuiSpacer />
             <WfoGroupedTable
                 data={groupedData}
-                groupNameLabel={t('serviceType')}
-                columns={columns}
-                isLoading={isFetching}
-                renderExpandedRow={renderExpandedRow}
-            />
-
-            <EuiSpacer />
-            <WfoGroupedTable2
-                data={groupedData}
                 columnConfig={columnConfig}
                 groupNameLabel={t('serviceType')}
+                isLoading={isFetching}
             />
         </>
     );

@@ -32,7 +32,7 @@ import { getWfoTableStyles } from './styles';
 // DONE -- No data message
 // DONE -- Add hoverstate for rows
 // DONE -- Nice to have: onRowClick
-// -- Add isSortable and isFilterable props to column config (data columns only)
+// DONE -- Add isSortable and isFilterable props to column config (data columns only)
 
 export type Pagination = {
     pageSize: number;
@@ -59,6 +59,8 @@ export type WfoTableDataColumnConfigItem<
 > = CommonTableColumnConfigItemProps & {
     columnType: ColumnType.DATA;
     label: string;
+    isSortable?: boolean;
+    isFilterable?: boolean;
     renderData?: (cellValue: T[Property], row: T) => ReactNode;
 };
 

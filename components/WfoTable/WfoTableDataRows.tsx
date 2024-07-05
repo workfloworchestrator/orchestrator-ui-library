@@ -24,7 +24,6 @@ export type WfoTableDataRowsProps<T extends object> = Pick<
     | 'className'
 >;
 
-// Todo consider rename to WfoTableDataRows
 export const WfoTableDataRows = <T extends object>({
     data,
     columnConfig,

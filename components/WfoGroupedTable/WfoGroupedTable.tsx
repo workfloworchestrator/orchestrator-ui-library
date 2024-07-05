@@ -38,6 +38,7 @@ export type GroupType = {
     groupName: string;
 };
 
+// Todo: This component should be removed before a PR
 export const WfoGroupedTable = <T extends object>({
     data,
     groupNameLabel,
