@@ -4,7 +4,14 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
-import { NmsService, NmsServiceListItem, NmsServiceStatus } from '@/types';
+import {
+    NmsChassis,
+    NmsChassisListItem,
+    NmsChassisStatus,
+    NmsService,
+    NmsServiceListItem,
+    NmsServiceStatus,
+} from '@/types';
 
 export const mapGraphQlSubscriptionsResultToPageInfo = (
     subscriptions: NmsServicesResponse,
@@ -23,7 +30,20 @@ export const mapGraphQlSubscriptionsResultToServicesListItems = (
         };
     });
 
-const fieldMapper = (
+export const mapGraphQlSubscriptionsResultToChassisListItems = (
+    subscriptions: NmsChassis[],
+): NmsChassisListItem[] =>
+    subscriptions.map((subscription: NmsChassis) => {
+        const { description, node, status, subscriptionId } = subscription;
+        return {
+            description: description,
+            status: status as NmsChassisStatus,
+            location: node?.nodeLocation,
+            subscriptionId: subscriptionId,
+        };
+    });
+
+const serviceFieldMapper = (
     field: keyof NmsServiceListItem,
 ): keyof NmsServiceListItem => {
     switch (field) {
@@ -42,7 +62,7 @@ export const graphQlNmsServicesSortMapper = ({
     field,
     order,
 }: GraphQLSort<NmsServiceListItem>): GraphQLSort<NmsServiceListItem> => ({
-    field: fieldMapper(field),
+    field: serviceFieldMapper(field),
     order,
 });
 
@@ -50,6 +70,38 @@ export const graphQlNmsServicesFilterMapper = (
     data?: GraphqlFilter<NmsServiceListItem>[],
 ): GraphqlFilter<NmsServiceListItem>[] | undefined =>
     data?.map(({ field, value }) => ({
-        field: fieldMapper(field),
+        field: serviceFieldMapper(field),
         value,
     }));
+
+const chassisFieldMapper = (
+    field: keyof NmsChassisListItem,
+): keyof NmsChassis => {
+    switch (field) {
+        case 'description':
+            return 'description';
+        case 'status':
+            return 'status';
+        case 'location':
+            return 'node';
+        default:
+            return field;
+    }
+};
+
+export const graphQlNmsChassisSortMapper = ({
+    field,
+    order,
+}: GraphQLSort<NmsChassisListItem>): GraphQLSort<NmsChassis> => ({
+    field: chassisFieldMapper(field),
+    order,
+});
+
+export const graphQlNmsChassisFilterMapper = (
+    data?: GraphqlFilter<NmsChassisListItem>[],
+): GraphqlFilter<NmsChassis>[] | undefined => {
+    return data?.map(({ field, value }) => ({
+        field: chassisFieldMapper(field),
+        value,
+    }));
+};

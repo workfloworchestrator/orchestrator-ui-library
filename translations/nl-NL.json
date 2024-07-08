@@ -149,8 +149,9 @@
             "customers": "Klanten"
         },
         "chassis": {
-            "name": "Naam",
+            "name": "Chassis Naam",
             "location": "Locatie",
+            "status": "Status",
             "detail": {
                 "tabs": {
                     "ports": "Poorten",

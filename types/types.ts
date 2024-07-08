@@ -385,9 +385,29 @@ export interface CustomerWithEmailsMesssages {
     messages: string[];
 }
 
+export enum NmsChassisStatus {
+    ACTIVE = 'ACTIVE',
+    MIGRATING = 'MIGRATING',
+    PROVISIONING = 'PROVISIONING',
+    INITIAL = 'INITIAL',
+}
+
+export type ChassisNode = {
+    nodeLocation: string;
+};
+
+export type NmsChassis = {
+    description: string;
+    status: string;
+    subscriptionId: string;
+    node: ChassisNode;
+};
+
 export type NmsChassisListItem = {
-    name: string;
+    description: string;
+    status: NmsChassisStatus;
     location: string;
+    subscriptionId?: string;
 };
 
 export type NmsService = {

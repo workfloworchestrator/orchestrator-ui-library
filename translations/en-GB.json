@@ -149,8 +149,9 @@
             "customers": "Customers"
         },
         "chassis": {
-            "name": "Name",
+            "chassisName": "Chassis Name",
             "location": "Location",
+            "status": "Status",
             "detail": {
                 "tabs": {
                     "ports": "Ports",

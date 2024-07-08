@@ -8,69 +8,24 @@ import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
-    GraphQLPageInfo,
     SortOrder,
     TableColumnKeys,
+    WfoDataSorting,
     WfoTableColumns,
     WfoTableWithFilter,
+    getDataSortHandler,
+    getPageChangeHandler,
+    getQueryStringHandler,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import {
+    graphQlNmsChassisFilterMapper,
+    graphQlNmsChassisSortMapper,
+    mapGraphQlSubscriptionsResultToChassisListItems,
+} from '@/components/SurfNms/nmsObjectMappers';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
+import { useGetChassisQuery } from '@/rtk/endpoints/nmsChassis';
 import { NmsChassisListItem } from '@/types';
-
-const data: { chassis: NmsChassisListItem[]; pageInfo: GraphQLPageInfo } = {
-    chassis: [
-        {
-            name: 'Asd001B-JNX-01',
-            location: 'Asd001B',
-        },
-        {
-            name: 'Asd001B-JNX-02',
-            location: 'Asd001B',
-        },
-        {
-            name: 'Asd002A-JNX-01',
-            location: 'Asd002A',
-        },
-        {
-            name: 'Asd002B-JNX-02',
-            location: 'Asd002B',
-        },
-        {
-            name: 'Asd003A-JNX-01',
-            location: 'Asd003A',
-        },
-        {
-            name: 'Asd003B-JNX-02',
-            location: 'Asd003B',
-        },
-        {
-            name: 'Asd004A-JNX-01',
-            location: 'Asd004A',
-        },
-        {
-            name: 'Asd004B-JNX-02',
-            location: 'Asd004B',
-        },
-        {
-            name: 'Asd005A-JNX-01',
-            location: 'Asd005A',
-        },
-        {
-            name: 'Asd005B-JNX-02',
-            location: 'Asd005B',
-        },
-    ],
-    pageInfo: {
-        totalItems: 20,
-        hasNextPage: true,
-        hasPreviousPage: false,
-        startCursor: 1,
-        endCursor: 10,
-        sortFields: ['name', 'location'],
-        filterFields: ['name', 'location'],
-    },
-};
 
 export type WfoNmsChassisListProps = {
     alwaysOnFilters?: FilterQuery<NmsChassisListItem>[];
@@ -89,48 +44,80 @@ export type WfoNmsChassisListProps = {
 };
 
 export const SurfNmsChassisList = ({
+    alwaysOnFilters,
     dataDisplayParams,
+    setDataDisplayParam,
     localStorageKey,
 }: WfoNmsChassisListProps) => {
     const t = useTranslations('nms.chassis');
 
     const defaultTableColumns: WfoTableColumns<NmsChassisListItem> = {
-        name: {
-            field: 'name',
-            name: t('name'),
+        description: {
+            field: 'description',
+            name: t('chassisName'),
             width: '20%',
-            render: (value) => (
-                <Link href={`${PATH_NMS_CHASSIS}/${value}`}>{value}</Link>
+            sortable: true,
+            render: (value, object) => (
+                <Link href={`${PATH_NMS_CHASSIS}/${object.subscriptionId}`}>
+                    {value.split(' ', 3)[2]}
+                </Link>
             ),
         },
         location: {
             field: 'location',
             name: t('location'),
+            sortable: false,
+            render: (value) => value,
+        },
+        status: {
+            field: 'status',
+            name: t('status'),
         },
     };
 
-    const { pageSize, pageIndex } = dataDisplayParams;
-    const { chassis, pageInfo } = data || {};
+    const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
+
+    const processListQueryVars = {
+        first: pageSize,
+        after: pageIndex * pageSize,
+        sortBy: graphQlNmsChassisSortMapper(sortBy),
+        filterBy: graphQlNmsChassisFilterMapper(alwaysOnFilters),
+        query: queryString || undefined,
+    };
+
+    const { data: chassisData, isFetching } =
+        useGetChassisQuery(processListQueryVars);
+    const { chassis, pageInfo } = chassisData || {};
 
     const pagination: Pagination = {
-        pageSize: pageSize,
-        pageIndex: pageIndex,
+        pageSize,
+        pageIndex,
         pageSizeOptions: DEFAULT_PAGE_SIZES,
         totalItemCount: pageInfo?.totalItems ? pageInfo.totalItems : 0,
     };
 
+    const dataSorting: WfoDataSorting<NmsChassisListItem> = {
+        field: sortBy?.field ?? 'status',
+        sortOrder: sortBy?.order ?? SortOrder.ASC,
+    };
+
+    const mappedData = mapGraphQlSubscriptionsResultToChassisListItems(
+        chassis ?? [],
+    );
+
     return (
         <WfoTableWithFilter<NmsChassisListItem>
-            data={chassis}
+            data={!isFetching ? mappedData : []}
             tableColumns={defaultTableColumns}
             pagination={pagination}
-            dataSorting={{ field: 'name', sortOrder: SortOrder.ASC }}
-            isLoading={false}
+            dataSorting={dataSorting}
+            isLoading={isFetching}
             localStorageKey={localStorageKey}
-            onUpdateDataSort={() => {}}
-            onUpdatePage={() => {}}
-            onUpdateQueryString={() => {}}
+            onUpdateDataSort={getDataSortHandler(setDataDisplayParam)}
+            onUpdatePage={getPageChangeHandler(setDataDisplayParam)}
+            onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
             defaultHiddenColumns={[]}
+            queryString={queryString}
         />
     );
 };

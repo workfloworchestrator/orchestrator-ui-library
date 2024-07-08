@@ -35,7 +35,7 @@ export const SurfNmsChassisListPage = () => {
             // https://github.com/workfloworchestrator/orchestrator-ui/issues/261
             pageSize: tableDefaults?.selectedPageSize || DEFAULT_PAGE_SIZE,
             sortBy: {
-                field: 'name',
+                field: 'status',
                 order: SortOrder.DESC,
             },
         });

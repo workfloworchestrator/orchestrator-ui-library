@@ -1,6 +1,5 @@
 import React from 'react';
 
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
@@ -15,7 +14,6 @@ import {
     WfoFilterTab,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import {
-    PATH_SUBSCRIPTIONS,
     WfoFilterTabs,
     WfoSubscriptionActions,
     useGetSubscriptionDetailQuery,
@@ -38,15 +36,15 @@ export const SurfNmsChassisDetailPage = () => {
     const chassisDetails: NmsChassisDetail = {
         id: '17da6d09-21af-4d63-aec6-262a3e28b52d',
         productType: ProductType.NODE,
-        subscriptionDescription: 'Node Asd002A asd002a-jnx-01-vtb',
-        name: 'Asd002a-jnx-01-vtb',
+        subscriptionDescription: 'Example chassis description',
+        name: 'Example chassis name',
         subscriptionId: '7cc3b587-b90b-47e7-9a6b-8e6fee7dfbbf',
-        owner: 'SURFnet netwerk',
+        owner: 'Example owner',
         status: 'Active',
         inSync: true,
-        model: 'MX2008',
-        loopbackAddress: '145.145.1.1',
-        swLoad: '19.4',
+        model: 'Example model',
+        loopbackAddress: '1.1.1.1',
+        swLoad: '11.',
         note: '',
     };
 
@@ -83,20 +81,9 @@ export const SurfNmsChassisDetailPage = () => {
             <EuiFlexGroup justifyContent="spaceBetween">
                 <EuiFlexItem grow={true}>
                     <EuiText>
-                        <h2>{chassisDetails.name}</h2>
+                        <h2>{'Example chassis detail'}</h2>
                     </EuiText>
                     <EuiSpacer size="m" />
-                    <EuiFlexGroup alignItems="center" gutterSize="s">
-                        <Link
-                            href={`${PATH_SUBSCRIPTIONS}/${chassisDetails.subscriptionId}`}
-                        >
-                            {chassisDetails.id}
-                        </Link>
-                        <EuiText>–</EuiText>
-                        <EuiText>
-                            <b>{chassisDetails.owner}</b>{' '}
-                        </EuiText>
-                    </EuiFlexGroup>
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
                     <WfoSubscriptionActions
