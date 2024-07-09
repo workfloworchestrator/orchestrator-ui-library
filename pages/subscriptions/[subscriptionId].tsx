@@ -53,7 +53,7 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
             imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsNodeId: imsRenderFunction(ImsResourceType.NODE),
             imsPortId1: imsRenderFunction(ImsResourceType.PORT),
-            ims_port_imsPortId2id_2: imsRenderFunction(ImsResourceType.PORT),
+            imsPortId2: imsRenderFunction(ImsResourceType.PORT),
             imsAggregatePortId: imsRenderFunction(ImsResourceType.PORT),
         },
         generalSectionConfigurationOverride: (
