@@ -115,7 +115,7 @@ export const WfoTableHeaderRow = <T extends object>({
                             colSpan={columnConfig.numberOfColumnsToSpan}
                             css={[cellStyle, setWidth(columnConfig.width)]}
                         >
-                            {columnConfig.label?.toString() || ''}
+                            <div>{columnConfig.label?.toString() || ''}</div>
                         </th>
                     );
                 })}

@@ -12,6 +12,7 @@ import {
     WfoTableProps,
     getWfoTableStyles,
 } from '@/components';
+import { WfoGroupedTableRows } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTableRows';
 import { getWfoGroupedTableStyles } from '@/components/WfoTable/WfoGroupedTable/styles';
 import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
@@ -21,18 +22,35 @@ export type GroupType = {
     groupName: string;
 };
 
+export type GroupedData<T> = {
+    [Key: string]: T[] | GroupedData<T>;
+};
+
 export type WfoGroupedTableProps<T extends object> = Pick<
     WfoTableProps<T>,
-    'columnConfig' | 'isLoading'
+    'columnConfig' | 'isLoading' | 'className'
 > & {
-    data: Record<string, T[]>;
+    // data: Record<string, T[]>;
+    data: GroupedData<T>;
     groupNameLabel: string;
 };
 
+// Todo: The current component is meant for only one type of data. Consider introducing a WfoNestedTable
+//  component that allows custom components in the expanded row.
+// "data" prop is key+value
+// Value is either:
+// - an array of T
+// - an object with key+value (this could have a recursive shape)
+// Flow in component:
+// Determine the type of value (array or object)
+// - if array, render WfoTableHeaderRow + WfoTableDataRows
+// - if object, render WfoGroupedTable (recursive) -- the "value" would fit in the data prop and columnConfig can be
+//   passed through without adjustment
 export const WfoGroupedTable = <T extends object>({
     data,
     columnConfig,
     groupNameLabel,
+    className,
 }: WfoGroupedTableProps<T>) => {
     const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
@@ -44,7 +62,10 @@ export const WfoGroupedTable = <T extends object>({
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
 
     const updateExpandedRows = (groupName: string) => {
-        const groupHasData = data[groupName].length > 0;
+        const groupData = data[groupName];
+        const groupHasData = Array.isArray(groupData)
+            ? groupData.length > 0
+            : Object.keys(groupData).length > 0;
 
         if (groupHasData) {
             setExpandedRowIds((prevState) => {
@@ -69,7 +90,12 @@ export const WfoGroupedTable = <T extends object>({
             numberOfColumnsToSpan: numberOfColumnsInnerTable,
             renderControl: ({ groupName }) => {
                 const isExpanded = expandedRowIds.includes(groupName);
-                const numberOfRows = data[groupName].length;
+
+                const groupData = data[groupName];
+                const numberOfRows = Array.isArray(groupData)
+                    ? groupData.length
+                    : Object.keys(groupData).length;
+
                 const hasData = numberOfRows > 0;
 
                 return (
@@ -104,24 +130,38 @@ export const WfoGroupedTable = <T extends object>({
     const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
         Record<string, ReactNode>
     >((accumulator, groupName) => {
-        accumulator[groupName] = (
-            <>
-                <WfoTableHeaderRow
-                    css={innerTableHeaderStyle}
+        const groupData = data[groupName];
+
+        if (Array.isArray(groupData)) {
+            accumulator[groupName] = (
+                <>
+                    <WfoTableHeaderRow
+                        css={innerTableHeaderStyle}
+                        columnConfig={columnConfig}
+                    />
+                    <WfoTableDataRows
+                        css={expandedRowStyle}
+                        data={groupData}
+                        columnConfig={columnConfig}
+                    />
+                </>
+            );
+        } else {
+            accumulator[groupName] = (
+                <WfoGroupedTableRows
+                    data={groupData}
                     columnConfig={columnConfig}
+                    groupNameLabel={groupNameLabel}
                 />
-                <WfoTableDataRows
-                    css={expandedRowStyle}
-                    data={data[groupName]}
-                    columnConfig={columnConfig}
-                />
-            </>
-        );
+            );
+        }
+
         return accumulator;
     }, {});
 
     return (
         <WfoTable
+            className={className}
             data={groups}
             columnConfig={groupColumnConfig}
             overrideHeader={() => (

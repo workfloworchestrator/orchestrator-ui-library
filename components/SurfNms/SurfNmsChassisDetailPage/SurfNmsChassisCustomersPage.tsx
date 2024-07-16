@@ -1,17 +1,16 @@
 import React from 'react';
 
-import { EuiSpacer } from '@elastic/eui';
-import {
-    SortOrder,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ColumnType,
-    WfoTable,
     WfoTableColumnConfig,
     getWfoTableStyles,
 } from '@/components/WfoTable';
+import {
+    GroupedData,
+    WfoGroupedTable,
+} from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
 
 type MyType = {
     name: string;
@@ -75,8 +74,8 @@ export const SurfNmsChassisCustomersPage = () => {
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
         plus: {
+            label: 'Icon',
             columnType: ColumnType.CONTROL,
-            width: '50px',
             renderControl: (row) => {
                 return <div>+{row.age}+</div>;
             },
@@ -146,103 +145,46 @@ export const SurfNmsChassisCustomersPage = () => {
         },
     };
 
-    return (
-        <>
-            <EuiSpacer />
-
-            {/* Minimal Example */}
-            <WfoTable data={data} columnConfig={columnConfig} />
-
-            <EuiSpacer />
-
-            {/* All features */}
-            <WfoTable
-                data={data}
-                columnConfig={columnConfig}
-                isLoading={false}
-                dataSorting={[
-                    { field: 'name', sortOrder: SortOrder.DESC },
-                    { field: 'birthdate', sortOrder: SortOrder.ASC },
-                ]}
-                hiddenColumns={['prop1']}
-                columnOrder={['prop2', 'prop1']}
-                pagination={{
-                    pageSize: 6,
-                    pageIndex: 1,
-                    totalItemCount: 10,
-                    pageSizeOptions: [1, 2, 3],
-                    onChangePage: (pageIndex) =>
-                        console.error(`Clicked on page #${pageIndex}`),
-                    onChangeItemsPerPage: (pageSize) =>
-                        console.error(`Changed items per page to ${pageSize}`),
-                }}
-                rowExpandingConfiguration={{
-                    uniqueRowId: 'name',
-                    uniqueRowIdToExpandedRowMap: {
-                        jane: (
-                            <tr css={[rowStyle, expandedRowStyle]}>
-                                <td
-                                    colSpan={Object.keys(columnConfig).length}
-                                    css={cellStyle}
-                                >
-                                    Hi, Jane
-                                </td>
-                            </tr>
-                        ),
+    const groupedData: GroupedData<MyType> = {
+        kit: {
+            sp: data,
+            ipbgp: [data[1]],
+        },
+        now: {
+            sp: data,
+            ipbgp: [data[1]],
+        },
+        avans: {
+            sp: [data[0]],
+            ipbgp: data,
+        },
+        test: {
+            test1: {
+                sp: data,
+                ipbgp: [data[1]],
+            },
+            test2: {
+                test2a: {
+                    sp: data,
+                    ipbgp: [data[1]],
+                },
+            },
+            test3: {
+                test3a: {
+                    test3a1: {
+                        sp: data,
+                        ipbgp: [data[1]],
                     },
-                }}
-                onRowClick={(row) =>
-                    console.error(`Clicked on row ${row.name}`)
-                }
-                onUpdateDataSorting={({ field, sortOrder }) =>
-                    console.error(
-                        `Setting sort order in column "${field}" to "${sortOrder}"!`,
-                    )
-                }
-                onUpdateDataSearch={({ field, searchText }) =>
-                    console.error(
-                        `Searching in column "${field}" for "${searchText}"!`,
-                    )
-                }
-            />
+                },
+            },
+        },
+    };
 
-            <EuiSpacer size="xxl" />
-
-            {/* Override header Example */}
-            <WfoTable
-                data={data}
-                columnConfig={columnConfig}
-                overrideHeader={(tableHeaders) => (
-                    <thead css={headerStyle}>
-                        <tr css={rowStyle}>
-                            <th></th>
-                            <th
-                                colSpan={tableHeaders.length - 1}
-                                css={cellStyle}
-                            >
-                                Test
-                            </th>
-                        </tr>
-                    </thead>
-                )}
-            />
-
-            <EuiSpacer />
-
-            {/* Override header Example */}
-            <WfoTable
-                data={data}
-                columnConfig={columnConfig}
-                overrideHeader={() => null}
-            />
-
-            <EuiSpacer />
-
-            {/* No data */}
-            <WfoTable data={[]} columnConfig={columnConfig} isLoading={true} />
-            <EuiSpacer />
-            <WfoTable data={[]} columnConfig={columnConfig} isLoading={false} />
-            <EuiSpacer />
-        </>
+    return (
+        <WfoGroupedTable<MyType>
+            data={groupedData}
+            columnConfig={columnConfig}
+            groupNameLabel="LabelText"
+        />
     );
 };
