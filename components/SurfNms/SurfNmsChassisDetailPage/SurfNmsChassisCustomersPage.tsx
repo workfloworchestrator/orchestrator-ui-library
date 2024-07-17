@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { EuiSpacer } from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -74,7 +75,6 @@ export const SurfNmsChassisCustomersPage = () => {
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
         plus: {
-            label: 'Icon',
             columnType: ColumnType.CONTROL,
             renderControl: (row) => {
                 return <div>+{row.age}+</div>;
@@ -181,10 +181,13 @@ export const SurfNmsChassisCustomersPage = () => {
     };
 
     return (
-        <WfoGroupedTable<MyType>
-            data={groupedData}
-            columnConfig={columnConfig}
-            groupNameLabel="LabelText"
-        />
+        <>
+            <EuiSpacer />
+            <WfoGroupedTable<MyType>
+                data={groupedData}
+                columnConfig={columnConfig}
+                groupNameLabel="Customer"
+            />
+        </>
     );
 };

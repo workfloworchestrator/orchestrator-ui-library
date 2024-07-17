@@ -2,8 +2,11 @@ import React, { ReactNode, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiButtonIcon } from '@elastic/eui';
-import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import { EuiButtonIcon, EuiText } from '@elastic/eui';
+import {
+    useOrchestratorTheme,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ColumnType,
@@ -18,6 +21,10 @@ import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
+// Todo:
+// DONE - Groupnames bold text
+// - Groupnames are now just the keys, need to be add a label prop
+
 export type GroupType = {
     groupName: string;
 };
@@ -30,7 +37,6 @@ export type WfoGroupedTableProps<T extends object> = Pick<
     WfoTableProps<T>,
     'columnConfig' | 'isLoading' | 'className'
 > & {
-    // data: Record<string, T[]>;
     data: GroupedData<T>;
     groupNameLabel: string;
 };
@@ -52,6 +58,7 @@ export const WfoGroupedTable = <T extends object>({
     groupNameLabel,
     className,
 }: WfoGroupedTableProps<T>) => {
+    const { theme } = useOrchestratorTheme();
     const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
     const { innerTableHeaderStyle } = useWithOrchestratorTheme(
@@ -118,9 +125,13 @@ export const WfoGroupedTable = <T extends object>({
                             }}
                         />
 
-                        <div
-                            css={{ marginLeft: '12px' }}
-                        >{`${groupName} (${numberOfRows})`}</div>
+                        <EuiText
+                            size="s"
+                            css={{
+                                marginLeft: '12px',
+                                fontWeight: theme.font.weight.medium,
+                            }}
+                        >{`${groupName} (${numberOfRows})`}</EuiText>
                     </div>
                 );
             },
