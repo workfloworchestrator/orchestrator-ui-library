@@ -146,7 +146,7 @@ export const SurfNmsChassisCustomersPage = () => {
     };
 
     const groupedData: GroupedData<MyType> = {
-        kit: {
+        Kit: {
             sp: data,
             ipbgp: [data[1]],
         },
@@ -158,7 +158,7 @@ export const SurfNmsChassisCustomersPage = () => {
             sp: [data[0]],
             ipbgp: data,
         },
-        test: {
+        'Test with SPACES!': {
             test1: {
                 sp: data,
                 ipbgp: [data[1]],

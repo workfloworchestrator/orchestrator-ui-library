@@ -23,7 +23,7 @@ import { getObjectKeys } from '@/utils/getObjectKeys';
 
 // Todo:
 // DONE - Groupnames bold text
-// - Groupnames are now just the keys, need to be add a label prop
+// DONE - Groupnames are now just the keys, need to be add a label prop -- keys can contain caps and spaces
 
 export type GroupType = {
     groupName: string;
