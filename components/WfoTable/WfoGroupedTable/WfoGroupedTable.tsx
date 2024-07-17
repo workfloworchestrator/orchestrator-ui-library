@@ -86,7 +86,7 @@ export const WfoGroupedTable = <T extends object>({
     };
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
-        groupName: key,
+        groupName: key.toString(),
     }));
     const numberOfColumnsInnerTable = Object.keys(columnConfig).length;
 

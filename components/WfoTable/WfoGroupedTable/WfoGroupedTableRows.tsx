@@ -29,9 +29,9 @@ export type WfoGroupedTableRowsProps<T extends object> = Pick<
 export const WfoGroupedTableRows = <T extends object>({
     data,
     groupNameLabel,
-    className,
+    // className,
     columnConfig,
-    isLoading,
+    // isLoading,
     nestingLevel = 1,
 }: WfoGroupedTableRowsProps<T>) => {
     const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
@@ -60,7 +60,7 @@ export const WfoGroupedTableRows = <T extends object>({
     };
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
-        groupName: key,
+        groupName: key.toString(),
     }));
     const numberOfColumnsInnerTable = Object.keys(columnConfig).length;
 

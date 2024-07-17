@@ -1,13 +1,8 @@
 import React from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
-import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    WfoTableColumnConfig,
-    getWfoTableStyles,
-} from '@/components/WfoTable';
+import { ColumnType, WfoTableColumnConfig } from '@/components/WfoTable';
 import {
     GroupedData,
     WfoGroupedTable,
@@ -70,8 +65,8 @@ const data: MyType[] = [
 ];
 
 export const SurfNmsChassisCustomersPage = () => {
-    const { headerStyle, rowStyle, cellStyle, expandedRowStyle } =
-        useWithOrchestratorTheme(getWfoTableStyles);
+    // const { headerStyle, rowStyle, cellStyle, expandedRowStyle } =
+    //     useWithOrchestratorTheme(getWfoTableStyles);
 
     const columnConfig: WfoTableColumnConfig<MyType> = {
         plus: {
