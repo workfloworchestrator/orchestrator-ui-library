@@ -120,7 +120,7 @@ export const SurfNmsChassisDetailPage = () => {
                 <SurfNmsChassisDetailServices chassisId={chassisId} />
             )}
             {activeTab === NmsChassisDetailTab.CUSTOMERS && (
-                <SurfNmsChassisCustomersPage />
+                <SurfNmsChassisCustomersPage chassisId={chassisId} />
             )}
         </>
     );

@@ -12,10 +12,16 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ColumnType, WfoTableColumnConfig } from '@/components';
+import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { RelatedSubscriptionForChassis } from '@/types';
 
 import { WfoGroupedTable } from '../../WfoTable/WfoGroupedTable/WfoGroupedTable';
+
+type ChassisDetailServiceListItem = Omit<
+    RelatedSubscriptionForChassis,
+    'customer'
+>;
 
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;
@@ -36,18 +42,14 @@ export const SurfNmsChassisDetailServices: FC<
         return <WfoLoading />;
     }
 
-    const groupedData = data?.relatedSubscriptions.reduce<
-        Record<string, RelatedSubscriptionForChassis[]>
-    >((groupedData, relatedSubscription) => {
-        const group = relatedSubscription.product.productType;
+    const chassisDetailServiceList: ChassisDetailServiceListItem[] =
+        data.relatedSubscriptions;
 
-        return {
-            ...groupedData,
-            [group]: [...(groupedData[group] || []), relatedSubscription],
-        };
-    }, {});
+    const groupedData = groupData(chassisDetailServiceList, [
+        (subscription) => subscription.product.productType,
+    ]);
 
-    const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
+    const columnConfig: WfoTableColumnConfig<ChassisDetailServiceListItem> = {
         product: {
             label: t('service'),
             width: '100',

@@ -1,187 +1,98 @@
-import React from 'react';
+import React, { FC } from 'react';
+
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
-
-import { ColumnType, WfoTableColumnConfig } from '@/components/WfoTable';
 import {
-    GroupedData,
-    WfoGroupedTable,
-} from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    PATH_SUBSCRIPTIONS,
+    WfoFirstPartUUID,
+    WfoLoading,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
-type MyType = {
-    name: string;
-    age: number;
-    birthdate?: Date;
-    comments?: string;
-    prop1?: string;
-    prop2?: string;
-    prop3?: string;
-    prop4?: string;
-    prop5?: string;
-    prop6?: string;
-    prop7?: string;
-    prop8?: string;
-    prop9?: string;
-    prop10?: string;
+import { ColumnType, WfoTableColumnConfig } from '@/components';
+import { WfoGroupedTable } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
+import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
+import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
+import { RelatedSubscriptionForChassis } from '@/types';
+
+export type SurfNmsChassisCustomersPageProps = {
+    chassisId: string;
 };
 
-const data: MyType[] = [
-    {
-        name: 'John van der VeryLongName',
-        age: 30,
-    },
-    {
-        name: 'Jane',
-        age: 25,
-        birthdate: new Date(1990, 1, 1),
-        comments: 'Some optional comment',
-        prop1: 'prop1data',
-        prop2: 'prop2data',
-        prop3: 'prop3data',
-        prop4: 'prop4data',
-        prop5: 'prop5data',
-        prop6: 'prop6data',
-        prop7: 'prop7data',
-        prop8: 'prop8data',
-        prop9: 'prop9data',
-        prop10: 'prop10data',
-    },
-    {
-        name: 'Joe',
-        age: 40,
-    },
-    {
-        name: 'Jim',
-        age: 35,
-    },
-    {
-        name: 'Jill',
-        age: 30,
-    },
-    {
-        name: 'Jack',
-        age: 25,
-    },
-];
+export const SurfNmsChassisCustomersPage: FC<
+    SurfNmsChassisCustomersPageProps
+> = ({ chassisId }) => {
+    // Todo update to .detail.customers
+    const t = useTranslations('nms.chassis.detail.services');
 
-export const SurfNmsChassisCustomersPage = () => {
-    // const { headerStyle, rowStyle, cellStyle, expandedRowStyle } =
-    //     useWithOrchestratorTheme(getWfoTableStyles);
+    const { data, isFetching } = useGetRelatedSubscriptionsForChassisQuery({
+        first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+        after: 0,
+        subscriptionId: chassisId,
+    });
 
-    const columnConfig: WfoTableColumnConfig<MyType> = {
-        plus: {
-            columnType: ColumnType.CONTROL,
-            renderControl: (row) => {
-                return <div>+{row.age}+</div>;
-            },
-        },
-        age: {
-            label: 'Age',
-            columnType: ColumnType.DATA,
-            width: '150px',
-            renderData: (cellValue) => cellValue,
-        },
-        birthdate: {
-            label: 'Birthdate',
-            columnType: ColumnType.DATA,
-            renderData: (cellValue) => cellValue?.toUTCString(),
-        },
-        name: {
-            label: 'Name',
-            columnType: ColumnType.DATA,
-            width: 'fit-content',
-            renderData: (cellValue) => cellValue,
-        },
-        comments: {
-            label: 'Comments',
-            columnType: ColumnType.DATA,
-            width: 50, // same as '50px',
-        },
-        prop1: {
-            label: 'Prop1',
-            columnType: ColumnType.DATA,
-            width: '25vw',
-        },
-        prop2: {
-            label: 'Prop2',
-            columnType: ColumnType.DATA,
-        },
-        prop3: {
-            label: 'Prop3',
-            columnType: ColumnType.DATA,
-        },
-        prop4: {
-            label: 'Prop4',
-            columnType: ColumnType.DATA,
-        },
-        prop5: {
-            label: 'Prop5',
-            columnType: ColumnType.DATA,
-        },
-        prop6: {
-            label: 'Prop6',
-            columnType: ColumnType.DATA,
-        },
-        prop7: {
-            label: 'Prop7',
-            columnType: ColumnType.DATA,
-        },
-        prop8: {
-            label: 'Prop8',
-            columnType: ColumnType.DATA,
-        },
-        prop9: {
-            label: 'Prop9',
-            columnType: ColumnType.DATA,
-        },
-        prop10: {
-            label: 'Prop10',
-            columnType: ColumnType.DATA,
-        },
-    };
+    if (!data) {
+        return <WfoLoading />;
+    }
 
-    const groupedData: GroupedData<MyType> = {
-        Kit: {
-            sp: data,
-            ipbgp: [data[1]],
+    const groupedData = groupData(data.relatedSubscriptions, [
+        (subscription) => subscription.customer.fullname,
+        (subscription) => subscription.product.productType,
+    ]);
+
+    const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
+        product: {
+            label: t('service'),
+            width: '100',
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value) => value.tag,
         },
-        now: {
-            sp: data,
-            ipbgp: [data[1]],
+        subscriptionId: {
+            label: t('subscriptionId'),
+            width: '120',
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
-        avans: {
-            sp: [data[0]],
-            ipbgp: data,
+        description: {
+            label: t('description'),
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value, record) => (
+                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                    {value}
+                </Link>
+            ),
         },
-        'Test with SPACES!': {
-            test1: {
-                sp: data,
-                ipbgp: [data[1]],
-            },
-            test2: {
-                test2a: {
-                    sp: data,
-                    ipbgp: [data[1]],
-                },
-            },
-            test3: {
-                test3a: {
-                    test3a1: {
-                        sp: data,
-                        ipbgp: [data[1]],
-                    },
-                },
-            },
+        note: {
+            label: t('note'),
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+        },
+        customer: {
+            label: t('customer'),
+            columnType: ColumnType.DATA,
+            // filterable: false,
+            // sortable: false,
+            renderData: (value) => value.fullname,
         },
     };
 
     return (
         <>
             <EuiSpacer />
-            <WfoGroupedTable<MyType>
+            <WfoGroupedTable
                 data={groupedData}
                 columnConfig={columnConfig}
                 groupNameLabel="Customer"
+                isLoading={isFetching}
             />
         </>
     );

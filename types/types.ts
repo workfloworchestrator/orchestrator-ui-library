@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 
 import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
 import {
+    Customer,
     GraphQlResultPage,
     GraphQlSinglePage,
     Process,
@@ -487,6 +488,7 @@ export type RelatedSubscriptionForChassis = Pick<
     Subscription,
     'subscriptionId' | 'description' | 'note'
 > & {
+    customer: Customer;
     product: Pick<ProductDefinition, 'tag' | 'productType'>;
 };
 
@@ -552,3 +554,5 @@ export type ExpandedRowParams<T extends object, V extends object = T> = {
     customTableStyle: SerializedStyles;
     extraData?: V;
 };
+
+export type NonEmptyArray<T> = [T, ...T[]];
