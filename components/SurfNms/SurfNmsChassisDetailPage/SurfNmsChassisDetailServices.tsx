@@ -7,6 +7,7 @@ import { EuiSpacer } from '@elastic/eui';
 import {
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     PATH_SUBSCRIPTIONS,
+    WfoBasicTable,
     WfoFirstPartUUID,
     WfoLoading,
     WfoTableColumns,
@@ -14,7 +15,7 @@ import {
 
 import { WfoGroupedTable } from '@/components';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
-import { RelatedSubscriptionForChassis } from '@/types';
+import { ExpandedRowParams, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;
@@ -82,6 +83,18 @@ export const SurfNmsChassisDetailServices: FC<
         },
     };
 
+    const renderExpandedRow = ({
+        data,
+        columns,
+        customTableStyle,
+    }: ExpandedRowParams<RelatedSubscriptionForChassis>) => (
+        <WfoBasicTable
+            data={data}
+            columns={columns}
+            customTableStyle={customTableStyle}
+        />
+    );
+
     return (
         <>
             <EuiSpacer />
@@ -90,6 +103,7 @@ export const SurfNmsChassisDetailServices: FC<
                 groupNameLabel={t('serviceType')}
                 columns={columns}
                 isLoading={isFetching}
+                renderExpandedRow={renderExpandedRow}
             />
         </>
     );

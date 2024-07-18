@@ -1,12 +1,14 @@
 /** CIM */
 import { ReactNode } from 'react';
 
+import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
 import {
     GraphQlResultPage,
     GraphQlSinglePage,
     Process,
     ProductDefinition,
     Subscription,
+    WfoBasicTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
@@ -360,6 +362,7 @@ export type CimAppSettings = {
 
 export type SurfConfig = {
     cimApiBaseUrl: string;
+    federationGraphqlEndpoint: string;
     imsBaseUrl: string;
     openPolicyAgent: {
         publicBundleUrl: string;
@@ -372,6 +375,7 @@ export type SurfConfig = {
 
 export enum ApiName {
     CIM = 'cim',
+    GRAPHQL_FEDERATION = 'graphqlFederation',
 }
 
 export enum CimCacheTags {
@@ -500,7 +504,6 @@ export enum WfoServiceTicketListTab {
 }
 
 export type NmsChassisDetail = {
-    id: string;
     productType: ProductType;
     subscriptionDescription: string;
     name: string;
@@ -522,3 +525,30 @@ export enum IpamState {
     RESERVED,
     SUSPEND,
 }
+
+export type NmsChassisPort = {
+    circuitId: number;
+    description: string;
+    name: string;
+    patch: string;
+    portId: number;
+    speed: string;
+    subscriptionId: string;
+};
+
+export type NmsPortTableColumns = {
+    subscriptionId: string;
+    name: string;
+    status: string;
+    description: string;
+    patch: string;
+    speed: string;
+};
+
+export type ExpandedRowParams<T extends object, V extends object = T> = {
+    key: string;
+    data: T[];
+    columns: WfoBasicTableColumns<T>;
+    customTableStyle: SerializedStyles;
+    extraData?: V;
+};

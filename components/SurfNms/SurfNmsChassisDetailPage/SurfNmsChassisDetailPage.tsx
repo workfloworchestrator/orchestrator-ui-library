@@ -20,38 +20,43 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
+import { SurfNmsChassisDetailPorts } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailPorts';
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
+import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
 import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
 
 export const SurfNmsChassisDetailPage = () => {
     const router = useRouter();
     const { chassisId } = router.query;
-
     const [activeTab, setActiveTab] = useQueryParam<string, string>(
         'activeTab',
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
+    const subscriptionId = chassisId?.toString() || '';
+
+    const { data, isFetching } = useGetSubscriptionDetailQuery({
+        subscriptionId: subscriptionId,
+    });
+
+    const subscriptionDetail = data?.subscription;
+    const subscriptionDescription = subscriptionDetail?.description ?? '';
 
     const chassisDetails: NmsChassisDetail = {
-        id: '17da6d09-21af-4d63-aec6-262a3e28b52d',
         productType: ProductType.NODE,
-        subscriptionDescription: 'Example chassis description',
-        name: 'Example chassis name',
-        subscriptionId: '7cc3b587-b90b-47e7-9a6b-8e6fee7dfbbf',
+        subscriptionDescription: subscriptionDescription,
+        name: getChassisNameFromSubscriptionDescription(
+            subscriptionDescription,
+        ),
+        subscriptionId: subscriptionId,
         owner: 'Example owner',
         status: 'Active',
         inSync: true,
         model: 'Example model',
         loopbackAddress: '1.1.1.1',
-        swLoad: '11.',
+        swLoad: '11.1',
         note: '',
     };
-
-    const { data: subscriptionDetail, isFetching } =
-        useGetSubscriptionDetailQuery({
-            subscriptionId: chassisDetails.subscriptionId,
-        });
 
     const chassisDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
         {
@@ -81,7 +86,7 @@ export const SurfNmsChassisDetailPage = () => {
             <EuiFlexGroup justifyContent="spaceBetween">
                 <EuiFlexItem grow={true}>
                     <EuiText>
-                        <h2>{'Example chassis detail'}</h2>
+                        <h2>{chassisDetails.name}</h2>
                     </EuiText>
                     <EuiSpacer size="m" />
                 </EuiFlexItem>
@@ -98,13 +103,15 @@ export const SurfNmsChassisDetailPage = () => {
                 translationNamespace="nms.chassis.detail.tabs"
                 onChangeTab={(selectedTab) => setActiveTab(selectedTab)}
             />
-            {activeTab === NmsChassisDetailTab.PORTS && <div>PORTS TAB</div>}
+            {activeTab === NmsChassisDetailTab.PORTS && (
+                <SurfNmsChassisDetailPorts chassisName={chassisDetails.name} />
+            )}
             {activeTab === NmsChassisDetailTab.GENERAL &&
                 subscriptionDetail && (
                     <SurfNmsChassisGeneralPage
                         isLoading={isFetching}
                         chassisDetail={chassisDetails}
-                        subscriptionDetail={subscriptionDetail.subscription}
+                        subscriptionDetail={subscriptionDetail}
                     />
                 )}
             {activeTab === NmsChassisDetailTab.SERVICES && (

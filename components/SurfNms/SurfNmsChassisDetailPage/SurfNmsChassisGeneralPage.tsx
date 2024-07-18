@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 import {
     EuiFlexGrid,
@@ -10,6 +11,7 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
+    PATH_SUBSCRIPTIONS,
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
@@ -44,6 +46,9 @@ export const SurfNmsChassisGeneralPage = ({
     const { theme } = useOrchestratorTheme();
     const t = useTranslations('nms.chassis.detail.general');
     const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
+    const router = useRouter();
+    const handleClickSubscriptionId = (subscriptionId: string) =>
+        router.push(`${PATH_SUBSCRIPTIONS}/${subscriptionId}`);
 
     const getSubscriptionDetailBlockData = (): WfoKeyValueTableDataType[] => [
         {
@@ -57,7 +62,17 @@ export const SurfNmsChassisGeneralPage = ({
         },
         {
             key: t('subscriptionId'),
-            value: <EuiLink>{subscriptionDetail.subscriptionId}</EuiLink>,
+            value: (
+                <EuiLink
+                    onClick={() =>
+                        handleClickSubscriptionId(
+                            subscriptionDetail.subscriptionId,
+                        )
+                    }
+                >
+                    {subscriptionDetail.subscriptionId}
+                </EuiLink>
+            ),
             textToCopy: subscriptionDetail.subscriptionId,
         },
         {

@@ -1,10 +1,5 @@
 import { ipAddressToNumber } from '@/components';
-import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import { IpPrefixSubscription, IpPrefixSubscriptionListItem } from '@/types';
-
-export const mapGraphQlSubscriptionsResultToPageInfo = (
-    subscriptions: NmsServicesResponse,
-) => subscriptions.pageInfo;
 
 export const mapApiLirPrefixResultToLirPrefixListItems = (
     ipPrefixSubscriptions: IpPrefixSubscription[],

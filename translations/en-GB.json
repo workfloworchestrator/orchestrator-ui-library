@@ -179,6 +179,14 @@
                     "description": "Description",
                     "note": "Notes",
                     "serviceType": "Service type"
+                },
+                "ports": {
+                    "vlanRange": "VLAN range",
+                    "name": "Device",
+                    "status": "Status",
+                    "description": "Description",
+                    "speed": "Speed",
+                    "patch": "Patch"
                 }
             }
         },

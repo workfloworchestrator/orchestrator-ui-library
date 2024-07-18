@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -13,7 +13,10 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { ExpandedRowParams } from '@/types';
 import { getObjectKeys } from '@/utils/getObjectKeys';
+
+import { useExpandedRowMap } from './useExpandedRowMap';
 
 export type WfoGroupedTableProps<T extends object> = Omit<
     WfoBasicTableProps<T>,
@@ -22,13 +25,13 @@ export type WfoGroupedTableProps<T extends object> = Omit<
     | 'itemId'
     | 'customTableStyle'
     | 'data'
-    | 'columns'
 > & {
     data: Record<string, T[]>;
     groupNameLabel: string;
     columns:
         | WfoBasicTableColumnsWithControlColumns<T>
         | WfoBasicTableColumns<T>;
+    renderExpandedRow: (params: ExpandedRowParams<T>) => ReactNode;
 };
 
 export type GroupType = {
@@ -39,35 +42,18 @@ export const WfoGroupedTable = <T extends object>({
     data,
     groupNameLabel,
     columns,
+    renderExpandedRow,
 }: WfoGroupedTableProps<T>) => {
     const { expandableTableStyle, dropDownTableStyle } =
         useWithOrchestratorTheme(getWfoBasicTableStyles);
     const t = useTranslations('wfoComponents');
 
-    // EUI uses this Record to show expanded rows in the table. The key is the group name and the value is the component to be rendered in the expanded row
-    const [itemIdToExpandedRowMap, setItemIdToExpandedRowMap] = useState<
-        Record<string, ReactNode>
-    >({});
-    const updateExpandedRowMap = (key: string) => {
-        if (itemIdToExpandedRowMap[key]) {
-            const updatedItemIdToExpandedRowMap = {
-                ...itemIdToExpandedRowMap,
-            };
-            delete updatedItemIdToExpandedRowMap[key];
-            setItemIdToExpandedRowMap(updatedItemIdToExpandedRowMap);
-        } else {
-            setItemIdToExpandedRowMap({
-                ...itemIdToExpandedRowMap,
-                [key]: (
-                    <WfoBasicTable
-                        data={data[key]}
-                        columns={columns}
-                        customTableStyle={dropDownTableStyle}
-                    />
-                ),
-            });
-        }
-    };
+    const { itemIdToExpandedRowMap, updateExpandedRowMap } = useExpandedRowMap({
+        data,
+        columns,
+        customTableStyle: dropDownTableStyle,
+        renderExpandedRow,
+    });
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
         groupName: key,

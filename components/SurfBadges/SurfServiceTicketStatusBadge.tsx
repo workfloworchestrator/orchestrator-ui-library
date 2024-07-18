@@ -5,9 +5,9 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ServiceTicketProcessState } from '../../types';
+import { ServiceTicketProcessState } from '@/types';
 
-export type WfoProcessStatusBadgeProps = {
+type WfoProcessStatusBadgeProps = {
     serviceTicketState: ServiceTicketProcessState;
 };
 

@@ -75,6 +75,10 @@ function CustomApp({
             apiName: ApiName.CIM,
             apiBaseUrl: surfConfig?.cimApiBaseUrl ?? '',
         },
+        {
+            apiName: ApiName.GRAPHQL_FEDERATION,
+            apiBaseUrl: surfConfig?.federationGraphqlEndpoint ?? '',
+        },
     ];
 
     const orchestratorComponentOverride: OrchestratorComponentOverride = {

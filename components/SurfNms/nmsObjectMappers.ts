@@ -7,7 +7,9 @@ import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import {
     NmsChassis,
     NmsChassisListItem,
+    NmsChassisPort,
     NmsChassisStatus,
+    NmsPortTableColumns,
     NmsService,
     NmsServiceListItem,
     NmsServiceStatus,
@@ -42,6 +44,19 @@ export const mapGraphQlSubscriptionsResultToChassisListItems = (
             subscriptionId: subscriptionId,
         };
     });
+
+export const mapNmsPortsToNmsPortTableListItems = (
+    ports: NmsChassisPort[],
+): NmsPortTableColumns[] => {
+    return ports.map((port) => ({
+        patch: port.patch,
+        description: port.description,
+        name: port.name,
+        speed: port.speed,
+        status: NmsServiceStatus.NOT_AVAILABLE,
+        subscriptionId: port.subscriptionId,
+    }));
+};
 
 const serviceFieldMapper = (
     field: keyof NmsServiceListItem,

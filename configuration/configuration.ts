@@ -60,6 +60,8 @@ export const getInitialSurfConfig = (): SurfConfig => {
         GRAPHQL_ENDPOINT_SURF,
         GRAFANA_BASE_URL,
         NETWORK_DASHBOARD_BASE_URL,
+        FEDERATION_GRAPHQL_HOST,
+        FEDERATION_GRAPHQL_PATH,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
         'CIM_API_PATH',
@@ -69,13 +71,17 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'GRAPHQL_ENDPOINT_SURF',
         'GRAFANA_BASE_URL',
         'NETWORK_DASHBOARD_BASE_URL',
+        'FEDERATION_GRAPHQL_HOST',
+        'FEDERATION_GRAPHQL_PATH',
     ]);
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
+    const federationGraphqlEndpoint = `${FEDERATION_GRAPHQL_HOST}${FEDERATION_GRAPHQL_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
 
     return {
         cimApiBaseUrl,
+        federationGraphqlEndpoint,
         imsBaseUrl,
         openPolicyAgent: {
             publicBundleUrl: OPA_PUBLIC_BUNDLE_URL,

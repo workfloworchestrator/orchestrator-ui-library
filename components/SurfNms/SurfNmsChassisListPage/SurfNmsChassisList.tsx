@@ -8,7 +8,6 @@ import {
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
-    SortOrder,
     TableColumnKeys,
     WfoDataSorting,
     WfoTableColumns,
@@ -23,6 +22,7 @@ import {
     graphQlNmsChassisSortMapper,
     mapGraphQlSubscriptionsResultToChassisListItems,
 } from '@/components/SurfNms/nmsObjectMappers';
+import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { useGetChassisQuery } from '@/rtk/endpoints/nmsChassis';
 import { NmsChassisListItem } from '@/types';
@@ -59,7 +59,7 @@ export const SurfNmsChassisList = ({
             sortable: true,
             render: (value, object) => (
                 <Link href={`${PATH_NMS_CHASSIS}/${object.subscriptionId}`}>
-                    {value.split(' ', 3)[2]}
+                    {getChassisNameFromSubscriptionDescription(value)}
                 </Link>
             ),
         },
@@ -97,8 +97,8 @@ export const SurfNmsChassisList = ({
     };
 
     const dataSorting: WfoDataSorting<NmsChassisListItem> = {
-        field: sortBy?.field ?? 'status',
-        sortOrder: sortBy?.order ?? SortOrder.ASC,
+        field: sortBy?.field,
+        sortOrder: sortBy?.order,
     };
 
     const mappedData = mapGraphQlSubscriptionsResultToChassisListItems(
