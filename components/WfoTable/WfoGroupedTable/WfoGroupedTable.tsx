@@ -1,23 +1,9 @@
-import React, { ReactNode, useState } from 'react';
+import React from 'react';
 
-import { useTranslations } from 'next-intl';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { EuiButtonIcon, EuiText } from '@elastic/eui';
-import {
-    useOrchestratorTheme,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
-
-import {
-    ColumnType,
-    WfoTable,
-    WfoTableColumnConfig,
-    WfoTableProps,
-    getWfoTableStyles,
-} from '@/components';
-import { getObjectKeys } from '@/utils/getObjectKeys';
-
-import { WfoExpandedGroupRow } from './WfoExpandedGroupRow';
+import { WfoTable, WfoTableProps, getWfoTableStyles } from '@/components';
+import { useGroupedTableConfig } from '@/components/WfoTable/WfoGroupedTable/useGroupedTableConfig';
 
 // Todo:
 // DONE - Groupnames bold text
@@ -57,99 +43,21 @@ export const WfoGroupedTable = <T extends object>({
     isLoading,
     className,
 }: WfoGroupedTableProps<T>) => {
-    const { theme } = useOrchestratorTheme();
     const { headerStyle, rowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
-    const t = useTranslations('wfoComponents');
-    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
-
-    const updateExpandedRows = (groupName: string) => {
-        const groupData = data[groupName];
-        const groupHasData = Array.isArray(groupData)
-            ? groupData.length > 0
-            : Object.keys(groupData).length > 0;
-
-        if (groupHasData) {
-            setExpandedRowIds((prevState) => {
-                if (prevState.includes(groupName)) {
-                    return prevState.filter((value) => value !== groupName);
-                }
-
-                return [...prevState, groupName];
-            });
-        }
-    };
-
-    const groups: GroupType[] = getObjectKeys(data).map((key) => ({
-        groupName: key.toString(),
-    }));
-    const numberOfColumnsInnerTable = Object.keys(columnConfig).length;
-
-    const groupColumnConfig: WfoTableColumnConfig<GroupType> = {
-        groupName: {
-            columnType: ColumnType.CONTROL,
-            label: groupNameLabel,
-            numberOfColumnsToSpan: numberOfColumnsInnerTable,
-            renderControl: ({ groupName }) => {
-                // Todo: make this into a component
-                const isExpanded = expandedRowIds.includes(groupName);
-
-                const groupData = data[groupName];
-                const numberOfRows = Array.isArray(groupData)
-                    ? groupData.length
-                    : Object.keys(groupData).length;
-
-                const hasData = numberOfRows > 0;
-
-                return (
-                    <div css={{ display: 'flex', alignItems: 'center' }}>
-                        <EuiButtonIcon
-                            disabled={!hasData}
-                            aria-label={
-                                isExpanded ? t('collapse') : t('expand')
-                            }
-                            iconType={
-                                hasData && isExpanded
-                                    ? 'arrowDown'
-                                    : 'arrowRight'
-                            }
-                            onClick={(
-                                event: React.MouseEvent<HTMLButtonElement>,
-                            ) => {
-                                updateExpandedRows(groupName);
-                                event.stopPropagation();
-                            }}
-                        />
-
-                        <EuiText
-                            size="s"
-                            css={{
-                                marginLeft: '12px',
-                                fontWeight: theme.font.weight.medium,
-                            }}
-                        >{`${groupName} (${numberOfRows})`}</EuiText>
-                    </div>
-                );
-            },
-        },
-    };
-
-    const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
-        Record<string, ReactNode>
-    >((accumulator, groupName) => {
-        const groupData = data[groupName];
-
-        accumulator[groupName] = (
-            <WfoExpandedGroupRow
-                data={groupData}
-                columnConfig={columnConfig}
-                groupNameLabel={groupNameLabel}
-            />
-        );
-
-        return accumulator;
-    }, {});
+    const {
+        groups,
+        groupColumnConfig,
+        numberOfColumnsInnerTable,
+        uniqueRowIdToExpandedRowMap,
+        updateExpandedRows,
+    } = useGroupedTableConfig({
+        data,
+        groupNameLabel,
+        columnConfig,
+        nestingLevel: 0,
+    });
 
     return (
         <WfoTable
