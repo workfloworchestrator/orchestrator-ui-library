@@ -69,11 +69,7 @@ export const WfoTableHeaderRow = <T extends object>({
                             <th
                                 colSpan={columnConfig.numberOfColumnsToSpan}
                                 key={key}
-                                css={[
-                                    cellStyle,
-                                    // remove this line to always have the headers fully readable
-                                    setWidth(columnConfig.width),
-                                ]}
+                                css={[cellStyle, setWidth(columnConfig.width)]}
                             >
                                 <WfoTableHeaderCell
                                     fieldName={key}

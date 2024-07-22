@@ -554,5 +554,3 @@ export type ExpandedRowParams<T extends object, V extends object = T> = {
     customTableStyle: SerializedStyles;
     extraData?: V;
 };
-
-export type NonEmptyArray<T> = [T, ...T[]];

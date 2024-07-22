@@ -17,23 +17,6 @@ import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
 
 import { getWfoTableStyles } from './styles';
 
-// Todo list:
-// DONE -- Make it possible to override styles
-// DONE -- Make it possible to override header
-// DONE -- Add loading indicator
-// DONE -- Add non-data columns
-// DONE -- Add custom rendering
-// DONE -- Add sorting (onSort and ARRAY of current set sorting)
-// DONE -- Add filtering (onFilter and ARRAY of current set filters)
-// DONE -- Add pagination
-// DONE -- Hide columns
-// DONE -- Rearrange columns with an array
-// DONE -- Expandable rows
-// DONE -- No data message
-// DONE -- Add hoverstate for rows
-// DONE -- Nice to have: onRowClick
-// DONE -- Add isSortable and isFilterable props to column config (data columns only)
-
 export type Pagination = {
     pageSize: number;
     pageIndex: number;

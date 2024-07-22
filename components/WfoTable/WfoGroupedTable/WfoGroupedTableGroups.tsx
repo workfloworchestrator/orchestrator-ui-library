@@ -9,7 +9,7 @@ import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 
 export type WfoGroupedTableGroupsProps<T extends object> = Pick<
     WfoGroupedTableProps<T>,
-    'columnConfig' | 'className' | 'data' | 'groupNameLabel'
+    'columnConfig' | 'data' | 'groupNameLabel'
 > & {
     nestingLevel?: number;
 };
@@ -17,7 +17,6 @@ export type WfoGroupedTableGroupsProps<T extends object> = Pick<
 export const WfoGroupedTableGroups = <T extends object>({
     data,
     groupNameLabel,
-    // className,
     columnConfig,
     nestingLevel = 1,
 }: WfoGroupedTableGroupsProps<T>) => {

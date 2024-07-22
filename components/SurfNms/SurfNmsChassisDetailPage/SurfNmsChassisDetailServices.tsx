@@ -54,23 +54,17 @@ export const SurfNmsChassisDetailServices: FC<
             label: t('service'),
             width: '100',
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value) => value.tag,
         },
         subscriptionId: {
             label: t('subscriptionId'),
             width: '120',
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         description: {
             label: t('description'),
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value, record) => (
                 <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
                     {value}
@@ -80,8 +74,6 @@ export const SurfNmsChassisDetailServices: FC<
         note: {
             label: t('note'),
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
         },
     };
 
