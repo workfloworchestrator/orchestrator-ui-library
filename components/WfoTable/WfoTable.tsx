@@ -8,7 +8,6 @@ import {
     type TableColumnKeys,
     type WfoDataSearch,
     WfoDataSorting,
-    toObjectWithSortedKeys,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -16,6 +15,7 @@ import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
 
 import { getWfoTableStyles } from './styles';
+import { getSortedVisibleColumns } from './utils';
 
 export type Pagination = {
     pageSize: number;
@@ -117,24 +117,10 @@ export const WfoTable = <T extends object>({
     } = useWithOrchestratorTheme(getWfoTableStyles);
     const t = useTranslations('common');
 
-    // getVisibleColumns(columnConfig, columnOrder, hiddenColumns)
-    const tableHeadersEntries: Array<
-        [
-            string,
-            (
-                | WfoTableControlColumnConfigItem<T>
-                | WfoTableDataColumnConfigItem<T, keyof T>
-            ),
-        ]
-    > = Object.entries(
-        toObjectWithSortedKeys(
-            columnConfig,
-            columnOrder.map((value) => value.toString()),
-        ),
-    );
-
-    const visibleColumns = tableHeadersEntries.filter(
-        ([columnId]) => !hiddenColumns.includes(columnId as keyof T),
+    const sortedVisibleColumns = getSortedVisibleColumns(
+        columnConfig,
+        columnOrder,
+        hiddenColumns,
     );
 
     return (
@@ -142,7 +128,7 @@ export const WfoTable = <T extends object>({
             <div css={[tableContainerStyle, useEuiScrollBar()]}>
                 <table className={className} css={tableStyle}>
                     {overrideHeader ? (
-                        overrideHeader(visibleColumns)
+                        overrideHeader(sortedVisibleColumns)
                     ) : (
                         <thead css={headerStyle}>
                             <WfoTableHeaderRow
@@ -159,7 +145,7 @@ export const WfoTable = <T extends object>({
                         <tbody css={isLoading && bodyLoadingStyle}>
                             <tr css={rowStyle}>
                                 <td
-                                    colSpan={visibleColumns.length}
+                                    colSpan={sortedVisibleColumns.length}
                                     css={[cellStyle, emptyTableMessageStyle]}
                                 >
                                     {isLoading
