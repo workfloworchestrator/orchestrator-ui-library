@@ -1,17 +1,10 @@
 import React, { ReactNode } from 'react';
 
-import {
-    toObjectWithSortedKeys,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    WfoTableControlColumnConfigItem,
-    WfoTableDataColumnConfigItem,
-    WfoTableProps,
-    getWfoTableStyles,
-} from '@/components';
+import { ColumnType, WfoTableProps, getWfoTableStyles } from '@/components';
+
+import { getSortedVisibleColumns } from './utils';
 
 export type WfoTableDataRowsProps<T extends object> = Pick<
     WfoTableProps<T>,
@@ -36,22 +29,10 @@ export const WfoTableDataRows = <T extends object>({
     const { cellStyle, rowStyle, dataRowStyle, clickableStyle, setWidth } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
-    const tableHeadersEntries: Array<
-        [
-            string,
-            (
-                | WfoTableControlColumnConfigItem<T>
-                | WfoTableDataColumnConfigItem<T, keyof T>
-            ),
-        ]
-    > = Object.entries(
-        toObjectWithSortedKeys(
-            columnConfig,
-            columnOrder.map((value) => value.toString()),
-        ),
-    );
-    const visibleColumns = tableHeadersEntries.filter(
-        ([columnId]) => !hiddenColumns.includes(columnId as keyof T),
+    const sortedVisibleColumns = getSortedVisibleColumns(
+        columnConfig,
+        columnOrder,
+        hiddenColumns,
     );
 
     return data.map((row, index) => (
@@ -62,7 +43,7 @@ export const WfoTableDataRows = <T extends object>({
                 css={[rowStyle, dataRowStyle, onRowClick && clickableStyle]}
                 onClick={() => onRowClick?.(row)}
             >
-                {visibleColumns.map(([key, columnConfig]) => {
+                {sortedVisibleColumns.map(([key, columnConfig]) => {
                     if (columnConfig.columnType === ColumnType.CONTROL) {
                         return (
                             <td

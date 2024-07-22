@@ -117,6 +117,7 @@ export const WfoTable = <T extends object>({
     } = useWithOrchestratorTheme(getWfoTableStyles);
     const t = useTranslations('common');
 
+    // getVisibleColumns(columnConfig, columnOrder, hiddenColumns)
     const tableHeadersEntries: Array<
         [
             string,

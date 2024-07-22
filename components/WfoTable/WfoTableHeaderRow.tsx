@@ -2,17 +2,12 @@ import React from 'react';
 
 import {
     WfoTableHeaderCell,
-    toObjectWithSortedKeys,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    WfoTableControlColumnConfigItem,
-    WfoTableDataColumnConfigItem,
-    WfoTableProps,
-    getWfoTableStyles,
-} from '@/components';
+import { ColumnType, WfoTableProps, getWfoTableStyles } from '@/components';
+
+import { getSortedVisibleColumns } from './utils';
 
 export type WfoTableHeaderRowProps<T extends object> = Pick<
     WfoTableProps<T>,
@@ -37,29 +32,16 @@ export const WfoTableHeaderRow = <T extends object>({
     const { cellStyle, rowStyle, setWidth } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
-    // Todo same code as WfoTableDataRows
-    const tableHeadersEntries: Array<
-        [
-            string,
-            (
-                | WfoTableControlColumnConfigItem<T>
-                | WfoTableDataColumnConfigItem<T, keyof T>
-            ),
-        ]
-    > = Object.entries(
-        toObjectWithSortedKeys(
-            columnConfig,
-            columnOrder.map((value) => value.toString()),
-        ),
-    );
-    const visibleColumns = tableHeadersEntries.filter(
-        ([columnId]) => !hiddenColumns.includes(columnId as keyof T),
+    const sortedVisibleColumns = getSortedVisibleColumns(
+        columnConfig,
+        columnOrder,
+        hiddenColumns,
     );
 
     return (
         <>
             <tr className={className} css={rowStyle}>
-                {visibleColumns.map(([key, columnConfig]) => {
+                {sortedVisibleColumns.map(([key, columnConfig]) => {
                     const dataSortingConfiguration = dataSorting.find(
                         (dataSorting) => dataSorting.field === key,
                     );
