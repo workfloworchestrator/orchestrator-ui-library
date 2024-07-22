@@ -45,25 +45,17 @@ export const SurfNmsChassisCustomersPage: FC<
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
             label: t('service'),
-            width: '100',
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value) => value.tag,
         },
         subscriptionId: {
             label: t('subscriptionId'),
-            width: '120',
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         description: {
             label: t('description'),
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value, record) => (
                 <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
                     {value}
@@ -73,14 +65,10 @@ export const SurfNmsChassisCustomersPage: FC<
         note: {
             label: t('note'),
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
         },
         customer: {
             label: t('customer'),
             columnType: ColumnType.DATA,
-            // filterable: false,
-            // sortable: false,
             renderData: (value) => value.fullname,
         },
     };

@@ -15,11 +15,9 @@ import {
     WfoTableProps,
     getWfoTableStyles,
 } from '@/components';
-import { WfoGroupedTableRows } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTableRows';
-import { getWfoGroupedTableStyles } from '@/components/WfoTable/WfoGroupedTable/styles';
-import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
-import { WfoTableHeaderRow } from '@/components/WfoTable/WfoTableHeaderRow';
 import { getObjectKeys } from '@/utils/getObjectKeys';
+
+import { WfoExpandedGroupRow } from './WfoExpandedGroupRow';
 
 // Todo:
 // DONE - Groupnames bold text
@@ -56,14 +54,12 @@ export const WfoGroupedTable = <T extends object>({
     data,
     columnConfig,
     groupNameLabel,
+    isLoading,
     className,
 }: WfoGroupedTableProps<T>) => {
     const { theme } = useOrchestratorTheme();
-    const { headerStyle, rowStyle, expandedRowStyle, cellStyle } =
+    const { headerStyle, rowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
-    const { innerTableHeaderStyle } = useWithOrchestratorTheme(
-        getWfoGroupedTableStyles,
-    );
 
     const t = useTranslations('wfoComponents');
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
@@ -96,6 +92,7 @@ export const WfoGroupedTable = <T extends object>({
             label: groupNameLabel,
             numberOfColumnsToSpan: numberOfColumnsInnerTable,
             renderControl: ({ groupName }) => {
+                // Todo: make this into a component
                 const isExpanded = expandedRowIds.includes(groupName);
 
                 const groupData = data[groupName];
@@ -143,29 +140,13 @@ export const WfoGroupedTable = <T extends object>({
     >((accumulator, groupName) => {
         const groupData = data[groupName];
 
-        if (Array.isArray(groupData)) {
-            accumulator[groupName] = (
-                <>
-                    <WfoTableHeaderRow
-                        css={innerTableHeaderStyle}
-                        columnConfig={columnConfig}
-                    />
-                    <WfoTableDataRows
-                        css={expandedRowStyle}
-                        data={groupData}
-                        columnConfig={columnConfig}
-                    />
-                </>
-            );
-        } else {
-            accumulator[groupName] = (
-                <WfoGroupedTableRows
-                    data={groupData}
-                    columnConfig={columnConfig}
-                    groupNameLabel={groupNameLabel}
-                />
-            );
-        }
+        accumulator[groupName] = (
+            <WfoExpandedGroupRow
+                data={groupData}
+                columnConfig={columnConfig}
+                groupNameLabel={groupNameLabel}
+            />
+        );
 
         return accumulator;
     }, {});
@@ -175,6 +156,7 @@ export const WfoGroupedTable = <T extends object>({
             className={className}
             data={groups}
             columnConfig={groupColumnConfig}
+            isLoading={isLoading}
             overrideHeader={() => (
                 <thead css={headerStyle}>
                     <tr css={rowStyle}>

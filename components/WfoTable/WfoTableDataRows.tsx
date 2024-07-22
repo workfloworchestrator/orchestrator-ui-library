@@ -72,7 +72,7 @@ export const WfoTableDataRows = <T extends object>({
                                 key={key}
                                 css={[cellStyle, setWidth(columnConfig.width)]}
                             >
-                                {columnConfig.renderControl(row)}
+                                <div>{columnConfig.renderControl(row)}</div>
                             </td>
                         );
                     }
@@ -85,8 +85,10 @@ export const WfoTableDataRows = <T extends object>({
                             key={key}
                             css={[cellStyle, setWidth(columnConfig.width)]}
                         >
-                            {columnConfig.renderData?.(result, row) ??
-                                result?.toString()}
+                            <div>
+                                {columnConfig.renderData?.(result, row) ??
+                                    result?.toString()}
+                            </div>
                         </td>
                     );
                 })}

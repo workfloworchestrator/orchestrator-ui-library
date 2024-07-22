@@ -3,12 +3,7 @@ import React from 'react';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import {
-    EuiFlexGroup,
-    EuiFlexItem, // EuiPageHeader,
-    EuiSpacer,
-    EuiText,
-} from '@elastic/eui';
+import { EuiFlexGroup, EuiFlexItem, EuiSpacer, EuiText } from '@elastic/eui';
 import {
     WfoError,
     WfoFilterTab,
