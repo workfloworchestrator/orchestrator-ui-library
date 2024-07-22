@@ -153,17 +153,22 @@
             "location": "Locatie",
             "status": "Status",
             "detail": {
+                "customers": {
+                    "customer": "Klant"
+                },
                 "tabs": {
                     "ports": "Poorten",
                     "general": "Algemeen",
                     "services": "Services",
                     "customers": "Klanten"
                 },
-                "services": {
+                "common": {
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
-                    "note": "Notitie",
+                    "note": "Notitie"
+                },
+                "services": {
                     "serviceType": "Service type"
                 }
             }

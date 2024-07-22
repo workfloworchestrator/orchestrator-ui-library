@@ -30,7 +30,7 @@ export type SurfNmsChassisDetailServicesProps = {
 export const SurfNmsChassisDetailServices: FC<
     SurfNmsChassisDetailServicesProps
 > = ({ chassisId }) => {
-    const t = useTranslations('nms.chassis.detail.services');
+    const t = useTranslations('nms.chassis.detail');
 
     const { data, isFetching } = useGetRelatedSubscriptionsForChassisQuery({
         first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
@@ -51,19 +51,19 @@ export const SurfNmsChassisDetailServices: FC<
 
     const columnConfig: WfoTableColumnConfig<ChassisDetailServiceListItem> = {
         product: {
-            label: t('service'),
+            label: t('common.service'),
             width: '100',
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
         },
         subscriptionId: {
-            label: t('subscriptionId'),
+            label: t('common.subscriptionId'),
             width: '120',
             columnType: ColumnType.DATA,
             renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         description: {
-            label: t('description'),
+            label: t('common.description'),
             columnType: ColumnType.DATA,
             renderData: (value, record) => (
                 <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
@@ -72,7 +72,7 @@ export const SurfNmsChassisDetailServices: FC<
             ),
         },
         note: {
-            label: t('note'),
+            label: t('common.note'),
             columnType: ColumnType.DATA,
         },
     };
@@ -83,7 +83,7 @@ export const SurfNmsChassisDetailServices: FC<
             <WfoGroupedTable
                 data={groupedData}
                 columnConfig={columnConfig}
-                groupNameLabel={t('serviceType')}
+                groupNameLabel={t('services.serviceType')}
                 isLoading={isFetching}
             />
         </>

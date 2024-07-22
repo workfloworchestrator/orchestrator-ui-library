@@ -24,8 +24,7 @@ export type SurfNmsChassisCustomersPageProps = {
 export const SurfNmsChassisCustomersPage: FC<
     SurfNmsChassisCustomersPageProps
 > = ({ chassisId }) => {
-    // Todo update to .detail.customers
-    const t = useTranslations('nms.chassis.detail.services');
+    const t = useTranslations('nms.chassis.detail');
 
     const { data, isFetching } = useGetRelatedSubscriptionsForChassisQuery({
         first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
@@ -44,17 +43,17 @@ export const SurfNmsChassisCustomersPage: FC<
 
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
-            label: t('service'),
+            label: t('common.service'),
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
         },
         subscriptionId: {
-            label: t('subscriptionId'),
+            label: t('common.subscriptionId'),
             columnType: ColumnType.DATA,
             renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         description: {
-            label: t('description'),
+            label: t('common.description'),
             columnType: ColumnType.DATA,
             renderData: (value, record) => (
                 <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
@@ -63,11 +62,11 @@ export const SurfNmsChassisCustomersPage: FC<
             ),
         },
         note: {
-            label: t('note'),
+            label: t('common.note'),
             columnType: ColumnType.DATA,
         },
         customer: {
-            label: t('customer'),
+            label: t('customers.customer'),
             columnType: ColumnType.DATA,
             renderData: (value) => value.fullname,
         },
@@ -79,7 +78,7 @@ export const SurfNmsChassisCustomersPage: FC<
             <WfoGroupedTable
                 data={groupedData}
                 columnConfig={columnConfig}
-                groupNameLabel="Customer"
+                groupNameLabel={t('customers.customer')}
                 isLoading={isFetching}
             />
         </>

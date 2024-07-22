@@ -153,6 +153,9 @@
             "location": "Location",
             "status": "Status",
             "detail": {
+                "customers": {
+                    "customer": "Customer"
+                },
                 "tabs": {
                     "ports": "Ports",
                     "general": "General",
@@ -173,12 +176,11 @@
                     "note": "Note",
                     "externalLinks": "External links"
                 },
-                "services": {
+                "common": {
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Description",
-                    "note": "Notes",
-                    "serviceType": "Service type"
+                    "note": "Notes"
                 },
                 "ports": {
                     "vlanRange": "VLAN range",
@@ -187,6 +189,9 @@
                     "description": "Description",
                     "speed": "Speed",
                     "patch": "Patch"
+                },
+                "services": {
+                    "serviceType": "Service type"
                 }
             }
         },
