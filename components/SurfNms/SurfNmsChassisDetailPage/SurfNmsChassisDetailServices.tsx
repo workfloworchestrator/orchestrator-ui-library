@@ -11,12 +11,14 @@ import {
     WfoLoading,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ColumnType, WfoTableColumnConfig } from '@/components';
+import {
+    ColumnType,
+    WfoGroupedTable,
+    WfoTableColumnConfig,
+} from '@/components';
 import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { RelatedSubscriptionForChassis } from '@/types';
-
-import { WfoGroupedTable } from '../../WfoTable/WfoGroupedTable/WfoGroupedTable';
 
 type ChassisDetailServiceListItem = Omit<
     RelatedSubscriptionForChassis,

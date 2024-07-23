@@ -26,7 +26,7 @@ export const WfoExpandedGroupRow = <T extends object>({
     groupNameLabel,
 }: WfoExpandedGroupRowProps<T>) => {
     const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
-    const { innerTableHeaderStyle } = useWithOrchestratorTheme(
+    const { innerTableHeaderStyle, getNestingStyle } = useWithOrchestratorTheme(
         getWfoGroupedTableStyles,
     );
 
@@ -34,29 +34,11 @@ export const WfoExpandedGroupRow = <T extends object>({
         return (
             <>
                 <WfoTableHeaderRow
-                    css={[
-                        {
-                            'th:first-child > *:first-child': {
-                                marginLeft: `${nestingLevel * (24 + 12)}px`,
-                            },
-                        },
-                        innerTableHeaderStyle,
-                    ]}
+                    css={[innerTableHeaderStyle, getNestingStyle(nestingLevel)]}
                     columnConfig={columnConfig}
                 />
-                {/* Todo: handle these magic values below
-                    24px is the width of the icon
-                    12px is the margin between the icon and the Text
-                */}
                 <WfoTableDataRows
-                    css={[
-                        {
-                            'td:first-child > *:first-child': {
-                                marginLeft: `${nestingLevel * (24 + 12)}px`,
-                            },
-                        },
-                        expandedRowStyle,
-                    ]}
+                    css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
                     data={data}
                     columnConfig={columnConfig}
                 />

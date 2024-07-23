@@ -3,7 +3,9 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { EuiButtonIcon, EuiText } from '@elastic/eui';
-import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { getWfoGroupedTableStyles } from '@/components';
 
 export type WfoExpandableRowProps = {
     hasData: boolean;
@@ -20,11 +22,12 @@ export const WfoExpandableRow: FC<WfoExpandableRowProps> = ({
     isExpanded,
     hasData,
 }) => {
-    const { theme } = useOrchestratorTheme();
+    const { expandableRowContainerStyle, expandableRowTextStyle } =
+        useWithOrchestratorTheme(getWfoGroupedTableStyles);
     const t = useTranslations('wfoComponents');
 
     return (
-        <div css={{ display: 'flex', alignItems: 'center' }}>
+        <div css={expandableRowContainerStyle}>
             <EuiButtonIcon
                 disabled={!hasData}
                 aria-label={isExpanded ? t('collapse') : t('expand')}
@@ -37,10 +40,7 @@ export const WfoExpandableRow: FC<WfoExpandableRowProps> = ({
 
             <EuiText
                 size="s"
-                css={{
-                    marginLeft: '12px',
-                    fontWeight: theme.font.weight.medium,
-                }}
+                css={expandableRowTextStyle}
             >{`${groupName} (${numberOfRowsInGroup})`}</EuiText>
         </div>
     );

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getWfoTableStyles } from '@/components';
+import { getWfoGroupedTableStyles, getWfoTableStyles } from '@/components';
 import { WfoGroupedTableProps } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
 import { useGroupedTableConfig } from '@/components/WfoTable/WfoGroupedTable/useGroupedTableConfig';
 import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
@@ -21,6 +21,9 @@ export const WfoGroupedTableGroups = <T extends object>({
     nestingLevel = 1,
 }: WfoGroupedTableGroupsProps<T>) => {
     const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
+    const { getNestingStyle } = useWithOrchestratorTheme(
+        getWfoGroupedTableStyles,
+    );
 
     const {
         groups,
@@ -36,14 +39,7 @@ export const WfoGroupedTableGroups = <T extends object>({
 
     return (
         <WfoTableDataRows
-            css={[
-                expandedRowStyle,
-                {
-                    'td > *:first-child': {
-                        marginLeft: `${nestingLevel * (24 + 12)}px`,
-                    },
-                },
-            ]}
+            css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
             data={groups}
             columnConfig={groupColumnConfig}
             onRowClick={(row) => updateExpandedRows(row.groupName)}
