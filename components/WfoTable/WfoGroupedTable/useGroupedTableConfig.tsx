@@ -9,7 +9,7 @@ import {
 } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
-export type Input<T extends object> = Pick<
+export type UseGroupedTableConfigProps<T extends object> = Pick<
     WfoGroupedTableProps<T>,
     'columnConfig' | 'data' | 'groupNameLabel'
 > & {
@@ -21,7 +21,7 @@ export const useGroupedTableConfig = <T extends object>({
     columnConfig,
     groupNameLabel,
     nestingLevel = 0,
-}: Input<T>) => {
+}: UseGroupedTableConfigProps<T>) => {
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
 
     const updateExpandedRows = (groupName: string) => {

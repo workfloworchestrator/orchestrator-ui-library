@@ -1,8 +1,9 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ColumnType, WfoTableProps, getWfoTableStyles } from '@/components';
+import { WfoExpandedRow } from '@/components/WfoTable/WfoExpandedRow';
 
 import { getSortedVisibleColumns } from './utils';
 
@@ -75,26 +76,10 @@ export const WfoTableDataRows = <T extends object>({
                 })}
             </tr>
 
-            {/* Todo: it works, but it is unreadable code */}
-            {rowExpandingConfiguration &&
-                Object.entries(
-                    rowExpandingConfiguration.uniqueRowIdToExpandedRowMap,
-                )
-                    .map(([key, value]): [key: string, value: ReactNode] => [
-                        key.toLowerCase(),
-                        value,
-                    ])
-                    .filter(
-                        ([key]) =>
-                            key ===
-                            (
-                                row[
-                                    rowExpandingConfiguration.uniqueRowId
-                                ] as string
-                            ).toLowerCase(),
-                    )
-                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                    .map(([key, value]) => value)}
+            <WfoExpandedRow
+                rowExpandingConfiguration={rowExpandingConfiguration}
+                rowData={row}
+            />
         </>
     ));
 };

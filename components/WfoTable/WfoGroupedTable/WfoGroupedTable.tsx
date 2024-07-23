@@ -41,7 +41,6 @@ export const WfoGroupedTable = <T extends object>({
         data,
         groupNameLabel,
         columnConfig,
-        nestingLevel: 0,
     });
 
     return (
