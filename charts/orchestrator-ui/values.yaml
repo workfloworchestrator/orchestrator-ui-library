@@ -60,6 +60,7 @@ resources:
 env:
   ORCHESTRATOR_API_PATH: "/api"
   ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
+  FEDERATION_GRAPHQL_PATH: "/endpoint/graphql"
   CIM_API_PATH: "/cim"
   USE_THEME_TOGGLE: "true"
   SHOW_WORKFLOW_INFORMATION_LINK: "true"
