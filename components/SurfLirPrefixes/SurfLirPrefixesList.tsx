@@ -11,9 +11,9 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
-    DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
+    PAGE_SIZES_INCLUDING_SHOW_ALL,
     PATH_SUBSCRIPTIONS,
     SortOrder,
     TableColumnKeys,
@@ -324,7 +324,7 @@ export const SurfLirPrefixesList = ({
         pageIndex: pageIndex,
         pageSize: pageSize,
         totalItemCount: totalItemCount,
-        pageSizeOptions: DEFAULT_PAGE_SIZES,
+        pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
     };
 
     return (

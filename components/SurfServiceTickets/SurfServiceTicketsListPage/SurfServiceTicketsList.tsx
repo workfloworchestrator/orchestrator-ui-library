@@ -4,9 +4,9 @@ import { useTranslations } from 'next-intl';
 
 import { Criteria, EuiText } from '@elastic/eui';
 import {
-    DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
+    PAGE_SIZES_INCLUDING_SHOW_ALL,
     SortOrder,
     TableColumnKeys,
     WfoBasicTable,
@@ -220,7 +220,7 @@ export const SurfServiceTicketsList = ({
         pageIndex: pageIndex,
         pageSize: pageSize,
         totalItemCount: totalItemCount,
-        pageSizeOptions: DEFAULT_PAGE_SIZES,
+        pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
     };
 
     return (
