@@ -26,13 +26,14 @@ export const SurfNmsChassisCustomersPage: FC<
 > = ({ chassisId }) => {
     const t = useTranslations('nms.chassis.detail');
 
-    const { data, isFetching } = useGetRelatedSubscriptionsForChassisQuery({
-        first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-        after: 0,
-        subscriptionId: chassisId,
-    });
+    const { data, isLoading, isFetching } =
+        useGetRelatedSubscriptionsForChassisQuery({
+            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            after: 0,
+            subscriptionId: chassisId,
+        });
 
-    if (!data) {
+    if (!data || isLoading) {
         return <WfoLoading />;
     }
 
