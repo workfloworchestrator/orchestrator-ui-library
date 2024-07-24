@@ -22,6 +22,8 @@ interface OptionData {
 
 export const SurfNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
+
+    const router = useRouter();
     const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
     const router = useRouter();
 
@@ -40,6 +42,7 @@ export const SurfNmsCustomersList = () => {
                 title: '',
                 data: {
                     secondaryContent: customer.shortcode ?? '',
+                    customerId: customer.customerId,
                 },
             };
         }) ?? [];
@@ -47,16 +50,20 @@ export const SurfNmsCustomersList = () => {
     const renderCustom = (
         option: EuiSelectableOption<OptionData>,
         searchValue: string,
-    ) => {
-        return (
-            <EuiFlexGroup gutterSize="s" alignItems="center">
-                <EuiText color={theme.colors.primaryText}>
-                    <EuiHighlight search={searchValue}>
-                        {`${option.secondaryContent ?? ''} - ${option.label}`}
-                    </EuiHighlight>
-                </EuiText>
-            </EuiFlexGroup>
-        );
+    ) => (
+        <EuiFlexGroup gutterSize="s" alignItems="center">
+            <EuiText color={theme.colors.primaryText}>
+                <EuiHighlight search={searchValue}>
+                    {`${option.secondaryContent ?? ''} - ${option.label}`}
+                </EuiHighlight>
+            </EuiText>
+        </EuiFlexGroup>
+    );
+
+    const navigateToCustomerDetailPage = (customerId: string) => {
+        router.push({
+            pathname: `${PATH_NMS_CUSTOMERS}/${customerId}`,
+        });
     };
 
     return (
@@ -70,6 +77,9 @@ export const SurfNmsCustomersList = () => {
                 rowHeight: theme.base * 3,
             }}
             renderOption={renderCustom}
+            onChange={(options, event, changedOption) =>
+                navigateToCustomerDetailPage(changedOption.data?.customerId)
+            }
             isLoading={isLoading}
         >
             {(list, search) => (
