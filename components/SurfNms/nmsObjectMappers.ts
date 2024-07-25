@@ -9,6 +9,7 @@ import {
     NmsChassisListItem,
     NmsChassisPort,
     NmsChassisStatus,
+    NmsCustomerDetailPortsListItem,
     NmsPortTableColumns,
     NmsService,
     NmsServiceListItem,
@@ -56,6 +57,26 @@ export const mapNmsPortsToNmsPortTableListItems = (
         status: NmsServiceStatus.NOT_AVAILABLE,
         subscriptionId: port.subscriptionId,
     }));
+};
+
+export const mapSubscriptionsToNmsCustomersPortListItems = (
+    subscriptions: NmsChassis[],
+): NmsCustomerDetailPortsListItem[] => {
+    return subscriptions.flatMap((subscription) => {
+        const { node, subscriptionId } = subscription;
+        return node.chassis.ports.map((port) => {
+            return {
+                node: node.chassis.name,
+                description: port.description,
+                device: port.name,
+                patch: port.patch,
+                speed: port.speed,
+                status: NmsServiceStatus.NOT_AVAILABLE,
+                subscriptionId: subscriptionId,
+                portSubscriptionId: port.subscriptionId,
+            };
+        });
+    });
 };
 
 const serviceFieldMapper = (

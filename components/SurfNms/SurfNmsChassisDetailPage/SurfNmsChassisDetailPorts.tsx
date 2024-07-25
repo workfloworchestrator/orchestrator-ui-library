@@ -14,7 +14,10 @@ import {
 import { SurfNmsServiceStatusBadge } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
 import { WfoExpandableRowTable } from '@/components';
-import { useGetPortsForChassisQuery } from '@/rtk';
+import {
+    PortsForChassisQueryVariables,
+    useGetPortsForChassisQuery,
+} from '@/rtk';
 import {
     ExpandedRowParams,
     NmsPortTableColumns,
@@ -34,27 +37,15 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     chassisName,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
+
+    const graphqlQueryVariables: PortsForChassisQueryVariables = {
+        chassisName: chassisName,
+    };
+
     const { data, isFetching, error } = useGetPortsForChassisQuery(
-        {
-            chassisName: chassisName,
-        },
+        graphqlQueryVariables,
         { skip: !chassisName },
     );
-
-    if (error) {
-        return (
-            <>
-                <EuiSpacer />
-                <WfoError />
-                <EuiSpacer />
-                {/* @ts-ignore TODO add error type to graphql responses from federation*/}
-                <p>{error.message}</p>
-            </>
-        );
-    }
-    if (!data) {
-        return <WfoLoading />;
-    }
 
     const columns: WfoTableColumns<NmsPortTableColumns> = {
         subscriptionId: {
@@ -152,6 +143,12 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         />
     );
 
+    if (error) {
+        return <WfoError />;
+    }
+    if (!data) {
+        return <WfoLoading />;
+    }
     if (!chassisName || Array.isArray(chassisName)) {
         return <WfoError />;
     }

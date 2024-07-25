@@ -5,10 +5,9 @@ import {
 
 import { ApiName, NmsChassisPort } from '@/types';
 
-export const portsForChassisQuery = (chassisName: string) => {
-    return `
-query PortsForChassis {
-  chassis(filter: {name: "${chassisName}"}) {
+export const portsForChassisQuery = `
+query PortsForChassis($chassisName: String!) {
+  chassis(filter: {name: $chassisName}) {
     ports {
       subscriptionId
       speed
@@ -19,8 +18,10 @@ query PortsForChassis {
       circuitId
     }
   }
-}
-`;
+}`;
+
+export type PortsForChassisQueryVariables = {
+    chassisName: string;
 };
 
 export type NmsChassisPortsResponse = {
@@ -33,10 +34,11 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getPortsForChassis: build.query<
             NmsChassisPort[],
-            { chassisName: string }
+            PortsForChassisQueryVariables
         >({
-            query: ({ chassisName }) => ({
-                document: portsForChassisQuery(chassisName),
+            query: (variables) => ({
+                document: portsForChassisQuery,
+                variables,
             }),
             transformResponse: (
                 result: NmsChassisPortsResponse,

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { SurfNmsCustomersList } from '@/components/SurfNms/SurfNmsCustomersListPage/SurfNmsCustomersList';
+import { SurfNmsCustomersList } from '@/components/SurfNms/SurfNmsCustomers/SurfNmsCustomersList';
 import { SurfNmsPageLayout } from '@/components/SurfNms/SurfNmsPageLayout';
 
 export const SurfNmsCustomersPage = () => {

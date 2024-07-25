@@ -177,6 +177,19 @@
             "description": "Beschrijving",
             "status": "Status",
             "productType": "Product Type"
+        },
+        "customers": {
+            "detail": {
+                "loadingCustomer": "Klant laden...",
+                "ports": {
+                    "node": "Node",
+                    "device": "Apparaat",
+                    "status": "Status",
+                    "description": "Omschrijving",
+                    "speed": "Snelheid",
+                    "patch": "Patch"
+                }
+            }
         }
     },
     "lirPrefixes": {

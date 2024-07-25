@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { useRouter } from 'next/router';
+
 import {
     EuiFlexGroup,
     EuiHighlight,
@@ -12,6 +14,8 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+
 interface OptionData {
     secondaryContent?: string;
 }
@@ -19,10 +23,18 @@ interface OptionData {
 export const SurfNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
     const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
+    const router = useRouter();
+
+    const handleClickCustomer = (shortcode: string) => {
+        router.push(`${PATH_NMS_CUSTOMERS}/${shortcode}`);
+    };
 
     const options: EuiSelectableOption<OptionData>[] =
         data?.map((customer) => {
             return {
+                onClick: () => {
+                    handleClickCustomer(customer.shortcode);
+                },
                 label: customer.fullname,
                 searchableLabel: customer.shortcode + customer.fullname,
                 title: '',

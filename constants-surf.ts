@@ -30,6 +30,8 @@ export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
 export const NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY = 'nmsChassisListTable';
 export const NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY = 'nmsServicesListTable';
+export const NMS_CUSTOMER_DETAIL_PORTS_LOCAL_STORAGE_KEY =
+    'nmsCustomerDetailPortsTable';
 export const LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY = 'lirPrefixesTable';
 export const DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE = 15;
 // Page size '0' - show all rows
