@@ -22,8 +22,6 @@ interface OptionData {
 
 export const SurfNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
-
-    const router = useRouter();
     const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
     const router = useRouter();
 
@@ -60,12 +58,6 @@ export const SurfNmsCustomersList = () => {
         </EuiFlexGroup>
     );
 
-    const navigateToCustomerDetailPage = (customerId: string) => {
-        router.push({
-            pathname: `${PATH_NMS_CUSTOMERS}/${customerId}`,
-        });
-    };
-
     return (
         <EuiSelectable
             aria-label="NMS customers search"
@@ -77,9 +69,6 @@ export const SurfNmsCustomersList = () => {
                 rowHeight: theme.base * 3,
             }}
             renderOption={renderCustom}
-            onChange={(options, event, changedOption) =>
-                navigateToCustomerDetailPage(changedOption.data?.customerId)
-            }
             isLoading={isLoading}
         >
             {(list, search) => (
