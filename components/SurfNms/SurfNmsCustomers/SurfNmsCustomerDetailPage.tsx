@@ -12,6 +12,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsCustomerPortsListPage } from '@/components/SurfNms/SurfNmsCustomers/SurfNmsCustomerPortsListPage';
+import { SurfNmsCustomerServicesTab } from '@/components/SurfNms/SurfNmsCustomers/SurfNmsCustomerServicesTab';
 import { NmsChassisDetailTab } from '@/types';
 
 const customerDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
@@ -55,7 +56,7 @@ export const SurfNmsCustomerDetailPage = () => {
                 />
             )}
             {activeTab === NmsChassisDetailTab.SERVICES && (
-                <h1> Services Tab </h1>
+                <SurfNmsCustomerServicesTab currentCustomer={currentCustomer} />
             )}
         </>
     );
