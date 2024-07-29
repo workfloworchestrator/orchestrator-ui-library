@@ -188,6 +188,12 @@
                     "description": "Omschrijving",
                     "speed": "Snelheid",
                     "patch": "Patch"
+                },
+                "services": {
+                    "serviceType": "Service type",
+                    "service": "Service",
+                    "subscriptionId": "Subscription ID",
+                    "description": "Omschrijving"
                 }
             }
         }

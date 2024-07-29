@@ -562,3 +562,20 @@ export type NmsCustomerDetailPortsListItem = {
     subscriptionId?: string;
     portSubscriptionId?: string;
 };
+
+export type SubscriptionsForCustomerResult = {
+    customers: GraphQlSinglePage<
+        Customer & {
+            subscriptions: GraphQlResultPage<
+                Pick<Subscription, 'subscriptionId' | 'description' | 'product'>
+            >;
+        }
+    >;
+};
+
+export type CustomerWithSubscriptions = Customer & {
+    subscriptions: Pick<
+        Subscription,
+        'subscriptionId' | 'description' | 'product'
+    >[];
+};

@@ -210,6 +210,12 @@
                     "description": "Description",
                     "speed": "Speed",
                     "patch": "Patch"
+                },
+                "services": {
+                    "serviceType": "Service type",
+                    "service": "Service",
+                    "subscriptionId": "Subscription ID",
+                    "description": "Description"
                 }
             }
         }

@@ -6,8 +6,10 @@ import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
 import { EuiPageHeader } from '@elastic/eui';
 import {
+    WfoError,
     WfoFilterTab,
     WfoFilterTabs,
+    WfoLoading,
     useGetCustomersWithSubscriptionCountQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -34,12 +36,20 @@ export const SurfNmsCustomerDetailPage = () => {
         'activeTab',
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
-    const { data } = useGetCustomersWithSubscriptionCountQuery();
+    const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
     const findCustomerByAbbr = (abbr: string) => {
         return data?.find((customer) => customer.shortcode === abbr);
     };
     const currentCustomer = findCustomerByAbbr(customerAbbr as string);
     const pageTitle = `${currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')} (${customerAbbr})`;
+
+    if (isLoading) {
+        return <WfoLoading />;
+    }
+
+    if (!currentCustomer) {
+        return <WfoError />;
+    }
 
     return (
         <>
@@ -56,7 +66,9 @@ export const SurfNmsCustomerDetailPage = () => {
                 />
             )}
             {activeTab === NmsChassisDetailTab.SERVICES && (
-                <SurfNmsCustomerServicesTab currentCustomer={currentCustomer} />
+                <SurfNmsCustomerServicesTab
+                    customerShortcode={currentCustomer.shortcode}
+                />
             )}
         </>
     );
