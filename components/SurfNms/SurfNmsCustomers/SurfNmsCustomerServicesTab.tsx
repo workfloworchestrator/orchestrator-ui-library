@@ -34,14 +34,20 @@ export const SurfNmsCustomerServicesTab: FC<
 > = ({ customerShortcode }) => {
     const t = useTranslations('nms.customers.detail.services');
 
-    const { data, isFetching } = useGetSubscriptionsForCustomerQuery({
-        shortcode: customerShortcode,
-        numberOfSubscriptionsPerCustomer:
-            NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-    });
+    const { data, isLoading, isFetching } = useGetSubscriptionsForCustomerQuery(
+        {
+            shortcode: customerShortcode,
+            numberOfSubscriptionsPerCustomer:
+                NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+        },
+    );
+
+    if (isLoading) {
+        return <WfoLoading />;
+    }
 
     if (!data) {
-        return <WfoLoading />;
+        return null;
     }
 
     const groupedData = groupData(data.customers[0].subscriptions, [

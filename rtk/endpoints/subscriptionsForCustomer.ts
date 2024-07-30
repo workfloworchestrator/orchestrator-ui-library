@@ -11,9 +11,6 @@ import {
 export const subscriptionsForCustomerQuery = `
     query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsPerCustomer: Int!) {
         customers (filterBy: { field: "shortcode", value: $shortcode}) {
-            pageInfo {
-              totalItems
-            }
             page {
                 customerId
                 fullname
@@ -60,9 +57,7 @@ const subscriptionsForCustomerApi = orchestratorApi.injectEndpoints({
                 customers,
             }: SubscriptionsForCustomerResult): SubscriptionsForCustomerResponse => ({
                 customers: customers.page.map((customer) => ({
-                    customerId: customer.customerId,
-                    fullname: customer.fullname,
-                    shortcode: customer.shortcode,
+                    ...customer,
                     subscriptions: customer.subscriptions.page,
                     pageInfo: customer.subscriptions.pageInfo,
                 })),
