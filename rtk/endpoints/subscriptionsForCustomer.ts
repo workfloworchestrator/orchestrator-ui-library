@@ -56,23 +56,17 @@ const subscriptionsForCustomerApi = orchestratorApi.injectEndpoints({
                 document: subscriptionsForCustomerQuery,
                 variables,
             }),
-            transformResponse: (
-                response: SubscriptionsForCustomerResult,
-            ): SubscriptionsForCustomerResponse => {
-                const { customers } = response;
-
-                return {
-                    customers: customers.page.map((customer) => {
-                        return {
-                            customerId: customer.customerId,
-                            fullname: customer.fullname,
-                            shortcode: customer.shortcode,
-                            subscriptions: customer.subscriptions.page,
-                            pageInfo: customer.subscriptions.pageInfo,
-                        };
-                    }),
-                };
-            },
+            transformResponse: ({
+                customers,
+            }: SubscriptionsForCustomerResult): SubscriptionsForCustomerResponse => ({
+                customers: customers.page.map((customer) => ({
+                    customerId: customer.customerId,
+                    fullname: customer.fullname,
+                    shortcode: customer.shortcode,
+                    subscriptions: customer.subscriptions.page,
+                    pageInfo: customer.subscriptions.pageInfo,
+                })),
+            }),
         }),
     }),
 });

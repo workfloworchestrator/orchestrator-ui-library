@@ -45,7 +45,7 @@ export const SurfNmsCustomerServicesTab: FC<
     }
 
     const groupedData = groupData(data.customers[0].subscriptions, [
-        (a) => a.product.productType,
+        (subscription) => subscription.product.productType,
     ]);
 
     const columnConfig: WfoTableColumnConfig<CustomerServiceListItem> = {
