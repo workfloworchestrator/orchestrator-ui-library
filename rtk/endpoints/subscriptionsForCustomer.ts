@@ -37,8 +37,6 @@ export const subscriptionsForCustomerQuery = `
     }
 `;
 
-// todo move to types.ts
-
 export type SubscriptionsForCustomerResponse = {
     customers: Array<CustomerWithSubscriptions & BaseGraphQlResult>;
 };

@@ -13,9 +13,10 @@ import {
     useGetCustomersWithSubscriptionCountQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsCustomerPortsListPage } from '@/components/SurfNms/SurfNmsCustomers/SurfNmsCustomerPortsListPage';
-import { SurfNmsCustomerServicesTab } from '@/components/SurfNms/SurfNmsCustomers/SurfNmsCustomerServicesTab';
 import { NmsChassisDetailTab } from '@/types';
+
+import { SurfNmsCustomerPortsListPage } from './SurfNmsCustomerPortsListPage';
+import { SurfNmsCustomerServicesTab } from './SurfNmsCustomerServicesTab';
 
 const customerDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
     {

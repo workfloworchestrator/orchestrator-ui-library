@@ -18,7 +18,7 @@ import {
     WfoTableColumnConfig,
     groupData,
 } from '@/components';
-import { useGetSubscriptionsForCustomerQuery } from '@/rtk/endpoints/subscriptionsForCustomer';
+import { useGetSubscriptionsForCustomerQuery } from '@/rtk';
 
 type CustomerServiceListItem = Pick<
     Subscription,
