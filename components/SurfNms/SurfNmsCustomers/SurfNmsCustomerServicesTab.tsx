@@ -46,13 +46,11 @@ export const SurfNmsCustomerServicesTab: FC<
         return <WfoLoading />;
     }
 
-    if (!data) {
-        return null;
-    }
-
-    const groupedData = groupData(data.customers[0].subscriptions, [
-        (subscription) => subscription.product.productType,
-    ]);
+    const groupedData = data
+        ? groupData(data.customers[0].subscriptions, [
+              (subscription) => subscription.product.productType,
+          ])
+        : {};
 
     const columnConfig: WfoTableColumnConfig<CustomerServiceListItem> = {
         product: {
