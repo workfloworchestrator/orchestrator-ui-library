@@ -18,7 +18,10 @@ import {
     WfoTableColumnConfig,
     groupData,
 } from '@/components';
-import { useGetSubscriptionsForCustomerQuery } from '@/rtk';
+import {
+    noWirelessProductFilter,
+    useGetSubscriptionsForCustomerQuery,
+} from '@/rtk';
 
 type CustomerServiceListItem = Pick<
     Subscription,
@@ -39,6 +42,7 @@ export const SurfNmsCustomerServicesTab: FC<
             shortcode: customerShortcode,
             numberOfSubscriptionsPerCustomer:
                 NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            filterSubscriptionBy: [noWirelessProductFilter],
         },
     );
 

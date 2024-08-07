@@ -1,5 +1,7 @@
 import {
     BaseGraphQlResult,
+    GraphqlFilter,
+    Subscription,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -9,13 +11,13 @@ import {
 } from '@/types';
 
 export const subscriptionsForCustomerQuery = `
-    query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsPerCustomer: Int!) {
+    query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsPerCustomer: Int!, $filterSubscriptionBy: [GraphqlFilter!]) {
         customers (filterBy: { field: "shortcode", value: $shortcode}) {
             page {
                 customerId
                 fullname
                 shortcode
-                subscriptions (first: $numberOfSubscriptionsPerCustomer, after: 0) {
+                subscriptions (first: $numberOfSubscriptionsPerCustomer, after: 0, filterBy: $filterSubscriptionBy) {
                     page {
                         subscriptionId
                         description
@@ -41,6 +43,7 @@ export type SubscriptionsForCustomerResponse = {
 export type SubscriptionsForCustomerQueryVariables = {
     shortcode: string;
     numberOfSubscriptionsPerCustomer: number;
+    filterSubscriptionBy?: GraphqlFilter<Subscription>[];
 };
 
 const subscriptionsForCustomerApi = orchestratorApi.injectEndpoints({
