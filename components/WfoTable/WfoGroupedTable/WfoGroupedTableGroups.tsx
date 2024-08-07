@@ -29,7 +29,7 @@ export const WfoGroupedTableGroups = <T extends object>({
         groups,
         groupColumnConfig,
         uniqueRowIdToExpandedRowMap,
-        updateExpandedRows,
+        toggleExpandedRow,
     } = useGroupedTableConfig({
         data,
         groupNameLabel,
@@ -42,7 +42,7 @@ export const WfoGroupedTableGroups = <T extends object>({
             css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
             data={groups}
             columnConfig={groupColumnConfig}
-            onRowClick={(row) => updateExpandedRows(row.groupName)}
+            onRowClick={(row) => toggleExpandedRow(row.groupName)}
             rowExpandingConfiguration={{
                 uniqueRowId: 'groupName',
                 uniqueRowIdToExpandedRowMap,

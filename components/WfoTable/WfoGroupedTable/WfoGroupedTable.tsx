@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { EuiButton, EuiSpacer } from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoTable, WfoTableProps, getWfoTableStyles } from '@/components';
@@ -36,33 +37,56 @@ export const WfoGroupedTable = <T extends object>({
         groupColumnConfig,
         numberOfColumnsInnerTable,
         uniqueRowIdToExpandedRowMap,
-        updateExpandedRows,
+        toggleExpandedRow,
     } = useGroupedTableConfig({
         data,
         groupNameLabel,
         columnConfig,
     });
 
+    // expand all rows
+    const expandAllRows = () => {
+        console.log('expand all', groups);
+        groups.forEach((group) => {
+            toggleExpandedRow(group.groupName);
+        });
+    };
+
+    console.log({
+        groups,
+        groupColumnConfig,
+        numberOfColumnsInnerTable,
+        uniqueRowIdToExpandedRowMap,
+    });
+
     return (
-        <WfoTable
-            className={className}
-            data={groups}
-            columnConfig={groupColumnConfig}
-            isLoading={isLoading}
-            overrideHeader={() => (
-                <thead css={headerStyle}>
-                    <tr css={rowStyle}>
-                        <th colSpan={numberOfColumnsInnerTable} css={cellStyle}>
-                            {groupNameLabel}
-                        </th>
-                    </tr>
-                </thead>
-            )}
-            rowExpandingConfiguration={{
-                uniqueRowId: 'groupName',
-                uniqueRowIdToExpandedRowMap,
-            }}
-            onRowClick={(row) => updateExpandedRows(row.groupName)}
-        />
+        <>
+            <EuiButton onClick={() => expandAllRows()}>Expand ALL</EuiButton>
+            <EuiSpacer />
+
+            <WfoTable
+                className={className}
+                data={groups}
+                columnConfig={groupColumnConfig}
+                isLoading={isLoading}
+                overrideHeader={() => (
+                    <thead css={headerStyle}>
+                        <tr css={rowStyle}>
+                            <th
+                                colSpan={numberOfColumnsInnerTable}
+                                css={cellStyle}
+                            >
+                                {groupNameLabel}
+                            </th>
+                        </tr>
+                    </thead>
+                )}
+                rowExpandingConfiguration={{
+                    uniqueRowId: 'groupName',
+                    uniqueRowIdToExpandedRowMap,
+                }}
+                onRowClick={(row) => toggleExpandedRow(row.groupName)}
+            />
+        </>
     );
 };

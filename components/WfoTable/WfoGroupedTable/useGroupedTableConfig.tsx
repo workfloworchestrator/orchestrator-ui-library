@@ -24,7 +24,7 @@ export const useGroupedTableConfig = <T extends object>({
 }: UseGroupedTableConfigProps<T>) => {
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
 
-    const updateExpandedRows = (groupName: string) => {
+    const toggleExpandedRow = (groupName: string) => {
         const groupData = data[groupName];
         const groupHasData = Array.isArray(groupData)
             ? groupData.length > 0
@@ -63,7 +63,7 @@ export const useGroupedTableConfig = <T extends object>({
                     <WfoExpandableRow
                         groupName={groupName}
                         isExpanded={isExpanded}
-                        updateExpandedRows={updateExpandedRows}
+                        updateExpandedRows={toggleExpandedRow}
                         hasData={numberOfRows > 0}
                         numberOfRowsInGroup={numberOfRows}
                     />
@@ -94,6 +94,6 @@ export const useGroupedTableConfig = <T extends object>({
         numberOfColumnsInnerTable,
         groupColumnConfig,
         uniqueRowIdToExpandedRowMap,
-        updateExpandedRows,
+        toggleExpandedRow,
     };
 };
