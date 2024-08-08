@@ -66,11 +66,6 @@ export const SurfNmsChassisCustomersPage: FC<
             label: t('common.note'),
             columnType: ColumnType.DATA,
         },
-        customer: {
-            label: t('customers.customer'),
-            columnType: ColumnType.DATA,
-            renderData: (value) => value.fullname,
-        },
     };
 
     return (
