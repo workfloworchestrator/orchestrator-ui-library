@@ -40,11 +40,11 @@ export const SurfServiceTicketStatusBadge: FC<WfoProcessStatusBadgeProps> = ({
 
         switch (serviceTicketState) {
             case OPEN:
-            case NEW:
                 return {
                     badgeColor: toSecondaryColor(success),
                     textColor: successText,
                 };
+            case NEW:
             case OPEN_ACCEPTED:
             case OPEN_RELATED:
                 return {

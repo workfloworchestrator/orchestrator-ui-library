@@ -101,8 +101,8 @@ export const SurfServiceTicketsList = ({
 
     const serviceTicketColorMappings: ColorMappings<ServiceTicketProcessState> =
         {
-            [theme.colors.success]: [OPEN, NEW],
-            [theme.colors.warning]: [OPEN_ACCEPTED, OPEN_RELATED],
+            [theme.colors.success]: [OPEN],
+            [theme.colors.warning]: [OPEN_ACCEPTED, OPEN_RELATED, NEW],
             [theme.colors.primary]: [UPDATED],
             [theme.colors.lightShade]: [CLOSED, ABORTED, CLOSED_WITHOUT_INFORM],
         };
