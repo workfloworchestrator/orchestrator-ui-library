@@ -38,30 +38,20 @@ export const WfoGroupedTable = <T extends object>({
         numberOfColumnsInnerTable,
         uniqueRowIdToExpandedRowMap,
         toggleExpandedRow,
+        expandAllRows,
+        collapseAllRows,
     } = useGroupedTableConfig({
         data,
         groupNameLabel,
         columnConfig,
     });
 
-    // expand all rows
-    const expandAllRows = () => {
-        console.log('expand all', groups);
-        groups.forEach((group) => {
-            toggleExpandedRow(group.groupName);
-        });
-    };
-
-    console.log({
-        groups,
-        groupColumnConfig,
-        numberOfColumnsInnerTable,
-        uniqueRowIdToExpandedRowMap,
-    });
-
     return (
         <>
             <EuiButton onClick={() => expandAllRows()}>Expand ALL</EuiButton>
+            <EuiButton onClick={() => collapseAllRows()}>
+                Collapse ALL
+            </EuiButton>
             <EuiSpacer />
 
             <WfoTable

@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode, useEffect, useRef, useState } from 'react';
 
 import { ColumnType, WfoTableColumnConfig } from '@/components';
 import { WfoExpandableRow } from '@/components/WfoTable/WfoGroupedTable/WfoExpandableRow';
@@ -7,6 +7,7 @@ import {
     GroupType,
     WfoGroupedTableProps,
 } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
+import { WfoGroupedTableGroupsRef } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTableGroups';
 import { getObjectKeys } from '@/utils/getObjectKeys';
 
 export type UseGroupedTableConfigProps<T extends object> = Pick<
@@ -23,23 +24,20 @@ export const useGroupedTableConfig = <T extends object>({
     nestingLevel = 0,
 }: UseGroupedTableConfigProps<T>) => {
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
+    const [isExpanding, setIsExpanding] = useState(false);
 
-    const toggleExpandedRow = (groupName: string) => {
-        const groupData = data[groupName];
-        const groupHasData = Array.isArray(groupData)
-            ? groupData.length > 0
-            : Object.keys(groupData).length > 0;
+    // Group references of EXPANDED rows
+    const groupReferences = useRef(new Map<string, WfoGroupedTableGroupsRef>());
 
-        if (groupHasData) {
-            setExpandedRowIds((prevState) => {
-                if (prevState.includes(groupName)) {
-                    return prevState.filter((value) => value !== groupName);
-                }
-
-                return [...prevState, groupName];
+    // While expanding all rows
+    useEffect(() => {
+        if (isExpanding) {
+            groupReferences.current.forEach((ref) => {
+                ref.expandAllRows();
             });
+            setIsExpanding(false);
         }
-    };
+    }, [isExpanding]);
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
         groupName: key.toString(),
@@ -72,6 +70,16 @@ export const useGroupedTableConfig = <T extends object>({
         },
     };
 
+    const getReferenceCallbackForRow = (groupName: string) => {
+        return (ref: WfoGroupedTableGroupsRef | null) => {
+            if (ref) {
+                groupReferences.current.set(groupName, ref);
+            } else if (groupName && groupReferences.current.has(groupName)) {
+                groupReferences.current.delete(groupName);
+            }
+        };
+    };
+
     const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
         Record<string, ReactNode>
     >((accumulator, groupName) => {
@@ -79,6 +87,7 @@ export const useGroupedTableConfig = <T extends object>({
 
         accumulator[groupName] = (
             <WfoExpandedGroupRow
+                ref={getReferenceCallbackForRow(groupName)}
                 data={groupData}
                 columnConfig={columnConfig}
                 groupNameLabel={groupNameLabel}
@@ -89,11 +98,41 @@ export const useGroupedTableConfig = <T extends object>({
         return accumulator;
     }, {});
 
+    const toggleExpandedRow = (groupName: string) => {
+        const groupData = data[groupName];
+        const groupHasData = Array.isArray(groupData)
+            ? groupData.length > 0
+            : Object.keys(groupData).length > 0;
+
+        if (groupHasData) {
+            setExpandedRowIds((prevState) => {
+                if (prevState.includes(groupName)) {
+                    // Collapse group
+                    return prevState.filter((value) => value !== groupName);
+                }
+
+                // Expand group
+                return [...prevState, groupName];
+            });
+        }
+    };
+
+    const expandAllRows = () => {
+        setExpandedRowIds(() => groups.map(({ groupName }) => groupName));
+        setIsExpanding(true);
+    };
+
+    const collapseAllRows = () => {
+        setExpandedRowIds([]);
+    };
+
     return {
         groups,
         numberOfColumnsInnerTable,
         groupColumnConfig,
         uniqueRowIdToExpandedRowMap,
         toggleExpandedRow,
+        expandAllRows,
+        collapseAllRows,
     };
 };

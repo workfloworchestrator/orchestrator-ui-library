@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Ref } from 'react';
 
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -7,6 +7,7 @@ import { GroupedData } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTab
 import {
     WfoGroupedTableGroups,
     WfoGroupedTableGroupsProps,
+    WfoGroupedTableGroupsRef,
 } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTableGroups';
 import { getWfoGroupedTableStyles } from '@/components/WfoTable/WfoGroupedTable/styles';
 import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
@@ -19,39 +20,49 @@ export type WfoExpandedGroupRowProps<T extends object> = Pick<
     data: GroupedData<T> | T[];
 };
 
-export const WfoExpandedGroupRow = <T extends object>({
-    data,
-    columnConfig,
-    nestingLevel = 1,
-    groupNameLabel,
-}: WfoExpandedGroupRowProps<T>) => {
-    const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
-    const { innerTableHeaderStyle, getNestingStyle } = useWithOrchestratorTheme(
-        getWfoGroupedTableStyles,
-    );
+export const WfoExpandedGroupRow = React.forwardRef(
+    <T extends object>(
+        {
+            data,
+            columnConfig,
+            nestingLevel = 1,
+            groupNameLabel,
+        }: WfoExpandedGroupRowProps<T>,
+        reference: Ref<WfoGroupedTableGroupsRef>,
+    ) => {
+        const { expandedRowStyle } =
+            useWithOrchestratorTheme(getWfoTableStyles);
+        const { innerTableHeaderStyle, getNestingStyle } =
+            useWithOrchestratorTheme(getWfoGroupedTableStyles);
 
-    if (Array.isArray(data)) {
+        if (Array.isArray(data)) {
+            return (
+                <>
+                    <WfoTableHeaderRow
+                        css={[
+                            innerTableHeaderStyle,
+                            getNestingStyle(nestingLevel),
+                        ]}
+                        columnConfig={columnConfig}
+                    />
+                    <WfoTableDataRows
+                        css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
+                        data={data}
+                        columnConfig={columnConfig}
+                    />
+                </>
+            );
+        }
+
         return (
-            <>
-                <WfoTableHeaderRow
-                    css={[innerTableHeaderStyle, getNestingStyle(nestingLevel)]}
-                    columnConfig={columnConfig}
-                />
-                <WfoTableDataRows
-                    css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
-                    data={data}
-                    columnConfig={columnConfig}
-                />
-            </>
+            <WfoGroupedTableGroups
+                ref={reference}
+                data={data}
+                columnConfig={columnConfig}
+                groupNameLabel={groupNameLabel}
+                nestingLevel={nestingLevel}
+            />
         );
-    }
-
-    return (
-        <WfoGroupedTableGroups
-            data={data}
-            columnConfig={columnConfig}
-            groupNameLabel={groupNameLabel}
-            nestingLevel={nestingLevel}
-        />
-    );
-};
+    },
+);
+WfoExpandedGroupRow.displayName = 'WfoExpandedGroupRow';

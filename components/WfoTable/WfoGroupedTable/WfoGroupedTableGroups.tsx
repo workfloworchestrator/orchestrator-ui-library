@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Ref, useImperativeHandle } from 'react';
 
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -7,6 +7,11 @@ import { WfoGroupedTableProps } from '@/components/WfoTable/WfoGroupedTable/WfoG
 import { useGroupedTableConfig } from '@/components/WfoTable/WfoGroupedTable/useGroupedTableConfig';
 import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 
+export type WfoGroupedTableGroupsRef = {
+    expandAllRows: () => void;
+    collapseAllRows: () => void;
+};
+
 export type WfoGroupedTableGroupsProps<T extends object> = Pick<
     WfoGroupedTableProps<T>,
     'columnConfig' | 'data' | 'groupNameLabel'
@@ -14,39 +19,58 @@ export type WfoGroupedTableGroupsProps<T extends object> = Pick<
     nestingLevel?: number;
 };
 
-export const WfoGroupedTableGroups = <T extends object>({
-    data,
-    groupNameLabel,
-    columnConfig,
-    nestingLevel = 1,
-}: WfoGroupedTableGroupsProps<T>) => {
-    const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
-    const { getNestingStyle } = useWithOrchestratorTheme(
-        getWfoGroupedTableStyles,
-    );
+export const WfoGroupedTableGroups = React.forwardRef(
+    <T extends object>(
+        {
+            data,
+            groupNameLabel,
+            columnConfig,
+            nestingLevel = 1,
+        }: WfoGroupedTableGroupsProps<T>,
+        reference: Ref<WfoGroupedTableGroupsRef>,
+    ) => {
+        const { expandedRowStyle } =
+            useWithOrchestratorTheme(getWfoTableStyles);
+        const { getNestingStyle } = useWithOrchestratorTheme(
+            getWfoGroupedTableStyles,
+        );
 
-    const {
-        groups,
-        groupColumnConfig,
-        uniqueRowIdToExpandedRowMap,
-        toggleExpandedRow,
-    } = useGroupedTableConfig({
-        data,
-        groupNameLabel,
-        columnConfig,
-        nestingLevel,
-    });
+        const {
+            groups,
+            groupColumnConfig,
+            uniqueRowIdToExpandedRowMap,
+            toggleExpandedRow,
+            collapseAllRows,
+            expandAllRows,
+        } = useGroupedTableConfig({
+            data,
+            groupNameLabel,
+            columnConfig,
+            nestingLevel,
+        });
 
-    return (
-        <WfoTableDataRows
-            css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
-            data={groups}
-            columnConfig={groupColumnConfig}
-            onRowClick={(row) => toggleExpandedRow(row.groupName)}
-            rowExpandingConfiguration={{
-                uniqueRowId: 'groupName',
-                uniqueRowIdToExpandedRowMap,
-            }}
-        />
-    );
-};
+        useImperativeHandle(reference, () => ({
+            expandAllRows: () => {
+                expandAllRows();
+            },
+            collapseAllRows: () => {
+                // Todo might not be needed
+                collapseAllRows();
+            },
+        }));
+
+        return (
+            <WfoTableDataRows
+                css={[expandedRowStyle, getNestingStyle(nestingLevel)]}
+                data={groups}
+                columnConfig={groupColumnConfig}
+                onRowClick={(row) => toggleExpandedRow(row.groupName)}
+                rowExpandingConfiguration={{
+                    uniqueRowId: 'groupName',
+                    uniqueRowIdToExpandedRowMap,
+                }}
+            />
+        );
+    },
+);
+WfoGroupedTableGroups.displayName = 'WfoGroupedTableGroups2';
