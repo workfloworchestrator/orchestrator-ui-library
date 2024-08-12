@@ -3,8 +3,7 @@ default:
     - echo "Logging in and setting up docker"
     - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
     - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
-    # - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
-    - docker buildx create --use --platform=linux/amd64 --name multi-platform-builder || true
+    - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
 
 stages:
   - pre-build
