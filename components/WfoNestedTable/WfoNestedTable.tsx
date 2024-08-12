@@ -17,7 +17,7 @@ import { ExpandedRowParams } from '@/types';
 
 import { useExpandedRowMap } from './useExpandedRowMap';
 
-export type WfoExpandableRowTable<T extends object, E extends object> = Omit<
+export type WfoNestedTable<T extends object, E extends object> = Omit<
     WfoBasicTableProps<T>,
     | 'isExpandable'
     | 'itemIdToExpandedRowMap'
@@ -36,13 +36,13 @@ export type WfoExpandableRowTable<T extends object, E extends object> = Omit<
     renderExpandedRow: (params: ExpandedRowParams<E, T>) => React.ReactNode;
 };
 
-export const WfoExpandableRowTable = <T extends object, E extends object>({
+export const WfoNestedTable = <T extends object, E extends object>({
     data,
     columns,
     expandedRowColumns,
     renderExpandedRow,
     itemId,
-}: WfoExpandableRowTable<T, E>) => {
+}: WfoNestedTable<T, E>) => {
     const { expandableTableStyle } = useWithOrchestratorTheme(
         getWfoBasicTableStyles,
     );

@@ -13,16 +13,12 @@ import {
 
 import { SurfNmsServiceStatusBadge } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
-import { WfoExpandableRowTable } from '@/components';
+import { WfoNestedTable } from '@/components';
 import {
     PortsForChassisQueryVariables,
     useGetPortsForChassisQuery,
 } from '@/rtk';
-import {
-    ExpandedRowParams,
-    NmsPortTableColumns,
-    NmsServiceStatus,
-} from '@/types';
+import { ExpandedRowParams, NmsPortTableColumns } from '@/types';
 
 import {
     NmsPortTableExpandedRowColumns,
@@ -70,9 +66,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             filterable: false,
             sortable: false,
             render: (cellValue) => (
-                <SurfNmsServiceStatusBadge
-                    serviceStatus={cellValue as NmsServiceStatus}
-                />
+                <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
             ),
         },
         description: {
@@ -109,7 +103,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 width: '150',
                 filterable: false,
                 sortable: false,
-                render: () => 'Example VLAN Range',
             },
             status: {
                 field: 'status',
@@ -117,14 +110,15 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 width: '150',
                 filterable: false,
                 sortable: false,
-                render: () => 'Example status',
+                render: (cellValue) => (
+                    <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
+                ),
             },
             description: {
                 field: 'description',
                 name: t('description'),
                 filterable: false,
                 sortable: false,
-                render: () => 'Example description',
             },
         };
 
@@ -156,10 +150,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     return (
         <>
             <EuiSpacer />
-            <WfoExpandableRowTable<
-                NmsPortTableColumns,
-                NmsPortTableExpandedRowColumns
-            >
+            <WfoNestedTable<NmsPortTableColumns, NmsPortTableExpandedRowColumns>
                 data={mapNmsPortsToNmsPortTableListItems(data)}
                 columns={columns}
                 expandedRowColumns={expandedRowColumns}

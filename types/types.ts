@@ -501,7 +501,7 @@ export type NmsChassisPort = {
 export type NmsPortTableColumns = {
     subscriptionId: string;
     name: string;
-    status: string;
+    status: NmsServiceStatus;
     description: string;
     patch: string;
     speed: string;
@@ -578,4 +578,19 @@ export type CustomerWithSubscriptions = Customer & {
         Subscription,
         'subscriptionId' | 'description' | 'product'
     >[];
+};
+
+export type Sap = {
+    vlanrange: string;
+    portSubscriptionId: string;
+};
+
+export type InUseBySubscription = {
+    description: string;
+    saps: Sap[];
+};
+
+export type SubscriptionWithInUseBySubscriptions = {
+    subscriptionId: string;
+    inUseBy: InUseBySubscription[];
 };

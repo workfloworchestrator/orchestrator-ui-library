@@ -3,8 +3,10 @@ import {
     GraphqlFilter,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { NmsPortTableExpandedRowColumns } from '@/components/SurfNms/SurfNmsChassisDetailPage';
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import {
+    InUseBySubscription,
     NmsChassis,
     NmsChassisListItem,
     NmsChassisPort,
@@ -14,6 +16,8 @@ import {
     NmsService,
     NmsServiceListItem,
     NmsServiceStatus,
+    Sap,
+    SubscriptionWithInUseBySubscriptions,
 } from '@/types';
 
 export const mapGraphQlSubscriptionsResultToPageInfo = (
@@ -57,6 +61,26 @@ export const mapNmsPortsToNmsPortTableListItems = (
         status: NmsServiceStatus.NOT_AVAILABLE,
         subscriptionId: port.subscriptionId,
     }));
+};
+
+export const mapNmsSubscriptionToNmsVlanListItems = (
+    subscriptionWithInUseBy?: SubscriptionWithInUseBySubscriptions,
+): NmsPortTableExpandedRowColumns[] => {
+    if (!subscriptionWithInUseBy) {
+        return [];
+    }
+    const { inUseBy } = subscriptionWithInUseBy;
+
+    return inUseBy?.flatMap((subscription: InUseBySubscription) => {
+        const { saps, description } = subscription;
+        return saps?.flatMap((sap: Sap) => {
+            return {
+                description: description,
+                status: NmsServiceStatus.NOT_AVAILABLE,
+                vlanRange: sap.vlanrange,
+            };
+        });
+    });
 };
 
 export const mapSubscriptionsToNmsCustomersPortListItems = (

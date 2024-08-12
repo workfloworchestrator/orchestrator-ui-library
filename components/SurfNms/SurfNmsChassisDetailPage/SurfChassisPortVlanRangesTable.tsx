@@ -1,12 +1,17 @@
 import React from 'react';
 
-import { EuiFlexGroup, EuiText } from '@elastic/eui';
+import { EuiFlexGroup } from '@elastic/eui';
 import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
 import {
     WfoBasicTable,
     WfoTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { mapNmsSubscriptionToNmsVlanListItems } from '@/components';
+import {
+    VlansForPortSubscriptionQueryVariables,
+    useGetVlansForPortSubscriptionQuery,
+} from '@/rtk/endpoints/vlanRangesForPort';
 import { NmsPortTableColumns } from '@/types';
 
 export type NmsPortTableExpandedRowColumns = Pick<
@@ -25,14 +30,20 @@ export const SurfChassisPortVlanRangesTable = ({
     customTableStyle: SerializedStyles;
     extraData?: NmsPortTableColumns;
 }) => {
+    const graphqlQueryVariables: VlansForPortSubscriptionQueryVariables = {
+        id: extraData?.subscriptionId ?? '',
+    };
+
+    const { data, isLoading } = useGetVlansForPortSubscriptionQuery(
+        graphqlQueryVariables,
+    );
+    const mappedData = mapNmsSubscriptionToNmsVlanListItems(data);
+
     return (
         <EuiFlexGroup direction="column">
-            <EuiText>
-                This id will be used to fetch more info:{' '}
-                <b>{extraData?.subscriptionId}</b>
-            </EuiText>
             <WfoBasicTable
-                data={[]}
+                isLoading={isLoading}
+                data={mappedData}
                 columns={columns}
                 customTableStyle={customTableStyle}
             />
