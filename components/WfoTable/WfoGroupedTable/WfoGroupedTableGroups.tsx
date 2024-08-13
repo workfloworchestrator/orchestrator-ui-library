@@ -9,7 +9,6 @@ import { WfoTableDataRows } from '@/components/WfoTable/WfoTableDataRows';
 
 export type WfoGroupedTableGroupsRef = {
     expandAllRows: () => void;
-    collapseAllRows: () => void;
 };
 
 export type WfoGroupedTableGroupsProps<T extends object> = Pick<
@@ -42,7 +41,6 @@ export const WfoGroupedTableGroups = React.forwardRef(
             groupColumnConfig,
             uniqueRowIdToExpandedRowMap,
             toggleExpandedRow,
-            collapseAllRows,
             expandAllRows,
         } = useGroupedTableConfig({
             data,
@@ -55,10 +53,6 @@ export const WfoGroupedTableGroups = React.forwardRef(
         useImperativeHandle(reference, () => ({
             expandAllRows: () => {
                 expandAllRows();
-            },
-            collapseAllRows: () => {
-                // Todo might not be needed
-                collapseAllRows();
             },
         }));
 
