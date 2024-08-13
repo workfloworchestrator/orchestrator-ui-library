@@ -25,19 +25,17 @@ export const useGroupedTableConfig = <T extends object>({
     nestingLevel = 0,
     notifyParent,
 }: UseGroupedTableConfigProps<T>) => {
-    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
+    const groupReferences = useRef(new Map<string, WfoGroupedTableGroupsRef>());
 
+    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
     const [isAllGroupsExpanded, setIsAllGroupsExpanded] = useState(false);
     const [isAllSubgroupsExpanded, setIsAllSubgroupsExpanded] = useState<
         string[]
     >([]);
 
+    // Expanding all children needs another render cycle, because they do not exist in the DOM yet
     const [isExpanding, setIsExpanding] = useState(false);
 
-    // Group references of EXPANDED rows
-    const groupReferences = useRef(new Map<string, WfoGroupedTableGroupsRef>());
-
-    // While expanding all rows
     useEffect(() => {
         if (isExpanding) {
             groupReferences.current.forEach((ref) => {
@@ -134,8 +132,8 @@ export const useGroupedTableConfig = <T extends object>({
 
         if (groupHasData) {
             setExpandedRowIds((prevState) => {
+                // Collapse group
                 if (prevState.includes(groupName)) {
-                    // Collapse group
                     setIsAllGroupsExpanded(false);
                     return prevState.filter((value) => value !== groupName);
                 }
