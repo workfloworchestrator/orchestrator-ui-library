@@ -36,7 +36,7 @@ export const WfoNmsServicesPage = () => {
             pageSize: tableDefaults?.selectedPageSize || DEFAULT_PAGE_SIZE,
             sortBy: {
                 field: 'description',
-                order: SortOrder.DESC,
+                order: SortOrder.ASC,
             },
         });
 
