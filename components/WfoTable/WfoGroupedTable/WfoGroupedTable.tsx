@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { EuiButton, EuiSpacer } from '@elastic/eui';
+import { useTranslations } from 'next-intl';
+
+import { EuiButtonEmpty, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WfoTable, WfoTableProps, getWfoTableStyles } from '@/components';
@@ -32,6 +34,8 @@ export const WfoGroupedTable = <T extends object>({
     const { headerStyle, rowStyle, cellStyle } =
         useWithOrchestratorTheme(getWfoTableStyles);
 
+    const t = useTranslations('wfoComponents.wfoGroupedTable');
+
     const {
         groups,
         groupColumnConfig,
@@ -56,19 +60,20 @@ export const WfoGroupedTable = <T extends object>({
 
     return (
         <>
-            <EuiButton
-                onClick={() => expandAllRows()}
-                disabled={disableExpandButton}
-            >
-                Expand ALL
-            </EuiButton>
-            <EuiButton
-                onClick={() => collapseAllRows()}
-                disabled={!disableExpandButton}
-            >
-                Collapse ALL
-            </EuiButton>
-            <EuiSpacer />
+            <EuiFlexGroup justifyContent="flexEnd">
+                <EuiButtonEmpty
+                    size="xs"
+                    onClick={() =>
+                        disableExpandButton
+                            ? collapseAllRows()
+                            : expandAllRows()
+                    }
+                >
+                    {disableExpandButton ? t('collapse') : t('expand')}
+                </EuiButtonEmpty>
+            </EuiFlexGroup>
+
+            <EuiSpacer size="xs" />
 
             <WfoTable
                 className={className}
@@ -91,7 +96,7 @@ export const WfoGroupedTable = <T extends object>({
                     uniqueRowId: 'groupName',
                     uniqueRowIdToExpandedRowMap,
                 }}
-                onRowClick={(row) => toggleExpandedRow(row.groupName)}
+                onRowClick={({ groupName }) => toggleExpandedRow(groupName)}
             />
         </>
     );
