@@ -37,6 +37,8 @@ export const WfoGroupedTable = <T extends object>({
         groupColumnConfig,
         numberOfColumnsInnerTable,
         uniqueRowIdToExpandedRowMap,
+        isAllGroupsExpanded,
+        isAllSubgroupsExpanded,
         toggleExpandedRow,
         expandAllRows,
         collapseAllRows,
@@ -46,10 +48,24 @@ export const WfoGroupedTable = <T extends object>({
         columnConfig,
     });
 
+    const disableExpandButton =
+        isAllGroupsExpanded &&
+        groups.every(({ groupName }) =>
+            isAllSubgroupsExpanded.includes(groupName),
+        );
+
     return (
         <>
-            <EuiButton onClick={() => expandAllRows()}>Expand ALL</EuiButton>
-            <EuiButton onClick={() => collapseAllRows()}>
+            <EuiButton
+                onClick={() => expandAllRows()}
+                disabled={disableExpandButton}
+            >
+                Expand ALL
+            </EuiButton>
+            <EuiButton
+                onClick={() => collapseAllRows()}
+                disabled={!disableExpandButton}
+            >
                 Collapse ALL
             </EuiButton>
             <EuiSpacer />

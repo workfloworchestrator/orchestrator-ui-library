@@ -17,6 +17,7 @@ export type WfoGroupedTableGroupsProps<T extends object> = Pick<
     'columnConfig' | 'data' | 'groupNameLabel'
 > & {
     nestingLevel?: number;
+    onExpandRowChange: (isAllExpanded: boolean) => void;
 };
 
 export const WfoGroupedTableGroups = React.forwardRef(
@@ -26,6 +27,7 @@ export const WfoGroupedTableGroups = React.forwardRef(
             groupNameLabel,
             columnConfig,
             nestingLevel = 1,
+            onExpandRowChange,
         }: WfoGroupedTableGroupsProps<T>,
         reference: Ref<WfoGroupedTableGroupsRef>,
     ) => {
@@ -47,6 +49,7 @@ export const WfoGroupedTableGroups = React.forwardRef(
             groupNameLabel,
             columnConfig,
             nestingLevel,
+            notifyParent: onExpandRowChange,
         });
 
         useImperativeHandle(reference, () => ({

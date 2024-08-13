@@ -15,6 +15,7 @@ export type UseGroupedTableConfigProps<T extends object> = Pick<
     'columnConfig' | 'data' | 'groupNameLabel'
 > & {
     nestingLevel?: number;
+    notifyParent?: (meAndAllMySubgroupsAreExpanded: boolean) => void;
 };
 
 export const useGroupedTableConfig = <T extends object>({
@@ -22,8 +23,15 @@ export const useGroupedTableConfig = <T extends object>({
     columnConfig,
     groupNameLabel,
     nestingLevel = 0,
+    notifyParent,
 }: UseGroupedTableConfigProps<T>) => {
     const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
+
+    const [isAllGroupsExpanded, setIsAllGroupsExpanded] = useState(false);
+    const [isAllSubgroupsExpanded, setIsAllSubgroupsExpanded] = useState<
+        string[]
+    >([]);
+
     const [isExpanding, setIsExpanding] = useState(false);
 
     // Group references of EXPANDED rows
@@ -38,6 +46,17 @@ export const useGroupedTableConfig = <T extends object>({
             setIsExpanding(false);
         }
     }, [isExpanding]);
+
+    useEffect(() => {
+        if (notifyParent) {
+            notifyParent(
+                isAllGroupsExpanded &&
+                    groups.every(({ groupName }) =>
+                        isAllSubgroupsExpanded.includes(groupName),
+                    ),
+            );
+        }
+    }, [isAllSubgroupsExpanded, isAllGroupsExpanded]);
 
     const groups: GroupType[] = getObjectKeys(data).map((key) => ({
         groupName: key.toString(),
@@ -92,6 +111,15 @@ export const useGroupedTableConfig = <T extends object>({
                 columnConfig={columnConfig}
                 groupNameLabel={groupNameLabel}
                 nestingLevel={nestingLevel + 1}
+                onExpandRowChange={(isAllSubgroupsExpanded) =>
+                    setIsAllSubgroupsExpanded((prevState) => {
+                        if (isAllSubgroupsExpanded) {
+                            return [...prevState, groupName];
+                        }
+
+                        return prevState.filter((id) => id !== groupName);
+                    })
+                }
             />
         );
 
@@ -108,10 +136,19 @@ export const useGroupedTableConfig = <T extends object>({
             setExpandedRowIds((prevState) => {
                 if (prevState.includes(groupName)) {
                     // Collapse group
+                    setIsAllGroupsExpanded(false);
                     return prevState.filter((value) => value !== groupName);
                 }
 
                 // Expand group
+                if (prevState.length + 1 >= groups.length) {
+                    setIsAllGroupsExpanded(true);
+                }
+                if (Array.isArray(groupData)) {
+                    setIsAllSubgroupsExpanded((prevState) => {
+                        return [...prevState, groupName];
+                    });
+                }
                 return [...prevState, groupName];
             });
         }
@@ -120,10 +157,15 @@ export const useGroupedTableConfig = <T extends object>({
     const expandAllRows = () => {
         setExpandedRowIds(() => groups.map(({ groupName }) => groupName));
         setIsExpanding(true);
+        setIsAllGroupsExpanded(true);
+        setIsAllSubgroupsExpanded(() =>
+            groups.map(({ groupName }) => groupName),
+        );
     };
 
     const collapseAllRows = () => {
         setExpandedRowIds([]);
+        setIsAllGroupsExpanded(false);
     };
 
     return {
@@ -131,6 +173,8 @@ export const useGroupedTableConfig = <T extends object>({
         numberOfColumnsInnerTable,
         groupColumnConfig,
         uniqueRowIdToExpandedRowMap,
+        isAllGroupsExpanded, // todo combine both into isAllGroupsAndSubgroupsExpanded
+        isAllSubgroupsExpanded,
         toggleExpandedRow,
         expandAllRows,
         collapseAllRows,
