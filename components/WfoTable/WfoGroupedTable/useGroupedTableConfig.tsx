@@ -168,13 +168,18 @@ export const useGroupedTableConfig = <T extends object>({
         setIsAllGroupsExpanded(false);
     };
 
+    const isAllGroupsAndSubgroupsExpanded =
+        isAllGroupsExpanded &&
+        groups.every(({ groupName }) =>
+            isAllSubgroupsExpanded.includes(groupName),
+        );
+
     return {
         groups,
         numberOfColumnsInnerTable,
         groupColumnConfig,
         uniqueRowIdToExpandedRowMap,
-        isAllGroupsExpanded, // todo combine both into isAllGroupsAndSubgroupsExpanded
-        isAllSubgroupsExpanded,
+        isAllGroupsAndSubgroupsExpanded,
         toggleExpandedRow,
         expandAllRows,
         collapseAllRows,
