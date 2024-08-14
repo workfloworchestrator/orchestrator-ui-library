@@ -10,6 +10,7 @@ import {
     CIM_ACCEPT_IMPACT_ENDPOINT,
     CIM_CLOSE_WITHOUT_INFORM_ENDPOINT,
     CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT,
+    CIM_RESTART_INFORM_ENDPOINT,
     CIM_RESTART_OPEN_RELATE_ENDPOINT,
     CIM_TICKETS_ENDPOINT,
 } from '@/constants-surf';
@@ -68,6 +69,28 @@ const ticketDetailApi = orchestratorApi
             >({
                 query: ({ serviceTicketId }) => ({
                     url: `${CIM_TICKETS_ENDPOINT}/${serviceTicketId}${CIM_RESTART_OPEN_RELATE_ENDPOINT}`,
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                invalidatesTags: (result, error, { serviceTicketId }) => [
+                    {
+                        type: CimCacheTags.serviceTickets,
+                        id: serviceTicketId,
+                    },
+                ],
+            }),
+            restartInform: build.mutation<
+                ServiceTicketWithDetails,
+                { serviceTicketId: string }
+            >({
+                query: ({ serviceTicketId }) => ({
+                    url: `${CIM_TICKETS_ENDPOINT}/${serviceTicketId}${CIM_RESTART_INFORM_ENDPOINT}`,
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -229,6 +252,7 @@ export const {
     useCloseTicketWithoutInformMutation,
     useAcceptImpactMutation,
     useRestartOpenRelateMutation,
+    useRestartInformMutation,
     useSendEmailMutation,
     useDeleteTicketMutation,
 } = ticketDetailApi;

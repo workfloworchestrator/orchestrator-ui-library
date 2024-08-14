@@ -4,10 +4,12 @@ import { useTranslations } from 'next-intl';
 
 import { EuiFlexGroup, EuiFlexItem, EuiPanel, EuiText } from '@elastic/eui';
 import {
+    WfoCheckmarkCircleFill,
     WfoChevronDown,
     WfoChevronUp,
     WfoContactEnvelopeFill,
     formatDate,
+    useOrchestratorTheme,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -30,6 +32,7 @@ export const SurfEmailStep = React.forwardRef(
         const t = useTranslations(
             'cim.serviceTickets.detail.tabDetails.sentEmails',
         );
+        const { theme } = useOrchestratorTheme();
         const { isExpanded, step } = emailListItem;
 
         const {
@@ -62,7 +65,11 @@ export const SurfEmailStep = React.forwardRef(
                         <SurfAvatar
                             stepStatus={step.status}
                             icon={<WfoContactEnvelopeFill />}
-                            hasCheckmark={true}
+                            extraIcon={
+                                <WfoCheckmarkCircleFill
+                                    color={theme.colors.success}
+                                />
+                            }
                         />
 
                         <EuiFlexItem grow={0}>

@@ -24,6 +24,8 @@
                 "successfullyCreated": "Service ticket is succesvol aangemaakt",
                 "openRelateFailed": "Herstarten Open Relate actie mislukt",
                 "openRelateSuccess": "Herstarten Open Relate actie was succesvol",
+                "informSuccess": "Herstarten Inform actie was succesvol",
+                "informFailed": "Herstarten Inform actie mislukt",
                 "backendProblem": "CIM backend onbereikbaar",
                 "ticketDeleted": "Service ticket is succesvol verwijderd",
                 "failedToDeleteTicket": "Verwijderen van servicekaart mislukt.",

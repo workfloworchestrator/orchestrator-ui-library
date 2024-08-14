@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import {
     EuiHorizontalRule,
+    EuiLoadingSpinner,
     EuiPanel,
     EuiSpacer,
     EuiText,
@@ -12,7 +13,10 @@ import {
 } from '@elastic/eui';
 import {
     WfoBell,
+    WfoCheckmarkCircleFill,
+    WfoXCircleFill,
     formatDateCetWithUtc,
+    useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfAvatar } from '@/components/SurfAvatar/SurfAvatar';
@@ -28,9 +32,50 @@ export const SurfServiceTicketNotificationLog = ({
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.notificationLog',
     );
+    const { theme } = useOrchestratorTheme();
+
+    const LogStateIcon = ({
+        logCompleted,
+        transitionAction,
+    }: {
+        logCompleted: boolean;
+        transitionAction?: string;
+    }) => {
+        switch (true) {
+            case logCompleted:
+                return <WfoCheckmarkCircleFill color={theme.colors.success} />;
+            case transitionAction && transitionAction.length > 0:
+                return (
+                    <div css={{ width: 24, height: 24 }}>
+                        <EuiLoadingSpinner
+                            size={'xxl'}
+                            css={{ width: 20, height: 20 }}
+                        />
+                    </div>
+                );
+            default:
+                return <WfoXCircleFill color={theme.colors.danger} />;
+        }
+    };
+
     const items = serviceTicketDetail.logs.map((log, index) => {
         return {
-            icon: <SurfAvatar stepStatus={log.log_type} icon={<WfoBell />} />,
+            icon: (
+                <div css={{ transform: `translateX(${theme.size.m})` }}>
+                    <SurfAvatar
+                        stepStatus={log.log_type}
+                        extraIcon={
+                            <LogStateIcon
+                                logCompleted={log.completed}
+                                transitionAction={
+                                    serviceTicketDetail.transition_action
+                                }
+                            />
+                        }
+                        icon={<WfoBell />}
+                    />
+                </div>
+            ),
             iconAriaLabel: log.log_type,
             children: (
                 <>

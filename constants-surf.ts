@@ -23,6 +23,7 @@ export const CIM_CREATE_SERVICE_TICKET_ENDPOINT = '/create';
 export const CIM_ABORT_TICKET_ENDPOINT = '/abort';
 export const CIM_CLOSE_WITHOUT_INFORM_ENDPOINT = '/close-without-inform';
 export const CIM_RESTART_OPEN_RELATE_ENDPOINT = '/restart-open-relate-job';
+export const CIM_RESTART_INFORM_ENDPOINT = '/restart-inform';
 
 // Other
 export const ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY = 'activeTicketsTable';
