@@ -184,7 +184,7 @@
                 },
                 "ports": {
                     "vlanRange": "VLAN range",
-                    "name": "Device",
+                    "name": "Port",
                     "status": "Status",
                     "description": "Description",
                     "speed": "Speed",
@@ -202,10 +202,11 @@
         },
         "customers": {
             "detail": {
+                "customer": "Customer",
                 "loadingCustomer": "Loading customer...",
                 "ports": {
                     "node": "Node",
-                    "device": "Device",
+                    "device": "Port",
                     "status": "Status",
                     "description": "Description",
                     "speed": "Speed",

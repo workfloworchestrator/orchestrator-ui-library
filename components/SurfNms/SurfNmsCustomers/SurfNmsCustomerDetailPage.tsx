@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import { EuiPageHeader } from '@elastic/eui';
+import { EuiFlexGroup, EuiPageHeader, EuiSpacer } from '@elastic/eui';
 import {
     WfoError,
     WfoFilterTab,
@@ -42,7 +42,7 @@ export const SurfNmsCustomerDetailPage = () => {
         return data?.find((customer) => customer.shortcode === abbr);
     };
     const currentCustomer = findCustomerByAbbr(customerAbbr as string);
-    const pageTitle = `${currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')} (${customerAbbr})`;
+    const pageSubTitle = `${currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')} (${customerAbbr})`;
 
     if (isLoading) {
         return <WfoLoading />;
@@ -52,8 +52,16 @@ export const SurfNmsCustomerDetailPage = () => {
         return <WfoError />;
     }
 
+    const pageTitle = (
+        <EuiFlexGroup alignItems={'center'} gutterSize="s">
+            <p>{t('customer')}</p>
+            <p>{!isLoading && <h1>– {pageSubTitle}</h1>}</p>
+        </EuiFlexGroup>
+    );
+
     return (
         <>
+            <EuiSpacer />
             <EuiPageHeader pageTitle={pageTitle} />
             <WfoFilterTabs
                 tabs={customerDetailPageTabs}

@@ -108,13 +108,6 @@ export const SurfNmsCustomerPortsList = ({
                 name: t('device'),
                 sortable: true,
                 filterable: false,
-                render: (value, object) => (
-                    <Link
-                        href={`${PATH_SUBSCRIPTIONS}/${object.portSubscriptionId}`}
-                    >
-                        {value}
-                    </Link>
-                ),
                 width: '100',
             },
             status: {
@@ -133,6 +126,13 @@ export const SurfNmsCustomerPortsList = ({
                 width: '400',
                 sortable: true,
                 filterable: false,
+                render: (value, object) => (
+                    <Link
+                        href={`${PATH_SUBSCRIPTIONS}/${object.portSubscriptionId}`}
+                    >
+                        {value}
+                    </Link>
+                ),
             },
             speed: {
                 field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_SPEED,

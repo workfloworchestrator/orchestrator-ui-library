@@ -162,11 +162,33 @@
                     "services": "Services",
                     "customers": "Klanten"
                 },
+                "general": {
+                    "subscriptionId": "Subscription ID",
+                    "blockTitleSubscriptionDetails": "Subscription details",
+                    "productType": "Product type",
+                    "subscriptionDescription": "Subscription beschrijving",
+                    "owner": "Eigenaar",
+                    "status": "Status",
+                    "insync": "In sync",
+                    "model": "Model",
+                    "loopbackAddress": "Loopback adres",
+                    "swLoad": "SW versie",
+                    "note": "Notitie",
+                    "externalLinks": "Externe links"
+                },
                 "common": {
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
                     "note": "Notitie"
+                },
+                "ports": {
+                    "vlanRange": "VLAN range",
+                    "name": "Poort",
+                    "status": "Status",
+                    "description": "Beschrijving",
+                    "speed": "Snelheid",
+                    "patch": "Patch"
                 },
                 "services": {
                     "serviceType": "Service type"
@@ -180,10 +202,11 @@
         },
         "customers": {
             "detail": {
+                "customer": "Klant",
                 "loadingCustomer": "Klant laden...",
                 "ports": {
                     "node": "Node",
-                    "device": "Apparaat",
+                    "device": "Poort",
                     "status": "Status",
                     "description": "Omschrijving",
                     "speed": "Snelheid",

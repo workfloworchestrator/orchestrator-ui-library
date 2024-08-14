@@ -1,9 +1,15 @@
 import React from 'react';
 
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import { EuiFlexGroup, EuiFlexItem, EuiSpacer, EuiText } from '@elastic/eui';
+import {
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiPageHeader,
+    EuiSpacer,
+} from '@elastic/eui';
 import {
     WfoError,
     WfoFilterTab,
@@ -25,6 +31,7 @@ import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
 
 export const SurfNmsChassisDetailPage = () => {
     const router = useRouter();
+    const t = useTranslations('nms.tabs');
     const { chassisId } = router.query;
     const [activeTab, setActiveTab] = useQueryParam<string, string>(
         'activeTab',
@@ -32,7 +39,7 @@ export const SurfNmsChassisDetailPage = () => {
     );
     const subscriptionId = chassisId?.toString() || '';
 
-    const { data, isFetching } = useGetSubscriptionDetailQuery({
+    const { data, isLoading } = useGetSubscriptionDetailQuery({
         subscriptionId: subscriptionId,
     });
 
@@ -78,13 +85,19 @@ export const SurfNmsChassisDetailPage = () => {
         return <WfoError />;
     }
 
+    const pageTitle = (
+        <EuiFlexGroup alignItems={'center'} gutterSize="s">
+            <p>{t('chassis')}</p>
+            <p>{!isLoading && <h1>– {chassisDetails.name}</h1>}</p>
+        </EuiFlexGroup>
+    );
+
     return (
         <>
+            <EuiSpacer />
             <EuiFlexGroup justifyContent="spaceBetween">
                 <EuiFlexItem grow={true}>
-                    <EuiText>
-                        <h2>{chassisDetails.name}</h2>
-                    </EuiText>
+                    <EuiPageHeader pageTitle={pageTitle} />
                     <EuiSpacer size="m" />
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
@@ -93,7 +106,6 @@ export const SurfNmsChassisDetailPage = () => {
                     />
                 </EuiFlexItem>
             </EuiFlexGroup>
-            <EuiSpacer size="m" />
             <WfoFilterTabs
                 tabs={chassisDetailPageTabs}
                 selectedTab={activeTab}
@@ -106,7 +118,7 @@ export const SurfNmsChassisDetailPage = () => {
             {activeTab === NmsChassisDetailTab.GENERAL &&
                 subscriptionDetail && (
                     <SurfNmsChassisGeneralPage
-                        isLoading={isFetching}
+                        isLoading={isLoading}
                         chassisDetail={chassisDetails}
                         subscriptionDetail={subscriptionDetail}
                     />
