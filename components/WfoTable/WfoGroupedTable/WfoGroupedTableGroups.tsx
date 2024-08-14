@@ -70,4 +70,4 @@ export const WfoGroupedTableGroups = React.forwardRef(
         );
     },
 );
-WfoGroupedTableGroups.displayName = 'WfoGroupedTableGroups2';
+WfoGroupedTableGroups.displayName = 'WfoGroupedTableGroups';
