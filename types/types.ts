@@ -477,6 +477,8 @@ export type NmsChassisDetail = {
     loopbackAddress: string;
     swLoad: string;
     note: string;
+    imsLink: string;
+    grafanaLink: string;
 };
 
 export type NmsNodeChassis = {

@@ -1,5 +1,7 @@
 import { SubscriptionDetail } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
+
 export enum ProductType {
     PORT = 'Port',
     CORELINK = 'Corelink',
@@ -25,7 +27,9 @@ export const getGrafanaPath = (subscription: SubscriptionDetail) => {
         subscription.product.tag !== 'MSC'
     ) {
         if (subscription.product.productType === ProductType.NODE) {
-            const nodeName = subscription.description.split(' ').slice(-1);
+            const nodeName = getChassisNameFromSubscriptionDescription(
+                subscription.description,
+            );
             return `d/000000020/?&var-Hostname=${nodeName}.dcn.surf.net`;
         }
         return `d/v6yLvaQmk/surfnet8-subscription-id?orgId=1&refresh=30s&var-datasource=SURFnet-Subscriptions&var-measurement=NetworkMeasurements_bps_5min&var-subid=${subscription.subscriptionId}`;

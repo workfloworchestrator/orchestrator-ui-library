@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -24,7 +24,6 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfConfigContext } from '@/contexts';
 import { NmsChassisDetail } from '@/types';
 
 interface SurfNmsChassisGeneralPageProps {
@@ -34,9 +33,7 @@ interface SurfNmsChassisGeneralPageProps {
 }
 
 const GRAFANA_LINK_TITLE = 'Grafana';
-const NSO_LINK_TITLE = 'NSO';
 const IMS_LINK_TITLE = 'IMS';
-const SSH_TO_DEVICE_TITLE = 'SSH to device';
 
 export const SurfNmsChassisGeneralPage = ({
     isLoading,
@@ -45,7 +42,6 @@ export const SurfNmsChassisGeneralPage = ({
 }: SurfNmsChassisGeneralPageProps) => {
     const { theme } = useOrchestratorTheme();
     const t = useTranslations('nms.chassis.detail.general');
-    const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
     const router = useRouter();
     const handleClickSubscriptionId = (subscriptionId: string) =>
         router.push(`${PATH_SUBSCRIPTIONS}/${subscriptionId}`);
@@ -113,19 +109,17 @@ export const SurfNmsChassisGeneralPage = ({
         return [
             {
                 value: (
-                    <EuiLink href={grafanaBaseUrl}>
+                    <EuiLink href={chassisDetail.grafanaLink} target="_blank">
                         {GRAFANA_LINK_TITLE}
                     </EuiLink>
                 ),
             },
             {
-                value: <EuiLink href={''}>{NSO_LINK_TITLE}</EuiLink>,
-            },
-            {
-                value: <EuiLink href={imsBaseUrl}>{IMS_LINK_TITLE}</EuiLink>,
-            },
-            {
-                value: <EuiLink href={''}>{SSH_TO_DEVICE_TITLE}</EuiLink>,
+                value: (
+                    <EuiLink href={chassisDetail.imsLink} target="_blank">
+                        {IMS_LINK_TITLE}
+                    </EuiLink>
+                ),
             },
         ];
     };

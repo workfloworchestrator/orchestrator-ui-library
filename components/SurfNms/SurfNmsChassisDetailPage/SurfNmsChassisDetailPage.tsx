@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -20,11 +20,12 @@ import {
     useGetSubscriptionDetailQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ProductType } from '@/components';
+import { ProductType, getGrafanaPath } from '@/components';
 import { SurfNmsChassisDetailPorts } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailPorts';
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
 import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
+import { SurfConfigContext } from '@/contexts';
 import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
 
 import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
@@ -32,6 +33,7 @@ import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
 export const SurfNmsChassisDetailPage = () => {
     const router = useRouter();
     const t = useTranslations('nms.tabs');
+    const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
     const { chassisId } = router.query;
     const [activeTab, setActiveTab] = useQueryParam<string, string>(
         'activeTab',
@@ -45,14 +47,26 @@ export const SurfNmsChassisDetailPage = () => {
 
     const subscriptionDetail = data?.subscription;
     const subscriptionDescription = subscriptionDetail?.description ?? '';
+    const imsNodeId =
+        subscriptionDetail?.productBlockInstances[0].productBlockInstanceValues.find(
+            (productBlockInstance) =>
+                productBlockInstance.field === 'imsNodeId',
+        )?.value ?? '';
+    const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
+    const grafanaLink =
+        (subscriptionDetail &&
+            `${grafanaBaseUrl}/${getGrafanaPath(subscriptionDetail)}`) ||
+        '';
 
     const chassisDetails: NmsChassisDetail = {
         productType: ProductType.NODE,
-        subscriptionDescription: subscriptionDescription,
+        subscriptionDescription,
         name: getChassisNameFromSubscriptionDescription(
             subscriptionDescription,
         ),
-        subscriptionId: subscriptionId,
+        subscriptionId,
+        imsLink,
+        grafanaLink,
         owner: 'Example owner',
         status: 'Active',
         inSync: true,
