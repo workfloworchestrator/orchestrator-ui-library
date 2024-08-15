@@ -10,7 +10,6 @@ import {
     FilterQuery,
     GraphqlQueryVariables,
     PATH_SUBSCRIPTIONS,
-    SortOrder,
     TableColumnKeys,
     WfoDataSorting,
     WfoTableColumns,
@@ -101,8 +100,8 @@ export const WfoNmsServicesList = ({
     };
 
     const dataSorting: WfoDataSorting<NmsServiceListItem> = {
-        field: sortBy?.field ?? 'description',
-        sortOrder: sortBy?.order ?? SortOrder.ASC,
+        field: sortBy.field,
+        sortOrder: sortBy.order,
     };
 
     return (

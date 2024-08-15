@@ -97,8 +97,8 @@ export const SurfNmsChassisList = ({
     };
 
     const dataSorting: WfoDataSorting<NmsChassisListItem> = {
-        field: sortBy?.field,
-        sortOrder: sortBy?.order,
+        field: sortBy.field,
+        sortOrder: sortBy.order,
     };
 
     const mappedData = mapGraphQlSubscriptionsResultToChassisListItems(
