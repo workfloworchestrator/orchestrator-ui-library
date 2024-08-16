@@ -28,12 +28,13 @@ export const mapGraphQlSubscriptionsResultToServicesListItems = (
     subscriptions: NmsService[],
 ): NmsServiceListItem[] =>
     subscriptions.map((subscription: NmsService) => {
-        const { description, product, subscriptionId } = subscription;
+        const { description, product, subscriptionId, customer } = subscription;
         return {
             description,
             subscriptionId,
             status: NmsServiceStatus.NOT_AVAILABLE,
             productType: product.productType,
+            customer: customer,
         };
     });
 
@@ -114,6 +115,9 @@ const serviceFieldMapper = (
             return 'status';
         case 'productType':
             return 'productType';
+        case 'customer':
+            // Backend concatenates object name with the key, e.g. customer.shortcode becomes customerShortcode
+            return 'customerShortcode' as keyof NmsServiceListItem;
         default:
             return field;
     }

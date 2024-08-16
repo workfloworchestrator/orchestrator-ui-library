@@ -29,6 +29,9 @@ query NmsServicesList(
             product {
                 productType
             }
+            customer {
+                shortcode
+            }
         }
         pageInfo {
             totalItems

@@ -25,6 +25,7 @@ import {
     graphQlNmsServicesSortMapper,
     mapGraphQlSubscriptionsResultToServicesListItems,
 } from '@/components/SurfNms/nmsObjectMappers';
+import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { useGetServicesQuery } from '@/rtk/endpoints/nmsServices';
 import { NmsServiceListItem, NmsServiceStatus } from '@/types';
 
@@ -74,9 +75,18 @@ export const WfoNmsServicesList = ({
             ),
         },
         productType: {
-            field: 'productType', // productType
+            field: 'productType',
             name: t('productType'),
             render: (cellValue) => cellValue,
+        },
+        customer: {
+            field: 'customer',
+            name: t('customer'), // todo
+            render: ({ shortcode }) => (
+                <Link href={`${PATH_NMS_CUSTOMERS}/${shortcode}`}>
+                    {shortcode}
+                </Link>
+            ),
         },
     };
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;

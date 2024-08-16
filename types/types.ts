@@ -542,6 +542,7 @@ export type NmsService = {
     subscriptionId?: string;
     status?: string;
     product: Pick<ProductDefinition, 'productType'>;
+    customer: Pick<Customer, 'shortcode'>;
 };
 
 export type NmsServiceListItem = Omit<NmsService, 'product'> & {
