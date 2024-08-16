@@ -55,6 +55,7 @@ export type WfoTableControlColumnConfigItem<T extends object> =
     };
 
 // Applying "Partial" since data should not always be shown in the table, but can still be needed for rendering
+// Not providing a config for a property of T means that the column will not be shown
 export type WfoTableColumnConfig<T extends object> = Partial<
     | {
           [Property in keyof T]: WfoTableDataColumnConfigItem<T, Property>;
