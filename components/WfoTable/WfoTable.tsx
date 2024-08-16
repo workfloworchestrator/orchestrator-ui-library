@@ -54,13 +54,15 @@ export type WfoTableControlColumnConfigItem<T extends object> =
         renderControl: (row: T) => ReactNode;
     };
 
-export type WfoTableColumnConfig<T extends object> =
+// Applying "Partial" since data should not always be shown in the table, but can still be needed for rendering
+export type WfoTableColumnConfig<T extends object> = Partial<
     | {
           [Property in keyof T]: WfoTableDataColumnConfigItem<T, Property>;
       }
     | {
           [key: string]: WfoTableControlColumnConfigItem<T>;
-      };
+      }
+>;
 
 export type WfoTableProps<T extends object> = {
     data: T[];
