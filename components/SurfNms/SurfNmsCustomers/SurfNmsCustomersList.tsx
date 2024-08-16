@@ -16,8 +16,8 @@ import {
 
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 
-interface OptionData {
-    secondaryContent?: string;
+interface SurfNmsCustomersListOption {
+    shortcode?: string;
 }
 
 export const SurfNmsCustomersList = () => {
@@ -29,30 +29,26 @@ export const SurfNmsCustomersList = () => {
         router.push(`${PATH_NMS_CUSTOMERS}/${shortcode}`);
     };
 
-    const options: EuiSelectableOption<OptionData>[] =
+    const options: EuiSelectableOption<SurfNmsCustomersListOption>[] =
         data?.map((customer) => {
             return {
-                onClick: () => {
-                    handleClickCustomer(customer.shortcode);
-                },
                 label: customer.fullname,
                 searchableLabel: customer.shortcode + customer.fullname,
                 title: '',
                 data: {
-                    secondaryContent: customer.shortcode ?? '',
-                    customerId: customer.customerId,
+                    shortcode: customer.shortcode ?? '',
                 },
             };
         }) ?? [];
 
     const renderCustom = (
-        option: EuiSelectableOption<OptionData>,
+        option: EuiSelectableOption<SurfNmsCustomersListOption>,
         searchValue: string,
     ) => (
         <EuiFlexGroup gutterSize="s" alignItems="center">
             <EuiText color={theme.colors.primaryText}>
                 <EuiHighlight search={searchValue}>
-                    {`${option.secondaryContent ?? ''} - ${option.label}`}
+                    {`${option.shortcode ?? ''} - ${option.label}`}
                 </EuiHighlight>
             </EuiText>
         </EuiFlexGroup>
@@ -67,6 +63,10 @@ export const SurfNmsCustomersList = () => {
             css={{ height: `${theme.base * 4}vh` }}
             listProps={{
                 rowHeight: theme.base * 3,
+            }}
+            onChange={(_, __, selectedOption) => {
+                selectedOption.data?.shortcode &&
+                    handleClickCustomer(selectedOption.data.shortcode);
             }}
             renderOption={renderCustom}
             isLoading={isLoading}
