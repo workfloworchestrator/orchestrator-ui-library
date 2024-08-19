@@ -72,12 +72,13 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
     const { inUseBy } = subscriptionWithInUseBy;
 
     return inUseBy?.flatMap((subscription: InUseBySubscription) => {
-        const { saps, description } = subscription;
+        const { saps, description, subscriptionId } = subscription;
         return saps?.flatMap((sap: Sap) => {
             return {
                 description: description,
                 status: NmsServiceStatus.NOT_AVAILABLE,
                 vlanRange: sap.vlanrange,
+                subscriptionId: subscriptionId,
             };
         });
     });

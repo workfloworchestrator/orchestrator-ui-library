@@ -16,6 +16,7 @@ query VlansForPortSubscription($id: ID!) {
         subscriptionId
         inUseBy {
             description
+            subscriptionId
             ... on Sn8LightPathSubscription {
                 vc {
                     saps {
@@ -81,6 +82,7 @@ type VlansForPortSubscriptionResponse = {
 
 type InUseBySubscriptionFromApi = {
     description: string;
+    subscriptionId: string;
     [key: string]: InUseBySubscriptionChild | string;
 };
 
@@ -144,6 +146,7 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
                         return {
                             description: item.description,
                             saps: filteredSaps,
+                            subscriptionId: item.subscriptionId,
                         };
                     },
                 );

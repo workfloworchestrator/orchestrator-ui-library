@@ -119,6 +119,13 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 name: t('description'),
                 filterable: false,
                 sortable: false,
+                render: (value, record) => (
+                    <Link
+                        href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}
+                    >
+                        {value}
+                    </Link>
+                ),
             },
         };
 

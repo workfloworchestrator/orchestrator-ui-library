@@ -19,6 +19,7 @@ export type NmsPortTableExpandedRowColumns = Pick<
     'description' | 'status'
 > & {
     vlanRange: string;
+    subscriptionId?: string;
 };
 
 export const SurfChassisPortVlanRangesTable = ({

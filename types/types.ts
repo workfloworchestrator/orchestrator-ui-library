@@ -588,6 +588,7 @@ export type Sap = {
 };
 
 export type InUseBySubscription = {
+    subscriptionId: string;
     description: string;
     saps: Sap[];
 };
