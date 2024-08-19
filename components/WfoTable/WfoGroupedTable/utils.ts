@@ -31,3 +31,11 @@ export const groupData = <T>(
     ]);
     return Object.fromEntries(entries);
 };
+
+export const getTotalNumberOfRows = <T>(groupedData: GroupedData<T>): number =>
+    Object.entries(groupedData).reduce((totalEntries, entry) => {
+        const value = entry[1];
+        return Array.isArray(value)
+            ? totalEntries + value.length
+            : totalEntries + getTotalNumberOfRows(value);
+    }, 0);

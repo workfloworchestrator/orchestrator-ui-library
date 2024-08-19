@@ -8,7 +8,6 @@ import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-compo
 import { getWfoGroupedTableStyles } from '@/components';
 
 export type WfoExpandableRowProps = {
-    hasData: boolean;
     isExpanded: boolean;
     groupName: string;
     updateExpandedRows: (groupName: string) => void;
@@ -20,11 +19,12 @@ export const WfoExpandableRow: FC<WfoExpandableRowProps> = ({
     numberOfRowsInGroup,
     updateExpandedRows,
     isExpanded,
-    hasData,
 }) => {
     const { expandableRowContainerStyle, expandableRowTextStyle } =
         useWithOrchestratorTheme(getWfoGroupedTableStyles);
     const t = useTranslations('wfoComponents');
+
+    const hasData = numberOfRowsInGroup > 0;
 
     return (
         <div css={expandableRowContainerStyle}>

@@ -1,6 +1,10 @@
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 
-import { ColumnType, WfoTableColumnConfig } from '@/components';
+import {
+    ColumnType,
+    WfoTableColumnConfig,
+    getTotalNumberOfRows,
+} from '@/components';
 import { WfoExpandableRow } from '@/components/WfoTable/WfoGroupedTable/WfoExpandableRow';
 import { WfoExpandedGroupRow } from '@/components/WfoTable/WfoGroupedTable/WfoExpandedGroupRow';
 import {
@@ -68,19 +72,18 @@ export const useGroupedTableConfig = <T extends object>({
             numberOfColumnsToSpan: numberOfColumnsInnerTable,
             renderControl: ({ groupName }) => {
                 const isExpanded = expandedRowIds.includes(groupName);
-
                 const groupData = data[groupName];
-                const numberOfRows = Array.isArray(groupData)
+
+                const numberOfRowsInGroup = Array.isArray(groupData)
                     ? groupData.length
-                    : Object.keys(groupData).length;
+                    : getTotalNumberOfRows(groupData);
 
                 return (
                     <WfoExpandableRow
                         groupName={groupName}
                         isExpanded={isExpanded}
                         updateExpandedRows={toggleExpandedRow}
-                        hasData={numberOfRows > 0}
-                        numberOfRowsInGroup={numberOfRows}
+                        numberOfRowsInGroup={numberOfRowsInGroup}
                     />
                 );
             },
