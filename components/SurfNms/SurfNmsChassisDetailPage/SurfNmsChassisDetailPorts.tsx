@@ -14,6 +14,7 @@ import {
 import { SurfNmsServiceStatusBadge } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
 import { WfoNestedTable } from '@/components';
+import { WfoNestedTable as WfoNestedTable2 } from '@/components/WfoTable/WfoNestedTable/WfoNestedTable';
 import { portComparator } from '@/components/SurfNms/utils';
 import {
     PortsForChassisQueryVariables,
@@ -162,6 +163,16 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
     return (
         <>
+            <EuiSpacer />
+            <WfoNestedTable2
+                data={mapNmsPortsToNmsPortTableListItems(data)}
+                columns={columns}
+                expandedRowColumns={expandedRowColumns}
+                isLoading={isFetching}
+                renderExpandedRow={renderExpandedRow}
+                itemId={'name' as keyof NmsPortTableColumns & object} //TODO Fix typing when merging with GroupedTable's implementation
+            />
+
             <EuiSpacer />
             <WfoNestedTable<NmsPortTableColumns, NmsPortTableExpandedRowColumns>
                 data={sortedData}
