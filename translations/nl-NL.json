@@ -82,7 +82,10 @@
                             "imsCalculatedImpact": "IMS berekende impact",
                             "impactOverrideModalTitle": "Pas impact level aan",
                             "overrideImpactButton": "Pas impact aan",
-                            "changeImsImpactToolTip": "Wijzig de berekende IMS impact"
+                            "changeImsImpactToolTip": "Wijzig de berekende IMS impact",
+                            "collapse": "Inklappen",
+                            "expand": "Uitklappen",
+                            "expanded": "Uitgeklapt"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Klanten",
@@ -102,7 +105,8 @@
                             "effectiveNotificationDescription": "<p>Wordt bepaald door de minimale impact notificatie level (MINL) van de klant, als deze MINL bestaat.</p><br></br><p>Anders is het gelijk aan de standaard minimal impact notification level.</p>",
                             "effectiveImpactDescription": "<p>Wordt bepaald door de NOC manuele overschrijving van de impact.</p><br></br>Als deze niet is gezet, is de effectieve impact gelijk aan de door IMS berekende impact.",
                             "effectiveNotification": "Effectieve notificatie level",
-                            "effectiveImpact": "Effectieve impact"
+                            "effectiveImpact": "Effectieve impact",
+                            "close": "Sluiten"
                         }
                     },
                     "notificationLog": {
@@ -262,7 +266,8 @@
     "wfoComponents": {
         "wfoGroupedTable": {
             "collapse": "Inklappen",
-            "expand": "Uitklappen"
+            "expand": "Uitklappen",
+            "expanded": "Uitgeklapt"
         }
     }
 }

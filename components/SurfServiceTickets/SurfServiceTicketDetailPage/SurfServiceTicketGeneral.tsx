@@ -167,6 +167,7 @@ export const SurfServiceTicketGeneral = ({
                         iconSize={'l'}
                         iconType={'iInCircle'}
                         style={{ marginLeft: theme.size.xxs }}
+                        aria-label={t('defaultSendingLevelModalTitle')}
                     />
                 </>
             ),

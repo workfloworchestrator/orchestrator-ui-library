@@ -61,6 +61,7 @@ export const SurfDeleteServiceTicketButton = ({
             <EuiFlexItem css={{ cursor: 'pointer' }} onClick={deleteAction}>
                 <EuiButtonIcon
                     iconType={() => <WfoTrash color={theme.colors.primary} />}
+                    aria-label={t('deleteQuestion')}
                 />
             </EuiFlexItem>
         ) || <></>)

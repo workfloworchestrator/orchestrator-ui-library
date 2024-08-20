@@ -82,7 +82,10 @@
                             "nocManualOverride": "NOC manual impact override",
                             "impactOverrideModalTitle": "Override impact level",
                             "overrideImpactButton": "Override impact",
-                            "changeImsImpactToolTip": "Change the IMS calculated impact"
+                            "changeImsImpactToolTip": "Change the IMS calculated impact",
+                            "collapse": "Collapse",
+                            "expand": "Expand",
+                            "expanded": "Expanded"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Customers",
@@ -102,7 +105,8 @@
                             "effectiveNotificationDescription": "<p>Is the customer minimal impact notification level (MINL) - if defined.</p><br></br><p>If not defined the default notification level is applied.</p>",
                             "effectiveImpactDescription": "<p>Set by NOC manual impact override - if defined.</p><br></br>If not defined the default IMS impact calculated impact is applied",
                             "effectiveNotification": "Effective notification",
-                            "effectiveImpact": "Effective impact"
+                            "effectiveImpact": "Effective impact",
+                            "close": "Close"
                         }
                     },
                     "notificationLog": {
@@ -263,7 +267,8 @@
     "wfoComponents": {
         "wfoGroupedTable": {
             "collapse": "Collapse",
-            "expand": "Expand"
+            "expand": "Expand",
+            "expanded": "Expanded"
         }
     }
 }

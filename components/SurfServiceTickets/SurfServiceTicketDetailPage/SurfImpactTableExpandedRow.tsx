@@ -259,6 +259,7 @@ export const SurfImpactTableExpandedRow = ({
                                                 float: 'right',
                                                 marginBottom: theme.size.m,
                                             }}
+                                            aria-label={t('close')}
                                         />
                                     </EuiFlexGroup>
                                     <SurfImsCircuitsTable

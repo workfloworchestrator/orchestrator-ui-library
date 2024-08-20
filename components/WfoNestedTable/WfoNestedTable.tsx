@@ -72,7 +72,11 @@ export const WfoNestedTable = <T extends object, E extends object>({
                         iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
                     />
                 ) : (
-                    <EuiButtonIcon disabled iconType="arrowRight" />
+                    <EuiButtonIcon
+                        disabled
+                        iconType="arrowRight"
+                        aria-label={t('expanded')}
+                    />
                 );
             },
         },

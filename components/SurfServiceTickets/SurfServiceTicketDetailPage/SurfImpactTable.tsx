@@ -115,8 +115,8 @@ export const SurfImpactTable = ({
                         onClick={() => toggleDetails(object)}
                         aria-label={
                             itemIdToExpandedRowMapValues[value]
-                                ? 'Collapse'
-                                : 'Expand'
+                                ? t('collapse')
+                                : t('expand')
                         }
                         iconType={
                             itemIdToExpandedRowMapValues[value]
@@ -125,7 +125,11 @@ export const SurfImpactTable = ({
                         }
                     />
                 ) : (
-                    <EuiButtonIcon disabled iconType="arrowRight" />
+                    <EuiButtonIcon
+                        disabled
+                        iconType="arrowRight"
+                        aria-label={t('expanded')}
+                    />
                 );
             },
         },

@@ -51,6 +51,12 @@ export const SurfNmsChassisDetailServices: FC<
         (subscription) => subscription.product.productType,
     ]);
 
+    const groupedDataSortedByProduct = Object.fromEntries(
+        Object.entries(groupedData).sort(([productA], [productB]) =>
+            productA.localeCompare(productB),
+        ),
+    );
+
     const columnConfig: WfoTableColumnConfig<ChassisDetailServiceListItem> = {
         product: {
             label: t('common.service'),
@@ -83,7 +89,7 @@ export const SurfNmsChassisDetailServices: FC<
         <>
             <EuiSpacer />
             <WfoGroupedTable
-                data={groupedData}
+                data={groupedDataSortedByProduct}
                 columnConfig={columnConfig}
                 groupNameLabel={t('services.serviceType')}
                 isLoading={isFetching}
