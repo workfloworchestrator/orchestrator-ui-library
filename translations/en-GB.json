@@ -2,6 +2,7 @@
     "cim": {
         "serviceTickets": {
             "jiraTicketId": "Jira ticket",
+            "priority": "Priority",
             "titleNl": "Title",
             "processState": "State",
             "startDate": "Start time",

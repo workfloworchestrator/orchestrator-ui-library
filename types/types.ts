@@ -48,6 +48,7 @@ export type ServiceTicketDefinition = {
     _id: string;
     statusColorField?: string;
     jira_ticket_id: string;
+    priority?: string;
     opened_by: string;
     process_state: ServiceTicketProcessState;
     start_date: string;
@@ -180,6 +181,7 @@ export enum ImpactedCustomerRelation {
 export enum ServiceTicketType {
     PLANNED_WORK = 'planned work',
     INCIDENT = 'incident',
+    MAJOR_DISRUPTION = 'major disruption', //TODO: This will be renamed to 'grote storing'
 }
 
 export interface BackgroundJobLog {

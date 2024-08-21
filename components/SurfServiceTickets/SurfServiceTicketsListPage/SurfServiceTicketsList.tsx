@@ -33,6 +33,7 @@ import {
 
 const SERVICE_TICKET_FIELD_JIRA_ID: keyof ServiceTicketDefinition =
     'jira_ticket_id';
+const SERVICE_TICKET_PRIORITY: keyof ServiceTicketDefinition = 'priority';
 const SERVICE_TICKET_FIELD_TITLE: keyof ServiceTicketDefinition = 'title_nl';
 const SERVICE_TICKET_FIELD_PROCESS_STATE: keyof ServiceTicketDefinition =
     'process_state';
@@ -126,6 +127,11 @@ export const SurfServiceTicketsList = ({
                 />
             ),
             sortable: true,
+        },
+        priority: {
+            field: SERVICE_TICKET_PRIORITY,
+            name: t('priority'),
+            width: '50',
         },
         title_nl: {
             field: SERVICE_TICKET_FIELD_TITLE,

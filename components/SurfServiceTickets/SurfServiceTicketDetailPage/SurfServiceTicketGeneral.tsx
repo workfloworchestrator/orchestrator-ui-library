@@ -195,7 +195,8 @@ export const SurfServiceTicketGeneral = ({
         },
     ];
 
-    serviceTicketDetail.type === ServiceTicketType.INCIDENT &&
+    (serviceTicketDetail.type === ServiceTicketType.INCIDENT ||
+        serviceTicketDetail.type === ServiceTicketType.MAJOR_DISRUPTION) &&
         subscriptionDetailBlockData.splice(4, 0, {
             key: t('priority'),
             value: serviceTicketDetail.priority ?? '-',
@@ -223,53 +224,59 @@ export const SurfServiceTicketGeneral = ({
                     </WfoInformationModal>
                 )}
                 <EuiSpacer size={'xxl'} />
-                <EuiFlexGroup
-                    justifyContent={'spaceBetween'}
-                    alignItems={'center'}
-                >
-                    <EuiFlexItem grow={7}>
-                        <EuiFlexGroup gutterSize={'s'}>
-                            <EuiFlexItem grow={false}>
-                                <WfoStatistic
-                                    color={theme.colors.primaryText}
-                                />
+                {serviceTicketDetail.type !==
+                    ServiceTicketType.MAJOR_DISRUPTION && (
+                    <>
+                        <EuiFlexGroup
+                            justifyContent={'spaceBetween'}
+                            alignItems={'center'}
+                        >
+                            <EuiFlexItem grow={7}>
+                                <EuiFlexGroup gutterSize={'s'}>
+                                    <EuiFlexItem grow={false}>
+                                        <WfoStatistic
+                                            color={theme.colors.primaryText}
+                                        />
+                                    </EuiFlexItem>
+                                    <EuiFlexItem
+                                        grow={false}
+                                        style={{ paddingRight: theme.size.xxl }}
+                                    >
+                                        <EuiText
+                                            grow={false}
+                                            css={{
+                                                fontWeight:
+                                                    theme.font.weight.semiBold,
+                                            }}
+                                        >
+                                            {t('impactOnSubscriptions')}
+                                        </EuiText>
+                                    </EuiFlexItem>
+                                </EuiFlexGroup>
                             </EuiFlexItem>
-                            <EuiFlexItem
-                                grow={false}
-                                style={{ paddingRight: theme.size.xxl }}
-                            >
-                                <EuiText
-                                    grow={false}
-                                    css={{
-                                        fontWeight: theme.font.weight.semiBold,
-                                    }}
+                            <EuiFlexItem grow={1}>
+                                <EuiButton
+                                    onClick={handleAcceptImpact}
+                                    fill
+                                    iconType={'check'}
+                                    isDisabled={
+                                        !acceptImpactEnabledValues.includes(
+                                            serviceTicketDetail.process_state,
+                                        )
+                                    }
+                                    isLoading={isLoading}
                                 >
-                                    {t('impactOnSubscriptions')}
-                                </EuiText>
+                                    {t('acceptImpact')}
+                                </EuiButton>
                             </EuiFlexItem>
                         </EuiFlexGroup>
-                    </EuiFlexItem>
-                    <EuiFlexItem grow={1}>
-                        <EuiButton
-                            onClick={handleAcceptImpact}
-                            fill
-                            iconType={'check'}
-                            isDisabled={
-                                !acceptImpactEnabledValues.includes(
-                                    serviceTicketDetail.process_state,
-                                )
-                            }
-                            isLoading={isLoading}
-                        >
-                            {t('acceptImpact')}
-                        </EuiButton>
-                    </EuiFlexItem>
-                </EuiFlexGroup>
-                <EuiSpacer size={'m'} />
-                <SurfImpactTable
-                    serviceTicketDetail={serviceTicketDetail}
-                    informCustomersWithIndex={informCustomersWithIndex}
-                />
+                        <EuiSpacer size={'m'} />
+                        <SurfImpactTable
+                            serviceTicketDetail={serviceTicketDetail}
+                            informCustomersWithIndex={informCustomersWithIndex}
+                        />
+                    </>
+                )}
             </>
         )
     );
