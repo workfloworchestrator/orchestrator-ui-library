@@ -82,8 +82,8 @@ export const SurfLirPrefixesPage = () => {
                 tableDefaults?.selectedPageSize ||
                 DEFAULT_LIR_PREFIXES_LIST_PAGE_SIZE,
             sortBy: {
-                field: 'description',
-                order: SortOrder.DESC,
+                field: 'prefix',
+                order: SortOrder.ASC,
             },
         });
 

@@ -113,8 +113,8 @@ export const SurfLirPrefixesList = ({
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<IpPrefixSubscriptionListItem>
     >({
-        field: 'description',
-        sortOrder: SortOrder.DESC,
+        field: 'prefix',
+        sortOrder: SortOrder.ASC,
     });
 
     const [searchQuery, setSearchQuery] = useState<string>('');
