@@ -205,7 +205,8 @@
         "services": {
             "description": "Description",
             "status": "Status",
-            "productType": "Product Type"
+            "productType": "Product Type",
+            "customer": "Customer"
         },
         "customers": {
             "detail": {

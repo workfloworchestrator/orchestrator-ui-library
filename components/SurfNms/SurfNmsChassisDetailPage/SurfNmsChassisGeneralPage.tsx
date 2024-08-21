@@ -48,11 +48,6 @@ export const SurfNmsChassisGeneralPage = ({
 
     const getSubscriptionDetailBlockData = (): WfoKeyValueTableDataType[] => [
         {
-            key: t('productType'),
-            value: chassisDetail.productType,
-            textToCopy: chassisDetail.productType,
-        },
-        {
             key: t('subscriptionDescription'),
             value: subscriptionDetail.description,
         },
@@ -70,10 +65,6 @@ export const SurfNmsChassisGeneralPage = ({
                 </EuiLink>
             ),
             textToCopy: subscriptionDetail.subscriptionId,
-        },
-        {
-            key: t('owner'),
-            value: subscriptionDetail.description,
         },
         {
             key: t('status'),

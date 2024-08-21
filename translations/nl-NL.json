@@ -204,7 +204,8 @@
         "services": {
             "description": "Beschrijving",
             "status": "Status",
-            "productType": "Product Type"
+            "productType": "Product Type",
+            "customer": "Klant"
         },
         "customers": {
             "detail": {
