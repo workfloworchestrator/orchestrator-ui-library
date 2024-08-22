@@ -3,20 +3,15 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import {
-    PATH_SUBSCRIPTIONS,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { PATH_SUBSCRIPTIONS } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ColumnType,
     SurfNmsServiceStatusBadge,
-    WfoTable,
     WfoTableColumnConfig,
-    getWfoGroupedTableStyles,
-    getWfoTableStyles,
     mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
+import { WfoInnerTable } from '@/components/WfoTable/WfoNestedTable/WfoInnerTable';
 import {
     VlansForPortSubscriptionQueryVariables,
     useGetVlansForPortSubscriptionQuery,
@@ -38,11 +33,6 @@ export type SurfChassisPortVlanRangesTableProps = {
 export const SurfChassisPortVlanRangesTable = ({
     subscriptionId,
 }: SurfChassisPortVlanRangesTableProps) => {
-    const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
-    const { innerTableHeaderStyle } = useWithOrchestratorTheme(
-        getWfoGroupedTableStyles,
-    );
-
     const t = useTranslations('nms.chassis.detail.ports');
     const graphqlQueryVariables: VlansForPortSubscriptionQueryVariables = {
         id: subscriptionId,
@@ -85,20 +75,10 @@ export const SurfChassisPortVlanRangesTable = ({
     };
 
     return (
-        <td colSpan={999}>
-            <WfoTable
-                isLoading={isLoading}
-                data={mappedData}
-                columnConfig={columnConfig}
-                css={{
-                    'thead > tr > th': {
-                        ...innerTableHeaderStyle,
-                    },
-                    'tbody > tr > td': {
-                        ...expandedRowStyle,
-                    },
-                }}
-            />
-        </td>
+        <WfoInnerTable
+            data={mappedData}
+            columnConfig={columnConfig}
+            isLoading={isLoading}
+        />
     );
 };

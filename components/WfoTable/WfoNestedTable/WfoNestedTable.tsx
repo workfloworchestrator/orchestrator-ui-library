@@ -10,6 +10,7 @@ import {
     WfoTableColumnConfig,
     WfoTableProps,
 } from '@/components';
+import { WIDTH_BUTTON_COLUMN } from '@/components/WfoTable/WfoNestedTable/constants';
 
 export type WfoNestedTable<T extends object> = Pick<
     WfoTableProps<T>,
@@ -58,7 +59,7 @@ export const WfoNestedTable = <T extends object>({
     const expandButtonColumn: WfoTableColumnConfig<T> = {
         expandButton: {
             columnType: ColumnType.CONTROL,
-            width: 'fit-content',
+            width: WIDTH_BUTTON_COLUMN,
             renderControl: (row) => {
                 const indexKey = row[uniqueRowId];
                 const isExpanded = uniqueRowIdToExpandedRowMap.hasOwnProperty(
