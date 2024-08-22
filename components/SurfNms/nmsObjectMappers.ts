@@ -57,7 +57,7 @@ export const mapNmsPortsToNmsPortTableListItems = (
     return ports.map((port) => ({
         patch: port.patch,
         description: port.description,
-        name: port.name,
+        port: port.name,
         speed: port.speed,
         status: NmsServiceStatus.NOT_AVAILABLE,
         subscriptionId: port.subscriptionId,

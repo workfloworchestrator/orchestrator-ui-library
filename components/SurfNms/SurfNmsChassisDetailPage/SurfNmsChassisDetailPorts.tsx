@@ -46,9 +46,9 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     );
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
-        name: {
+        port: {
             columnType: ColumnType.DATA,
-            label: t('name'), // todo rename to 'port'
+            label: t('port'),
             width: '120',
             isFilterable: false,
             isSortable: false,
@@ -111,7 +111,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 data={sortedData}
                 columnConfig={columns2}
                 isLoading={isFetching}
-                uniqueRowId="name"
+                uniqueRowId="port"
             >
                 {(row) => (
                     <SurfChassisPortVlanRangesTable

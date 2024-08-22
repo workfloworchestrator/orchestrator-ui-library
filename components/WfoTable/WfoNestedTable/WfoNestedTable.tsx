@@ -45,7 +45,6 @@ export const WfoNestedTable = <T extends object>({
     const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
         Record<string, ReactNode>
     >((accumulator, groupName) => {
-        // given the groupName i need the full row again
         const dataRow: T | undefined = data.find(
             (row) => row[uniqueRowId] === groupName,
         );

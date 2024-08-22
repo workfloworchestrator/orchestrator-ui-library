@@ -191,7 +191,7 @@
                 },
                 "ports": {
                     "vlanRange": "VLAN range",
-                    "name": "Poort",
+                    "port": "Poort",
                     "status": "Status",
                     "description": "Beschrijving",
                     "speed": "Snelheid",

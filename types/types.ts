@@ -504,7 +504,7 @@ export type NmsChassisPort = {
 
 export type NmsPortTableColumns = {
     subscriptionId: string;
-    name: string; // todo should be port
+    port: string;
     status: NmsServiceStatus;
     description: string;
     patch: string;
