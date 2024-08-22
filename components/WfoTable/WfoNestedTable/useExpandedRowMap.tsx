@@ -1,46 +1,35 @@
 import React, { ReactNode, useState } from 'react';
 
-import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
-import { WfoBasicTableColumns } from '@orchestrator-ui/orchestrator-ui-components';
-
-import { ExpandedRowParams } from '@/types';
-
-type ExpandedRowMap = Record<string, ReactNode>;
-
-type UseExpandedRowMapProps<T extends object, V extends object> = {
-    data?: Record<string, T[]>;
-    columns: WfoBasicTableColumns<T>;
-    customTableStyle: SerializedStyles;
-    renderExpandedRow: (params: ExpandedRowParams<T, V>) => React.ReactNode;
+type UseExpandedRowMapProps<T extends object> = {
+    renderNestedTable: (groupName: string) => React.ReactNode;
 };
 
-export const useExpandedRowMap = <T extends object, V extends object>({
-    data,
-    columns,
-    customTableStyle,
-    renderExpandedRow,
-}: UseExpandedRowMapProps<T, V>) => {
-    const [itemIdToExpandedRowMap, setItemIdToExpandedRowMap] =
-        useState<ExpandedRowMap>({});
+export const useExpandedRowMap = <T extends object>({
+    renderNestedTable,
+}: UseExpandedRowMapProps<T>) => {
+    // This is the list of ports (groups) that are expanded
+    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
 
-    const updateExpandedRowMap = (key: string, extraData?: V) => {
-        if (itemIdToExpandedRowMap[key]) {
-            const updatedItemIdToExpandedRowMap = { ...itemIdToExpandedRowMap };
-            delete updatedItemIdToExpandedRowMap[key];
-            setItemIdToExpandedRowMap(updatedItemIdToExpandedRowMap);
-        } else {
-            setItemIdToExpandedRowMap({
-                ...itemIdToExpandedRowMap,
-                [key]: renderExpandedRow({
-                    key,
-                    data: data ? data[key] : [],
-                    columns,
-                    customTableStyle,
-                    extraData,
-                }),
-            });
-        }
+    const toggleExpandedRow = (groupName: string, row: T) => {
+        setExpandedRowIds((prevState) => {
+            // Collapse group
+            if (prevState.includes(groupName)) {
+                return prevState.filter((value) => value !== groupName);
+            }
+
+            // Expand group
+            return [...prevState, groupName];
+        });
     };
 
-    return { itemIdToExpandedRowMap, updateExpandedRowMap };
+    const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
+        Record<string, ReactNode>
+    >((accumulator, groupName) => {
+        // Todo: renderNestedTable(subscriptionId) --> means i need the whole row here
+        accumulator[groupName] = renderNestedTable(groupName);
+
+        return accumulator;
+    }, {});
+
+    return { uniqueRowIdToExpandedRowMap, toggleExpandedRow };
 };

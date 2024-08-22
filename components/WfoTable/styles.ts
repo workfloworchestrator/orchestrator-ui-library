@@ -93,6 +93,8 @@ export const getWfoTableStyles = ({ theme }: WfoTheme) => {
     const setWidth = (width?: CSSProperties['width']) =>
         width !== undefined &&
         css({
+            width: width,
+            // Todo verify is this change does not break existing implementations
             minWidth: width,
             maxWidth: width,
             overflow: 'hidden',

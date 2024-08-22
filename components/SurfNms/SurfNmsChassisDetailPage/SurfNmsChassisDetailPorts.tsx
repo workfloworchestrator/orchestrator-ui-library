@@ -11,7 +11,11 @@ import {
     WfoTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServiceStatusBadge } from '@/components';
+import {
+    ColumnType,
+    SurfNmsServiceStatusBadge,
+    WfoTableColumnConfig,
+} from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
 import { WfoNestedTable } from '@/components';
 import { WfoNestedTable as WfoNestedTable2 } from '@/components/WfoTable/WfoNestedTable/WfoNestedTable';
@@ -131,20 +135,63 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             },
         };
 
-    const renderExpandedRow = ({
-        columns,
-        customTableStyle,
-        extraData,
-    }: ExpandedRowParams<
-        NmsPortTableExpandedRowColumns,
-        NmsPortTableColumns
-    >) => (
-        <SurfChassisPortVlanRangesTable
-            columns={columns}
-            customTableStyle={customTableStyle}
-            extraData={extraData}
-        />
-    );
+    // Updated NestedTable
+    const columns2: WfoTableColumnConfig<NmsPortTableColumns> = {
+        name: {
+            columnType: ColumnType.DATA,
+            label: t('name'), // todo rename to 'port'
+            width: '120',
+            isFilterable: false,
+            isSortable: false,
+        },
+        status: {
+            columnType: ColumnType.DATA,
+            label: t('status'),
+            width: '120',
+            isFilterable: false,
+            isSortable: false,
+            renderData: (cellValue) => (
+                <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
+            ),
+        },
+        description: {
+            columnType: ColumnType.DATA,
+            label: t('description'),
+            isFilterable: false,
+            isSortable: false,
+            renderData: (value, record) => (
+                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                    {value}
+                </Link>
+            ),
+        },
+        speed: {
+            columnType: ColumnType.DATA,
+            label: t('speed'),
+            width: '175',
+            isFilterable: false,
+            isSortable: false,
+        },
+        patch: {
+            columnType: ColumnType.DATA,
+            label: t('patch'),
+            isFilterable: false,
+            isSortable: false,
+        },
+    };
+
+    // const renderExpandedRow = ({
+    //     customTableStyle,
+    //     extraData,
+    // }: ExpandedRowParams<
+    //     NmsPortTableExpandedRowColumns,
+    //     NmsPortTableColumns
+    // >) => (
+    //     <SurfChassisPortVlanRangesTable
+    //         columns={expandedRowColumns2}
+    //         extraData={extraData}
+    //     />
+    // );
 
     if (error) {
         return <WfoError />;
@@ -165,23 +212,27 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         <>
             <EuiSpacer />
             <WfoNestedTable2
-                data={mapNmsPortsToNmsPortTableListItems(data)}
-                columns={columns}
-                expandedRowColumns={expandedRowColumns}
-                isLoading={isFetching}
-                renderExpandedRow={renderExpandedRow}
-                itemId={'name' as keyof NmsPortTableColumns & object} //TODO Fix typing when merging with GroupedTable's implementation
-            />
-
-            <EuiSpacer />
-            <WfoNestedTable<NmsPortTableColumns, NmsPortTableExpandedRowColumns>
                 data={sortedData}
-                columns={columns}
-                expandedRowColumns={expandedRowColumns}
+                columnConfig={columns2}
                 isLoading={isFetching}
-                renderExpandedRow={renderExpandedRow}
-                itemId={'name' as keyof NmsPortTableColumns & object} //TODO Fix typing when merging with GroupedTable's implementation
-            />
+                uniqueRowId="name"
+            >
+                {(row) => (
+                    <SurfChassisPortVlanRangesTable
+                        subscriptionId={row.subscriptionId}
+                    />
+                )}
+            </WfoNestedTable2>
+
+            {/*<EuiSpacer />*/}
+            {/*<WfoNestedTable<NmsPortTableColumns, NmsPortTableExpandedRowColumns>*/}
+            {/*    data={sortedData}*/}
+            {/*    columns={columns}*/}
+            {/*    expandedRowColumns={expandedRowColumns}*/}
+            {/*    isLoading={isFetching}*/}
+            {/*    renderExpandedRow={renderExpandedRow}*/}
+            {/*    itemId={'name' as keyof NmsPortTableColumns & object} //TODO Fix typing when merging with GroupedTable's implementation*/}
+            {/*/>*/}
         </>
     );
 };

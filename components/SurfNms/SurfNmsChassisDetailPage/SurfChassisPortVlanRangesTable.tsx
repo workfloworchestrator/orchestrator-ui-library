@@ -1,13 +1,22 @@
 import React from 'react';
 
-import { EuiFlexGroup } from '@elastic/eui';
-import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+
 import {
-    WfoBasicTable,
-    WfoTableColumns,
+    PATH_SUBSCRIPTIONS,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { mapNmsSubscriptionToNmsVlanListItems } from '@/components';
+import {
+    ColumnType,
+    SurfNmsServiceStatusBadge,
+    WfoTable,
+    WfoTableColumnConfig,
+    getWfoGroupedTableStyles,
+    getWfoTableStyles,
+    mapNmsSubscriptionToNmsVlanListItems,
+} from '@/components';
 import {
     VlansForPortSubscriptionQueryVariables,
     useGetVlansForPortSubscriptionQuery,
@@ -22,17 +31,21 @@ export type NmsPortTableExpandedRowColumns = Pick<
     subscriptionId?: string;
 };
 
+export type SurfChassisPortVlanRangesTableProps = {
+    subscriptionId: string;
+};
+
 export const SurfChassisPortVlanRangesTable = ({
-    columns,
-    customTableStyle,
-    extraData,
-}: {
-    columns: WfoTableColumns<NmsPortTableExpandedRowColumns>;
-    customTableStyle: SerializedStyles;
-    extraData?: NmsPortTableColumns;
-}) => {
+    subscriptionId,
+}: SurfChassisPortVlanRangesTableProps) => {
+    const { expandedRowStyle } = useWithOrchestratorTheme(getWfoTableStyles);
+    const { innerTableHeaderStyle } = useWithOrchestratorTheme(
+        getWfoGroupedTableStyles,
+    );
+
+    const t = useTranslations('nms.chassis.detail.ports');
     const graphqlQueryVariables: VlansForPortSubscriptionQueryVariables = {
-        id: extraData?.subscriptionId ?? '',
+        id: subscriptionId,
     };
 
     const { data, isLoading } = useGetVlansForPortSubscriptionQuery(
@@ -40,14 +53,52 @@ export const SurfChassisPortVlanRangesTable = ({
     );
     const mappedData = mapNmsSubscriptionToNmsVlanListItems(data);
 
+    const columnConfig: WfoTableColumnConfig<NmsPortTableExpandedRowColumns> = {
+        vlanRange: {
+            columnType: ColumnType.DATA,
+            label: t('vlanRange'),
+            width: '150px',
+            isFilterable: false,
+            isSortable: false,
+        },
+        status: {
+            columnType: ColumnType.DATA,
+            label: t('status'),
+            width: '150px',
+            isFilterable: false,
+            isSortable: false,
+            renderData: (cellValue) => (
+                <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
+            ),
+        },
+        description: {
+            columnType: ColumnType.DATA,
+            label: t('description'),
+            isFilterable: false,
+            isSortable: false,
+            renderData: (value, record) => (
+                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                    {value}
+                </Link>
+            ),
+        },
+    };
+
     return (
-        <EuiFlexGroup direction="column">
-            <WfoBasicTable
+        <td colSpan={999}>
+            <WfoTable
                 isLoading={isLoading}
                 data={mappedData}
-                columns={columns}
-                customTableStyle={customTableStyle}
+                columnConfig={columnConfig}
+                css={{
+                    'thead > tr > th': {
+                        ...innerTableHeaderStyle,
+                    },
+                    'tbody > tr > td': {
+                        ...expandedRowStyle,
+                    },
+                }}
             />
-        </EuiFlexGroup>
+        </td>
     );
 };
