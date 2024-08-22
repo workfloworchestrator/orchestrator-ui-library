@@ -8,7 +8,6 @@ import {
     PATH_SUBSCRIPTIONS,
     WfoError,
     WfoLoading,
-    WfoTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -24,12 +23,9 @@ import {
     PortsForChassisQueryVariables,
     useGetPortsForChassisQuery,
 } from '@/rtk';
-import { ExpandedRowParams, NmsPortTableColumns } from '@/types';
+import { NmsPortTableColumns } from '@/types';
 
-import {
-    NmsPortTableExpandedRowColumns,
-    SurfChassisPortVlanRangesTable,
-} from './SurfChassisPortVlanRangesTable';
+import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
 export type SurfNmsChassisDetailPortsProps = {
     chassisName: string;
@@ -49,94 +45,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         { skip: !chassisName },
     );
 
-    const columns: WfoTableColumns<NmsPortTableColumns> = {
-        subscriptionId: {
-            field: 'subscriptionId',
-            name: t('subscriptionId'),
-            width: '0',
-            filterable: false,
-            sortable: false,
-            render: () => <></>,
-        },
-        name: {
-            field: 'name',
-            name: t('name'),
-            width: '120',
-            filterable: false,
-            sortable: false,
-        },
-        status: {
-            field: 'status',
-            name: t('status'),
-            width: '120',
-            filterable: false,
-            sortable: false,
-            render: (cellValue) => (
-                <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
-            ),
-        },
-        description: {
-            field: 'description',
-            name: t('description'),
-            filterable: false,
-            sortable: false,
-            render: (value, record) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
-                    {value}
-                </Link>
-            ),
-        },
-        speed: {
-            field: 'speed',
-            name: t('speed'),
-            width: '175',
-            filterable: false,
-            sortable: false,
-        },
-        patch: {
-            field: 'patch',
-            name: t('patch'),
-            filterable: false,
-            sortable: false,
-        },
-    };
-
-    const expandedRowColumns: WfoTableColumns<NmsPortTableExpandedRowColumns> =
-        {
-            vlanRange: {
-                field: 'vlanRange',
-                name: t('vlanRange'),
-                width: '150',
-                filterable: false,
-                sortable: false,
-            },
-            status: {
-                field: 'status',
-                name: t('status'),
-                width: '150',
-                filterable: false,
-                sortable: false,
-                render: (cellValue) => (
-                    <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
-                ),
-            },
-            description: {
-                field: 'description',
-                name: t('description'),
-                filterable: false,
-                sortable: false,
-                render: (value, record) => (
-                    <Link
-                        href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}
-                    >
-                        {value}
-                    </Link>
-                ),
-            },
-        };
-
-    // Updated NestedTable
-    const columns2: WfoTableColumnConfig<NmsPortTableColumns> = {
+    const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         name: {
             columnType: ColumnType.DATA,
             label: t('name'), // todo rename to 'port'
@@ -179,19 +88,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             isSortable: false,
         },
     };
-
-    // const renderExpandedRow = ({
-    //     customTableStyle,
-    //     extraData,
-    // }: ExpandedRowParams<
-    //     NmsPortTableExpandedRowColumns,
-    //     NmsPortTableColumns
-    // >) => (
-    //     <SurfChassisPortVlanRangesTable
-    //         columns={expandedRowColumns2}
-    //         extraData={extraData}
-    //     />
-    // );
 
     if (error) {
         return <WfoError />;

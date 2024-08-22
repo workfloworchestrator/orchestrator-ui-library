@@ -1,73 +1,73 @@
-import React from 'react';
+import React, { ReactNode, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
 import { EuiButtonIcon } from '@elastic/eui';
+
 import {
-    WfoBasicTable,
-    WfoBasicTableColumns,
-    WfoBasicTableColumnsWithControlColumns,
-    WfoBasicTableProps,
-    WfoTableControlColumnConfig,
-    getWfoBasicTableStyles,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+    ColumnType,
+    WfoTable,
+    WfoTableColumnConfig,
+    WfoTableProps,
+} from '@/components';
 
-import { ExpandedRowParams } from '@/types';
-
-import { useExpandedRowMap } from './useExpandedRowMap';
-
-export type WfoNestedTable<T extends object, E extends object> = Omit<
-    WfoBasicTableProps<T>,
-    | 'isExpandable'
-    | 'itemIdToExpandedRowMap'
-    | 'itemId'
-    | 'customTableStyle'
-    | 'data'
+export type WfoNestedTable<T extends object> = Pick<
+    WfoTableProps<T>,
+    'isLoading' | 'data' | 'columnConfig'
 > & {
-    data: T[];
-    columns:
-        | WfoBasicTableColumnsWithControlColumns<T>
-        | WfoBasicTableColumns<T>;
-    expandedRowColumns:
-        | WfoBasicTableColumnsWithControlColumns<E>
-        | WfoBasicTableColumns<E>;
-    itemId: keyof T & object;
-    renderExpandedRow: (params: ExpandedRowParams<E, T>) => React.ReactNode;
+    uniqueRowId: keyof WfoTableColumnConfig<T>;
+    children: (row: T) => React.ReactNode;
 };
 
-export const WfoNestedTable = <T extends object, E extends object>({
+export const WfoNestedTable = <T extends object>({
     data,
-    columns,
-    expandedRowColumns,
-    renderExpandedRow,
-    itemId,
-}: WfoNestedTable<T, E>) => {
-    const { expandableTableStyle } = useWithOrchestratorTheme(
-        getWfoBasicTableStyles,
-    );
+    columnConfig,
+    uniqueRowId,
+    isLoading,
+    children,
+}: WfoNestedTable<T>) => {
     const t = useTranslations('wfoComponents');
-    const { dropDownTableStyle } = useWithOrchestratorTheme(
-        getWfoBasicTableStyles,
-    );
 
-    const { itemIdToExpandedRowMap, updateExpandedRowMap } = useExpandedRowMap({
-        columns: expandedRowColumns,
-        customTableStyle: dropDownTableStyle,
-        renderExpandedRow: renderExpandedRow,
-    });
+    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
+    const toggleExpandedRow = (groupName: string) => {
+        setExpandedRowIds((prevState) => {
+            // Collapse group
+            if (prevState.includes(groupName)) {
+                return prevState.filter((value) => value !== groupName);
+            }
 
-    const expandButtonColumn: WfoTableControlColumnConfig<T> = {
+            // Expand group
+            return [...prevState, groupName];
+        });
+    };
+
+    const uniqueRowIdToExpandedRowMap = expandedRowIds.reduce<
+        Record<string, ReactNode>
+    >((accumulator, groupName) => {
+        // given the groupName i need the full row again
+        const dataRow: T | undefined = data.find(
+            (row) => row[uniqueRowId] === groupName,
+        );
+        if (dataRow) {
+            accumulator[groupName] = children(dataRow);
+        }
+
+        return accumulator;
+    }, {});
+
+    const expandButtonColumn: WfoTableColumnConfig<T> = {
         expandButton: {
-            field: 'expandButton',
-            width: '60px',
-            render: (_, row) => {
-                const indexKey = row[itemId];
-                const isExpanded =
-                    itemIdToExpandedRowMap[indexKey] !== undefined;
+            columnType: ColumnType.CONTROL,
+            width: 'fit-content',
+            renderControl: (row) => {
+                const indexKey = row[uniqueRowId];
+                const isExpanded = uniqueRowIdToExpandedRowMap.hasOwnProperty(
+                    indexKey?.toString() ?? '',
+                );
+
                 return indexKey ? (
                     <EuiButtonIcon
-                        onClick={() => updateExpandedRowMap(indexKey, row)}
+                        onClick={() => toggleExpandedRow(indexKey.toString())}
                         aria-label={isExpanded ? t('collapse') : t('expand')}
                         iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
                     />
@@ -83,13 +83,14 @@ export const WfoNestedTable = <T extends object, E extends object>({
     };
 
     return (
-        <WfoBasicTable
+        <WfoTable
             data={data}
-            columns={{ ...expandButtonColumn, ...columns }}
-            isExpandable={true}
-            itemIdToExpandedRowMap={itemIdToExpandedRowMap}
-            itemId={itemId}
-            customTableStyle={expandableTableStyle}
+            columnConfig={{ ...expandButtonColumn, ...columnConfig }}
+            isLoading={isLoading}
+            rowExpandingConfiguration={{
+                uniqueRowId,
+                uniqueRowIdToExpandedRowMap,
+            }}
         />
     );
 };
