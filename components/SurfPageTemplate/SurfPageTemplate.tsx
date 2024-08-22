@@ -64,6 +64,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                             router.pathname.substring(0, PATH_NMS.length) ===
                             PATH_NMS
                         }
+                        hasSubItems={true}
                     />
                 ),
                 items: [
@@ -76,7 +77,10 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                                 path={PATH_NMS_CHASSIS}
                                 translationString="Chassis"
                                 isSelected={
-                                    router.pathname === PATH_NMS_CHASSIS
+                                    router.pathname.substring(
+                                        0,
+                                        PATH_NMS_CHASSIS.length,
+                                    ) === PATH_NMS_CHASSIS
                                 }
                                 isSubItem={true}
                             />
@@ -92,7 +96,10 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                                 path={PATH_NMS_SERVICES}
                                 translationString="Services"
                                 isSelected={
-                                    router.pathname === PATH_NMS_SERVICES
+                                    router.pathname.substring(
+                                        0,
+                                        PATH_NMS_SERVICES.length,
+                                    ) === PATH_NMS_SERVICES
                                 }
                                 isSubItem={true}
                             />
@@ -108,7 +115,10 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                                 path={PATH_NMS_CUSTOMERS}
                                 translationString="Customers"
                                 isSelected={
-                                    router.pathname === PATH_NMS_CUSTOMERS
+                                    router.pathname.substring(
+                                        0,
+                                        PATH_NMS_CUSTOMERS.length,
+                                    ) === PATH_NMS_CUSTOMERS
                                 }
                                 isSubItem={true}
                             />

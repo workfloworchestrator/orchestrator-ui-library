@@ -76,7 +76,12 @@ export const SurfNmsChassisGeneralPage = ({
         },
         {
             key: t('insync'),
-            value: <WfoInSyncField subscriptionDetail={subscriptionDetail} />,
+            value: (
+                <WfoInSyncField
+                    subscriptionDetail={subscriptionDetail}
+                    isFetching={isLoading}
+                />
+            ),
         },
         {
             key: t('model'),
