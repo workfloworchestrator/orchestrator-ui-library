@@ -41,7 +41,7 @@ export const SurfNmsChassisDetailPage = () => {
     );
     const subscriptionId = chassisId?.toString() || '';
 
-    const { data, isLoading } = useGetSubscriptionDetailQuery({
+    const { data, isLoading, isFetching } = useGetSubscriptionDetailQuery({
         subscriptionId: subscriptionId,
     });
 
@@ -137,6 +137,7 @@ export const SurfNmsChassisDetailPage = () => {
                 subscriptionDetail && (
                     <SurfNmsChassisGeneralPage
                         isLoading={isLoading}
+                        isFetching={isFetching}
                         chassisDetail={chassisDetails}
                         subscriptionDetail={subscriptionDetail}
                     />

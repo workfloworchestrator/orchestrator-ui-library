@@ -28,6 +28,7 @@ import { NmsChassisDetail } from '@/types';
 
 interface SurfNmsChassisGeneralPageProps {
     isLoading: boolean;
+    isFetching: boolean;
     chassisDetail: NmsChassisDetail;
     subscriptionDetail: SubscriptionDetail;
 }
@@ -37,6 +38,7 @@ const IMS_LINK_TITLE = 'IMS';
 
 export const SurfNmsChassisGeneralPage = ({
     isLoading,
+    isFetching,
     chassisDetail,
     subscriptionDetail,
 }: SurfNmsChassisGeneralPageProps) => {
@@ -79,7 +81,7 @@ export const SurfNmsChassisGeneralPage = ({
             value: (
                 <WfoInSyncField
                     subscriptionDetail={subscriptionDetail}
-                    isFetching={isLoading}
+                    isFetching={isFetching}
                 />
             ),
         },
