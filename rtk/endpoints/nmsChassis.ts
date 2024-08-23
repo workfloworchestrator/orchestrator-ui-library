@@ -15,7 +15,7 @@ query MyQuery (
     $query: String
 ) {
   subscriptions(
-    filterBy: [{field: "status", value: "active-initial-provisioning-migrating"}, {field: "product", value: "Node"}]
+    filterBy: [{field: "status", value: "active-disabled-initial-migrating-provisioning"}, {field: "product", value: "Node"}]
     first: $first
     after: $after
     sortBy: $sortBy

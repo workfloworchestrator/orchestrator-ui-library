@@ -42,6 +42,7 @@ export const SurfNmsCustomerServicesTab: FC<
             shortcode: customerShortcode,
             numberOfSubscriptionsPerCustomer:
                 NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            // Todo add filter for the non-terminated subscriptions
             filterSubscriptionBy: [noWirelessProductFilter],
         },
     );

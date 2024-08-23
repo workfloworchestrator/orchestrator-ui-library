@@ -64,6 +64,7 @@ export type RelatedSubscriptionsForChassisResponse = {
 type RelatedSubscriptionsForChassisVariables =
     GraphqlQueryVariables<RelatedSubscriptionForChassis> &
         Pick<Subscription, 'subscriptionId'> & {
+            // todo: does not seem to be used, consider rename to "relatedSubscriptionFilter"
             terminatedSubscriptionFilter?: GraphqlFilter<RelatedSubscriptionForChassis>;
         };
 

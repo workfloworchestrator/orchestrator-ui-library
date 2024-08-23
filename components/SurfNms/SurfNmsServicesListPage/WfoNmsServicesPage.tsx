@@ -10,6 +10,7 @@ import {
 
 import { SurfNmsPageLayout } from '@/components/SurfNms/SurfNmsPageLayout';
 import { WfoNmsServicesList } from '@/components/SurfNms/SurfNmsServicesListPage/WfoNmsServicesList';
+import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY } from '@/constants-surf';
 import { NmsServiceListItem } from '@/types';
 
@@ -43,6 +44,9 @@ export const WfoNmsServicesPage = () => {
     return (
         <SurfNmsPageLayout>
             <WfoNmsServicesList
+                alwaysOnFilters={[
+                    { field: 'status', value: FILTER_NON_TERMINATED_VALUE },
+                ]}
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
                 localStorageKey={localStorageKey}
                 dataDisplayParams={dataDisplayParams}
