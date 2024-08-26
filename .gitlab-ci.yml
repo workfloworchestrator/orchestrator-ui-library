@@ -1,12 +1,6 @@
-default:
-  before_script:
-    - echo "Logging in and setting up docker"
-    - docker login -u gitlab+deploy-token-329 -p $GROUP_DEPLOY_TOKEN_SECRET $CI_DEPENDENCY_PROXY_SERVER || true
-    - docker login -u automationbeheer -p $AUTOMATION_BEHEER_DOCKER_SECRET || true
-    - docker buildx create --use --platform=linux/arm64,linux/amd64 --name multi-platform-builder || true
-
 stages:
   - pre-build
+  - test
   - build
   - deploy
 
@@ -17,6 +11,14 @@ variables:
     GIT_SUBMODULE_STRATEGY: 'normal'
     DOCKER_BUILDKIT: 1
     STANDARD_AGENT_NAME: 'development'
+
+include:
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/before_script-setup-docker.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/pre-build-define-env-vars.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/deploy-request-deployment.yml
 
 linting-and-prettier:
   stage: pre-build
@@ -39,25 +41,6 @@ unit-tests:
     - echo "Unit Tests"
     - npm ci
     - npm run test
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
-
-define build vars:
-  stage: pre-build
-  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-  script:
-    - echo "Defining build vars"
-    - echo APP_NAME=$CI_PROJECT_NAME >> build.env
-    - echo APP_VERSION=`auto-publish get_version_string` >> build.env
-    - echo CI_APPLICATION_TAG=`auto-publish get_version_string` >> build.env
-    - echo CI_APPLICATION_REPOSITORY=`auto-publish get_image_path` >> build.env
-    - cat build.env
-  artifacts:
-    reports:
-      # Necessary to forward the variables in the trigger step
-      dotenv: build.env
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == "main"
@@ -119,35 +102,4 @@ build chart:
   needs: ["define build vars", "build image"]
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
-
-.request_deployment: &request_deployment
-  trigger:
-    project: automation-admins/kube-apps-configuration
-    branch: main
-    strategy: depend
-    forward:
-        pipeline_variables: true
-  stage: deploy
-  allow_failure: false
-  needs: ["define build vars", "build chart"]
-
-request dev deployment:
-  << : *request_deployment
-  variables:
-    ENVIRONMENT: development
-    APP_NAME: "${APP_NAME}"
-    APP_VERSION: "${APP_VERSION}"
-  rules:
-    - if: $CI_PIPELINE_SOURCE =~ /^(schedule|pipeline|trigger)$/
-      when: never
-    - if: $CI_COMMIT_BRANCH == "main"
-
-request prd deployment:
-  << : *request_deployment
-  variables:
-    ENVIRONMENT: production
-    APP_NAME: "${APP_NAME}"
-    APP_VERSION: "${APP_VERSION}"
-  rules:
     - if: $CI_COMMIT_TAG
