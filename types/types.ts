@@ -587,6 +587,7 @@ export type CustomerWithSubscriptions = Customer & {
 
 export type Sap = {
     vlanrange: string;
+    serviceTag?: string;
     portSubscriptionId: string;
 };
 

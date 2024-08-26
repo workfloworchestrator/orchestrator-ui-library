@@ -1,3 +1,4 @@
+import { isArray } from '@elastic/eui/src/services/predicate/lodash_predicates';
 import {
     BaseQueryTypes,
     orchestratorApi,
@@ -12,61 +13,117 @@ import {
 
 export const vlansForPortSubscription = `
 query VlansForPortSubscription($id: ID!) {
-    subscription(id: $id) {
-        subscriptionId
-        inUseBy {
-            description
-            subscriptionId
-            ... on Sn8LightPathSubscription {
-                vc {
-                    saps {
-                        vlanrange
-                        portSubscriptionId
-                    }
-                }
-            }
-            ... on Sn8LightPathRedundantSubscription {
-                lrss {
-                    vcs {
-                        saps {
-                            vlanrange
-                            portSubscriptionId
-                        }
-                    }
-                }
-            }
-            ... on Sn8IpBgpSubscription {
-                vc {
-                    saps {
-                        sap {
-                            vlanrange
-                            portSubscriptionId
-                        }
-                    }
-                }
-            }
-            ... on Sn8L2VpnSubscription {
-                vc {
-                    esis {
-                        saps {
-                            vlanrange
-                            portSubscriptionId
-                        }
-                    }
-                }
-            }
-            ... on Sn8L3VpnSubscription {
-                vc {
-                    saps {
-                        sap {
-                            vlanrange
-                            portSubscriptionId
-                        }
-                    }
-                }
-            }
+  subscription(id: $id) {
+    subscriptionId
+    inUseBy {
+      __typename
+      subscriptionId
+      description
+      ... on Sn8LightPathSubscription {
+        vc {
+          saps {
+            vlanrange
+            portSubscriptionId
+          }
         }
+      }
+      ... on Sn8LightPathRedundantSubscription {
+        lrss {
+          vcs {
+            saps {
+              vlanrange
+              portSubscriptionId
+            }
+          }
+        }
+      }
+      ... on Sn8IpBgpSubscription {
+        vc {
+          saps {
+            sap {
+              vlanrange
+              portSubscriptionId
+            }
+          }
+        }
+      }
+      ... on Sn8L2VpnSubscription {
+        vc {
+          esis {
+            saps {
+              vlanrange
+              portSubscriptionId
+            }
+          }
+        }
+      }
+      ... on Sn8L3VpnSubscription {
+        vc {
+          saps {
+            sap {
+              vlanrange
+              portSubscriptionId
+            }
+          }
+        }
+      }
+      ... on Sn8MscSubscription {
+        ports: port {
+          serviceTag
+          portSubscriptionId
+        }
+      }
+      ... on IpPeerPortSubscription {
+        ipPeerPortBlock {
+          sap {
+            portSubscriptionId
+            vlanrange
+          }
+        }
+      }
+      ... on Sn8AggregatedServicePortSubscription {
+        port {
+          portSubscriptionId
+        }
+      }
+      ... on Sn8IpStaticSubscription {
+        vc {
+          sap {
+            sap {
+              vlanrange
+              portSubscriptionId
+            }
+          }
+        }
+      }
+      ... on NsiLightPathSubscription {
+        vc {
+          saps {
+            vlanrange
+            portSubscriptionId
+          }
+        }
+      }
+      ... on FwSubscription {
+        firewall {
+          l3Endpoints {
+            saps {
+              vlanrange
+              portSubscriptionId
+            }
+          }
+          l2Endpoints {
+            esis {
+              saps {
+                vlanrange
+                portSubscriptionId
+              }
+            }
+          }
+        }
+      }
     }
+  }
 }`;
 
 export type VlansForPortSubscriptionQueryVariables = {
@@ -83,6 +140,7 @@ type VlansForPortSubscriptionResponse = {
 type InUseBySubscriptionFromApi = {
     description: string;
     subscriptionId: string;
+    __typename: string;
     [key: string]: InUseBySubscriptionChild | string;
 };
 
@@ -94,8 +152,16 @@ type InUseBySubscriptionChild = {
         | Sap;
 };
 
+const VLAN_RANGE_NOT_AVAILABLE = 'n/a';
+const AGGSP_TYPENAME = 'Sn8AggregatedServicePortSubscription';
+
 const parseObject = (obj: InUseBySubscriptionChild | Sap): Sap[] => {
-    if ('vlanrange' in obj && 'portSubscriptionId' in obj) {
+    if ('portSubscriptionId' in obj) {
+        if (obj.serviceTag) {
+            return [{ ...obj, vlanrange: obj.serviceTag } as Sap];
+        } else if (!obj.vlanrange) {
+            return [{ ...obj, vlanrange: VLAN_RANGE_NOT_AVAILABLE } as Sap];
+        }
         return [obj as Sap];
     }
     const values = Object.values(obj);
@@ -127,8 +193,29 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
                 const { subscription } = result;
                 const { inUseBy, subscriptionId } = subscription;
                 const inUseBySubscriptions: InUseBySubscription[] = inUseBy.map(
-                    (item) => {
-                        const entries = Object.entries(item);
+                    (inUseBySubscriptionFromApi) => {
+                        // If the subscription is an aggregated service port, we don't need to parse the saps
+                        if (
+                            inUseBySubscriptionFromApi.__typename ===
+                            AGGSP_TYPENAME
+                        ) {
+                            return {
+                                description:
+                                    inUseBySubscriptionFromApi.description,
+                                saps: [
+                                    {
+                                        vlanrange: VLAN_RANGE_NOT_AVAILABLE,
+                                        portSubscriptionId:
+                                            inUseBySubscriptionFromApi.subscriptionId,
+                                    },
+                                ],
+                                subscriptionId:
+                                    inUseBySubscriptionFromApi.subscriptionId,
+                            };
+                        }
+                        const entries = Object.entries(
+                            inUseBySubscriptionFromApi,
+                        );
                         const entriesWithoutDescription = entries.filter(
                             (i) => i[0] !== 'description',
                         );
@@ -144,9 +231,10 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
                             (sap) => sap.portSubscriptionId === subscriptionId,
                         );
                         return {
-                            description: item.description,
+                            description: inUseBySubscriptionFromApi.description,
                             saps: filteredSaps,
-                            subscriptionId: item.subscriptionId,
+                            subscriptionId:
+                                inUseBySubscriptionFromApi.subscriptionId,
                         };
                     },
                 );
