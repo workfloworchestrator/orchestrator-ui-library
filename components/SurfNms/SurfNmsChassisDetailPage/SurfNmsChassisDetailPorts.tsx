@@ -13,18 +13,17 @@ import {
 import {
     ColumnType,
     SurfNmsServiceStatusBadge,
+    WfoNestedTable,
     WfoTableColumnConfig,
 } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
-import { WfoNestedTable } from '@/components';
-import { WfoNestedTable as WfoNestedTable2 } from '@/components/WfoTable/WfoNestedTable/WfoNestedTable';
-import { portComparator } from '@/components/SurfNms/utils';
 import {
     PortsForChassisQueryVariables,
     useGetPortsForChassisQuery,
 } from '@/rtk';
 import { NmsPortTableColumns } from '@/types';
 
+import { portComparator } from '../utils';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
 export type SurfNmsChassisDetailPortsProps = {
@@ -101,15 +100,15 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
     const mappedData = mapNmsPortsToNmsPortTableListItems(data);
     const sortedData = mappedData.toSorted((left, right) =>
-        portComparator(left.name, right.name),
+        portComparator(left.port, right.port),
     );
 
     return (
         <>
             <EuiSpacer />
-            <WfoNestedTable2
+            <WfoNestedTable
                 data={sortedData}
-                columnConfig={columns2}
+                columnConfig={columns}
                 isLoading={isFetching}
                 uniqueRowId="port"
             >
@@ -118,17 +117,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                         subscriptionId={row.subscriptionId}
                     />
                 )}
-            </WfoNestedTable2>
-
-            {/*<EuiSpacer />*/}
-            {/*<WfoNestedTable<NmsPortTableColumns, NmsPortTableExpandedRowColumns>*/}
-            {/*    data={sortedData}*/}
-            {/*    columns={columns}*/}
-            {/*    expandedRowColumns={expandedRowColumns}*/}
-            {/*    isLoading={isFetching}*/}
-            {/*    renderExpandedRow={renderExpandedRow}*/}
-            {/*    itemId={'name' as keyof NmsPortTableColumns & object} //TODO Fix typing when merging with GroupedTable's implementation*/}
-            {/*/>*/}
+            </WfoNestedTable>
         </>
     );
 };
