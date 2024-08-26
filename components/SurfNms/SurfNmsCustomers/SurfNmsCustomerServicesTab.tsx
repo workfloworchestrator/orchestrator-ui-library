@@ -18,6 +18,7 @@ import {
     WfoTableColumnConfig,
     groupData,
 } from '@/components';
+import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import {
     noWirelessProductFilter,
     useGetSubscriptionsForCustomerQuery,
@@ -42,8 +43,13 @@ export const SurfNmsCustomerServicesTab: FC<
             shortcode: customerShortcode,
             numberOfSubscriptionsPerCustomer:
                 NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-            // Todo add filter for the non-terminated subscriptions
-            filterSubscriptionBy: [noWirelessProductFilter],
+            filterSubscriptionBy: [
+                noWirelessProductFilter,
+                {
+                    field: 'status',
+                    value: FILTER_NON_TERMINATED_VALUE,
+                },
+            ],
         },
     );
 

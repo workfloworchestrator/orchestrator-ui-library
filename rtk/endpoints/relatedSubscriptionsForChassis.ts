@@ -12,7 +12,7 @@ import {
 } from '@/types';
 
 const relatedSubscriptionsForChassisQuery = `
-query RelatedSubscriptions($subscriptionId: String!, $first: Int!, $after: Int!, $sortBy: [GraphqlSort!], $terminatedSubscriptionFilter: [GraphqlFilter!]) {
+query RelatedSubscriptions($subscriptionId: String!, $first: Int!, $after: Int!, $sortBy: [GraphqlSort!], $relatedSubscriptionsFilter: [GraphqlFilter!]) {
     subscriptions(filterBy: {value: $subscriptionId, field: "subscriptionId"}) {
         page {
             subscriptionId
@@ -20,7 +20,7 @@ query RelatedSubscriptions($subscriptionId: String!, $first: Int!, $after: Int!,
                 first: $first
                 after: $after
                 sortBy: $sortBy
-                filterBy: $terminatedSubscriptionFilter
+                filterBy: $relatedSubscriptionsFilter
             ) {
                 page {
                     subscriptionId
@@ -64,8 +64,7 @@ export type RelatedSubscriptionsForChassisResponse = {
 type RelatedSubscriptionsForChassisVariables =
     GraphqlQueryVariables<RelatedSubscriptionForChassis> &
         Pick<Subscription, 'subscriptionId'> & {
-            // todo: does not seem to be used, consider rename to "relatedSubscriptionFilter"
-            terminatedSubscriptionFilter?: GraphqlFilter<RelatedSubscriptionForChassis>;
+            relatedSubscriptionsFilter?: GraphqlFilter<Subscription>[];
         };
 
 const relatedSubscriptionsForChassisApi = orchestratorApi.injectEndpoints({

@@ -12,6 +12,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ColumnType, WfoTableColumnConfig } from '@/components';
+import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { WfoGroupedTable } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
 import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
@@ -31,6 +32,12 @@ export const SurfNmsChassisCustomersPage: FC<
             first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
             after: 0,
             subscriptionId: chassisId,
+            relatedSubscriptionsFilter: [
+                {
+                    field: 'status',
+                    value: FILTER_NON_TERMINATED_VALUE,
+                },
+            ],
         });
 
     if (!data || isLoading) {
