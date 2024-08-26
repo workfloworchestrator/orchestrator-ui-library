@@ -14,6 +14,7 @@ import {
 import { SurfNmsServiceStatusBadge } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
 import { WfoNestedTable } from '@/components';
+import { portComparator } from '@/components/SurfNms/utils';
 import {
     PortsForChassisQueryVariables,
     useGetPortsForChassisQuery,
@@ -154,11 +155,16 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         return <WfoError />;
     }
 
+    const mappedData = mapNmsPortsToNmsPortTableListItems(data);
+    const sortedData = mappedData.toSorted((left, right) =>
+        portComparator(left.name, right.name),
+    );
+
     return (
         <>
             <EuiSpacer />
             <WfoNestedTable<NmsPortTableColumns, NmsPortTableExpandedRowColumns>
-                data={mapNmsPortsToNmsPortTableListItems(data)}
+                data={sortedData}
                 columns={columns}
                 expandedRowColumns={expandedRowColumns}
                 isLoading={isFetching}
