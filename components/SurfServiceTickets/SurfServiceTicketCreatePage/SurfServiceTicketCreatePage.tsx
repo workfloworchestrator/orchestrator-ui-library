@@ -24,7 +24,7 @@ export const SurfServiceTicketCreatePage = () => {
     const handleCreateTicket = useCallback(
         async (userInputs: ServiceTicketUserInput) => {
             const ticket: CreateServiceTicketPayload = {
-                ims_pw_id: userInputs.ims_ticket.name,
+                ims_pw_id: userInputs.ims_ticket.name ?? null,
                 jira_ticket_id: userInputs.jira_ticket.ticket_id,
                 title_nl: userInputs.jira_ticket.summary,
                 type: userInputs.ticket_type,

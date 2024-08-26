@@ -15,7 +15,7 @@ import {
 import { ProductType } from '@/components';
 
 export interface CreateServiceTicketPayload {
-    ims_pw_id: string;
+    ims_pw_id: string | null;
     jira_ticket_id: string;
     title_nl: string;
     type: ServiceTicketType;
@@ -181,7 +181,7 @@ export enum ImpactedCustomerRelation {
 export enum ServiceTicketType {
     PLANNED_WORK = 'planned work',
     INCIDENT = 'incident',
-    MAJOR_DISRUPTION = 'major disruption', //TODO: This will be renamed to 'grote storing'
+    MAJOR_DISRUPTION = 'grote storing',
 }
 
 export interface BackgroundJobLog {
@@ -224,7 +224,7 @@ export type EmailLog = {
 } & EmailLogInDB;
 
 export interface ServiceTicketWithDetails extends ServiceTicketDefinition {
-    ims_pw_id: string;
+    ims_pw_id: string | null;
     end_date: string;
     last_update_time: string;
     type: ServiceTicketType;
