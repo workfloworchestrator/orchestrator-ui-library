@@ -19,6 +19,7 @@ export const WfoInnerTable = <T extends object>({
         getWfoNestedTableStyles,
     );
 
+    // ColSpan of 999 is required to use the full width available
     return (
         <td colSpan={999}>
             <WfoTable
