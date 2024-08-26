@@ -172,7 +172,7 @@
                 },
                 "general": {
                     "subscriptionId": "Subscription ID",
-                    "blockTitleSubscriptionDetails": "Subscription details",
+                    "blockTitleSubscriptionDetails": "Chassis details",
                     "productType": "Product type",
                     "subscriptionDescription": "Subscription description",
                     "owner": "Owner",
