@@ -16,9 +16,28 @@ include:
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/before_script-setup-docker.yml
   - project: netdev/automation/projects/build-container
-    file: gitlab-jobs/pre-build-define-env-vars.yml
-  - project: netdev/automation/projects/build-container
     file: gitlab-jobs/deploy-request-deployment.yml
+
+define build vars:
+  stage: pre-build
+  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+  script:
+    - echo "Defining build vars"
+    - echo APP_NAME=$CI_PROJECT_NAME >> build.env
+    - echo APP_VERSION=`auto-publish get_version_string` >> build.env
+    - echo CI_BUILD_GQL=$(if [[ -f .gitlab/graphql-schemavar.txt ]]; then echo yes; else echo no; fi) >> build.env
+    - echo APP_GQL_SUBGRAPH_B64="" >> build.env
+    - echo CI_APPLICATION_TAG=`auto-publish get_version_string` >> build.env
+    - echo CI_APPLICATION_REPOSITORY=`auto-publish get_image_path` >> build.env
+    - cat build.env
+  artifacts:
+    reports:
+      # Necessary to forward the variables in the trigger step
+      dotenv: build.env
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG
 
 linting-and-prettier:
   stage: pre-build
