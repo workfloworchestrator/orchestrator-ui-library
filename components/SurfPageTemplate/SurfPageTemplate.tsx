@@ -64,7 +64,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                             router.pathname.substring(0, PATH_NMS.length) ===
                             PATH_NMS
                         }
-                        isSubItem={true}
+                        hasSubItems={true}
                     />
                 ),
                 items: [
