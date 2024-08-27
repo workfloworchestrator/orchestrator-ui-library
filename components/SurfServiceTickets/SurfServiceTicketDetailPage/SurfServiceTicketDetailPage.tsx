@@ -2,8 +2,6 @@ import React from 'react';
 
 import { useRouter } from 'next/router';
 
-import { TreeProvider } from '@orchestrator-ui/orchestrator-ui-components';
-
 import { SurfServiceTicket } from './SurfServiceTicket';
 
 export const SurfServiceTicketDetailPage = () => {
@@ -12,11 +10,7 @@ export const SurfServiceTicketDetailPage = () => {
 
     return (
         (serviceTicketId && (
-            <TreeProvider>
-                <SurfServiceTicket
-                    serviceTicketId={serviceTicketId as string}
-                />
-            </TreeProvider>
+            <SurfServiceTicket serviceTicketId={serviceTicketId as string} />
         )) || <></>
     );
 };

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import {
+    EuiButton,
     EuiButtonEmpty,
     EuiButtonIcon,
     EuiFlexGroup,
@@ -26,8 +27,15 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import {
+    ColumnType,
+    WfoTableColumnConfig,
+    getWfoTableStyles,
+} from '@/components';
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import { getImpactTableExpandedRowData } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
+import { WfoInnerTable } from '@/components/WfoTable/WfoNestedTable/WfoInnerTable';
+import { getWfoNestedTableStyles } from '@/components/WfoTable/WfoNestedTable/styles';
 import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
@@ -53,12 +61,15 @@ export const SurfImpactTableExpandedRow = ({
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactCustomerTable',
     );
     const { theme } = useOrchestratorTheme();
+    const { rowStyle, expandedRowStyle, cellStyle } =
+        useWithOrchestratorTheme(getWfoTableStyles);
+    const { firstColumnLeftMarginStyle } = useWithOrchestratorTheme(
+        getWfoNestedTableStyles,
+    );
+
     const [isContactsModalOpen, setIsContactsModalOpen] =
         useState<CustomerWithContacts>();
     const [isImsModalOpen, setIsImsModalOpen] = useState<boolean | undefined>();
-    const { dropDownTableStyle } = useWithOrchestratorTheme(
-        getWfoBasicTableStyles,
-    );
 
     const { data: cimSettings } = useGetAppSettingsQuery();
     const defaultSendingLevel = cimSettings
@@ -92,29 +103,32 @@ export const SurfImpactTableExpandedRow = ({
         p: (chunks) => <p>{chunks}</p>,
     });
 
-    const columns: WfoTableColumns<ImpactTableExpandedRowColumns> = {
+    const columns: WfoTableColumnConfig<ImpactTableExpandedRowColumns> = {
         customer: {
-            name: t('customers'),
-            field: 'customer',
-            render: (customer) => (
+            columnType: ColumnType.DATA,
+            label: t('customers'),
+            width: '200px',
+            renderData: (customer) => (
                 <EuiText size="s">
                     <b>{customer.customer_abbrev}</b>
                 </EuiText>
             ),
         },
         relation: {
-            field: 'relation',
-            name: t('relation'),
-            render: (value) => (
+            columnType: ColumnType.DATA,
+            label: t('relation'),
+            width: '200px',
+            renderData: (value) => (
                 <WfoBadge textColor={theme.colors.darkestShade}>
                     {value}
                 </WfoBadge>
             ),
         },
         contacts: {
-            field: 'contacts',
-            name: t('contacts'),
-            render: (value, object) => (
+            columnType: ColumnType.DATA,
+            label: t('contacts'),
+            width: '200px',
+            renderData: (value, object) => (
                 <EuiButtonEmpty
                     size={'xs'}
                     onClick={() =>
@@ -131,9 +145,10 @@ export const SurfImpactTableExpandedRow = ({
             ),
         },
         effectiveImpact: {
-            field: 'effectiveImpact',
-            name: t('effectiveImpact'),
-            render: (value) => (
+            columnType: ColumnType.DATA,
+            label: t('effectiveImpact'),
+            width: '200px',
+            renderData: (value) => (
                 <EuiToolTip
                     content={effectiveImpactDescription}
                     title={t('effectiveImpact')}
@@ -143,9 +158,10 @@ export const SurfImpactTableExpandedRow = ({
             ),
         },
         effectiveNotification: {
-            field: 'effectiveNotification',
-            name: t('effectiveNotification'),
-            render: (value, object) => (
+            columnType: ColumnType.DATA,
+            label: t('effectiveNotification'),
+            width: '200px',
+            renderData: (value, object) => (
                 <EuiToolTip
                     content={effectiveNotificationDescription}
                     title={t('effectiveNotification')}
@@ -164,9 +180,10 @@ export const SurfImpactTableExpandedRow = ({
             ),
         },
         isCustomerInformed: {
-            field: 'isCustomerInformed',
-            name: t('informCustomer'),
-            render: (value) =>
+            columnType: ColumnType.DATA,
+            label: t('informCustomer'),
+            width: '200px',
+            renderData: (value) =>
                 value ? (
                     <WfoCheckmarkCircleFill
                         width={24}
@@ -213,23 +230,18 @@ export const SurfImpactTableExpandedRow = ({
     return (
         cimSettings && (
             <>
-                <EuiFlexGroup
-                    gutterSize={'xs'}
-                    direction="column"
-                    alignItems={'flexStart'}
-                    css={{ backgroundColor: theme.colors.lightestShade }}
-                >
-                    <EuiFlexItem>
-                        <WfoBasicTable
-                            data={impactCustomerTableData.expandedRowData}
-                            columns={columns}
-                            customTableStyle={dropDownTableStyle}
-                        />
-                    </EuiFlexItem>
-                    <EuiFlexItem>
+                <WfoInnerTable
+                    data={impactCustomerTableData.expandedRowData}
+                    columnConfig={columns}
+                />
+                <tr css={[rowStyle, expandedRowStyle]}>
+                    <td
+                        colSpan={999}
+                        css={[cellStyle, firstColumnLeftMarginStyle]}
+                    >
                         <ShowImsInformationButton />
-                    </EuiFlexItem>
-                </EuiFlexGroup>
+                    </td>
+                </tr>
                 {isContactsModalOpen && (
                     <SurfCustomersContactsModal
                         customerWithContacts={isContactsModalOpen}

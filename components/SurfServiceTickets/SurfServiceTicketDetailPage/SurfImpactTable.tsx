@@ -16,6 +16,7 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { ColumnType, WfoNestedTable, WfoTableColumnConfig } from '@/components';
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import {
     ImpactTableColumns,
@@ -82,6 +83,7 @@ export const SurfImpactTable = ({
         serviceTicketDetail.process_state ===
             ServiceTicketProcessState.OPEN_RELATED;
 
+    // This is the toggle to expand/collapse
     const toggleDetails = (impactTableColumns: ImpactTableColumns) => {
         const itemIdToExpandedRowMapValues = { ...itemIdToExpandedRowMap };
         const subscriptionId = impactTableColumns.subscriptionId!;
@@ -222,6 +224,96 @@ export const SurfImpactTable = ({
         },
     };
 
+    const impactTableColumns2: WfoTableColumnConfig<ImpactTableColumns> = {
+        subscriptionDescription: {
+            columnType: ColumnType.DATA,
+            label: t('subscriptionTitle'),
+            width: '200',
+            renderData: (value, row) => (
+                <Link href={`/subscriptions/${row.subscriptionId}`}>
+                    {value}
+                </Link>
+            ),
+            isSortable: true,
+        },
+        affectedCustomers: {
+            columnType: ColumnType.DATA,
+            label: t('affectedCustomers'),
+            width: '75',
+            renderData: (value) => (
+                <WfoBadge
+                    textColor={theme.colors.text}
+                    color={theme.colors.lightShade}
+                >
+                    {value}
+                </WfoBadge>
+            ),
+            isSortable: true,
+        },
+        informedCustomers: {
+            columnType: ColumnType.DATA,
+            label: t('informCustomers'),
+            width: '75',
+            renderData: (value) => (
+                <WfoBadge
+                    textColor={theme.colors.text}
+                    color={theme.colors.lightShade}
+                >
+                    {value}
+                </WfoBadge>
+            ),
+            isSortable: true,
+        },
+        imsCalculatedImpact: {
+            columnType: ColumnType.DATA,
+            label: t('imsCalculatedImpact'),
+            width: '75',
+            renderData: (value) => (
+                <SurfImpactLevelBadge impactedObjectImpact={value.label} />
+            ),
+            isSortable: true,
+        },
+        impactOverride: {
+            columnType: ColumnType.DATA,
+            label: t('nocManualOverride'),
+            width: '75',
+            renderData: (value) => {
+                return value.label ? (
+                    <SurfImpactLevelBadge impactedObjectImpact={value.label} />
+                ) : (
+                    <EuiText color={theme.colors.darkShade}>-</EuiText>
+                );
+            },
+            isSortable: true,
+        },
+        showImpactOverrideButton: {
+            columnType: ColumnType.CONTROL,
+            width: '15',
+            renderControl: (row) => {
+                const index = serviceTicketDetail.impacted_objects.findIndex(
+                    (o) => o.subscription_id === row.subscriptionId,
+                );
+                return (
+                    row.showImpactOverride && (
+                        <EuiToolTip content={t('changeImsImpactToolTip')}>
+                            <EuiButtonIcon
+                                onClick={() => {
+                                    setCurrentModalItemIndex(index);
+                                }}
+                                display="base"
+                                iconType={() => (
+                                    <WfoPencil color="currentColor" />
+                                )}
+                                aria-label="Override Impact"
+                            />
+                        </EuiToolTip>
+                    )
+                );
+            },
+        },
+    };
+
+    // Todo move to utils or mappers.ts
     const mapImpactedObjectsToImpactTableColumns = (
         input: ImpactedObject[],
     ): ImpactTableColumns[] => {
@@ -276,6 +368,20 @@ export const SurfImpactTable = ({
 
     return (
         <>
+            <WfoNestedTable
+                data={mappedData}
+                columnConfig={impactTableColumns2}
+                uniqueRowId="subscriptionId"
+            >
+                {(row) => {
+                    return (
+                        <SurfImpactTableExpandedRow
+                            impactedObjectIndex={row.impactedObjectIndex!}
+                            serviceTicketId={serviceTicketDetail._id}
+                        />
+                    );
+                }}
+            </WfoNestedTable>
             <WfoBasicTable
                 data={sortedData}
                 columns={impactTableColumns}

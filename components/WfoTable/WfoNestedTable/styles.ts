@@ -21,5 +21,6 @@ export const getWfoNestedTableStyles = (wfoTheme: WfoTheme) => {
 
     return {
         innerTableStyle,
+        firstColumnLeftMarginStyle,
     };
 };
