@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -37,10 +37,9 @@ export const WfoTableDataRows = <T extends object>({
     );
 
     return data.map((row, index) => (
-        <>
+        <Fragment key={`table-data-row-${index}`}>
             <tr
                 className={className}
-                key={index}
                 css={[rowStyle, dataRowStyle, onRowClick && clickableStyle]}
                 onClick={() => onRowClick?.(row)}
             >
@@ -80,6 +79,6 @@ export const WfoTableDataRows = <T extends object>({
                 rowExpandingConfiguration={rowExpandingConfiguration}
                 rowData={row}
             />
-        </>
+        </Fragment>
     ));
 };

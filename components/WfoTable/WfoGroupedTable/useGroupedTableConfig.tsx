@@ -107,6 +107,7 @@ export const useGroupedTableConfig = <T extends object>({
 
         accumulator[groupName] = (
             <WfoExpandedGroupRow
+                key={groupName}
                 ref={getReferenceCallbackForRow(groupName)}
                 data={groupData}
                 columnConfig={columnConfig}
