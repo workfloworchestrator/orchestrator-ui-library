@@ -1,19 +1,15 @@
-import React, { ReactNode, useState } from 'react';
+import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { Criteria, EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
+import { EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
 import {
     SortOrder,
     WfoBadge,
-    WfoBasicTable,
     WfoDataSorting,
     WfoPencil,
-    WfoTableColumns,
-    getWfoBasicTableStyles,
     useOrchestratorTheme,
-    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ColumnType, WfoNestedTable, WfoTableColumnConfig } from '@/components';
@@ -25,29 +21,18 @@ import {
     ServiceTicketProcessState,
     ServiceTicketWithDetails,
 } from '@/types';
-import {
-    getSortDirectionFromEuiTableSort,
-    sortImpactTableColumns,
-} from '@/utils/listPageUtils';
+import { sortImpactTableColumns } from '@/utils/listPageUtils';
 
 import { SurfImpactOverrideModal } from './SurfImpactOverrideModal';
 import { SurfImpactTableExpandedRow } from './SurfImpactTableExpandedRow';
 import { getImpactLevelPriority, getImsCalculatedImpact } from './utils';
 
-export const SUBSCRIPTION_IMPACT_FIELD_ID: keyof ImpactTableColumns =
-    'subscriptionId';
 export const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
     'subscriptionDescription';
-export const SUBSCRIPTION_IMPACT_FIELD_AFFECTED_CUSTOMERS: keyof ImpactTableColumns =
-    'affectedCustomers';
-export const SUBSCRIPTION_IMPACT_FIELD_INFORM_CUSTOMERS: keyof ImpactTableColumns =
-    'informedCustomers';
 export const SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT: keyof ImpactTableColumns =
     'imsCalculatedImpact';
 export const SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE: keyof ImpactTableColumns =
     'impactOverride';
-export const SUBSCRIPTION_IMPACT_FIELD_SET_IMPACT_OVERRIDE: keyof ImpactTableColumns =
-    'showImpactOverride';
 
 interface WfoImpactTableProps {
     serviceTicketDetail: ServiceTicketWithDetails;
@@ -62,13 +47,7 @@ export const SurfImpactTable = ({
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
     const { theme } = useOrchestratorTheme();
-    const { expandableTableStyle } = useWithOrchestratorTheme(
-        getWfoBasicTableStyles,
-    );
 
-    const [itemIdToExpandedRowMap, setItemIdToExpandedRowMap] = useState<
-        Record<string, ReactNode>
-    >({});
     const [currentModalItemIndex, setCurrentModalItemIndex] = useState(-1);
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<ImpactTableColumns>
@@ -83,148 +62,7 @@ export const SurfImpactTable = ({
         serviceTicketDetail.process_state ===
             ServiceTicketProcessState.OPEN_RELATED;
 
-    // This is the toggle to expand/collapse
-    const toggleDetails = (impactTableColumns: ImpactTableColumns) => {
-        const itemIdToExpandedRowMapValues = { ...itemIdToExpandedRowMap };
-        const subscriptionId = impactTableColumns.subscriptionId!;
-
-        if (itemIdToExpandedRowMapValues[subscriptionId]) {
-            delete itemIdToExpandedRowMapValues[subscriptionId];
-        } else if (subscriptionId) {
-            itemIdToExpandedRowMapValues[subscriptionId] = (
-                <SurfImpactTableExpandedRow
-                    impactedObjectIndex={
-                        impactTableColumns.impactedObjectIndex!
-                    }
-                    serviceTicketId={serviceTicketDetail._id}
-                />
-            );
-        }
-        setItemIdToExpandedRowMap(itemIdToExpandedRowMapValues);
-    };
-
-    const impactTableColumns: WfoTableColumns<ImpactTableColumns> = {
-        subscriptionId: {
-            field: SUBSCRIPTION_IMPACT_FIELD_ID,
-            width: '20',
-            name: '',
-            render: (value, object) => {
-                const itemIdToExpandedRowMapValues = {
-                    ...itemIdToExpandedRowMap,
-                };
-                return value ? (
-                    <EuiButtonIcon
-                        onClick={() => toggleDetails(object)}
-                        aria-label={
-                            itemIdToExpandedRowMapValues[value]
-                                ? t('collapse')
-                                : t('expand')
-                        }
-                        iconType={
-                            itemIdToExpandedRowMapValues[value]
-                                ? 'arrowDown'
-                                : 'arrowRight'
-                        }
-                    />
-                ) : (
-                    <EuiButtonIcon
-                        disabled
-                        iconType="arrowRight"
-                        aria-label={t('expanded')}
-                    />
-                );
-            },
-        },
-        subscriptionDescription: {
-            field: SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS,
-            name: t('subscriptionTitle'),
-            width: '200',
-            render: (value, object) => (
-                <Link href={`/subscriptions/${object.subscriptionId}`}>
-                    {value}
-                </Link>
-            ),
-            sortable: true,
-        },
-        affectedCustomers: {
-            field: SUBSCRIPTION_IMPACT_FIELD_AFFECTED_CUSTOMERS,
-            name: t('affectedCustomers'),
-            width: '75',
-            render: (value) => (
-                <WfoBadge
-                    textColor={theme.colors.text}
-                    color={theme.colors.lightShade}
-                >
-                    {value}
-                </WfoBadge>
-            ),
-            sortable: true,
-        },
-        informedCustomers: {
-            field: SUBSCRIPTION_IMPACT_FIELD_INFORM_CUSTOMERS,
-            name: t('informCustomers'),
-            width: '75',
-            render: (value) => (
-                <WfoBadge
-                    textColor={theme.colors.text}
-                    color={theme.colors.lightShade}
-                >
-                    {value}
-                </WfoBadge>
-            ),
-            sortable: true,
-        },
-        imsCalculatedImpact: {
-            field: SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT,
-            name: t('imsCalculatedImpact'),
-            width: '75',
-            render: (value) => (
-                <SurfImpactLevelBadge impactedObjectImpact={value.label} />
-            ),
-            sortable: true,
-        },
-        impactOverride: {
-            field: SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE,
-            name: t('nocManualOverride'),
-            width: '75',
-            render: (value) => {
-                return value.label ? (
-                    <SurfImpactLevelBadge impactedObjectImpact={value.label} />
-                ) : (
-                    <EuiText color={theme.colors.darkShade}>-</EuiText>
-                );
-            },
-            sortable: true,
-        },
-        showImpactOverride: {
-            field: SUBSCRIPTION_IMPACT_FIELD_SET_IMPACT_OVERRIDE,
-            name: '',
-            width: '15',
-            render: (value, object) => {
-                const index = serviceTicketDetail.impacted_objects.findIndex(
-                    (o) => o.subscription_id === object.subscriptionId,
-                );
-                return (
-                    value && (
-                        <EuiToolTip content={t('changeImsImpactToolTip')}>
-                            <EuiButtonIcon
-                                onClick={() => {
-                                    setCurrentModalItemIndex(index);
-                                }}
-                                display="base"
-                                iconType={() => (
-                                    <WfoPencil color="currentColor" />
-                                )}
-                                aria-label="Override Impact"
-                            />
-                        </EuiToolTip>
-                    )
-                );
-            },
-        },
-    };
-
-    const impactTableColumns2: WfoTableColumnConfig<ImpactTableColumns> = {
+    const impactTableColumns: WfoTableColumnConfig<ImpactTableColumns> = {
         subscriptionDescription: {
             columnType: ColumnType.DATA,
             label: t('subscriptionTitle'),
@@ -349,17 +187,6 @@ export const SurfImpactTable = ({
         setCurrentModalItemIndex(-1);
     };
 
-    const onCriteriaChange = ({ sort }: Criteria<ImpactTableColumns>) => {
-        if (sort) {
-            const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
-            setDataSorting({
-                field: sortField,
-                sortOrder: sortOrder,
-            });
-        }
-    };
-
     const mappedData = mapImpactedObjectsToImpactTableColumns(
         serviceTicketDetail.impacted_objects,
     );
@@ -369,9 +196,13 @@ export const SurfImpactTable = ({
     return (
         <>
             <WfoNestedTable
-                data={mappedData}
-                columnConfig={impactTableColumns2}
+                data={sortedData}
+                columnConfig={impactTableColumns}
+                dataSorting={[dataSorting]}
                 uniqueRowId="subscriptionId"
+                onUpdateDataSorting={(updatedDataSorting) => {
+                    setDataSorting(updatedDataSorting);
+                }}
             >
                 {(row) => {
                     return (
@@ -382,19 +213,6 @@ export const SurfImpactTable = ({
                     );
                 }}
             </WfoNestedTable>
-            <WfoBasicTable
-                data={sortedData}
-                columns={impactTableColumns}
-                isExpandable={true}
-                itemIdToExpandedRowMap={itemIdToExpandedRowMap}
-                itemId="subscriptionId"
-                customTableStyle={expandableTableStyle}
-                onCriteriaChange={onCriteriaChange}
-                onUpdateDataSorting={(currentSort) => {
-                    setDataSorting(currentSort);
-                }}
-                dataSorting={dataSorting}
-            />
             {currentModalItemIndex >= 0 && (
                 <SurfImpactOverrideModal
                     serviceTicketDetail={serviceTicketDetail}

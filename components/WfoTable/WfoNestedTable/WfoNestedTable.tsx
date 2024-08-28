@@ -14,7 +14,11 @@ import { WIDTH_BUTTON_COLUMN } from '@/components/WfoTable/WfoNestedTable/consta
 
 export type WfoNestedTable<T extends object> = Pick<
     WfoTableProps<T>,
-    'isLoading' | 'data' | 'columnConfig'
+    | 'isLoading'
+    | 'data'
+    | 'columnConfig'
+    | 'dataSorting'
+    | 'onUpdateDataSorting'
 > & {
     uniqueRowId: keyof WfoTableColumnConfig<T>;
     children: (row: T) => React.ReactNode;
@@ -23,8 +27,10 @@ export type WfoNestedTable<T extends object> = Pick<
 export const WfoNestedTable = <T extends object>({
     data,
     columnConfig,
+    dataSorting,
     uniqueRowId,
     isLoading,
+    onUpdateDataSorting,
     children,
 }: WfoNestedTable<T>) => {
     const t = useTranslations('wfoComponents');
@@ -86,6 +92,8 @@ export const WfoNestedTable = <T extends object>({
         <WfoTable
             data={data}
             columnConfig={{ ...expandButtonColumn, ...columnConfig }}
+            dataSorting={dataSorting}
+            onUpdateDataSorting={onUpdateDataSorting}
             isLoading={isLoading}
             rowExpandingConfiguration={{
                 uniqueRowId,

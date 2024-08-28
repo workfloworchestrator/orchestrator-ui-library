@@ -82,22 +82,22 @@ export const sortImpactTableColumns = (
     data: ImpactTableColumns[],
     dataSorting: WfoDataSorting<ImpactTableColumns>,
 ) => {
-    return data?.sort((a: ImpactTableColumns, b: ImpactTableColumns) => {
+    return data.toSorted((left, right) => {
         switch (dataSorting.field) {
             case SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE:
                 return SortableColumnNumberComparator(
-                    a.impactOverride,
-                    b.impactOverride,
+                    left.impactOverride,
+                    right.impactOverride,
                     dataSorting,
                 );
             case SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT:
                 return SortableColumnNumberComparator(
-                    a.imsCalculatedImpact,
-                    b.imsCalculatedImpact,
+                    left.imsCalculatedImpact,
+                    right.imsCalculatedImpact,
                     dataSorting,
                 );
             default:
-                return defaultComparator(a, b, dataSorting);
+                return defaultComparator(left, right, dataSorting);
         }
     });
 };

@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import {
-    EuiButton,
     EuiButtonEmpty,
     EuiButtonIcon,
     EuiFlexGroup,
@@ -17,12 +16,9 @@ import {
 } from '@elastic/eui';
 import {
     WfoBadge,
-    WfoBasicTable,
     WfoCheckmarkCircleFill,
-    WfoTableColumns,
     WfoViewList,
     WfoXCircleFill,
-    getWfoBasicTableStyles,
     useOrchestratorTheme,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
