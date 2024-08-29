@@ -21,13 +21,15 @@ export const WfoInnerTable = <T extends object>({
 
     // ColSpan of 999 is required to use the full width available
     return (
-        <td colSpan={999}>
-            <WfoTable
-                data={data}
-                columnConfig={columnConfig}
-                isLoading={isLoading}
-                css={innerTableStyle}
-            />
-        </td>
+        <tr>
+            <td colSpan={999}>
+                <WfoTable
+                    data={data}
+                    columnConfig={columnConfig}
+                    isLoading={isLoading}
+                    css={innerTableStyle}
+                />
+            </td>
+        </tr>
     );
 };

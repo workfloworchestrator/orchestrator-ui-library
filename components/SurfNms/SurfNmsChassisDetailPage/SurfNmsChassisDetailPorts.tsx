@@ -114,6 +114,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             >
                 {(row) => (
                     <SurfChassisPortVlanRangesTable
+                        key={row.port}
                         subscriptionId={row.subscriptionId}
                     />
                 )}
