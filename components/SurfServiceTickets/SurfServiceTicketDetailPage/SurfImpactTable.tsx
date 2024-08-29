@@ -207,6 +207,7 @@ export const SurfImpactTable = ({
                 {(row) => {
                     return (
                         <SurfImpactTableExpandedRow
+                            key={row.subscriptionId}
                             impactedObjectIndex={row.impactedObjectIndex!}
                             serviceTicketId={serviceTicketDetail._id}
                         />
