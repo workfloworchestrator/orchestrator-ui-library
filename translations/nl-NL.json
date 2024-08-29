@@ -185,8 +185,10 @@
                 },
                 "common": {
                     "service": "Service",
+                    "status": "Status",
                     "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
+                    "customer": "Klant",
                     "note": "Notitie"
                 },
                 "ports": {

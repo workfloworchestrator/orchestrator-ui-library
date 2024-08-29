@@ -186,8 +186,10 @@
                 },
                 "common": {
                     "service": "Service",
+                    "status": "Status",
                     "subscriptionId": "Subscription ID",
                     "description": "Description",
+                    "customer": "Customer",
                     "note": "Notes"
                 },
                 "ports": {

@@ -11,6 +11,7 @@ import {
     WfoLoading,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfNmsServiceStatusBadge } from '@/components';
 import {
     ColumnType,
     WfoGroupedTable,
@@ -18,13 +19,13 @@ import {
 } from '@/components';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
+import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
-import { RelatedSubscriptionForChassis } from '@/types';
+import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
-type ChassisDetailServiceListItem = Omit<
-    RelatedSubscriptionForChassis,
-    'customer'
->;
+type ChassisDetailServiceListItem = RelatedSubscriptionForChassis & {
+    status?: NmsServiceStatus;
+};
 
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;
@@ -71,6 +72,16 @@ export const SurfNmsChassisDetailServices: FC<
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
         },
+        status: {
+            label: t('common.status'),
+            width: '100',
+            columnType: ColumnType.DATA,
+            renderData: () => (
+                <SurfNmsServiceStatusBadge
+                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
+                />
+            ),
+        },
         subscriptionId: {
             label: t('common.subscriptionId'),
             width: '120',
@@ -83,6 +94,15 @@ export const SurfNmsChassisDetailServices: FC<
             renderData: (value, record) => (
                 <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
                     {value}
+                </Link>
+            ),
+        },
+        customer: {
+            label: t('common.customer'),
+            columnType: ColumnType.DATA,
+            renderData: (value) => (
+                <Link href={`${PATH_NMS_CUSTOMERS}/${value.shortcode}`}>
+                    {value.fullname}
                 </Link>
             ),
         },
