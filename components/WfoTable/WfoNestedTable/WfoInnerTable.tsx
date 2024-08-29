@@ -2,7 +2,7 @@ import React from 'react';
 
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { WfoTable, WfoTableProps } from '@/components';
+import { WfoTable, WfoTableProps, WfoTdFullWidth } from '@/components';
 import { getWfoNestedTableStyles } from '@/components/WfoTable/WfoNestedTable/styles';
 
 export type WfoInnerTableProps<T extends object> = Pick<
@@ -19,17 +19,16 @@ export const WfoInnerTable = <T extends object>({
         getWfoNestedTableStyles,
     );
 
-    // ColSpan of 999 is required to use the full width available
     return (
         <tr>
-            <td colSpan={999}>
+            <WfoTdFullWidth>
                 <WfoTable
                     data={data}
                     columnConfig={columnConfig}
                     isLoading={isLoading}
                     css={innerTableStyle}
                 />
-            </td>
+            </WfoTdFullWidth>
         </tr>
     );
 };

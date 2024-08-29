@@ -26,6 +26,7 @@ import {
 import {
     ColumnType,
     WfoTableColumnConfig,
+    WfoTdFullWidth,
     getWfoTableStyles,
 } from '@/components';
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
@@ -231,12 +232,11 @@ export const SurfImpactTableExpandedRow = ({
                     columnConfig={columns}
                 />
                 <tr css={[rowStyle, expandedRowStyle]}>
-                    <td
-                        colSpan={999}
+                    <WfoTdFullWidth
                         css={[cellStyle, firstColumnLeftMarginStyle]}
                     >
                         <ShowImsInformationButton />
-                    </td>
+                    </WfoTdFullWidth>
                 </tr>
                 {isContactsModalOpen && (
                     <SurfCustomersContactsModal
