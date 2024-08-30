@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -24,13 +24,14 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { NmsChassisDetail } from '@/types';
+import { ProductType, getGrafanaPath } from '@/components';
+import { SurfConfigContext } from '@/contexts';
 
 interface SurfNmsChassisGeneralPageProps {
     isLoading: boolean;
     isFetching: boolean;
-    chassisDetail: NmsChassisDetail;
-    subscriptionDetail: SubscriptionDetail;
+    chassisDetail: SubscriptionDetail;
+    imsNodeId: string;
 }
 
 const GRAFANA_LINK_TITLE = 'Grafana';
@@ -40,66 +41,64 @@ export const SurfNmsChassisGeneralPage = ({
     isLoading,
     isFetching,
     chassisDetail,
-    subscriptionDetail,
+    imsNodeId,
 }: SurfNmsChassisGeneralPageProps) => {
     const { theme } = useOrchestratorTheme();
     const t = useTranslations('nms.chassis.detail.general');
     const router = useRouter();
+    const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
+    const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
+    const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(chassisDetail)}`;
+
     const handleClickSubscriptionId = (subscriptionId: string) =>
         router.push(`${PATH_SUBSCRIPTIONS}/${subscriptionId}`);
+
+    const { description, subscriptionId, note, status } = chassisDetail;
 
     const getSubscriptionDetailBlockData = (): WfoKeyValueTableDataType[] => [
         {
             key: t('subscriptionDescription'),
-            value: subscriptionDetail.description,
+            value: description,
         },
         {
             key: t('subscriptionId'),
             value: (
                 <EuiLink
-                    onClick={() =>
-                        handleClickSubscriptionId(
-                            subscriptionDetail.subscriptionId,
-                        )
-                    }
+                    onClick={() => handleClickSubscriptionId(subscriptionId)}
                 >
-                    {subscriptionDetail.subscriptionId}
+                    {subscriptionId}
                 </EuiLink>
             ),
-            textToCopy: subscriptionDetail.subscriptionId,
+            textToCopy: subscriptionId,
         },
         {
             key: t('status'),
-            value: (
-                <WfoSubscriptionStatusBadge
-                    status={subscriptionDetail.status}
-                />
-            ),
+            value: <WfoSubscriptionStatusBadge status={status} />,
         },
         {
             key: t('insync'),
             value: (
                 <WfoInSyncField
-                    subscriptionDetail={subscriptionDetail}
+                    subscriptionDetail={chassisDetail}
                     isFetching={isFetching}
                 />
             ),
         },
         {
             key: t('model'),
-            value: chassisDetail.model,
+            value: 'Example model',
         },
         {
             key: t('loopbackAddress'),
-            value: chassisDetail.loopbackAddress,
+            value: 'Example loopback address',
         },
         {
             key: t('swLoad'),
-            value: chassisDetail.swLoad,
+            value: 'Example swLoad',
         },
         {
             key: t('note'),
-            value: (subscriptionDetail && subscriptionDetail.note) || '-',
+            value: note ?? '-',
         },
     ];
 
@@ -107,14 +106,14 @@ export const SurfNmsChassisGeneralPage = ({
         return [
             {
                 value: (
-                    <EuiLink href={chassisDetail.grafanaLink} target="_blank">
+                    <EuiLink href={grafanaLink} target="_blank">
                         {GRAFANA_LINK_TITLE}
                     </EuiLink>
                 ),
             },
             {
                 value: (
-                    <EuiLink href={chassisDetail.imsLink} target="_blank">
+                    <EuiLink href={imsLink} target="_blank">
                         {IMS_LINK_TITLE}
                     </EuiLink>
                 ),

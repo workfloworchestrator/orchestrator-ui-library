@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { EuiSpacer } from '@elastic/eui';
 import {
     PATH_SUBSCRIPTIONS,
-    WfoError,
     WfoLoading,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -17,32 +16,21 @@ import {
     WfoTableColumnConfig,
 } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
-import {
-    PortsForChassisQueryVariables,
-    useGetPortsForChassisQuery,
-} from '@/rtk';
-import { NmsPortTableColumns } from '@/types';
+import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
 import { portComparator } from '../utils';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
 export type SurfNmsChassisDetailPortsProps = {
-    chassisName: string;
+    ports: NmsChassisPort[];
+    isFetching: boolean;
 };
 
 export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
-    chassisName,
+    ports,
+    isFetching,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
-
-    const graphqlQueryVariables: PortsForChassisQueryVariables = {
-        chassisName: chassisName,
-    };
-
-    const { data, isFetching, error } = useGetPortsForChassisQuery(
-        graphqlQueryVariables,
-        { skip: !chassisName },
-    );
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -88,17 +76,11 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         },
     };
 
-    if (error) {
-        return <WfoError />;
-    }
-    if (!data) {
+    if (!ports) {
         return <WfoLoading />;
     }
-    if (!chassisName || Array.isArray(chassisName)) {
-        return <WfoError />;
-    }
 
-    const mappedData = mapNmsPortsToNmsPortTableListItems(data);
+    const mappedData = mapNmsPortsToNmsPortTableListItems(ports);
     const sortedData = mappedData.toSorted((left, right) =>
         portComparator(left.port, right.port),
     );

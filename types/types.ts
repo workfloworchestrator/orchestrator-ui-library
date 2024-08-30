@@ -469,9 +469,9 @@ export type ExpandedRowParams<T extends object, V extends object = T> = {
 // NMS
 export type NmsChassisDetail = {
     productType: ProductType;
-    subscriptionDescription: string;
+    chassisDescription: string;
     name: string;
-    subscriptionId: string;
+    chassisId: string;
     owner: string;
     status: string;
     inSync: boolean;

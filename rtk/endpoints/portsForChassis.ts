@@ -1,5 +1,9 @@
+import type { GraphQLError } from 'graphql/error/GraphQLError';
+
 import {
     BaseQueryTypes,
+    WfoGraphqlErrorsMeta,
+    handleGraphqlMetaErrors,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -8,6 +12,7 @@ import { ApiName, NmsChassisPort } from '@/types';
 export const portsForChassisQuery = `
 query PortsForChassis($chassisName: String!) {
   chassis(filter: {name: $chassisName}) {
+    id
     ports {
       subscriptionId
       speed
@@ -24,16 +29,22 @@ export type PortsForChassisQueryVariables = {
     chassisName: string;
 };
 
-export type NmsChassisPortsResponse = {
+export type NmsChassisPortsApiResponse = {
     chassis: {
+        id: string;
         ports: NmsChassisPort[];
     };
+};
+
+export type NmsChassisPortsResponse = {
+    imsNodeId: string;
+    ports: NmsChassisPort[];
 };
 
 const portsForChassisApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getPortsForChassis: build.query<
-            NmsChassisPort[],
+            NmsChassisPortsResponse,
             PortsForChassisQueryVariables
         >({
             query: (variables) => ({
@@ -41,9 +52,14 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
                 variables,
             }),
             transformResponse: (
-                result: NmsChassisPortsResponse,
-            ): NmsChassisPort[] => {
-                return result.chassis.ports;
+                result: NmsChassisPortsApiResponse,
+                meta: WfoGraphqlErrorsMeta,
+            ): NmsChassisPortsResponse => {
+                handleGraphqlMetaErrors(meta);
+                return {
+                    imsNodeId: result.chassis.id.toString() ?? '',
+                    ports: result.chassis.ports ?? [],
+                };
             },
             extraOptions: {
                 apiName: ApiName.GRAPHQL_FEDERATION,

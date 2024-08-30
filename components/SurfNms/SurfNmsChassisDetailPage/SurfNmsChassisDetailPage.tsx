@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -12,69 +12,57 @@ import {
 } from '@elastic/eui';
 import {
     WfoError,
+    WfoErrorWithMessage,
     WfoFilterTab,
+    mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import {
     WfoFilterTabs,
     WfoSubscriptionActions,
-    useGetSubscriptionDetailQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ProductType, getGrafanaPath } from '@/components';
 import { SurfNmsChassisDetailPorts } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailPorts';
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
-import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
-import { SurfConfigContext } from '@/contexts';
-import { NmsChassisDetail, NmsChassisDetailTab } from '@/types';
+import {
+    PortsForChassisQueryVariables,
+    useGetPortsForChassisQuery,
+} from '@/rtk';
+import { useGetChassisDetailQuery } from '@/rtk/endpoints/chassisDetail';
+import { NmsChassisDetailTab } from '@/types';
 
 import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
 
 export const SurfNmsChassisDetailPage = () => {
     const router = useRouter();
     const t = useTranslations('nms.tabs');
-    const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
-    const { chassisId } = router.query;
+    const { chassisNameQuery } = router.query;
     const [activeTab, setActiveTab] = useQueryParam<string, string>(
         'activeTab',
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
-    const subscriptionId = chassisId?.toString() || '';
-
-    const { data, isLoading, isFetching } = useGetSubscriptionDetailQuery({
-        subscriptionId: subscriptionId,
-    });
-
-    const subscriptionDetail = data?.subscription;
-    const subscriptionDescription = subscriptionDetail?.description ?? '';
-    const imsNodeId =
-        subscriptionDetail?.productBlockInstances[0].productBlockInstanceValues.find(
-            (productBlockInstance) =>
-                productBlockInstance.field === 'imsNodeId',
-        )?.value ?? '';
-    const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
-    const grafanaLink =
-        (subscriptionDetail &&
-            `${grafanaBaseUrl}/${getGrafanaPath(subscriptionDetail)}`) ||
-        '';
-
-    const chassisDetails: NmsChassisDetail = {
-        productType: ProductType.NODE,
-        subscriptionDescription,
-        name: getChassisNameFromSubscriptionDescription(
-            subscriptionDescription,
-        ),
-        subscriptionId,
-        imsLink,
-        grafanaLink,
-        owner: 'Example owner',
-        status: 'Active',
-        inSync: true,
-        model: 'Example model',
-        loopbackAddress: '1.1.1.1',
-        swLoad: '11.1',
-        note: '',
+    const chassisName = chassisNameQuery?.toString() || '';
+    const chassisGraphqlQueryVariables: PortsForChassisQueryVariables = {
+        chassisName: chassisName,
     };
+    const {
+        data: portsData,
+        isLoading: isPortsLoading,
+        error: portsError,
+    } = useGetPortsForChassisQuery(chassisGraphqlQueryVariables);
+    const { ports, imsNodeId } = portsData ?? {};
+
+    const chassisDetailGraphqlQueryVariables = {
+        query: imsNodeId,
+    };
+    const {
+        data: chassisData,
+        isLoading: isChassisDetailLoading,
+        isFetching: isChassisDetailFetching,
+    } = useGetChassisDetailQuery(chassisDetailGraphqlQueryVariables, {
+        skip: !portsData,
+    });
+    const { chassis } = chassisData ?? {};
 
     const chassisDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
         {
@@ -95,16 +83,16 @@ export const SurfNmsChassisDetailPage = () => {
         },
     ];
 
-    if (!chassisId || Array.isArray(chassisId)) {
+    if (!chassisNameQuery || Array.isArray(chassisNameQuery)) {
         return <WfoError />;
     }
 
     const pageTitle = (
         <EuiFlexGroup alignItems={'center'} gutterSize="s">
             <p>{t('chassis')}</p>
-            {!isLoading && (
+            {!isPortsLoading && (
                 <h1>
-                    <p>– {chassisDetails.name}</p>
+                    <p>– {chassisName}</p>
                 </h1>
             )}
         </EuiFlexGroup>
@@ -120,7 +108,8 @@ export const SurfNmsChassisDetailPage = () => {
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
                     <WfoSubscriptionActions
-                        subscriptionId={chassisDetails.subscriptionId}
+                        subscriptionId={chassis?.subscriptionId ?? ''}
+                        isLoading={!chassis}
                     />
                 </EuiFlexItem>
             </EuiFlexGroup>
@@ -130,23 +119,36 @@ export const SurfNmsChassisDetailPage = () => {
                 translationNamespace="nms.chassis.detail.tabs"
                 onChangeTab={(selectedTab) => setActiveTab(selectedTab)}
             />
-            {activeTab === NmsChassisDetailTab.PORTS && (
-                <SurfNmsChassisDetailPorts chassisName={chassisDetails.name} />
+            {portsError && (
+                <WfoErrorWithMessage
+                    error={mapRtkErrorToWfoError(portsError)}
+                />
+            )}
+            {activeTab === NmsChassisDetailTab.PORTS && ports && (
+                <SurfNmsChassisDetailPorts
+                    ports={ports}
+                    isFetching={isPortsLoading}
+                />
             )}
             {activeTab === NmsChassisDetailTab.GENERAL &&
-                subscriptionDetail && (
+                chassis?.processes &&
+                imsNodeId && (
                     <SurfNmsChassisGeneralPage
-                        isLoading={isLoading}
-                        isFetching={isFetching}
-                        chassisDetail={chassisDetails}
-                        subscriptionDetail={subscriptionDetail}
+                        isLoading={isChassisDetailLoading}
+                        isFetching={isChassisDetailFetching}
+                        chassisDetail={chassis}
+                        imsNodeId={imsNodeId}
                     />
                 )}
-            {activeTab === NmsChassisDetailTab.SERVICES && (
-                <SurfNmsChassisDetailServices chassisId={chassisId} />
+            {activeTab === NmsChassisDetailTab.SERVICES && chassis && (
+                <SurfNmsChassisDetailServices
+                    chassisId={chassis.subscriptionId}
+                />
             )}
-            {activeTab === NmsChassisDetailTab.CUSTOMERS && (
-                <SurfNmsChassisCustomersPage chassisId={chassisId} />
+            {activeTab === NmsChassisDetailTab.CUSTOMERS && chassis && (
+                <SurfNmsChassisCustomersPage
+                    chassisId={chassis.subscriptionId}
+                />
             )}
         </>
     );

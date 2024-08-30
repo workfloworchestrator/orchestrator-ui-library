@@ -57,11 +57,15 @@ export const SurfNmsChassisList = ({
             name: t('chassisName'),
             width: '20%',
             sortable: true,
-            render: (value, object) => (
-                <Link href={`${PATH_NMS_CHASSIS}/${object.subscriptionId}`}>
-                    {getChassisNameFromSubscriptionDescription(value)}
-                </Link>
-            ),
+            render: (value) => {
+                const chassisName =
+                    getChassisNameFromSubscriptionDescription(value);
+                return (
+                    <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
+                        {chassisName}
+                    </Link>
+                );
+            },
         },
         location: {
             field: 'location',
