@@ -75,6 +75,8 @@ deploy:
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
         --set-string env.SHOW_WORKFLOW_INFORMATION_LINK="${SHOW_WORKFLOW_INFORMATION_LINK:-true}"
         --set env.WORKFLOW_INFORMATION_LINK_URL="${WORKFLOW_INFORMATION_LINK_URL:-https://confluence.ia.surf.nl/display/SURFNOC/}"
+        --set-string env.ENABLE_SUPPORT_MENU_ITEM="${ENABLE_SUPPORT_MENU_ITEM:-true}"
+        --set env.SUPPORT_MENU_ITEM_URL="${SUPPORT_MENU_ITEM_URL:-https://confluence.ia.surf.nl/display/SURFNOC/Orchestrator/}"
         --set env.GRAPHQL_ENDPOINT_SURF="${BACKEND_URL}/cim/graphql"
         --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL:-https://grafana.surf.net}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL}"
