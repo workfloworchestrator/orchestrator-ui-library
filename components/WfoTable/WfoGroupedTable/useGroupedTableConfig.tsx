@@ -1,5 +1,7 @@
 import React, { ReactNode, useEffect, useRef, useState } from 'react';
 
+import { getObjectKeys } from '@orchestrator-ui/orchestrator-ui-components';
+
 import {
     ColumnType,
     WfoTableColumnConfig,
@@ -12,7 +14,6 @@ import {
     WfoGroupedTableProps,
 } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
 import { WfoGroupedTableGroupsRef } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTableGroups';
-import { getObjectKeys } from '@/utils/getObjectKeys';
 
 export type UseGroupedTableConfigProps<T extends object> = Pick<
     WfoGroupedTableProps<T>,
