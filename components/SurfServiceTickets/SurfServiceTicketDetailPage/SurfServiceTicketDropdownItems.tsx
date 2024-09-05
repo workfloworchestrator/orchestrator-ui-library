@@ -47,7 +47,7 @@ export const ServiceTicketDropdownItems = ({
             title: t('buttons.sendOpenCloseEmail'),
             isEnabled:
                 processState === ServiceTicketProcessState.OPEN_ACCEPTED &&
-                ticketType === ServiceTicketType.INCIDENT,
+                ticketType !== ServiceTicketType.PLANNED_WORK,
             path: EmailType.OPEN_CLOSE,
         },
         {

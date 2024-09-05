@@ -12,6 +12,7 @@ import {
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
+import { toOptionalArrayEntry } from '@orchestrator-ui/orchestrator-ui-components';
 import {
     SubscriptionKeyValueBlock,
     ToastTypes,
@@ -90,14 +91,26 @@ export const SurfServiceTicketGeneral = ({
             key: t('jiraTicketId'),
             value: serviceTicketDetail.jira_ticket_id,
         },
-        {
-            key: t('imsPlannedWork'),
-            value: serviceTicketDetail.ims_pw_id,
-        },
+        ...toOptionalArrayEntry(
+            {
+                key: t('imsPlannedWork'),
+                value: serviceTicketDetail.ims_pw_id ?? '-',
+            },
+            serviceTicketDetail.type === ServiceTicketType.INCIDENT ||
+                serviceTicketDetail.type === ServiceTicketType.PLANNED_WORK,
+        ),
         {
             key: t('type'),
             value: serviceTicketDetail.type,
         },
+        ...toOptionalArrayEntry(
+            {
+                key: t('priority'),
+                value: serviceTicketDetail.priority ?? '-',
+            },
+            serviceTicketDetail.type === ServiceTicketType.INCIDENT ||
+                serviceTicketDetail.type === ServiceTicketType.MAJOR_DISRUPTION,
+        ),
         {
             key: t('startDate'),
             value: serviceTicketDetail.start_date
@@ -194,13 +207,6 @@ export const SurfServiceTicketGeneral = ({
             ),
         },
     ];
-
-    (serviceTicketDetail.type === ServiceTicketType.INCIDENT ||
-        serviceTicketDetail.type === ServiceTicketType.MAJOR_DISRUPTION) &&
-        subscriptionDetailBlockData.splice(4, 0, {
-            key: t('priority'),
-            value: serviceTicketDetail.priority ?? '-',
-        });
 
     return (
         cimSettings && (
