@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import {
-    Criteria,
     EuiButton,
     EuiDescriptionList,
     EuiModal,
@@ -13,12 +12,12 @@ import {
     EuiModalHeaderTitle,
 } from '@elastic/eui';
 import {
+    ColumnType,
     SortOrder,
-    WfoBasicTable,
     WfoDataSorting,
-    WfoTableColumns,
+    WfoTable,
+    WfoTableColumnConfig,
     formatDate,
-    getSortDirectionFromString,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -61,48 +60,36 @@ export const SurfBackgroundJobsModal = ({
         sortOrder: SortOrder.DESC,
     });
 
-    const columns: WfoTableColumns<BackgroundJobLogColumns> = {
+    const columns: WfoTableColumnConfig<BackgroundJobLogColumns> = {
         entryTime: {
-            field: 'entryTime',
-            name: t('date'),
-            sortable: true,
-            render: formatDate,
+            columnType: ColumnType.DATA,
+            label: t('date'),
+            isSortable: true,
+            renderData: formatDate,
             width: '18%',
         },
         processState: {
-            field: 'processState',
-            name: t('state'),
-            sortable: true,
+            columnType: ColumnType.DATA,
+            label: t('state'),
+            isSortable: true,
             width: '9%',
         },
         message: {
-            field: 'message',
-            name: t('logMessage'),
-            sortable: true,
-            truncateText: false,
+            columnType: ColumnType.DATA,
+            label: t('logMessage'),
+            isSortable: true,
+            // truncateText: false, // Todo: implement in table
             width: '35%',
         },
         context: {
-            field: 'context',
-            name: t('context'),
-            sortable: true,
-            render: (jobContext: object) => (
+            columnType: ColumnType.DATA,
+            label: t('context'),
+            isSortable: true,
+            renderData: (jobContext: object) => (
                 <BackgroundJobContext jobContext={jobContext} />
             ),
             width: '40%',
         },
-    };
-
-    const onCriteriaChange = ({ sort }: Criteria<BackgroundJobLogColumns>) => {
-        if (sort) {
-            const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromString(sortDirection);
-            if (!sortOrder) return;
-            setDataSorting({
-                field: sortField,
-                sortOrder: sortOrder,
-            });
-        }
     };
 
     const sortedData = sortData(mapBackgroundLogToColumns(data), dataSorting);
@@ -116,11 +103,10 @@ export const SurfBackgroundJobsModal = ({
             </EuiModalHeader>
 
             <EuiModalBody>
-                <WfoBasicTable
+                <WfoTable
                     data={sortedData}
-                    columns={columns}
-                    dataSorting={dataSorting}
-                    onCriteriaChange={onCriteriaChange}
+                    columnConfig={columns}
+                    dataSorting={[dataSorting]}
                     onUpdateDataSorting={(currentSort) => {
                         setDataSorting(currentSort);
                     }}

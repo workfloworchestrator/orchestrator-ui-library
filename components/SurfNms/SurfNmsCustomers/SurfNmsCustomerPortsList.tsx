@@ -3,19 +3,20 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { Criteria } from '@elastic/eui';
 import {
+    ColumnType,
     Customer,
     DataDisplayParams,
     FilterQuery,
     PAGE_SIZES_INCLUDING_SHOW_ALL,
     PATH_SUBSCRIPTIONS,
+    Pagination,
     SortOrder,
     TableColumnKeys,
-    WfoBasicTable,
     WfoDataSorting,
     WfoError,
-    WfoTableColumns,
+    WfoTable,
+    WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -28,11 +29,7 @@ import {
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomerDetailPortsListItem } from '@/types';
-import {
-    getSortDirectionFromEuiTableSort,
-    paginateData,
-    sortData,
-} from '@/utils/listPageUtils';
+import { paginateData, sortData } from '@/utils/listPageUtils';
 
 export type WfoNmsCustomerPortsListProps = {
     currentCustomer?: Customer;
@@ -49,23 +46,10 @@ export type WfoNmsCustomerPortsListProps = {
         prop: DisplayParamKey,
         value: DataDisplayParams<NmsCustomerDetailPortsListItem>[DisplayParamKey],
     ) => void;
-    overrideDefaultTableColumns?: (
-        defaultTableColumns: WfoTableColumns<NmsCustomerDetailPortsListItem>,
-    ) => WfoTableColumns<NmsCustomerDetailPortsListItem>;
 };
 
 export const NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE: keyof NmsCustomerDetailPortsListItem =
     'node';
-const NMS_CUSTOMER_DETAIL_PORTS_FIELD_DEVICE: keyof NmsCustomerDetailPortsListItem =
-    'device';
-const NMS_CUSTOMER_DETAIL_PORTS_FIELD_STATUS: keyof NmsCustomerDetailPortsListItem =
-    'status';
-const NMS_CUSTOMER_DETAIL_PORTS_FIELD_DESCRIPTION: keyof NmsCustomerDetailPortsListItem =
-    'description';
-const NMS_CUSTOMER_DETAIL_PORTS_FIELD_SPEED: keyof NmsCustomerDetailPortsListItem =
-    'speed';
-const NMS_CUSTOMER_DETAIL_PORTS_FIELD_PATCH: keyof NmsCustomerDetailPortsListItem =
-    'patch';
 
 export const SurfNmsCustomerPortsList = ({
     currentCustomer,
@@ -89,44 +73,40 @@ export const SurfNmsCustomerPortsList = ({
         sortOrder: SortOrder.DESC,
     });
 
-    const defaultTableColumns: WfoTableColumns<NmsCustomerDetailPortsListItem> =
+    const defaultTableColumns: WfoTableColumnConfig<NmsCustomerDetailPortsListItem> =
         {
             node: {
-                field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE,
-                name: t('node'),
+                columnType: ColumnType.DATA,
+                label: t('node'),
                 width: '250',
-                sortable: true,
-                filterable: false,
-                render: (value, object) => (
+                isSortable: true,
+                renderData: (value, object) => (
                     <Link href={`${PATH_NMS_CHASSIS}/${object.subscriptionId}`}>
                         {value}
                     </Link>
                 ),
             },
             device: {
-                field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_DEVICE,
-                name: t('device'),
-                sortable: true,
-                filterable: false,
+                columnType: ColumnType.DATA,
+                label: t('device'),
+                isSortable: true,
                 width: '100',
             },
             status: {
-                field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_STATUS,
-                name: t('status'),
+                columnType: ColumnType.DATA,
+                label: t('status'),
                 width: '75',
-                sortable: true,
-                filterable: false,
-                render: (value) => (
+                isSortable: true,
+                renderData: (value) => (
                     <SurfNmsServiceStatusBadge serviceStatus={value} />
                 ),
             },
             description: {
-                field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_DESCRIPTION,
-                name: t('description'),
+                columnType: ColumnType.DATA,
+                label: t('description'),
                 width: '400',
-                sortable: true,
-                filterable: false,
-                render: (value, object) => (
+                isSortable: true,
+                renderData: (value, object) => (
                     <Link
                         href={`${PATH_SUBSCRIPTIONS}/${object.portSubscriptionId}`}
                     >
@@ -135,39 +115,19 @@ export const SurfNmsCustomerPortsList = ({
                 ),
             },
             speed: {
-                field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_SPEED,
-                name: t('speed'),
+                columnType: ColumnType.DATA,
+                label: t('speed'),
                 width: '200',
-                sortable: true,
-                filterable: false,
+                isSortable: true,
             },
             patch: {
-                field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_PATCH,
-                name: t('patch'),
+                columnType: ColumnType.DATA,
+                label: t('patch'),
                 width: '300',
-                sortable: true,
-                filterable: false,
+                isSortable: true,
             },
         };
 
-    const onCriteriaChange = ({
-        page,
-        sort,
-    }: Criteria<NmsCustomerDetailPortsListItem>) => {
-        if (page) {
-            const { index: pageIndex, size: pageSize } = page;
-            setPageIndex(pageIndex);
-            setPageSize(pageSize);
-        }
-        if (sort) {
-            const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
-            setDataSorting({
-                field: sortField,
-                sortOrder: sortOrder,
-            });
-        }
-    };
     const mappedData = data
         ? mapSubscriptionsToNmsCustomersPortListItems(data)
         : [];
@@ -179,11 +139,13 @@ export const SurfNmsCustomerPortsList = ({
             pageSize,
         );
 
-    const pagination = {
+    const pagination: Pagination = {
         pageIndex: pageIndex,
         pageSize: pageSize,
         totalItemCount: totalItemCount,
         pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
+        onChangePage: setPageIndex,
+        onChangeItemsPerPage: setPageSize,
     };
 
     if (error && !data) {
@@ -192,16 +154,15 @@ export const SurfNmsCustomerPortsList = ({
 
     return (
         <>
-            <WfoBasicTable<NmsCustomerDetailPortsListItem>
+            <WfoTable
                 data={pageOfItems}
-                columns={defaultTableColumns}
+                columnConfig={defaultTableColumns}
                 pagination={pagination}
-                dataSorting={dataSorting}
+                dataSorting={[dataSorting]}
                 isLoading={isLoading}
                 onUpdateDataSorting={(currentSort) => {
                     setDataSorting(currentSort);
                 }}
-                onCriteriaChange={onCriteriaChange}
             />
         </>
     );

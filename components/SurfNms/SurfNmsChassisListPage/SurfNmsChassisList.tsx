@@ -3,17 +3,19 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { Pagination } from '@elastic/eui';
 import {
+    ColumnType,
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
+    Pagination,
     TableColumnKeys,
+    WfoAdvancedTable,
+    WfoAdvancedTableColumnConfig,
     WfoDataSorting,
-    WfoTableColumns,
-    WfoTableWithFilter,
     getDataSortHandler,
-    getPageChangeHandler,
+    getPageIndexChangeHandler,
+    getPageSizeChangeHandler,
     getQueryStringHandler,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -38,9 +40,6 @@ export type WfoNmsChassisListProps = {
         prop: DisplayParamKey,
         value: DataDisplayParams<NmsChassisListItem>[DisplayParamKey],
     ) => void;
-    overrideDefaultTableColumns?: (
-        defaultTableColumns: WfoTableColumns<NmsChassisListItem>,
-    ) => WfoTableColumns<NmsChassisListItem>;
 };
 
 export const SurfNmsChassisList = ({
@@ -51,39 +50,38 @@ export const SurfNmsChassisList = ({
 }: WfoNmsChassisListProps) => {
     const t = useTranslations('nms.chassis');
 
-    const defaultTableColumns: WfoTableColumns<NmsChassisListItem> = {
-        description: {
-            field: 'description',
-            name: t('chassisName'),
-            width: '20%',
-            sortable: true,
-            render: (value) => {
-                const chassisName =
-                    getChassisNameFromSubscriptionDescription(value);
-                return (
-                    <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
-                        {chassisName}
-                    </Link>
-                );
+    const defaultTableColumns: WfoAdvancedTableColumnConfig<NmsChassisListItem> =
+        {
+            description: {
+                columnType: ColumnType.DATA,
+                label: t('chassisName'),
+                width: '20%',
+                isSortable: true,
+                renderData: (value) => {
+                    const chassisName =
+                        getChassisNameFromSubscriptionDescription(value);
+                    return (
+                        <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
+                            {chassisName}
+                        </Link>
+                    );
+                },
             },
-        },
-        location: {
-            field: 'location',
-            name: t('location'),
-            sortable: false,
-            render: (value) => value,
-        },
-        status: {
-            field: 'status',
-            name: t('status'),
-        },
-        note: {
-            field: 'note',
-            name: t('note'),
-            sortable: false,
-            render: (value) => value,
-        },
-    };
+            location: {
+                columnType: ColumnType.DATA,
+                label: t('location'),
+                renderData: (value) => value,
+            },
+            status: {
+                columnType: ColumnType.DATA,
+                label: t('status'),
+            },
+            note: {
+                columnType: ColumnType.DATA,
+                label: t('note'),
+                renderData: (value) => value,
+            },
+        };
 
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
 
@@ -104,6 +102,8 @@ export const SurfNmsChassisList = ({
         pageIndex,
         pageSizeOptions: DEFAULT_PAGE_SIZES,
         totalItemCount: pageInfo?.totalItems ? pageInfo.totalItems : 0,
+        onChangePage: getPageIndexChangeHandler(setDataDisplayParam),
+        onChangeItemsPerPage: getPageSizeChangeHandler(setDataDisplayParam),
     };
 
     const dataSorting: WfoDataSorting<NmsChassisListItem> = {
@@ -116,15 +116,14 @@ export const SurfNmsChassisList = ({
     );
 
     return (
-        <WfoTableWithFilter<NmsChassisListItem>
+        <WfoAdvancedTable<NmsChassisListItem>
             data={!isFetching ? mappedData : []}
-            tableColumns={defaultTableColumns}
+            tableColumnConfig={defaultTableColumns}
             pagination={pagination}
-            dataSorting={dataSorting}
+            dataSorting={[dataSorting]}
             isLoading={isFetching}
             localStorageKey={localStorageKey}
-            onUpdateDataSort={getDataSortHandler(setDataDisplayParam)}
-            onUpdatePage={getPageChangeHandler(setDataDisplayParam)}
+            onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
             onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
             defaultHiddenColumns={[]}
             queryString={queryString}

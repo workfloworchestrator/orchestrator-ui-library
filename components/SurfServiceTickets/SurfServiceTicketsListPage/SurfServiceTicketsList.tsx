@@ -2,20 +2,21 @@ import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { Criteria, EuiText } from '@elastic/eui';
+import { EuiText } from '@elastic/eui';
 import {
+    ColumnType,
     DataDisplayParams,
     FilterQuery,
     PAGE_SIZES_INCLUDING_SHOW_ALL,
+    Pagination,
     SortOrder,
     TableColumnKeys,
-    WfoBasicTable,
     WfoDataSorting,
-    WfoTableColumns,
+    WfoStatusColorField,
+    WfoTable,
+    WfoTableColumnConfig,
     formatDate,
-    getWfoBasicTableStyles,
     useOrchestratorTheme,
-    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
@@ -25,24 +26,8 @@ import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetCimTicketsQuery } from '@/rtk';
 import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
-import {
-    getSortDirectionFromEuiTableSort,
-    paginateData,
-    sortData,
-} from '@/utils/listPageUtils';
+import { paginateData, sortData } from '@/utils/listPageUtils';
 
-const SERVICE_TICKET_FIELD_JIRA_ID: keyof ServiceTicketDefinition =
-    'jira_ticket_id';
-const SERVICE_TICKET_PRIORITY: keyof ServiceTicketDefinition = 'priority';
-const SERVICE_TICKET_FIELD_TITLE: keyof ServiceTicketDefinition = 'title_nl';
-const SERVICE_TICKET_FIELD_PROCESS_STATE: keyof ServiceTicketDefinition =
-    'process_state';
-const SERVICE_TICKET_FIELD_OPENED_BY: keyof ServiceTicketDefinition =
-    'opened_by';
-const SERVICE_TICKET_FIELD_START_DATE: keyof ServiceTicketDefinition =
-    'start_date';
-const SERVICE_TICKET_FIELD_CREATE_DATE: keyof ServiceTicketDefinition =
-    'create_date';
 const SERVICE_TICKET_FIELD_LAST_UPDATE: keyof ServiceTicketDefinition =
     'last_update_time';
 
@@ -69,9 +54,6 @@ export type WfoServiceTicketsListProps = {
         prop: DisplayParamKey,
         value: DataDisplayParams<ServiceTicketDefinition>[DisplayParamKey],
     ) => void;
-    overrideDefaultTableColumns?: (
-        defaultTableColumns: WfoTableColumns<ServiceTicketDefinition>,
-    ) => WfoTableColumns<ServiceTicketDefinition>;
 };
 
 export const SurfServiceTicketsList = ({
@@ -89,9 +71,9 @@ export const SurfServiceTicketsList = ({
     });
 
     const t = useTranslations('cim.serviceTickets');
-    const { getStatusColumnStyle } = useWithOrchestratorTheme(
-        getWfoBasicTableStyles,
-    );
+    // const { getStatusColumnStyle } = useWithOrchestratorTheme(
+    //     getWfoBasicTableStyles,
+    // );
 
     const { data, isLoading } = useGetCimTicketsQuery(
         {
@@ -108,17 +90,27 @@ export const SurfServiceTicketsList = ({
             [theme.colors.lightShade]: [CLOSED, ABORTED, CLOSED_WITHOUT_INFORM],
         };
 
-    const tableColumns: WfoTableColumns<ServiceTicketDefinition> = {
-        _id: {
-            field: '_id',
-            name: '_id',
-            width: '0',
+    const tableColumns: WfoTableColumnConfig<ServiceTicketDefinition> = {
+        statusColor: {
+            columnType: ColumnType.CONTROL,
+            disableDefaultCellStyle: true,
+            width: '4px',
+            renderControl: (row) => {
+                return (
+                    <WfoStatusColorField
+                        color={getColorForState(
+                            serviceTicketColorMappings,
+                            row.process_state,
+                        )}
+                    />
+                );
+            },
         },
         jira_ticket_id: {
-            field: SERVICE_TICKET_FIELD_JIRA_ID,
-            name: t('jiraTicketId'),
-            width: '100',
-            render: (value, object) => (
+            columnType: ColumnType.DATA,
+            label: t('jiraTicketId'),
+            width: '100px',
+            renderData: (value, object) => (
                 <SurfTransitionActionBadge
                     transitionAction={object.transition_action ?? null}
                     processState={object.process_state}
@@ -126,38 +118,38 @@ export const SurfServiceTicketsList = ({
                     jiraTicketId={value}
                 />
             ),
-            sortable: true,
+            isSortable: true,
         },
         priority: {
-            field: SERVICE_TICKET_PRIORITY,
-            name: t('priority'),
-            width: '50',
+            columnType: ColumnType.DATA,
+            label: t('priority'),
+            width: '50px',
         },
         title_nl: {
-            field: SERVICE_TICKET_FIELD_TITLE,
-            name: t('titleNl'),
-            width: '300',
+            columnType: ColumnType.DATA,
+            label: t('titleNl'),
+            width: '300px',
         },
         process_state: {
-            field: SERVICE_TICKET_FIELD_PROCESS_STATE,
-            name: t('processState'),
-            width: '100',
-            render: (value, object) => (
+            columnType: ColumnType.DATA,
+            label: t('processState'),
+            width: '100px',
+            renderData: (value, object) => (
                 <SurfServiceTicketStatusBadge
                     serviceTicketState={object.process_state}
                 />
             ),
         },
         opened_by: {
-            field: SERVICE_TICKET_FIELD_OPENED_BY,
-            name: t('openedBy'),
-            width: '150',
+            columnType: ColumnType.DATA,
+            label: t('openedBy'),
+            width: '150px',
         },
         start_date: {
-            field: SERVICE_TICKET_FIELD_START_DATE,
-            name: t('startDate'),
-            width: '150',
-            render: (date, object) => {
+            columnType: ColumnType.DATA,
+            label: t('startDate'),
+            width: '150px',
+            renderData: (date, object) => {
                 return object.create_date > date ? (
                     <EuiText color={theme.colors.dangerText} size={'s'}>
                         {formatDate(date)}
@@ -168,22 +160,22 @@ export const SurfServiceTicketsList = ({
             },
         },
         create_date: {
-            field: SERVICE_TICKET_FIELD_CREATE_DATE,
-            name: t('createDate'),
-            width: '150',
-            render: formatDate,
+            columnType: ColumnType.DATA,
+            label: t('createDate'),
+            width: '150px',
+            renderData: formatDate,
         },
         last_update_time: {
-            field: SERVICE_TICKET_FIELD_LAST_UPDATE,
-            name: t('lastUpdateTime'),
-            width: '150',
-            render: formatDate,
+            columnType: ColumnType.DATA,
+            label: t('lastUpdateTime'),
+            width: '150px',
+            renderData: formatDate,
         },
         isDeletable: {
-            field: 'isDeletable',
-            name: '',
+            columnType: ColumnType.DATA,
+            label: '',
             width: '36px',
-            render: (_, object) => {
+            renderData: (_, object) => {
                 return (
                     <SurfDeleteServiceTicketButton
                         transitionAction={object.transition_action}
@@ -195,25 +187,6 @@ export const SurfServiceTicketsList = ({
         },
     };
 
-    const onCriteriaChange = ({
-        page,
-        sort,
-    }: Criteria<ServiceTicketDefinition>) => {
-        if (page) {
-            const { index: pageIndex, size: pageSize } = page;
-            setPageIndex(pageIndex);
-            setPageSize(pageSize);
-        }
-        if (sort) {
-            const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
-            setDataSorting({
-                field: sortField,
-                sortOrder: sortOrder,
-            });
-        }
-    };
-
     const sortedData = sortData(data ? [...data] : [], dataSorting);
     const { pageOfItems, totalItemCount } =
         paginateData<ServiceTicketDefinition>(
@@ -222,28 +195,25 @@ export const SurfServiceTicketsList = ({
             pageSize,
         );
 
-    const pagination = {
+    const pagination: Pagination = {
         pageIndex: pageIndex,
         pageSize: pageSize,
         totalItemCount: totalItemCount,
         pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
+        onChangePage: setPageIndex,
+        onChangeItemsPerPage: setPageSize,
     };
 
     return (
-        <WfoBasicTable
+        <WfoTable
             data={pageOfItems ? pageOfItems : []}
             isLoading={isLoading}
-            columns={tableColumns}
+            columnConfig={tableColumns}
             pagination={pagination}
-            onCriteriaChange={onCriteriaChange}
-            dataSorting={dataSorting}
-            getStatusColorForRow={(row) =>
-                getColorForState(serviceTicketColorMappings, row.process_state)
-            }
+            dataSorting={[dataSorting]}
             onUpdateDataSorting={(currentSort) => {
                 setDataSorting(currentSort);
             }}
-            customTableStyle={getStatusColumnStyle(1)}
         />
     );
 };

@@ -3,19 +3,21 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { Pagination } from '@elastic/eui';
 import {
+    ColumnType,
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
     GraphqlQueryVariables,
     PATH_SUBSCRIPTIONS,
+    Pagination,
     TableColumnKeys,
+    WfoAdvancedTable,
+    WfoAdvancedTableColumnConfig,
     WfoDataSorting,
-    WfoTableColumns,
-    WfoTableWithFilter,
     getDataSortHandler,
-    getPageChangeHandler,
+    getPageIndexChangeHandler,
+    getPageSizeChangeHandler,
     getQueryStringHandler,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -40,9 +42,6 @@ export type WfoNmsChassisListProps = {
         prop: DisplayParamKey,
         value: DataDisplayParams<NmsServiceListItem>[DisplayParamKey],
     ) => void;
-    overrideDefaultTableColumns?: (
-        defaultTableColumns: WfoTableColumns<NmsServiceListItem>,
-    ) => WfoTableColumns<NmsServiceListItem>;
 };
 
 export const WfoNmsServicesList = ({
@@ -53,47 +52,48 @@ export const WfoNmsServicesList = ({
 }: WfoNmsChassisListProps) => {
     const t = useTranslations('nms.services');
 
-    const defaultTableColumns: WfoTableColumns<NmsServiceListItem> = {
-        description: {
-            field: 'description',
-            name: t('description'),
-            width: '20%',
-            render: (value, row) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${row.subscriptionId}`}>
-                    {value}
-                </Link>
-            ),
-        },
-        status: {
-            field: 'status',
-            width: '20%',
-            name: t('status'),
-            render: () => (
-                <SurfNmsServiceStatusBadge
-                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE ?? ''}
-                />
-            ),
-        },
-        productType: {
-            field: 'productType',
-            name: t('productType'),
-            render: (cellValue) => cellValue,
-        },
-        customer: {
-            field: 'customer',
-            name: t('customer'), // todo
-            render: ({ shortcode }) => (
-                <Link href={`${PATH_NMS_CUSTOMERS}/${shortcode}`}>
-                    {shortcode}
-                </Link>
-            ),
-        },
-        note: {
-            field: 'note',
-            name: t('note'),
-            render: (value) => value,
-        },
-    };
+    const defaultTableColumns: WfoAdvancedTableColumnConfig<NmsServiceListItem> =
+        {
+            description: {
+                columnType: ColumnType.DATA,
+                label: t('description'),
+                width: '20%',
+                renderData: (cellValue, row) => (
+                    <Link href={`${PATH_SUBSCRIPTIONS}/${row.subscriptionId}`}>
+                        {cellValue}
+                    </Link>
+                ),
+            },
+            status: {
+                columnType: ColumnType.DATA,
+                label: t('status'),
+                width: '20%',
+                renderData: (cellValue) => (
+                    <SurfNmsServiceStatusBadge
+                        serviceStatus={(cellValue as NmsServiceStatus) ?? ''}
+                    />
+                ),
+            },
+            productType: {
+                columnType: ColumnType.DATA,
+                label: t('productType'),
+                renderData: (cellValue) => cellValue,
+            },
+            customer: {
+                columnType: ColumnType.DATA,
+                label: t('customer'),
+                renderData: ({ shortcode }) => (
+                    <Link href={`${PATH_NMS_CUSTOMERS}/${shortcode}`}>
+                        {shortcode}
+                    </Link>
+                ),
+            },
+            note: {
+                columnType: ColumnType.DATA,
+                label: t('note'),
+                renderData: (value) => value,
+            },
+        };
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
 
     const processListQueryVars: GraphqlQueryVariables<NmsServiceListItem> = {
@@ -112,6 +112,8 @@ export const WfoNmsServicesList = ({
         pageIndex: pageIndex,
         pageSizeOptions: DEFAULT_PAGE_SIZES,
         totalItemCount: pageInfo?.totalItems ? pageInfo.totalItems : 0,
+        onChangePage: getPageIndexChangeHandler(setDataDisplayParam),
+        onChangeItemsPerPage: getPageSizeChangeHandler(setDataDisplayParam),
     };
 
     const dataSorting: WfoDataSorting<NmsServiceListItem> = {
@@ -120,7 +122,7 @@ export const WfoNmsServicesList = ({
     };
 
     return (
-        <WfoTableWithFilter<NmsServiceListItem>
+        <WfoAdvancedTable<NmsServiceListItem>
             data={
                 !isFetching
                     ? mapGraphQlSubscriptionsResultToServicesListItems(
@@ -128,13 +130,12 @@ export const WfoNmsServicesList = ({
                       )
                     : []
             }
-            tableColumns={defaultTableColumns}
+            tableColumnConfig={defaultTableColumns}
             pagination={pagination}
-            dataSorting={dataSorting}
+            dataSorting={[dataSorting]}
             isLoading={isFetching}
             localStorageKey={localStorageKey}
-            onUpdateDataSort={getDataSortHandler(setDataDisplayParam)}
-            onUpdatePage={getPageChangeHandler(setDataDisplayParam)}
+            onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
             onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
             defaultHiddenColumns={[]}
             queryString={queryString}

@@ -4,8 +4,9 @@ import { useTranslations } from 'next-intl';
 
 import { EuiLink, EuiText } from '@elastic/eui';
 import {
-    WfoBasicTable,
-    WfoTableColumns,
+    ColumnType,
+    WfoTable,
+    WfoTableColumnConfig,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -26,12 +27,12 @@ export const SurfImsCircuitsTable = ({
     const { imsBaseUrl } = useContext(SurfConfigContext);
     const imsLink = imsBaseUrl.concat('/form', '/circuit', '/');
 
-    const imsCircuitsTableColumns: WfoTableColumns<IMSCircuit> = {
+    const imsCircuitsTableColumns: WfoTableColumnConfig<IMSCircuit> = {
         ims_circuit_id: {
-            field: 'ims_circuit_id',
-            name: t('imsCircuitId'),
+            columnType: ColumnType.DATA,
+            label: t('imsCircuitId'),
             width: '20px',
-            render: (value) => (
+            renderData: (value) => (
                 <EuiText color={theme.colors.primary} size={'xs'}>
                     <EuiLink href={imsLink + value} target="_blank">
                         <b>{value}</b>
@@ -40,33 +41,32 @@ export const SurfImsCircuitsTable = ({
             ),
         },
         ims_circuit_name: {
-            field: 'ims_circuit_name',
-            name: t('imsCircuitName'),
+            columnType: ColumnType.DATA,
+            label: t('imsCircuitName'),
             width: '70px',
-            truncateText: false,
-            render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
+            // truncateText: false, // todo implement in WfoTable
+            renderData: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
         extra_information: {
-            field: 'extra_information',
-            name: t('extraInformation'),
+            columnType: ColumnType.DATA,
+            label: t('extraInformation'),
             width: '70px',
-            truncateText: false,
-
-            render: (value) => (
+            // truncateText: false, // todo implement in WfoTable
+            renderData: (value) => (
                 <EuiText className="eui-textBreakWord" size={'xs'}>
                     {value}
                 </EuiText>
             ),
         },
         impact: {
-            field: 'impact',
-            name: t('impact'),
+            columnType: ColumnType.DATA,
+            label: t('impact'),
             width: '16px',
-            render: (value) => <EuiText size={'xs'}>{value}</EuiText>,
+            renderData: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
     };
 
     return (
-        <WfoBasicTable data={imsCircuits} columns={imsCircuitsTableColumns} />
+        <WfoTable data={imsCircuits} columnConfig={imsCircuitsTableColumns} />
     );
 };
