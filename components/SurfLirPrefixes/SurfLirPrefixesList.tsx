@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import {
-    Criteria,
     EuiFieldSearch,
     EuiLink,
     EuiLoadingSpinner,
@@ -11,24 +10,25 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
+    ColumnType,
     DataDisplayParams,
     FilterQuery,
     PAGE_SIZES_INCLUDING_SHOW_ALL,
     PATH_SUBSCRIPTIONS,
+    Pagination,
     SortOrder,
     TableColumnKeys,
-    WfoBasicTable,
     WfoDataSorting,
     WfoDateTime,
     WfoFirstPartUUID,
-    WfoTableColumns,
-    getWfoBasicTableStyles,
+    WfoStatusColorField,
+    WfoTable,
+    WfoTableColumnConfig,
     ipamStates,
     parseDate,
     useGetCustomersWithSubscriptionCountQuery,
     useGetWorkflowOptionsQuery,
     useOrchestratorTheme,
-    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfLirPrefixStateBadge } from '@/components/SurfBadges/SurfLirPrefixStateBadge';
@@ -46,29 +46,14 @@ import {
 } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils';
 import {
-    getSortDirectionFromEuiTableSort,
     paginateData,
     sortIpPrefixSubscriptionListItems,
 } from '@/utils/listPageUtils';
 
-export const LIR_PREFIX_FIELD_CUSTOMER_ID: keyof IpPrefixSubscriptionListItem =
-    'customerId';
-export const LIR_PREFIX_FIELD_SUBSCRIPTION_ID: keyof IpPrefixSubscriptionListItem =
-    'subscriptionId';
-export const LIR_PREFIX_FIELD_DESCRIPTION: keyof IpPrefixSubscriptionListItem =
-    'description';
-export const LIR_PREFIX_FIELD_FAMILY: keyof IpPrefixSubscriptionListItem =
-    'family';
-export const LIR_PREFIX_FIELD_PREFIXLEN: keyof IpPrefixSubscriptionListItem =
-    'prefixLen';
 export const LIR_PREFIX_FIELD_PREFIX: keyof IpPrefixSubscriptionListItem =
     'prefix';
 export const LIR_PREFIX_FIELD_PARENT: keyof IpPrefixSubscriptionListItem =
     'parent';
-export const LIR_PREFIX_FIELD_STATE: keyof IpPrefixSubscriptionListItem =
-    'state';
-export const LIR_PREFIX_FIELD_START_DATE: keyof IpPrefixSubscriptionListItem =
-    'startDate';
 
 interface SurfLirPrefixesListProps {
     filteredPrefixSubscriptions: IpPrefixSubscription[];
@@ -86,9 +71,6 @@ interface SurfLirPrefixesListProps {
         prop: DisplayParamKey,
         value: DataDisplayParams<IpPrefixSubscriptionListItem>[DisplayParamKey],
     ) => void;
-    overrideDefaultTableColumns?: (
-        defaultTableColumns: WfoTableColumns<IpPrefixSubscriptionListItem>,
-    ) => WfoTableColumns<IpPrefixSubscriptionListItem>;
 }
 
 export const SurfLirPrefixesList = ({
@@ -98,9 +80,6 @@ export const SurfLirPrefixesList = ({
 }: SurfLirPrefixesListProps) => {
     const t = useTranslations('lirPrefixes');
     const { theme } = useOrchestratorTheme();
-    const { getStatusColumnStyle } = useWithOrchestratorTheme(
-        getWfoBasicTableStyles,
-    );
     const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
     const { data: workflowOptions, isFetching: workflowOptionsLoading } =
         useGetWorkflowOptionsQuery();
@@ -179,77 +158,85 @@ export const SurfLirPrefixesList = ({
         );
     };
 
-    const columns: WfoTableColumns<IpPrefixSubscriptionListItem> = {
-        colorColumn: {
-            field: 'colorColumn',
-            name: 'colorColumn',
-            width: '0',
+    const columns: WfoTableColumnConfig<IpPrefixSubscriptionListItem> = {
+        statusColor: {
+            columnType: ColumnType.CONTROL,
+            disableDefaultCellStyle: true,
+            width: '4px',
+            renderControl: (row) => {
+                return (
+                    <WfoStatusColorField
+                        color={getColorForState(
+                            lirPrefixColorMappings,
+                            row.state,
+                        )}
+                    />
+                );
+            },
         },
         prefix: {
-            field: LIR_PREFIX_FIELD_PREFIX,
-            name: t('prefix'),
-            width: '140',
-            filterable: false,
-            render: (value) => value.label,
+            columnType: ColumnType.DATA,
+            label: t('prefix'),
+            width: '140px',
+            isSortable: true,
+            renderData: (value) => value.label,
         },
         prefixLen: {
-            field: LIR_PREFIX_FIELD_PREFIXLEN,
-            name: t('prefixLen'),
-            width: '50',
-            filterable: false,
-            render: (value) => '/' + value,
+            columnType: ColumnType.DATA,
+            label: t('prefixLen'),
+            width: '50px',
+            isSortable: true,
+            renderData: (value) => '/' + value,
         },
         customerId: {
-            field: LIR_PREFIX_FIELD_CUSTOMER_ID,
-            name: t('customer'),
-            width: '175',
-            sortable: false,
-            filterable: false,
-            render: (value) => <CustomerIdToName customerId={value} />,
+            columnType: ColumnType.DATA,
+            label: t('customer'),
+            width: '175px',
+            renderData: (value) => <CustomerIdToName customerId={value} />,
         },
         description: {
-            field: LIR_PREFIX_FIELD_DESCRIPTION,
-            name: t('description'),
-            width: '200',
-            filterable: false,
-            render: (value) => (value ? value : t('freeIpPrefix')),
+            columnType: ColumnType.DATA,
+            label: t('description'),
+            width: '200px',
+            isSortable: true,
+            renderData: (value) => (value ? value : t('freeIpPrefix')),
         },
         state: {
-            field: LIR_PREFIX_FIELD_STATE,
-            name: t('state'),
-            width: '90',
-            filterable: false,
-            render: (value) => <SurfLirPrefixStateBadge state={value} />,
+            columnType: ColumnType.DATA,
+            label: t('state'),
+            width: '90px',
+            isSortable: true,
+            renderData: (value) => <SurfLirPrefixStateBadge state={value} />,
         },
         subscriptionId: {
-            field: LIR_PREFIX_FIELD_SUBSCRIPTION_ID,
-            name: t('subscriptionId'),
-            width: '90',
-            filterable: false,
-            render: (value) => (
+            columnType: ColumnType.DATA,
+            label: t('subscriptionId'),
+            width: '90px',
+            isSortable: true,
+            renderData: (value) => (
                 <CreateOrViewLirPrefixLink subscriptionId={value} />
             ),
         },
         family: {
-            field: LIR_PREFIX_FIELD_FAMILY,
-            name: t('family'),
-            width: '50',
-            filterable: false,
-            render: (value) => familyFullName[value] || value,
+            columnType: ColumnType.DATA,
+            label: t('family'),
+            width: '50px',
+            isSortable: true,
+            renderData: (value) => familyFullName[value] || value,
         },
         parent: {
-            field: LIR_PREFIX_FIELD_PARENT,
-            name: t('parent'),
-            width: '140',
-            filterable: false,
-            render: (value) => value.label,
+            columnType: ColumnType.DATA,
+            label: t('parent'),
+            width: '140px',
+            isSortable: true,
+            renderData: (value) => value.label,
         },
         startDate: {
-            field: LIR_PREFIX_FIELD_START_DATE,
-            name: t('startDate'),
-            width: '100',
-            filterable: false,
-            render: (value) => (
+            columnType: ColumnType.DATA,
+            label: t('startDate'),
+            width: '100px',
+            isSortable: true,
+            renderData: (value) => (
                 <WfoDateTime
                     dateOrIsoString={parseDate(
                         value * LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
@@ -257,25 +244,6 @@ export const SurfLirPrefixesList = ({
                 />
             ),
         },
-    };
-
-    const onCriteriaChange = ({
-        page,
-        sort,
-    }: Criteria<IpPrefixSubscriptionListItem>) => {
-        if (page) {
-            const { index: pageIndex, size: pageSize } = page;
-            setPageIndex(pageIndex);
-            setPageSize(pageSize);
-        }
-        if (sort) {
-            const { field: sortField, direction: sortDirection } = sort;
-            const sortOrder = getSortDirectionFromEuiTableSort(sortDirection);
-            setDataSorting({
-                field: sortField,
-                sortOrder: sortOrder,
-            });
-        }
     };
 
     const mappedData = mapApiLirPrefixResultToLirPrefixListItems(
@@ -320,11 +288,13 @@ export const SurfLirPrefixesList = ({
             pageIndex,
             pageSize,
         );
-    const pagination = {
+    const pagination: Pagination = {
         pageIndex: pageIndex,
         pageSize: pageSize,
         totalItemCount: totalItemCount,
         pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
+        onChangePage: (pageIndex) => setPageIndex(pageIndex),
+        onChangeItemsPerPage: (pageSize) => setPageSize(pageSize),
     };
 
     return (
@@ -338,20 +308,15 @@ export const SurfLirPrefixesList = ({
                 isLoading={false}
             />
             <EuiSpacer size="m" />
-            <WfoBasicTable<IpPrefixSubscriptionListItem> //TODO: Switch to WfoTableWithFilter when GraphQL is implemented
+            <WfoTable<IpPrefixSubscriptionListItem> //TODO: Switch to WfoTableWithFilter when GraphQL is implemented
                 data={pageOfItems}
-                columns={columns}
+                columnConfig={columns}
                 pagination={pagination}
-                dataSorting={dataSorting}
+                dataSorting={[dataSorting]}
                 isLoading={lirPrefixesLoading}
-                onCriteriaChange={onCriteriaChange}
                 onUpdateDataSorting={(currentSort) => {
                     setDataSorting(currentSort);
                 }}
-                getStatusColorForRow={(row) =>
-                    getColorForState(lirPrefixColorMappings, row.state)
-                }
-                customTableStyle={getStatusColumnStyle(1)}
             />
         </>
     );

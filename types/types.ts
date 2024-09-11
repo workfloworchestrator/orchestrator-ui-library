@@ -1,7 +1,6 @@
 /** CIM */
 import { ReactNode } from 'react';
 
-import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
 import {
     Customer,
     CustomerDescriptions,
@@ -11,8 +10,6 @@ import {
     Process,
     ProductDefinition,
     Subscription,
-    SubscriptionStatus,
-    WfoBasicTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
@@ -418,7 +415,6 @@ export type IpPrefixSubscriptionListItem = Pick<
 > & {
     prefix: IpAddress;
     parent: IpAddress;
-    colorColumn: number;
     customerId: string;
     subscriptionId: string;
     prefixLen: number;
@@ -460,14 +456,6 @@ export enum IpamState {
     RESERVED,
     SUSPEND,
 }
-
-export type ExpandedRowParams<T extends object, V extends object = T> = {
-    key: string;
-    data: T[];
-    columns: WfoBasicTableColumns<T>;
-    customTableStyle: SerializedStyles;
-    extraData?: V;
-};
 
 // NMS
 export type NmsChassisDetail = {
