@@ -5,20 +5,18 @@ import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    ColumnType,
     CustomerDescriptions,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     PATH_SUBSCRIPTIONS,
     Subscription,
     WfoFirstPartUUID,
     WfoLoading,
+    groupData,
+    WfoTableColumnConfig,
+    WfoGroupedTable
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    WfoGroupedTable,
-    WfoTableColumnConfig,
-    groupData,
-} from '@/components';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import {
     noWirelessProductFilter,

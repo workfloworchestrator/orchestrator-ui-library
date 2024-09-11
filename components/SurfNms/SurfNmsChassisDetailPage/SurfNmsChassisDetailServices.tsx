@@ -5,20 +5,18 @@ import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    ColumnType,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     PATH_SUBSCRIPTIONS,
     WfoFirstPartUUID,
+    WfoGroupedTable,
     WfoLoading,
+    WfoTableColumnConfig,
+    groupData,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components';
-import {
-    ColumnType,
-    WfoGroupedTable,
-    WfoTableColumnConfig,
-} from '@/components';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
-import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';

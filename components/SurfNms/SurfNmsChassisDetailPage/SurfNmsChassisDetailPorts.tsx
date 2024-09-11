@@ -5,16 +5,13 @@ import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    ColumnType,
     PATH_SUBSCRIPTIONS,
     WfoLoading,
+    WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    SurfNmsServiceStatusBadge,
-    WfoNestedTable,
-    WfoTableColumnConfig,
-} from '@/components';
+import { SurfNmsServiceStatusBadge, WfoNestedTable } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
 import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 

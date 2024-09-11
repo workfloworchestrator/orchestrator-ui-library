@@ -5,14 +5,16 @@ import Link from 'next/link';
 
 import { EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
 import {
+    ColumnType,
     SortOrder,
     WfoBadge,
     WfoDataSorting,
     WfoPencil,
+    WfoTableColumnConfig,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ColumnType, WfoNestedTable, WfoTableColumnConfig } from '@/components';
+import { WfoNestedTable } from '@/components';
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import {
     ImpactTableColumns,

@@ -3,15 +3,17 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { PATH_SUBSCRIPTIONS } from '@orchestrator-ui/orchestrator-ui-components';
-
 import {
     ColumnType,
-    SurfNmsServiceStatusBadge,
+    PATH_SUBSCRIPTIONS,
     WfoTableColumnConfig,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
+    SurfNmsServiceStatusBadge,
     mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
-import { WfoInnerTable } from '@/components/WfoTable/WfoNestedTable/WfoInnerTable';
+import { WfoInnerTable } from '@/components/WfoNestedTable/WfoInnerTable';
 import {
     VlansForPortSubscriptionQueryVariables,
     useGetVlansForPortSubscriptionQuery,
