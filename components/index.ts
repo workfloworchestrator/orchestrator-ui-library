@@ -1,5 +1,5 @@
 export * from './SurfSubscriptionDetail';
 export * from './SurfLirPrefixes';
-export * from './WfoTable';
+export * from './WfoNestedTable';
 export * from './SurfBadges';
 export * from './SurfNms';

@@ -15,24 +15,22 @@ import {
     EuiToolTip,
 } from '@elastic/eui';
 import {
+    ColumnType,
     WfoBadge,
     WfoCheckmarkCircleFill,
+    WfoTableColumnConfig,
     WfoViewList,
     WfoXCircleFill,
+    getWfoTableStyles,
     useOrchestratorTheme,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ColumnType,
-    WfoTableColumnConfig,
-    WfoTdFullWidth,
-    getWfoTableStyles,
-} from '@/components';
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import { getImpactTableExpandedRowData } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
-import { WfoInnerTable } from '@/components/WfoTable/WfoNestedTable/WfoInnerTable';
-import { getWfoNestedTableStyles } from '@/components/WfoTable/WfoNestedTable/styles';
+import { WfoTdFullWidth } from '@/components/WfoNestedTable';
+import { WfoInnerTable } from '@/components/WfoNestedTable/WfoInnerTable';
+import { getWfoNestedTableStyles } from '@/components/WfoNestedTable/styles';
 import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
