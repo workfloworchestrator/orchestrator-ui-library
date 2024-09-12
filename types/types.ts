@@ -432,7 +432,7 @@ export interface LirPrefixFilter {
 
 export type RelatedSubscriptionForChassis = Pick<
     Subscription,
-    'subscriptionId' | 'description' | 'note'
+    'subscriptionId' | 'description' | 'note' | 'status'
 > & {
     customer: Customer;
     product: Pick<ProductDefinition, 'tag' | 'productType'>;

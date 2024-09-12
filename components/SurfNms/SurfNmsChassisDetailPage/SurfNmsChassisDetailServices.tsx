@@ -23,10 +23,6 @@ import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
-type ChassisDetailServiceListItem = RelatedSubscriptionForChassis & {
-    status?: NmsServiceStatus;
-};
-
 export type SurfNmsChassisDetailServicesProps = {
     chassisId: string;
 };
@@ -52,8 +48,8 @@ export const SurfNmsChassisDetailServices: FC<
         return <WfoLoading />;
     }
 
-    const chassisDetailServiceList: ChassisDetailServiceListItem[] =
-        data.relatedSubscriptions;
+    const chassisDetailServiceList: RelatedSubscriptionForChassis[] =
+        data?.relatedSubscriptions || [];
 
     const groupedData = groupData(chassisDetailServiceList, [
         (subscription) => subscription.product.productType,
@@ -65,7 +61,7 @@ export const SurfNmsChassisDetailServices: FC<
         ),
     );
 
-    const columnConfig: WfoTableColumnConfig<ChassisDetailServiceListItem> = {
+    const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
             label: t('common.service'),
             width: '100',

@@ -186,8 +186,8 @@
                 },
                 "common": {
                     "service": "Service",
-                    "status": "Status",
                     "subscriptionId": "Subscription ID",
+                    "status": "Status",
                     "description": "Description",
                     "customer": "Customer",
                     "note": "Notes"

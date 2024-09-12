@@ -12,11 +12,12 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ColumnType, WfoTableColumnConfig } from '@/components';
+import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { WfoGroupedTable } from '@/components/WfoTable/WfoGroupedTable/WfoGroupedTable';
 import { groupData } from '@/components/WfoTable/WfoGroupedTable/utils';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
-import { RelatedSubscriptionForChassis } from '@/types';
+import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisCustomersPageProps = {
     chassisId: string;
@@ -54,6 +55,15 @@ export const SurfNmsChassisCustomersPage: FC<
             label: t('common.service'),
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
+        },
+        status: {
+            label: t('common.status'),
+            columnType: ColumnType.DATA,
+            renderData: () => (
+                <SurfNmsServiceStatusBadge
+                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
+                />
+            ),
         },
         subscriptionId: {
             label: t('common.subscriptionId'),
