@@ -4,8 +4,10 @@ import { ReactNode } from 'react';
 import { SerializedStyles } from '@emotion/react/dist/emotion-react.cjs';
 import {
     Customer,
+    CustomerDescriptions,
     GraphQlResultPage,
     GraphQlSinglePage,
+    GraphqlFilter,
     Process,
     ProductDefinition,
     Subscription,
@@ -568,23 +570,6 @@ export type NmsCustomerDetailPortsListItem = {
     portSubscriptionId?: string;
 };
 
-export type SubscriptionsForCustomerResult = {
-    customers: GraphQlSinglePage<
-        Customer & {
-            subscriptions: GraphQlResultPage<
-                Pick<Subscription, 'subscriptionId' | 'description' | 'product'>
-            >;
-        }
-    >;
-};
-
-export type CustomerWithSubscriptions = Customer & {
-    subscriptions: Pick<
-        Subscription,
-        'subscriptionId' | 'description' | 'product'
-    >[];
-};
-
 export type Sap = {
     vlanrange: string;
     serviceTag?: string;
@@ -600,4 +585,37 @@ export type InUseBySubscription = {
 export type SubscriptionWithInUseBySubscriptions = {
     subscriptionId: string;
     inUseBy: InUseBySubscription[];
+};
+
+// customerDescriptions is a map of customerIds to descriptions
+// the customerIds can be from other customers than the subscription owner
+// which can be the case when:
+// - the subscription is related to a subscription of another customer
+// - access is given to another customer through the subscription metadata
+export type SubscriptionWithCustomerDescriptions = Pick<
+    Subscription,
+    'subscriptionId' | 'description' | 'product'
+> & {
+    customerDescriptions: Pick<
+        CustomerDescriptions,
+        'customerId' | 'description'
+    >[];
+};
+
+export type SubscriptionsForCustomerResult = {
+    customers: GraphQlSinglePage<{
+        customerId: Customer['customerId'];
+        subscriptions: GraphQlSinglePage<SubscriptionWithCustomerDescriptions>;
+    }>;
+};
+
+export type SubscriptionsForCustomerResponse = {
+    customerId: string;
+    subscriptions: SubscriptionWithCustomerDescriptions[];
+};
+
+export type SubscriptionsForCustomerQueryVariables = {
+    shortcode: string;
+    numberOfSubscriptionsPerCustomer: number;
+    filterSubscriptionBy?: GraphqlFilter<Subscription>[];
 };

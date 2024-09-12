@@ -1,22 +1,36 @@
+import { orchestratorApi } from '@orchestrator-ui/orchestrator-ui-components';
 import {
-    BaseGraphQlResult,
+    Customer,
+    GraphQlSinglePage,
     GraphqlFilter,
     Subscription,
-    orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    CustomerWithSubscriptions,
-    SubscriptionsForCustomerResult,
-} from '@/types';
+import { SubscriptionWithCustomerDescriptions } from '@/types';
+
+export type SubscriptionsForCustomerResult = {
+    customers: GraphQlSinglePage<{
+        customerId: Customer['customerId'];
+        subscriptions: GraphQlSinglePage<SubscriptionWithCustomerDescriptions>;
+    }>;
+};
+
+export type SubscriptionsForCustomerResponse = {
+    customerId: string;
+    subscriptions: SubscriptionWithCustomerDescriptions[];
+};
+
+export type SubscriptionsForCustomerQueryVariables = {
+    shortcode: string;
+    numberOfSubscriptionsPerCustomer: number;
+    filterSubscriptionBy?: GraphqlFilter<Subscription>[];
+};
 
 export const subscriptionsForCustomerQuery = `
     query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsPerCustomer: Int!, $filterSubscriptionBy: [GraphqlFilter!]) {
         customers (filterBy: { field: "shortcode", value: $shortcode}) {
             page {
                 customerId
-                fullname
-                shortcode
                 subscriptions (first: $numberOfSubscriptionsPerCustomer, after: 0, filterBy: $filterSubscriptionBy) {
                     page {
                         subscriptionId
@@ -26,25 +40,16 @@ export const subscriptionsForCustomerQuery = `
                             productType
                             tag
                         }
-                    }
-                    pageInfo {
-                        totalItems
+                        customerDescriptions {
+                            description
+                            customerId
+                        }
                     }
                 }
             }
         }
     }
 `;
-
-export type SubscriptionsForCustomerResponse = {
-    customers: Array<CustomerWithSubscriptions & BaseGraphQlResult>;
-};
-
-export type SubscriptionsForCustomerQueryVariables = {
-    shortcode: string;
-    numberOfSubscriptionsPerCustomer: number;
-    filterSubscriptionBy?: GraphqlFilter<Subscription>[];
-};
 
 const subscriptionsForCustomerApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
@@ -56,15 +61,17 @@ const subscriptionsForCustomerApi = orchestratorApi.injectEndpoints({
                 document: subscriptionsForCustomerQuery,
                 variables,
             }),
-            transformResponse: ({
-                customers,
-            }: SubscriptionsForCustomerResult): SubscriptionsForCustomerResponse => ({
-                customers: customers.page.map((customer) => ({
-                    ...customer,
+            transformResponse: (
+                response: SubscriptionsForCustomerResult,
+            ): SubscriptionsForCustomerResponse => {
+                // Since we are using the shortcode as a filter the results will always be a single customer
+                // due to how grahpql is setup we get a paged result back so we need to extract the customer
+                const customer = response.customers.page[0];
+                return {
+                    customerId: customer.customerId,
                     subscriptions: customer.subscriptions.page,
-                    pageInfo: customer.subscriptions.pageInfo,
-                })),
-            }),
+                };
+            },
         }),
     }),
 });

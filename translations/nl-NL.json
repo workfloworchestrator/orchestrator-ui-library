@@ -219,6 +219,7 @@
                     "device": "Poort",
                     "status": "Status",
                     "description": "Omschrijving",
+                    "customerDescription": "Klant omschrijving",
                     "speed": "Snelheid",
                     "patch": "Patch"
                 },
@@ -226,7 +227,8 @@
                     "serviceType": "Service type",
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
-                    "description": "Omschrijving"
+                    "description": "Omschrijving",
+                    "customerDescription": "Klant omschrijving"
                 }
             }
         }

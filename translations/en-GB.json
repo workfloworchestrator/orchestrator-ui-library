@@ -220,6 +220,7 @@
                     "device": "Port",
                     "status": "Status",
                     "description": "Description",
+                    "customerDescription": "Customer description",
                     "speed": "Speed",
                     "patch": "Patch"
                 },
@@ -227,7 +228,8 @@
                     "serviceType": "Service type",
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
-                    "description": "Description"
+                    "description": "Description",
+                    "customerDescription": "Customer description"
                 }
             }
         }

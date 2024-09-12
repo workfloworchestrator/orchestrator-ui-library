@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    CustomerDescriptions,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     PATH_SUBSCRIPTIONS,
     Subscription,
@@ -27,7 +28,12 @@ import {
 type CustomerServiceListItem = Pick<
     Subscription,
     'subscriptionId' | 'description' | 'product'
->;
+> & {
+    customerDescriptions: Pick<
+        CustomerDescriptions,
+        'customerId' | 'description'
+    >[];
+};
 
 export interface SurfNmsCustomerServicesTabProps {
     customerShortcode: string;
@@ -52,13 +58,26 @@ export const SurfNmsCustomerServicesTab: FC<
             ],
         },
     );
+    const customerId = data?.customerId;
+
+    const matchCustomerDescription = (
+        customerDescriptions: Pick<
+            CustomerDescriptions,
+            'customerId' | 'description'
+        >[],
+    ) => {
+        return customerDescriptions.find(
+            (customerDescription) =>
+                customerDescription.customerId === customerId,
+        )?.description;
+    };
 
     if (isLoading) {
         return <WfoLoading />;
     }
 
     const groupedData = data
-        ? groupData(data.customers[0].subscriptions, [
+        ? groupData(data.subscriptions, [
               (subscription) => subscription.product.productType,
           ])
         : {};
@@ -78,6 +97,11 @@ export const SurfNmsCustomerServicesTab: FC<
                     {value}
                 </Link>
             ),
+        },
+        customerDescriptions: {
+            label: t('customerDescription'),
+            columnType: ColumnType.DATA,
+            renderData: (value) => matchCustomerDescription(value),
         },
         subscriptionId: {
             label: t('subscriptionId'),
