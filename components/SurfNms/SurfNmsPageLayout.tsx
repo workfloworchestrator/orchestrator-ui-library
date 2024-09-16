@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiPageHeader, EuiSpacer, EuiTab, EuiTabs } from '@elastic/eui';
+import { EuiSpacer, EuiTab, EuiTabs } from '@elastic/eui';
+import { WfoContentHeader } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     PATH_NMS_CHASSIS,
@@ -51,10 +52,8 @@ export const SurfNmsPageLayout = ({
 
     return (
         <>
-            <EuiSpacer />
+            <WfoContentHeader title={t('title')} />
 
-            <EuiPageHeader pageTitle={t('title')} />
-            <EuiSpacer size="m" />
             <EuiTabs>
                 {tabs.map(({ id, translationKey: name, path }) => (
                     <EuiTab

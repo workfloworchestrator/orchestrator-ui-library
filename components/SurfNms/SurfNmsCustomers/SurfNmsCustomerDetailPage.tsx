@@ -4,12 +4,13 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import { EuiFlexGroup, EuiPageHeader, EuiSpacer } from '@elastic/eui';
 import {
+    WfoContentHeader,
     WfoError,
     WfoFilterTab,
     WfoFilterTabs,
     WfoLoading,
+    toOptionalArrayEntry,
     useGetCustomersWithSubscriptionCountQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -52,17 +53,15 @@ export const SurfNmsCustomerDetailPage = () => {
         return <WfoError />;
     }
 
-    const pageTitle = (
-        <EuiFlexGroup alignItems={'center'} gutterSize="s">
-            <p>{t('customer')}</p>
-            <p>{!isLoading && <h1>– {pageSubTitle}</h1>}</p>
-        </EuiFlexGroup>
-    );
+    const pageTitleWitCustomerName = [
+        t('customer'),
+        ...toOptionalArrayEntry(pageSubTitle, !isLoading),
+    ].join(' - ');
 
     return (
         <>
-            <EuiSpacer />
-            <EuiPageHeader pageTitle={pageTitle} />
+            <WfoContentHeader title={pageTitleWitCustomerName} />
+
             <WfoFilterTabs
                 tabs={customerDetailPageTabs}
                 selectedTab={activeTab}

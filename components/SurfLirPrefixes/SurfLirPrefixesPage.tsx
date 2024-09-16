@@ -6,12 +6,12 @@ import {
     EuiFlexGroup,
     EuiFlexItem,
     EuiHorizontalRule,
-    EuiPageHeader,
     EuiSpacer,
 } from '@elastic/eui';
 import {
     SortOrder,
     StoredTableConfig,
+    WfoContentHeader,
     useDataDisplayParams,
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -104,9 +104,11 @@ export const SurfLirPrefixesPage = () => {
 
     return (
         <>
-            <EuiPageHeader pageTitle={t('lirPrefixesPageTitle')} />
-            <EuiSpacer size="m" />
-            <EuiHorizontalRule />
+            <WfoContentHeader
+                title={t('lirPrefixesPageTitle')}
+                subtitle={<EuiHorizontalRule margin="s" />}
+            />
+
             <EuiFlexGroup>
                 <EuiFlexItem grow={true}>
                     <SurfLirPrefixFilter

@@ -4,13 +4,9 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
+import { EuiFlexGroup, EuiPageHeader } from '@elastic/eui';
 import {
-    EuiFlexGroup,
-    EuiFlexItem,
-    EuiPageHeader,
-    EuiSpacer,
-} from '@elastic/eui';
-import {
+    WfoContentHeader,
     WfoError,
     WfoErrorWithMessage,
     WfoFilterTab,
@@ -100,19 +96,13 @@ export const SurfNmsChassisDetailPage = () => {
 
     return (
         <>
-            <EuiSpacer />
-            <EuiFlexGroup justifyContent="spaceBetween">
-                <EuiFlexItem grow={true}>
-                    <EuiPageHeader pageTitle={pageTitle} />
-                    <EuiSpacer size="m" />
-                </EuiFlexItem>
-                <EuiFlexItem grow={false}>
-                    <WfoSubscriptionActions
-                        subscriptionId={chassis?.subscriptionId ?? ''}
-                        isLoading={!chassis}
-                    />
-                </EuiFlexItem>
-            </EuiFlexGroup>
+            <WfoContentHeader title={<EuiPageHeader pageTitle={pageTitle} />}>
+                <WfoSubscriptionActions
+                    subscriptionId={chassis?.subscriptionId ?? ''}
+                    isLoading={!chassis}
+                />
+            </WfoContentHeader>
+
             <WfoFilterTabs
                 tabs={chassisDetailPageTabs}
                 selectedTab={activeTab}
