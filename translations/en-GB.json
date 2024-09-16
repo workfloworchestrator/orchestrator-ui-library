@@ -160,6 +160,7 @@
             "chassisName": "Chassis Name",
             "location": "Location",
             "status": "Status",
+            "note": "Note",
             "detail": {
                 "customers": {
                     "customer": "Customer"
@@ -209,7 +210,8 @@
             "description": "Description",
             "status": "Status",
             "productType": "Product Type",
-            "customer": "Customer"
+            "customer": "Customer",
+            "note": "Note"
         },
         "customers": {
             "detail": {

@@ -26,6 +26,7 @@ query NmsServicesList(
             subscriptionId
             startDate
             description
+            note
             product {
                 productType
             }
@@ -46,7 +47,7 @@ export type NmsServicesResponse = {
     subscriptions: NmsService[];
 } & BaseGraphQlResult;
 
-interface NmsServicesListItemResult<T = NmsService> {
+interface NmsServicesListResult<T = NmsService> {
     subscriptions: GraphQlResultPage<T>;
 }
 
@@ -61,7 +62,7 @@ const servicesApi = orchestratorApi.injectEndpoints({
                 variables,
             }),
             transformResponse: (
-                response: NmsServicesListItemResult,
+                response: NmsServicesListResult,
             ): NmsServicesResponse => {
                 const subscriptions = response.subscriptions.page || [];
                 const pageInfo = response.subscriptions.pageInfo || {};

@@ -77,6 +77,12 @@ export const SurfNmsChassisList = ({
             field: 'status',
             name: t('status'),
         },
+        note: {
+            field: 'note',
+            name: t('note'),
+            sortable: false,
+            render: (value) => value,
+        },
     };
 
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;

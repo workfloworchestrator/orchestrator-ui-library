@@ -8,7 +8,7 @@ import {
 import { NmsChassis } from '@/types';
 
 export const chassis = `
-query MyQuery (
+query ChassisList (
     $first: Int!
     $after: Int!
     $sortBy: [GraphqlSort!]
@@ -29,6 +29,7 @@ query MyQuery (
         description
         status
         subscriptionId
+        note
       }
     }
     pageInfo {

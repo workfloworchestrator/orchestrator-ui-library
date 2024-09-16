@@ -159,6 +159,7 @@
             "name": "Chassis Naam",
             "location": "Locatie",
             "status": "Status",
+            "note": "Notitie",
             "detail": {
                 "customers": {
                     "customer": "Klant"
@@ -208,7 +209,8 @@
             "description": "Beschrijving",
             "status": "Status",
             "productType": "Product Type",
-            "customer": "Klant"
+            "customer": "Klant",
+            "note": "Notitie"
         },
         "customers": {
             "detail": {

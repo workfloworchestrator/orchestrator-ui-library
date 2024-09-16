@@ -10,7 +10,6 @@ import {
     NmsChassis,
     NmsChassisListItem,
     NmsChassisPort,
-    NmsChassisStatus,
     NmsCustomerDetailPortsListItem,
     NmsPortTableColumns,
     NmsService,
@@ -28,13 +27,15 @@ export const mapGraphQlSubscriptionsResultToServicesListItems = (
     subscriptions: NmsService[],
 ): NmsServiceListItem[] =>
     subscriptions.map((subscription: NmsService) => {
-        const { description, product, subscriptionId, customer } = subscription;
+        const { description, product, subscriptionId, customer, note } =
+            subscription;
         return {
             description,
             subscriptionId,
             status: NmsServiceStatus.NOT_AVAILABLE,
             productType: product.productType,
             customer: customer,
+            note,
         };
     });
 
@@ -42,12 +43,14 @@ export const mapGraphQlSubscriptionsResultToChassisListItems = (
     subscriptions: NmsChassis[],
 ): NmsChassisListItem[] =>
     subscriptions.map((subscription: NmsChassis) => {
-        const { description, node, status, subscriptionId } = subscription;
+        const { description, node, status, subscriptionId, note } =
+            subscription;
         return {
-            description: description,
-            status: status as NmsChassisStatus,
+            description,
+            status,
             location: node?.nodeLocation,
-            subscriptionId: subscriptionId,
+            subscriptionId,
+            note,
         };
     });
 
@@ -111,8 +114,6 @@ const serviceFieldMapper = (
     switch (field) {
         case 'description':
             return 'description';
-        case 'status':
-            return 'status';
         case 'productType':
             return 'productType';
         case 'customer':

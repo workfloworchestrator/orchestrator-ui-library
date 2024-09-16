@@ -58,9 +58,9 @@ export const WfoNmsServicesList = ({
             field: 'description',
             name: t('description'),
             width: '20%',
-            render: (cellValue, row) => (
+            render: (value, row) => (
                 <Link href={`${PATH_SUBSCRIPTIONS}/${row.subscriptionId}`}>
-                    {cellValue}
+                    {value}
                 </Link>
             ),
         },
@@ -68,9 +68,9 @@ export const WfoNmsServicesList = ({
             field: 'status',
             width: '20%',
             name: t('status'),
-            render: (cellValue) => (
+            render: () => (
                 <SurfNmsServiceStatusBadge
-                    serviceStatus={(cellValue as NmsServiceStatus) ?? ''}
+                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE ?? ''}
                 />
             ),
         },
@@ -87,6 +87,11 @@ export const WfoNmsServicesList = ({
                     {shortcode}
                 </Link>
             ),
+        },
+        note: {
+            field: 'note',
+            name: t('note'),
+            render: (value) => value,
         },
     };
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;

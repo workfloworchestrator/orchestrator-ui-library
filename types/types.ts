@@ -11,6 +11,7 @@ import {
     Process,
     ProductDefinition,
     Subscription,
+    SubscriptionStatus,
     WfoBasicTableColumns,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -520,37 +521,29 @@ export enum NmsChassisDetailTab {
     CUSTOMERS = 'customers',
 }
 
-export enum NmsChassisStatus {
-    ACTIVE = 'ACTIVE',
-    MIGRATING = 'MIGRATING',
-    PROVISIONING = 'PROVISIONING',
-    INITIAL = 'INITIAL',
-}
-
 export type NmsChassis = {
-    description: string;
-    status: string;
-    subscriptionId: string;
     node: NmsNodeChassis;
-};
+} & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'>;
 
 export type NmsChassisListItem = {
-    description: string;
-    status: NmsChassisStatus;
     location: string;
-    subscriptionId?: string;
-};
+} & Pick<Subscription, 'description' | 'status' | 'note'>;
 
-export type NmsService = {
-    description: string;
-    subscriptionId?: string;
-    status?: string;
+export type NmsService = Pick<
+    Subscription,
+    'subscriptionId' | 'startDate' | 'description' | 'note'
+> & {
     product: Pick<ProductDefinition, 'productType'>;
     customer: Pick<Customer, 'shortcode'>;
 };
 
-export type NmsServiceListItem = Omit<NmsService, 'product'> & {
+export type NmsServiceListItem = Omit<
+    NmsService,
+    'product' | 'startDate' | 'status' | 'subscriptionId'
+> & {
     productType: string;
+    status: NmsServiceStatus;
+    subscriptionId?: Subscription['subscriptionId']; // We make it optional because it's not a column in the table, it's only used to create the link
 };
 
 export enum NmsServiceStatus {
