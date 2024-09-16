@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-import { EuiFlexGroup, EuiFlexItem, EuiText } from '@elastic/eui';
-import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoContentHeader } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfServiceTicketControls } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketControls';
 import { SurfServiceTicketDetailTabs } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketDetailTabs';
@@ -21,7 +20,6 @@ type WfoServiceTicketProps = {
 export const SurfServiceTicket = ({
     serviceTicketId,
 }: WfoServiceTicketProps) => {
-    const { theme } = useOrchestratorTheme();
     const [selectedTabId, setSelectedTabId] = useState<ServiceTicketTabIds>(
         ServiceTicketTabIds.GENERAL_TAB,
     );
@@ -43,20 +41,12 @@ export const SurfServiceTicket = ({
         <>
             {serviceTicket?.title_nl && (
                 <>
-                    <EuiFlexGroup
-                        css={{ marginBottom: theme.size.m }}
-                        justifyContent="spaceBetween"
-                        alignItems="center"
-                    >
-                        <EuiFlexItem grow={true}>
-                            <EuiText>
-                                <h2>{serviceTicket.title_nl}</h2>
-                            </EuiText>
-                        </EuiFlexItem>
+                    <WfoContentHeader title={serviceTicket.title_nl}>
                         <SurfServiceTicketControls
                             serviceTicketDetail={serviceTicket}
                         />
-                    </EuiFlexGroup>
+                    </WfoContentHeader>
+
                     <SurfServiceTicketDetailTabs
                         selectedTabId={selectedTabId}
                         setSelectedTabId={setSelectedTabId}

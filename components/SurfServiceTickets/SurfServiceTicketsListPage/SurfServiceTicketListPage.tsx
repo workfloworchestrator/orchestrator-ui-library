@@ -4,16 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import {
-    EuiButton,
-    EuiFlexGroup,
-    EuiFlexItem,
-    EuiPageHeader,
-    EuiSpacer,
-} from '@elastic/eui';
+import { EuiButton, EuiSpacer } from '@elastic/eui';
 import {
     SortOrder,
     StoredTableConfig,
+    WfoContentHeader,
     WfoFilterTabs,
     WfoPlusCircleFill,
     useDataDisplayParams,
@@ -104,25 +99,18 @@ export const SurfServiceTicketListPage = () => {
 
     return (
         <>
-            <EuiSpacer />
-            <EuiFlexGroup>
-                <EuiFlexItem>
-                    <EuiPageHeader pageTitle={t('serviceTicketPageTitle')} />
-                </EuiFlexItem>
-                <EuiFlexItem grow={false}>
-                    <EuiButton
-                        style={{ paddingInline: '1vw' }}
-                        fill
-                        iconType={() => (
-                            <WfoPlusCircleFill color={'currentColor'} />
-                        )}
-                        onClick={navigateToNewServiceTicketPage}
-                    >
-                        {t('newServiceTicket')}
-                    </EuiButton>
-                </EuiFlexItem>
-            </EuiFlexGroup>
-            <EuiSpacer size="m" />
+            <WfoContentHeader title={t('serviceTicketPageTitle')}>
+                <EuiButton
+                    fill
+                    iconType={() => (
+                        <WfoPlusCircleFill color={'currentColor'} />
+                    )}
+                    onClick={navigateToNewServiceTicketPage}
+                >
+                    {t('newServiceTicket')}
+                </EuiButton>
+            </WfoContentHeader>
+
             <WfoFilterTabs
                 tabs={defaultServiceTicketsListTabs}
                 translationNamespace="cim.serviceTickets.tabs"

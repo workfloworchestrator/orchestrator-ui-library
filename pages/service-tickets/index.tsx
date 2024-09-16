@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { SurfServiceTicketListPage } from '../../components/SurfServiceTickets/SurfServiceTicketsListPage';
+import { SurfServiceTicketListPage } from '@/components/SurfServiceTickets/SurfServiceTicketsListPage';
 
 export const ActiveServiceTicketsPage = () => <SurfServiceTicketListPage />;
 

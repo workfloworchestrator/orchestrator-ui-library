@@ -4,14 +4,10 @@ import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 
-import {
-    EuiFlexGroup,
-    EuiFlexItem,
-    EuiPageHeader,
-    EuiSpacer,
-} from '@elastic/eui';
+import { EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 import {
     ToastTypes,
+    WfoContentHeader,
     snakeToHuman,
     upperCaseFirstChar,
     useShowToastMessage,
@@ -79,22 +75,18 @@ export const SurfServiceTicketNewEmailPage = () => {
         router.replace(PATH_SERVICE_TICKETS + '/' + serviceTicketId);
 
     return (
-        <>
-            <EuiSpacer />
-            <EuiFlexGroup>
-                <EuiFlexItem>
-                    <EuiPageHeader
-                        pageTitle={`Send new ${snakeToHuman(newEmailType)} e-mail`}
-                    />
-                    <SendEmailsForm
-                        ticketId={serviceTicketId}
-                        formKey={`${newEmailType}_ticket_form`}
-                        handleSubmit={handleSubmit}
-                        handleCancel={handleCancel}
-                    />
-                </EuiFlexItem>
-            </EuiFlexGroup>
-            <EuiSpacer size="m" />
-        </>
+        <EuiFlexGroup>
+            <EuiFlexItem>
+                <WfoContentHeader
+                    title={`Send new ${snakeToHuman(newEmailType)} e-mail`}
+                />
+                <SendEmailsForm
+                    ticketId={serviceTicketId}
+                    formKey={`${newEmailType}_ticket_form`}
+                    handleSubmit={handleSubmit}
+                    handleCancel={handleCancel}
+                />
+            </EuiFlexItem>
+        </EuiFlexGroup>
     );
 };

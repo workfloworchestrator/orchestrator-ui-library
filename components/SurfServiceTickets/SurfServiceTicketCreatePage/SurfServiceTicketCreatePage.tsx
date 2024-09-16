@@ -3,9 +3,10 @@ import React, { useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiPanel, EuiSpacer, EuiTitle } from '@elastic/eui';
+import { EuiPanel } from '@elastic/eui';
 import {
     ToastTypes,
+    WfoContentHeader,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -53,11 +54,8 @@ export const SurfServiceTicketCreatePage = () => {
 
     return (
         <>
-            <EuiSpacer size="s" />
-            <EuiTitle size="l">
-                <h1> {t('newServiceTicket')}</h1>
-            </EuiTitle>
-            <EuiSpacer />
+            <WfoContentHeader title={t('newServiceTicket')} />
+
             <EuiPanel>
                 <CreateServiceTicketForm
                     formKey="create_ticket_form"
