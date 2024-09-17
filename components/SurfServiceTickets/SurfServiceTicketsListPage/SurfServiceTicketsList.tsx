@@ -71,9 +71,6 @@ export const SurfServiceTicketsList = ({
     });
 
     const t = useTranslations('cim.serviceTickets');
-    // const { getStatusColumnStyle } = useWithOrchestratorTheme(
-    //     getWfoBasicTableStyles,
-    // );
 
     const { data, isLoading } = useGetCimTicketsQuery(
         {
@@ -95,16 +92,14 @@ export const SurfServiceTicketsList = ({
             columnType: ColumnType.CONTROL,
             disableDefaultCellStyle: true,
             width: '4px',
-            renderControl: (row) => {
-                return (
-                    <WfoStatusColorField
-                        color={getColorForState(
-                            serviceTicketColorMappings,
-                            row.process_state,
-                        )}
-                    />
-                );
-            },
+            renderControl: (row) => (
+                <WfoStatusColorField
+                    color={getColorForState(
+                        serviceTicketColorMappings,
+                        row.process_state,
+                    )}
+                />
+            ),
         },
         jira_ticket_id: {
             columnType: ColumnType.DATA,
@@ -149,15 +144,14 @@ export const SurfServiceTicketsList = ({
             columnType: ColumnType.DATA,
             label: t('startDate'),
             width: '150px',
-            renderData: (date, object) => {
-                return object.create_date > date ? (
+            renderData: (date, object) =>
+                object.create_date > date ? (
                     <EuiText color={theme.colors.dangerText} size={'s'}>
                         {formatDate(date)}
                     </EuiText>
                 ) : (
                     <EuiText size="s">{formatDate(date)}</EuiText>
-                );
-            },
+                ),
         },
         create_date: {
             columnType: ColumnType.DATA,
@@ -175,15 +169,13 @@ export const SurfServiceTicketsList = ({
             columnType: ColumnType.DATA,
             label: '',
             width: '36px',
-            renderData: (_, object) => {
-                return (
-                    <SurfDeleteServiceTicketButton
-                        transitionAction={object.transition_action}
-                        processState={object.process_state}
-                        serviceTicketId={object._id}
-                    />
-                );
-            },
+            renderData: (_, object) => (
+                <SurfDeleteServiceTicketButton
+                    transitionAction={object.transition_action}
+                    processState={object.process_state}
+                    serviceTicketId={object._id}
+                />
+            ),
         },
     };
 
