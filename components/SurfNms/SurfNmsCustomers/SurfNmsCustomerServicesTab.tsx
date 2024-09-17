@@ -11,10 +11,10 @@ import {
     PATH_SUBSCRIPTIONS,
     Subscription,
     WfoFirstPartUUID,
+    WfoGroupedTable,
     WfoLoading,
-    groupData,
     WfoTableColumnConfig,
-    WfoGroupedTable
+    groupData,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';

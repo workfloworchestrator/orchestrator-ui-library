@@ -78,7 +78,6 @@ export const SurfBackgroundJobsModal = ({
             columnType: ColumnType.DATA,
             label: t('logMessage'),
             isSortable: true,
-            // truncateText: false, // Todo: implement in table
             width: '35%',
         },
         context: {

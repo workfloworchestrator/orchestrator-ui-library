@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { EuiLink, EuiText } from '@elastic/eui';
 import {
     ColumnType,
+    WfoMultilineCell,
     WfoTable,
     WfoTableColumnConfig,
     useOrchestratorTheme,
@@ -31,7 +32,6 @@ export const SurfImsCircuitsTable = ({
         ims_circuit_id: {
             columnType: ColumnType.DATA,
             label: t('imsCircuitId'),
-            width: '20px',
             renderData: (value) => (
                 <EuiText color={theme.colors.primary} size={'xs'}>
                     <EuiLink href={imsLink + value} target="_blank">
@@ -43,25 +43,23 @@ export const SurfImsCircuitsTable = ({
         ims_circuit_name: {
             columnType: ColumnType.DATA,
             label: t('imsCircuitName'),
-            width: '70px',
-            // truncateText: false, // todo implement in WfoTable
             renderData: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
         extra_information: {
             columnType: ColumnType.DATA,
             label: t('extraInformation'),
-            width: '70px',
-            // truncateText: false, // todo implement in WfoTable
+            width: '300px',
             renderData: (value) => (
-                <EuiText className="eui-textBreakWord" size={'xs'}>
-                    {value}
-                </EuiText>
+                <WfoMultilineCell>
+                    <EuiText className="eui-textBreakWord" size={'xs'}>
+                        {value}
+                    </EuiText>
+                </WfoMultilineCell>
             ),
         },
         impact: {
             columnType: ColumnType.DATA,
             label: t('impact'),
-            width: '16px',
             renderData: (value) => <EuiText size={'xs'}>{value}</EuiText>,
         },
     };

@@ -17,7 +17,6 @@ import {
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
-
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
