@@ -15,6 +15,7 @@ import {
     ColumnType,
     SortOrder,
     WfoDataSorting,
+    WfoMultilineCell,
     WfoTable,
     WfoTableColumnConfig,
     formatDate,
@@ -66,28 +67,29 @@ export const SurfBackgroundJobsModal = ({
             label: t('date'),
             isSortable: true,
             renderData: formatDate,
-            width: '18%',
         },
         processState: {
             columnType: ColumnType.DATA,
             label: t('state'),
             isSortable: true,
-            width: '9%',
         },
         message: {
             columnType: ColumnType.DATA,
             label: t('logMessage'),
             isSortable: true,
-            width: '35%',
+            renderData: (message: string) => (
+                <WfoMultilineCell>{message}</WfoMultilineCell>
+            ),
         },
         context: {
             columnType: ColumnType.DATA,
             label: t('context'),
             isSortable: true,
             renderData: (jobContext: object) => (
-                <BackgroundJobContext jobContext={jobContext} />
+                <WfoMultilineCell>
+                    <BackgroundJobContext jobContext={jobContext} />
+                </WfoMultilineCell>
             ),
-            width: '40%',
         },
     };
 
