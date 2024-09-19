@@ -4,6 +4,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
+    IMS_INTERNAL_PORT_BY_IMS_PORT,
     IMS_NODE_BY_ID_PATH,
     IMS_PORT_BY_IMS_PORT,
     IMS_SERVICE_BY_IMS_SERVICE_ID_PATH,
@@ -24,6 +25,13 @@ const imsDetailApi = orchestratorApi.injectEndpoints({
                 baseQueryType: BaseQueryTypes.fetch,
             },
         }),
+        getImsInternalPortByImsPort: builder.query<object, string>({
+            query: (id) => `${IMS_INTERNAL_PORT_BY_IMS_PORT}/${id}`,
+            extraOptions: {
+                baseQueryType: BaseQueryTypes.fetch,
+            },
+        }),
+
         getImsServiceByImsServiceId: builder.query<object, string>({
             query: (id) => `${IMS_SERVICE_BY_IMS_SERVICE_ID_PATH}/${id}`,
             extraOptions: {
@@ -36,6 +44,7 @@ const imsDetailApi = orchestratorApi.injectEndpoints({
 export const {
     useLazyGetImsNodeByIdQuery,
     useLazyGetImsPortByImsPortQuery,
+    useLazyGetImsInternalPortByImsPortQuery,
     useLazyGetImsServiceByImsServiceIdQuery,
     useGetImsNodeByIdQuery,
     useGetImsPortByImsPortQuery,

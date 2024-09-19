@@ -9,25 +9,52 @@ import {
     WfoJsonCodeBlock,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    WfoImsCircuitDetail,
-    WfoImsNodeDetail,
-    WfoImsPortDetail,
-} from '@/components/SurfSubscriptionDetail/SurfImsData/SurfImsDataWrappers';
 import { SurfConfigContext } from '@/contexts';
+
+import { ImsCircuitDetail } from './ImsCircuitDetail';
+import { ImsInternalPortDetail } from './ImsInternalPortDetail';
+import { ImsNodeDetail } from './ImsNodeDetail';
+import { ImsPortDetail } from './ImsPortDetail';
 
 export enum ImsResourceType {
     CIRCUIT = 'circuit',
     NODE = 'node',
     PORT = 'port',
+    INTERNAL_PORT = 'internal_port',
 }
 
-export type WfoImsDataProps = {
+export type ImsDataProps = {
     data: FieldValue;
     imsResourceType: ImsResourceType;
 };
 
-export const SurfImsData: FC<WfoImsDataProps> = ({ data, imsResourceType }) => {
+export type ImsDataWrapperProps = {
+    children: (
+        imsData: object | undefined,
+        dataFetchTrigger: (imsId: string) => void,
+    ) => React.ReactNode;
+};
+
+export enum ImsEndpointTypes {
+    PORT = 'port',
+    INTERNAL_PORT = 'internal_port',
+    SERVICE = 'service',
+    INTERNET = 'internet',
+}
+
+// Endpoints contains more data but it's left out for brevity.
+export interface ImsEndpoint {
+    id: string;
+    type: ImsEndpointTypes;
+}
+
+// IMS data contains more but it's left out for brevity.
+export interface ImsData {
+    endpoints?: ImsEndpoint[];
+    id: string;
+}
+
+export const SurfImsData: FC<ImsDataProps> = ({ data, imsResourceType }) => {
     const { imsBaseUrl } = useContext(SurfConfigContext);
 
     const [isExpanded, setIsExpanded] = useState(false);
@@ -79,11 +106,14 @@ export const getComponentForImsResourceType = (
 ) => {
     switch (imsResourceType) {
         case ImsResourceType.CIRCUIT:
-            return WfoImsCircuitDetail;
+            return ImsCircuitDetail;
         case ImsResourceType.NODE:
-            return WfoImsNodeDetail;
+            return ImsNodeDetail;
         case ImsResourceType.PORT:
-            return WfoImsPortDetail;
+            return ImsPortDetail;
+        case ImsResourceType.INTERNAL_PORT:
+            return ImsInternalPortDetail;
+
         default:
             return null;
     }
