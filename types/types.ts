@@ -515,7 +515,7 @@ export type NmsChassis = {
 
 export type NmsChassisListItem = {
     location: string;
-} & Pick<Subscription, 'description' | 'status' | 'note'>;
+} & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'>;
 
 export type NmsService = Pick<
     Subscription,

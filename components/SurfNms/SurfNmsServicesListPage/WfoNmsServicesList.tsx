@@ -15,6 +15,7 @@ import {
     WfoAdvancedTable,
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
+    WfoInlineNoteEdit,
     getDataSortHandler,
     getPageIndexChangeHandler,
     getPageSizeChangeHandler,
@@ -91,7 +92,13 @@ export const WfoNmsServicesList = ({
             note: {
                 columnType: ColumnType.DATA,
                 label: t('note'),
-                renderData: (value) => value,
+                renderData: (value, row) => (
+                    <WfoInlineNoteEdit
+                        value={value}
+                        subscriptionId={row.subscriptionId}
+                        onlyShowOnHover={true}
+                    />
+                ),
             },
         };
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;

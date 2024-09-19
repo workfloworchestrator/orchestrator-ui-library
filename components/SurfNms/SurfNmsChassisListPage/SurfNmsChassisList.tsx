@@ -13,6 +13,7 @@ import {
     WfoAdvancedTable,
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
+    WfoInlineNoteEdit,
     getDataSortHandler,
     getPageIndexChangeHandler,
     getPageSizeChangeHandler,
@@ -79,7 +80,13 @@ export const SurfNmsChassisList = ({
             note: {
                 columnType: ColumnType.DATA,
                 label: t('note'),
-                renderData: (value) => value,
+                renderData: (value, row) => (
+                    <WfoInlineNoteEdit
+                        subscriptionId={row.subscriptionId}
+                        value={value}
+                        onlyShowOnHover={true}
+                    />
+                ),
             },
         };
 
