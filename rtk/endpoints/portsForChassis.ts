@@ -1,5 +1,3 @@
-import type { GraphQLError } from 'graphql/error/GraphQLError';
-
 import {
     BaseQueryTypes,
     WfoGraphqlErrorsMeta,
@@ -55,7 +53,7 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
                 result: NmsChassisPortsApiResponse,
                 meta: WfoGraphqlErrorsMeta,
             ): NmsChassisPortsResponse => {
-                handleGraphqlMetaErrors(meta);
+                handleGraphqlMetaErrors(meta, !result.chassis);
                 return {
                     imsNodeId: result.chassis.id.toString() ?? '',
                     ports: result.chassis.ports ?? [],
