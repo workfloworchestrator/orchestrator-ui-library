@@ -68,23 +68,30 @@ unit-tests:
 build app:
   image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
   script:
-    - echo "Build application and image"
+    - echo "Build application ($APP_NAME:$APP_VERSION)"
     - apt update && apt -y install jq
     - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
+    - export NEXT_TELEMETRY_DISABLED=1
     - npm ci
     - npm run build
   variables:
     APP_NAME: "${APP_NAME}"
     APP_VERSION: "${APP_VERSION}"
   stage: build
+  artifacts:
+    paths:
+      - .next
+      - public
   needs: ["define build vars", "linting-and-prettier", "unit-tests"]
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG
 
 build image:
   image: "registry.gitlab.com/gitlab-org/cluster-integration/auto-build-image:v1.38.1"
   script:
-    - echo "Build application ($APP_NAME:$APP_VERSION)"
+    - echo "Using application build $APP_NAME:$APP_VERSION (pre-built)"
     - echo "Build image ($CI_APPLICATION_REPOSITORY:$CI_APPLICATION_TAG)"
     - apk add jq
     - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
@@ -101,7 +108,7 @@ build image:
     - name: 'docker:20.10.12-dind'
       command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
   stage: build
-  needs: ["define build vars", "linting-and-prettier", "unit-tests"]
+  needs: ["define build vars", "linting-and-prettier", "unit-tests", "build app"]
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
