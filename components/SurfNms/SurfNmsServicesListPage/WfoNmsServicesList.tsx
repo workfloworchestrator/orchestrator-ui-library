@@ -9,7 +9,6 @@ import {
     DataDisplayParams,
     FilterQuery,
     GraphqlQueryVariables,
-    PATH_SUBSCRIPTIONS,
     Pagination,
     TableColumnKeys,
     WfoAdvancedTable,
@@ -28,7 +27,7 @@ import {
     graphQlNmsServicesSortMapper,
     mapGraphQlSubscriptionsResultToServicesListItems,
 } from '@/components/SurfNms/nmsObjectMappers';
-import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetServicesQuery } from '@/rtk/endpoints/nmsServices';
 import { NmsServiceListItem, NmsServiceStatus } from '@/types';
 
@@ -59,8 +58,9 @@ export const WfoNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('description'),
                 width: '20%',
+                // Todo: use a constant for this
                 renderData: (cellValue, row) => (
-                    <Link href={`${PATH_SUBSCRIPTIONS}/${row.subscriptionId}`}>
+                    <Link href={`${PATH_NMS_SERVICES}/${row.subscriptionId}`}>
                         {cellValue}
                     </Link>
                 ),
