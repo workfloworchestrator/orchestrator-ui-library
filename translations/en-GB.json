@@ -212,6 +212,12 @@
             "productType": "Product Type",
             "customer": "Customer",
             "note": "Note",
+            "tabs": {
+                "serviceConfiguration": "Service configuration",
+                "general": "General",
+                "relatedSubscriptions": "Related subscriptions",
+                "workflows": "Workflows"
+            },
             "general": {
                 "detail": {
                     "blockTitleSubscriptionDetails": "Service details",

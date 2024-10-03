@@ -211,6 +211,12 @@
             "productType": "Product Type",
             "customer": "Klant",
             "note": "Notitie",
+            "tabs": {
+                "serviceConfiguration": "Service configuratie",
+                "general": "Algemeen",
+                "relatedSubscriptions": "Gerelateerde subscriptions",
+                "workflows": "Workflows"
+            },
             "general": {
                 "detail": {
                     "blockTitleSubscriptionDetails": "Service details",
