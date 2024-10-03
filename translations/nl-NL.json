@@ -214,7 +214,7 @@
             "tabs": {
                 "serviceConfiguration": "Service configuratie",
                 "general": "Algemeen",
-                "relatedSubscriptions": "Gerelateerde subscriptions",
+                "relatedServices": "Gerelateerde services",
                 "workflows": "Workflows"
             },
             "general": {

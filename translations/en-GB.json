@@ -215,7 +215,7 @@
             "tabs": {
                 "serviceConfiguration": "Service configuration",
                 "general": "General",
-                "relatedSubscriptions": "Related subscriptions",
+                "relatedServices": "Related services",
                 "workflows": "Workflows"
             },
             "general": {

@@ -36,12 +36,9 @@ export const SurfNmsServiceDetailPage = () => {
         'activeTab',
         withDefault(StringParam, ServiceDetailTab.SERVICE_CONFIGURATION_TAB),
     );
-    const selectedTab = ((): ServiceDetailTab => {
-        return (
-            serviceDetailTabs.find(({ id }) => id === activeTab)?.id ||
-            ServiceDetailTab.SERVICE_CONFIGURATION_TAB
-        );
-    })();
+    const selectedTab =
+        serviceDetailTabs.find(({ id }) => id === activeTab)?.id ||
+        ServiceDetailTab.SERVICE_CONFIGURATION_TAB;
 
     const { data, isLoading, isFetching, isError } =
         useGetSubscriptionDetailQuery({
@@ -57,7 +54,7 @@ export const SurfNmsServiceDetailPage = () => {
         <>
             {(isError && <WfoError />) ||
                 (isLoading && <WfoLoading />) ||
-                (subscriptionDetail && subscriptionDetail.subscriptionId && (
+                (subscriptionDetail?.subscriptionId && (
                     <>
                         <WfoContentHeader
                             title={
@@ -85,7 +82,7 @@ export const SurfNmsServiceDetailPage = () => {
                         <WfoFilterTabs
                             tabs={serviceDetailTabs}
                             selectedTab={selectedTab}
-                            translationNamespace="subscriptions.detail.tabs"
+                            translationNamespace="nms.services.tabs"
                             onChangeTab={onSelectedTabChanged}
                         />
 

@@ -41,7 +41,7 @@ export const serviceDetailTabs: WfoFilterTab<ServiceDetailTab>[] = [
     },
     {
         id: ServiceDetailTab.RELATED_SERVICES_TAB,
-        translationKey: 'relatedSubscriptions',
+        translationKey: 'relatedServices',
         prepend: (
             <EuiFlexGroup justifyContent={'center'}>
                 <EuiFlexItem>
