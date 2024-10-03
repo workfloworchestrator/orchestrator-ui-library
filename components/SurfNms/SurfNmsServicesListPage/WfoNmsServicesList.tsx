@@ -58,7 +58,6 @@ export const WfoNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('description'),
                 width: '20%',
-                // Todo: use a constant for this
                 renderData: (cellValue, row) => (
                     <Link href={`${PATH_NMS_SERVICES}/${row.subscriptionId}`}>
                         {cellValue}
