@@ -108,7 +108,6 @@ build image:
     APP_VERSION: "${APP_VERSION}"
     CI_APPLICATION_REPOSITORY: "${CI_APPLICATION_REPOSITORY}"
     CI_APPLICATION_TAG: "${CI_APPLICATION_TAG}"
-    AUTO_DEVOPS_BUILD_IMAGE_EXTRA_ARGS: "--target=prod-app-pre-built"
   services:
     - name: 'docker:20.10.12-dind'
       command: ['--tls=false', '--host=tcp://0.0.0.0:2375']

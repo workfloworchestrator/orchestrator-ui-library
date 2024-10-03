@@ -2,6 +2,7 @@ build:
   orchestrator-ui:
     context: .
     dockerfile: Dockerfile
+    target: full-app-build
 
 deploy:
   image: ${PIPELINE_RUNNER_IMAGE}:${PIPELINE_RUNNER_SHA}

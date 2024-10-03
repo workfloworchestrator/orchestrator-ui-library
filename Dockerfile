@@ -27,22 +27,6 @@ EXPOSE 3000
 CMD cd apps/wfo-ui-surf && npm start
 
 ####################################
-### PRODUCTION/DEVELOPMENT - App
-# NOTE this step only works in the Gitlab pipeline
-# It does not work in Okteto because the pre-built npm
-# artifacts are not available.
-FROM node:18-alpine AS prod-app-pre-built
-ENV NEXT_TELEMETRY_DISABLED 1
-
-COPY ./.next/standalone /app
-COPY ./.next/static /app/.next/static
-COPY ./public /app/public
-
-WORKDIR /app
-EXPOSE 3000
-CMD ["node", "server.js"]
-
-####################################
 ### Okteto image - Builder
 # NOTE For Okteto (or other builds) we run npm build in Docker
 FROM builder AS npm-build-stage
@@ -59,12 +43,28 @@ RUN npm run build
 ####################################
 ### IMAGE FOR OKTETO - BASED ON LATEST PUBLISHED VERSION ON NPM
 
-FROM node:18-alpine
+FROM node:18-alpine AS full-app-build
 ENV NEXT_TELEMETRY_DISABLED 1
 
 COPY --from=npm-build-stage /app/.next/standalone /app
 COPY --from=npm-build-stage /app/.next/static /app/.next/static
 COPY --from=npm-build-stage /app/public /app/public
+
+WORKDIR /app
+EXPOSE 3000
+CMD ["node", "server.js"]
+
+####################################
+### PRODUCTION/DEVELOPMENT - App
+# NOTE this step only works in the Gitlab pipeline
+# It does not work in Okteto because the pre-built npm
+# artifacts are not available.
+FROM node:18-alpine
+ENV NEXT_TELEMETRY_DISABLED 1
+
+COPY ./.next/standalone /app
+COPY ./.next/static /app/.next/static
+COPY ./public /app/public
 
 WORKDIR /app
 EXPOSE 3000
