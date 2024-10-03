@@ -211,7 +211,23 @@
             "status": "Status",
             "productType": "Product Type",
             "customer": "Customer",
-            "note": "Note"
+            "note": "Note",
+            "general": {
+                "detail": {
+                    "blockTitleSubscriptionDetails": "Service details",
+                    "productType": "Product Type",
+                    "description": "Description",
+                    "customerAlias": "Customer Alias",
+                    "subscriptionId": "Subscription ID",
+                    "customer": "Customer",
+                    "status": "Status",
+                    "productName": "Product Name",
+                    "startDate": "Start Date",
+                    "endDate": "End Date",
+                    "insync": "In Sync",
+                    "note": "Note"
+                }
+            }
         },
         "customers": {
             "detail": {

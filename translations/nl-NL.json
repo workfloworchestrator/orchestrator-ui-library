@@ -210,7 +210,23 @@
             "status": "Status",
             "productType": "Product Type",
             "customer": "Klant",
-            "note": "Notitie"
+            "note": "Notitie",
+            "general": {
+                "detail": {
+                    "blockTitleSubscriptionDetails": "Service details",
+                    "productType": "Product soort",
+                    "description": "Omschrijving",
+                    "customerAlias": "Klant alias",
+                    "subscriptionId": "Abonnement ID",
+                    "customer": "Klant",
+                    "status": "Status",
+                    "productName": "Product naam",
+                    "startDate": "Start datum",
+                    "endDate": "Eind datum",
+                    "insync": "In sync",
+                    "note": "Notitie"
+                }
+            }
         },
         "customers": {
             "detail": {

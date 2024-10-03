@@ -22,6 +22,8 @@ import {
     useGetSubscriptionDetailQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfNmsServiceDetailGeneral } from '@/components/SurfNms/SurfNmsServiceDetailsPage/SurfNmsServiceDetailGeneral';
+
 export const SurfNmsServiceDetailPage = () => {
     const router = useRouter();
     const subscriptionId = router.query.subscriptionId as string;
@@ -106,9 +108,10 @@ export const SurfNmsServiceDetailPage = () => {
     })();
 
     // Fetch subscription
-    const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
-        subscriptionId,
-    });
+    const { data, isLoading, isFetching, isError } =
+        useGetSubscriptionDetailQuery({
+            subscriptionId,
+        });
 
     // Determine if it is a L2VPN
     // - Render either new component of existing ones
@@ -159,7 +162,10 @@ export const SurfNmsServiceDetailPage = () => {
                         )}
 
                         {selectedTab === ServiceDetailTab.GENERAL_TAB && (
-                            <h1>General Tab</h1>
+                            <SurfNmsServiceDetailGeneral
+                                subscriptionDetail={subscriptionDetail}
+                                isFetching={isFetching}
+                            />
                         )}
                         {selectedTab ===
                             ServiceDetailTab.RELATED_SERVICES_TAB &&
