@@ -62,6 +62,43 @@ export const SurfNmsServiceDetailPage = () => {
         return <h1>Unknown subscriptionId: {subscriptionId}</h1>;
     }
 
+    const getTabContent = (tab: ServiceDetailTab) => {
+        switch (tab) {
+            case ServiceDetailTab.SERVICE_CONFIGURATION_TAB:
+                return (
+                    <TreeProvider>
+                        <WfoSubscriptionDetailTree
+                            productBlockInstances={
+                                subscriptionDetail.productBlockInstances
+                            }
+                            subscriptionId={subscriptionId}
+                        />
+                    </TreeProvider>
+                );
+
+            case ServiceDetailTab.GENERAL_TAB:
+                return (
+                    <SurfNmsServiceDetailGeneral
+                        subscriptionDetail={subscriptionDetail}
+                        isFetching={isFetching}
+                    />
+                );
+
+            case ServiceDetailTab.RELATED_SERVICES_TAB:
+                return (
+                    <WfoRelatedSubscriptions
+                        subscriptionId={subscriptionDetail.subscriptionId}
+                    />
+                );
+
+            case ServiceDetailTab.PLANNED_WORK:
+                return <h1>Planned Work</h1>;
+
+            default:
+                return null;
+        }
+    };
+
     return (
         <>
             {subscriptionDetail?.subscriptionId && (
@@ -96,34 +133,7 @@ export const SurfNmsServiceDetailPage = () => {
                         onChangeTab={onSelectedTabChanged}
                     />
 
-                    {selectedTab ===
-                        ServiceDetailTab.SERVICE_CONFIGURATION_TAB && (
-                        <TreeProvider>
-                            <WfoSubscriptionDetailTree
-                                productBlockInstances={
-                                    subscriptionDetail.productBlockInstances
-                                }
-                                subscriptionId={subscriptionId}
-                            />
-                        </TreeProvider>
-                    )}
-
-                    {selectedTab === ServiceDetailTab.GENERAL_TAB && (
-                        <SurfNmsServiceDetailGeneral
-                            subscriptionDetail={subscriptionDetail}
-                            isFetching={isFetching}
-                        />
-                    )}
-
-                    {selectedTab === ServiceDetailTab.RELATED_SERVICES_TAB && (
-                        <WfoRelatedSubscriptions
-                            subscriptionId={subscriptionDetail.subscriptionId}
-                        />
-                    )}
-
-                    {selectedTab === ServiceDetailTab.PLANNED_WORK && (
-                        <h1>Planned Work</h1>
-                    )}
+                    {getTabContent(selectedTab)}
                 </>
             )}
         </>
