@@ -50,74 +50,82 @@ export const SurfNmsServiceDetailPage = () => {
     };
     const subscriptionDetail = data?.subscription;
 
+    if (isError) {
+        return <WfoError />;
+    }
+
+    if (isLoading) {
+        return <WfoLoading />;
+    }
+
+    if (!subscriptionDetail) {
+        return <h1>Unknown subscriptionId: {subscriptionId}</h1>;
+    }
+
     return (
         <>
-            {(isError && <WfoError />) ||
-                (isLoading && <WfoLoading />) ||
-                (subscriptionDetail?.subscriptionId && (
-                    <>
-                        <WfoContentHeader
-                            title={
-                                <WfoTitleWithWebsocketBadge
-                                    title={subscriptionDetail.description}
+            {subscriptionDetail?.subscriptionId && (
+                <>
+                    <WfoContentHeader
+                        title={
+                            <WfoTitleWithWebsocketBadge
+                                title={subscriptionDetail.description}
+                            />
+                        }
+                        subtitle={
+                            <div css={contentHeaderStyle}>
+                                <SurfNmsServiceStatusBadge
+                                    serviceStatus={
+                                        NmsServiceStatus.NOT_AVAILABLE
+                                    }
+                                    size="m"
                                 />
-                            }
-                            subtitle={
-                                <div css={contentHeaderStyle}>
-                                    <SurfNmsServiceStatusBadge
-                                        serviceStatus={
-                                            NmsServiceStatus.NOT_AVAILABLE
-                                        }
-                                        size="m"
-                                    />
-                                    <SurfRealTimeSpeed />
-                                </div>
-                            }
-                        >
-                            <WfoSubscriptionActions
+                                <SurfRealTimeSpeed />
+                            </div>
+                        }
+                    >
+                        <WfoSubscriptionActions
+                            subscriptionId={subscriptionId}
+                        />
+                    </WfoContentHeader>
+
+                    <WfoFilterTabs
+                        tabs={serviceDetailTabs}
+                        selectedTab={selectedTab}
+                        translationNamespace="nms.services.tabs"
+                        onChangeTab={onSelectedTabChanged}
+                    />
+
+                    {selectedTab ===
+                        ServiceDetailTab.SERVICE_CONFIGURATION_TAB && (
+                        <TreeProvider>
+                            <WfoSubscriptionDetailTree
+                                productBlockInstances={
+                                    subscriptionDetail.productBlockInstances
+                                }
                                 subscriptionId={subscriptionId}
                             />
-                        </WfoContentHeader>
+                        </TreeProvider>
+                    )}
 
-                        <WfoFilterTabs
-                            tabs={serviceDetailTabs}
-                            selectedTab={selectedTab}
-                            translationNamespace="nms.services.tabs"
-                            onChangeTab={onSelectedTabChanged}
+                    {selectedTab === ServiceDetailTab.GENERAL_TAB && (
+                        <SurfNmsServiceDetailGeneral
+                            subscriptionDetail={subscriptionDetail}
+                            isFetching={isFetching}
                         />
+                    )}
 
-                        {selectedTab ===
-                            ServiceDetailTab.SERVICE_CONFIGURATION_TAB && (
-                            <TreeProvider>
-                                <WfoSubscriptionDetailTree
-                                    productBlockInstances={
-                                        subscriptionDetail.productBlockInstances
-                                    }
-                                    subscriptionId={subscriptionId}
-                                />
-                            </TreeProvider>
-                        )}
+                    {selectedTab === ServiceDetailTab.RELATED_SERVICES_TAB && (
+                        <WfoRelatedSubscriptions
+                            subscriptionId={subscriptionDetail.subscriptionId}
+                        />
+                    )}
 
-                        {selectedTab === ServiceDetailTab.GENERAL_TAB && (
-                            <SurfNmsServiceDetailGeneral
-                                subscriptionDetail={subscriptionDetail}
-                                isFetching={isFetching}
-                            />
-                        )}
-                        {selectedTab ===
-                            ServiceDetailTab.RELATED_SERVICES_TAB &&
-                            data && (
-                                <WfoRelatedSubscriptions
-                                    subscriptionId={
-                                        subscriptionDetail.subscriptionId
-                                    }
-                                />
-                            )}
-                        {selectedTab === ServiceDetailTab.PLANNED_WORK && (
-                            <h1>Planned Work</h1>
-                        )}
-                    </>
-                )) || <h1>Unknown subscriptionId: {subscriptionId}</h1>}
+                    {selectedTab === ServiceDetailTab.PLANNED_WORK && (
+                        <h1>Planned Work</h1>
+                    )}
+                </>
+            )}
         </>
     );
 };
