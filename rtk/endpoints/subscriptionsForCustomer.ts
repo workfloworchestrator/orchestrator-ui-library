@@ -27,28 +27,29 @@ export type SubscriptionsForCustomerQueryVariables = {
 };
 
 export const subscriptionsForCustomerQuery = `
-    query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsPerCustomer: Int!, $filterSubscriptionBy: [GraphqlFilter!]) {
-        customers (filterBy: { field: "shortcode", value: $shortcode}) {
-            page {
-                customerId
-                subscriptions (first: $numberOfSubscriptionsPerCustomer, after: 0, filterBy: $filterSubscriptionBy) {
-                    page {
-                        subscriptionId
+
+query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsPerCustomer: Int!, $filterSubscriptionBy: [GraphqlFilter!]) {
+    customers (filterBy: { field: "shortcode", value: $shortcode}) {
+        page {
+            customerId
+            subscriptions (first: $numberOfSubscriptionsPerCustomer, after: 0, filterBy: $filterSubscriptionBy, sortBy: [{field: "productTag", order: ASC}] ) {
+                page {
+                    subscriptionId
+                    description
+                    product {
+                        name
+                        productType
+                        tag
+                    }
+                    customerDescriptions {
                         description
-                        product {
-                            name
-                            productType
-                            tag
-                        }
-                        customerDescriptions {
-                            description
-                            customerId
-                        }
+                        customerId
                     }
                 }
             }
         }
     }
+}
 `;
 
 const subscriptionsForCustomerApi = orchestratorApi.injectEndpoints({
