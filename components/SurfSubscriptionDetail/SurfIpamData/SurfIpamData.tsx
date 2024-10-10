@@ -67,7 +67,23 @@ export const ipamRenderFunction: (
     ipamResourceType: IpamResourceType,
 ) => ValueOverrideFunction = (ipamResourceType) => {
     const IpamDataComponent = (data: FieldValue) => (
-        <SurfIpamData data={data} ipamResourceType={ipamResourceType} />
+        <>
+            {Array.isArray(data.value) ? (
+                data.value.map((value: FieldValue, index: number) => {
+                    const copyOfData = { ...data };
+                    copyOfData.value = value.toString(); // This will replace the array with the current value
+                    return (
+                        <SurfIpamData
+                            key={index}
+                            data={copyOfData}
+                            ipamResourceType={ipamResourceType}
+                        />
+                    );
+                })
+            ) : (
+                <SurfIpamData data={data} ipamResourceType={ipamResourceType} />
+            )}
+        </>
     );
     return IpamDataComponent;
 };
