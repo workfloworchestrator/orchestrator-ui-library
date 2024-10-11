@@ -7,7 +7,6 @@ import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-    PATH_SUBSCRIPTIONS,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoLoading,
@@ -17,6 +16,7 @@ import {
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
@@ -75,7 +75,7 @@ export const SurfNmsChassisCustomersPage: FC<
             label: t('common.description'),
             columnType: ColumnType.DATA,
             renderData: (value, record) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                <Link href={`${PATH_NMS_SERVICES}/${record.subscriptionId}`}>
                     {value}
                 </Link>
             ),

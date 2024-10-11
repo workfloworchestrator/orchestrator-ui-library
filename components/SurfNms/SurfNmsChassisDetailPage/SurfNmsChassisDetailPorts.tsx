@@ -6,13 +6,13 @@ import Link from 'next/link';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    PATH_SUBSCRIPTIONS,
     WfoLoading,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge, WfoNestedTable } from '@/components';
 import { mapNmsPortsToNmsPortTableListItems } from '@/components';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
 import { portComparator } from '../utils';
@@ -53,7 +53,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             isFilterable: false,
             isSortable: false,
             renderData: (value, record) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                <Link href={`${PATH_NMS_SERVICES}/${record.subscriptionId}`}>
                     {value}
                 </Link>
             ),

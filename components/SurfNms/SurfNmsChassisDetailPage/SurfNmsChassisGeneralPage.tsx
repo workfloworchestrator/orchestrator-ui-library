@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/router';
+import Link from 'next/link';
 
 import {
     EuiFlexGrid,
@@ -11,7 +11,6 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
-    PATH_SUBSCRIPTIONS,
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
@@ -25,6 +24,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType, getGrafanaPath } from '@/components';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts';
 
 interface SurfNmsChassisGeneralPageProps {
@@ -45,13 +45,9 @@ export const SurfNmsChassisGeneralPage = ({
 }: SurfNmsChassisGeneralPageProps) => {
     const { theme } = useOrchestratorTheme();
     const t = useTranslations('nms.chassis.detail.general');
-    const router = useRouter();
     const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
     const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
     const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(chassisDetail)}`;
-
-    const handleClickSubscriptionId = (subscriptionId: string) =>
-        router.push(`${PATH_SUBSCRIPTIONS}/${subscriptionId}`);
 
     const { description, subscriptionId, note, status } = chassisDetail;
 
@@ -63,11 +59,9 @@ export const SurfNmsChassisGeneralPage = ({
         {
             key: t('subscriptionId'),
             value: (
-                <EuiLink
-                    onClick={() => handleClickSubscriptionId(subscriptionId)}
-                >
+                <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
                     {subscriptionId}
-                </EuiLink>
+                </Link>
             ),
             textToCopy: subscriptionId,
         },

@@ -8,7 +8,6 @@ import {
     ColumnType,
     CustomerDescriptions,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-    PATH_SUBSCRIPTIONS,
     Subscription,
     WfoFirstPartUUID,
     WfoGroupedTable,
@@ -18,6 +17,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     noWirelessProductFilter,
     useGetSubscriptionsForCustomerQuery,
@@ -91,7 +91,7 @@ export const SurfNmsCustomerServicesTab: FC<
             label: t('description'),
             columnType: ColumnType.DATA,
             renderData: (value, record) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                <Link href={`${PATH_NMS_SERVICES}/${record.subscriptionId}`}>
                     {value}
                 </Link>
             ),

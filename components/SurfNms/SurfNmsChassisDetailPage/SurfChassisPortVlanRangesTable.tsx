@@ -5,7 +5,6 @@ import Link from 'next/link';
 
 import {
     ColumnType,
-    PATH_SUBSCRIPTIONS,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -14,6 +13,7 @@ import {
     mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
 import { WfoInnerTable } from '@/components/WfoNestedTable/WfoInnerTable';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     VlansForPortSubscriptionQueryVariables,
     useGetVlansForPortSubscriptionQuery,
@@ -69,7 +69,7 @@ export const SurfChassisPortVlanRangesTable = ({
             isFilterable: false,
             isSortable: false,
             renderData: (value, record) => (
-                <Link href={`${PATH_SUBSCRIPTIONS}/${record.subscriptionId}`}>
+                <Link href={`${PATH_NMS_SERVICES}/${record.subscriptionId}`}>
                     {value}
                 </Link>
             ),

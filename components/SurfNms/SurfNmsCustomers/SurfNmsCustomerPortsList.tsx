@@ -9,7 +9,6 @@ import {
     DataDisplayParams,
     FilterQuery,
     PAGE_SIZES_INCLUDING_SHOW_ALL,
-    PATH_SUBSCRIPTIONS,
     Pagination,
     SortOrder,
     TableColumnKeys,
@@ -23,7 +22,7 @@ import {
     SurfNmsServiceStatusBadge,
     mapSubscriptionsToNmsCustomersPortListItems,
 } from '@/components';
-import { PATH_NMS_CHASSIS } from '@/constants-surf';
+import { PATH_NMS_CHASSIS, PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     NmsCustomerDetailPortsQueryVariables,
     useGetPortsForCustomerQuery,
@@ -108,7 +107,7 @@ export const SurfNmsCustomerPortsList = ({
                 isSortable: true,
                 renderData: (value, object) => (
                     <Link
-                        href={`${PATH_SUBSCRIPTIONS}/${object.portSubscriptionId}`}
+                        href={`${PATH_NMS_SERVICES}/${object.portSubscriptionId}`}
                     >
                         {value}
                     </Link>
