@@ -19,29 +19,29 @@ export enum IpamResourceType {
 }
 
 export type WfoIpamDataProps = {
-    data: FieldValue;
+    value: FieldValue['value'];
     ipamResourceType: IpamResourceType;
 };
 
 export const SurfIpamData: FC<WfoIpamDataProps> = ({
-    data,
+    value,
     ipamResourceType,
 }) => {
     const [isExpanded, setIsExpanded] = useState(false);
+
+    if (!value) {
+        return null;
+    }
 
     const handleExpand =
         (dataFetchTrigger: (ipamId: string) => void) =>
         (updatedIsExpanded: boolean) => {
             setIsExpanded(updatedIsExpanded);
 
-            if (updatedIsExpanded && data.value) {
-                dataFetchTrigger(data.value.toString());
+            if (updatedIsExpanded && value) {
+                dataFetchTrigger(value.toString());
             }
         };
-
-    if (!data.value) {
-        return null;
-    }
 
     const IpamDataWrapperComponent: FC<WfoIpamDataWrapperProps> =
         ipamResourceType === IpamResourceType.ADDRESS
@@ -53,7 +53,7 @@ export const SurfIpamData: FC<WfoIpamDataProps> = ({
             {(ipamData, dataFetchTrigger) => (
                 <WfoExpandableField
                     isExpanded={isExpanded}
-                    title={data.value}
+                    title={value}
                     onExpandedChange={handleExpand(dataFetchTrigger)}
                 >
                     <WfoJsonCodeBlock data={ipamData ?? {}} isBasicStyle />
@@ -69,19 +69,20 @@ export const ipamRenderFunction: (
     const IpamDataComponent = (data: FieldValue) => (
         <>
             {Array.isArray(data.value) ? (
-                data.value.map((value: FieldValue, index: number) => {
-                    const copyOfData = { ...data };
-                    copyOfData.value = value.toString(); // This will replace the array with the current value
+                data.value.map((value: FieldValue['field'], index: number) => {
                     return (
                         <SurfIpamData
                             key={index}
-                            data={copyOfData}
+                            value={value}
                             ipamResourceType={ipamResourceType}
                         />
                     );
                 })
             ) : (
-                <SurfIpamData data={data} ipamResourceType={ipamResourceType} />
+                <SurfIpamData
+                    value={data.value}
+                    ipamResourceType={ipamResourceType}
+                />
             )}
         </>
     );
