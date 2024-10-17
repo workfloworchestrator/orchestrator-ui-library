@@ -113,6 +113,7 @@ export const SurfServiceTicketsList = ({
                     jiraTicketId={value}
                 />
             ),
+            renderTooltip: (_, object) => object._id,
             isSortable: true,
         },
         priority: {
@@ -152,6 +153,7 @@ export const SurfServiceTicketsList = ({
                 ) : (
                     <EuiText size="s">{formatDate(date)}</EuiText>
                 ),
+            renderTooltip: formatDate,
         },
         create_date: {
             columnType: ColumnType.DATA,
