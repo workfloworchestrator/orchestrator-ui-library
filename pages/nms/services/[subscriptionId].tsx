@@ -2,8 +2,8 @@ import React from 'react';
 
 import type { NextPage } from 'next';
 
-import { SurfNmsServiceDetailPage } from '@/components/SurfNms/SurfNmsServiceDetailsPage/SurfNmsServiceDetailPage';
+import { SurfNmsServicesDetailPage } from '@/components';
 
-const NmsServicePage: NextPage = () => <SurfNmsServiceDetailPage />;
+const NmsServicePage: NextPage = () => <SurfNmsServicesDetailPage />;
 
 export default NmsServicePage;

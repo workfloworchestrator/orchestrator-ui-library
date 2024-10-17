@@ -9,11 +9,11 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsPageLayout } from '@/components/SurfNms/SurfNmsPageLayout';
-import { WfoNmsServicesList } from '@/components/SurfNms/SurfNmsServicesListPage/WfoNmsServicesList';
+import { SurfNmsServicesList } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesListPage/SurfNmsServicesList';
 import { NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY } from '@/constants-surf';
 import { NmsServiceListItem } from '@/types';
 
-export const WfoNmsServicesPage = () => {
+export const SurfNmsServicesPage = () => {
     const localStorageKey = NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY;
     const [tableDefaults, setTableDefaults] =
         useState<StoredTableConfig<NmsServiceListItem>>();
@@ -42,7 +42,7 @@ export const WfoNmsServicesPage = () => {
 
     return (
         <SurfNmsPageLayout>
-            <WfoNmsServicesList
+            <SurfNmsServicesList
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
                 localStorageKey={localStorageKey}
                 dataDisplayParams={dataDisplayParams}

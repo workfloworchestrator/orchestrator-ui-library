@@ -206,6 +206,7 @@
             }
         },
         "services": {
+            "service": "Service",
             "description": "Beschrijving",
             "status": "Status",
             "productType": "Product Type",

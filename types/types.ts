@@ -8,8 +8,10 @@ import {
     GraphQlSinglePage,
     GraphqlFilter,
     Process,
+    ProductBlockInstance,
     ProductDefinition,
     Subscription,
+    SubscriptionDetail,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
@@ -509,6 +511,12 @@ export enum NmsChassisDetailTab {
     CUSTOMERS = 'customers',
 }
 
+export enum NmsServicesDetailTab {
+    GENERAL = 'general',
+    PORTS = 'ports',
+    PLANNED_WORK = 'plannedWork',
+}
+
 export type NmsChassis = {
     node: NmsNodeChassis;
 } & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'>;
@@ -599,4 +607,39 @@ export type SubscriptionsForCustomerQueryVariables = {
     shortcode: string;
     numberOfSubscriptionsPerCustomer: number;
     filterSubscriptionBy?: GraphqlFilter<Subscription>[];
+};
+
+export enum ProductBlockName {
+    ESI = 'SN8 L2VPN ESI',
+    SAP = 'SN8 Service Attach Point',
+    AGGSP = 'SN8 Aggregated Service Port',
+    MSC = 'Service Port Multi Service Carrier SN8',
+    SP = 'SN8 Service Port',
+    IRB = 'SN8 IRB Service Port',
+    NODE = 'Node',
+    UNKNOWN = 'Unknown',
+}
+
+export type NmsServiceDetail = Omit<
+    SubscriptionDetail,
+    'productBlockInstances'
+> & {
+    productBlockInstances: NmsServiceProductBlockInstance[];
+};
+
+export type NmsServiceProductBlockInstance = Omit<
+    ProductBlockInstance,
+    'subscription'
+> & {
+    subscription: Pick<
+        Subscription,
+        'subscriptionId' | 'description' | 'customer'
+    >;
+};
+
+export type NmsServiceProductBlock = NmsServiceProductBlockInstance & {
+    title: string;
+    productBlockName: ProductBlockName;
+    children: NmsServiceProductBlock[];
+    vlanId?: string;
 };

@@ -6,6 +6,7 @@ import {
     WfoCubeSolid,
     WfoFilterTab,
     WfoPlayCircle,
+    WfoPort,
     WfoShare,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -14,6 +15,7 @@ export enum ServiceDetailTab {
     GENERAL_TAB = 'general',
     RELATED_SERVICES_TAB = 'related-services',
     PLANNED_WORK = 'planned-work',
+    PORTS = 'ports',
 }
 
 export const serviceDetailTabs: WfoFilterTab<ServiceDetailTab>[] = [
@@ -61,6 +63,17 @@ export const serviceDetailTabs: WfoFilterTab<ServiceDetailTab>[] = [
                         height="18"
                         color="currentColor"
                     />
+                </EuiFlexItem>
+            </EuiFlexGroup>
+        ),
+    },
+    {
+        id: ServiceDetailTab.PORTS,
+        translationKey: 'ports',
+        prepend: (
+            <EuiFlexGroup justifyContent={'center'}>
+                <EuiFlexItem>
+                    <WfoPort width="24" height="24" color="currentColor" />
                 </EuiFlexItem>
             </EuiFlexGroup>
         ),

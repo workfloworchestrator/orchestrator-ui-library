@@ -1,0 +1,111 @@
+import React, { FC } from 'react';
+
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+
+import {
+    EuiAvatar,
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiPanel,
+    EuiSpacer,
+    EuiText,
+} from '@elastic/eui';
+import {
+    PATH_SUBSCRIPTIONS,
+    RenderableFieldValue,
+    WfoPort,
+    useOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
+    SurfKeyValueProductBlockSection,
+    SurfNmsServiceStatusBadge,
+    SurfNmsServicesPortTabs,
+    getNmsFieldValue,
+    isPort,
+} from '@/components';
+import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
+
+interface SurfNmsServicePortProps {
+    productBlock: NmsServiceProductBlock;
+}
+
+export const SurfNmsServicePort: FC<SurfNmsServicePortProps> = ({
+    productBlock,
+}) => {
+    const t = useTranslations('nms.services.ports');
+    const { theme, toSecondaryColor } = useOrchestratorTheme();
+    const { title, id, children, subscription } = productBlock;
+    const customerName = subscription.customer?.shortcode;
+    const fieldValues: RenderableFieldValue[] = [
+        {
+            field: t('owner'),
+            value: (
+                <Link href={`${PATH_NMS_CUSTOMERS}/${customerName}`}>
+                    {customerName}
+                </Link>
+            ),
+        },
+        { field: t('mode'), value: getNmsFieldValue(productBlock, 'portMode') },
+        { field: t('vlanId'), value: productBlock.vlanId ?? '-' },
+    ];
+    return (
+        <EuiFlexItem key={id}>
+            <EuiPanel paddingSize="none" color={'subdued'} hasShadow={false}>
+                <div
+                    css={{
+                        paddingInline: theme.size.l,
+                        paddingTop: theme.size.l,
+                    }}
+                >
+                    <EuiFlexGroup
+                        alignItems={'center'}
+                        justifyContent="spaceBetween"
+                    >
+                        <EuiFlexItem>
+                            <Link
+                                href={`${PATH_SUBSCRIPTIONS}/${productBlock.subscription.subscriptionId}`}
+                            >
+                                <EuiText>
+                                    <h4>{title}</h4>
+                                </EuiText>
+                            </Link>
+                            <div css={{ paddingTop: theme.size.xs }}>
+                                <SurfNmsServiceStatusBadge
+                                    serviceStatus={
+                                        NmsServiceStatus.NOT_AVAILABLE
+                                    }
+                                />
+                            </div>
+                        </EuiFlexItem>
+                        <EuiAvatar
+                            name="port"
+                            type="space"
+                            color={toSecondaryColor(theme.colors.primary)}
+                            iconType={() => (
+                                <WfoPort
+                                    color={theme.colors.primaryText}
+                                    width={theme.base * 3}
+                                    height={theme.base * 3}
+                                />
+                            )}
+                            size="xl"
+                        />
+                    </EuiFlexGroup>
+                    <EuiSpacer />
+                    <SurfKeyValueProductBlockSection
+                        fieldValues={fieldValues}
+                    />
+                </div>
+                <EuiSpacer />
+                <SurfNmsServicesPortTabs
+                    productBlocks={
+                        isPort(productBlock) ? [productBlock] : children
+                    }
+                />
+            </EuiPanel>
+        </EuiFlexItem>
+    );
+};

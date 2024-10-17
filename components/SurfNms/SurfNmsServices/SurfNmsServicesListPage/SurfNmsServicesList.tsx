@@ -44,7 +44,7 @@ export type WfoNmsChassisListProps = {
     ) => void;
 };
 
-export const WfoNmsServicesList = ({
+export const SurfNmsServicesList = ({
     alwaysOnFilters,
     dataDisplayParams,
     setDataDisplayParam,

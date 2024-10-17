@@ -2,6 +2,7 @@ import React, { FC, useState } from 'react';
 
 import {
     FieldValue,
+    RenderableFieldValue,
     ValueOverrideFunction,
     WfoExpandableField,
     WfoJsonCodeBlock,
@@ -19,7 +20,7 @@ export enum IpamResourceType {
 }
 
 export type WfoIpamDataProps = {
-    value: FieldValue['value'];
+    value: FieldValue['value'] | RenderableFieldValue['value'];
     ipamResourceType: IpamResourceType;
 };
 
@@ -66,7 +67,7 @@ export const SurfIpamData: FC<WfoIpamDataProps> = ({
 export const ipamRenderFunction: (
     ipamResourceType: IpamResourceType,
 ) => ValueOverrideFunction = (ipamResourceType) => {
-    const IpamDataComponent = (data: FieldValue) => (
+    const IpamDataComponent = (data: FieldValue | RenderableFieldValue) => (
         <>
             {Array.isArray(data.value) ? (
                 data.value.map((value: FieldValue['field'], index: number) => {

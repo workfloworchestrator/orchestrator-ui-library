@@ -11,7 +11,7 @@ import {
     toOptionalArrayEntry,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServiceDetailSection } from './SurfNmsServiceDetailSection';
+import { SurfNmsServiceDetailSection } from '../SurfNmsServiceDetailSection';
 
 export type SurfNmsServiceDetailGeneralProps = {
     subscriptionDetail: SubscriptionDetail;

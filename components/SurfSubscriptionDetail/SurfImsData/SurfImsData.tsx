@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import {
     FieldValue,
+    RenderableFieldValue,
     ValueOverrideFunction,
     WfoExpandableField,
     WfoJsonCodeBlock,
@@ -24,7 +25,7 @@ export enum ImsResourceType {
 }
 
 export type ImsDataProps = {
-    data: FieldValue;
+    data: FieldValue | RenderableFieldValue;
     imsResourceType: ImsResourceType;
 };
 
@@ -122,7 +123,7 @@ export const getComponentForImsResourceType = (
 export const imsRenderFunction: (
     imsResourceType: ImsResourceType,
 ) => ValueOverrideFunction = (imsResourceType) => {
-    const ImsDataComponent = (data: FieldValue) => (
+    const ImsDataComponent = (data: FieldValue | RenderableFieldValue) => (
         <SurfImsData data={data} imsResourceType={imsResourceType} />
     );
 

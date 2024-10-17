@@ -207,6 +207,7 @@
             }
         },
         "services": {
+            "service": "Service",
             "description": "Description",
             "status": "Status",
             "productType": "Product Type",
@@ -216,7 +217,8 @@
                 "serviceConfiguration": "Service configuration",
                 "general": "General",
                 "relatedServices": "Related services",
-                "workflows": "Workflows"
+                "workflows": "Workflows",
+                "ports": "Ports"
             },
             "general": {
                 "detail": {
@@ -233,6 +235,18 @@
                     "insync": "In Sync",
                     "note": "Note"
                 }
+            },
+            "ports": {
+                "owner": "Owner",
+                "mode": "Mode",
+                "vlanId": "Vlan Id",
+                "status": "Status",
+                "node": "Node",
+                "interface": "Interface",
+                "physicalPort": "Physical port",
+                "connector": "Connector",
+                "fiberType": "Fiber type",
+                "patch": "Patch"
             }
         },
         "customers": {

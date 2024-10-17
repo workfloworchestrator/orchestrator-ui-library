@@ -17,14 +17,20 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServiceStatusBadge, SurfRealTimeSpeed } from '@/components';
+import {
+    SurfNmsServiceStatusBadge,
+    SurfNmsServicesDetailPorts,
+    SurfRealTimeSpeed,
+} from '@/components';
+import { SurfNmsServiceDetailGeneral } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailGeneral/SurfNmsServiceDetailGeneral';
+import {
+    ServiceDetailTab,
+    serviceDetailTabs,
+} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/serviceDetailTabs';
+import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/styles';
 import { NmsServiceStatus } from '@/types';
 
-import { SurfNmsServiceDetailGeneral } from './SurfNmsServiceDetailGeneral';
-import { ServiceDetailTab, serviceDetailTabs } from './serviceDetailTabs';
-import { getSurfNmsServiceDetailsPageStyles } from './styles';
-
-export const SurfNmsServiceDetailPage = () => {
+export const SurfNmsServicesDetailPage = () => {
     const router = useRouter();
     const subscriptionId = router.query.subscriptionId as string;
 
@@ -123,6 +129,11 @@ export const SurfNmsServiceDetailPage = () => {
 
                     {selectedTab === ServiceDetailTab.PLANNED_WORK && (
                         <h1>Planned Work</h1>
+                    )}
+                    {selectedTab === ServiceDetailTab.PORTS && (
+                        <SurfNmsServicesDetailPorts
+                            subscriptionId={subscriptionId}
+                        />
                     )}
                 </>
             )}
