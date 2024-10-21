@@ -55,15 +55,16 @@ export const SurfDeleteServiceTicketButton = ({
         });
 
     return (
-        processState === ServiceTicketProcessState.NEW &&
-        transitionAction !== ServiceTicketTransition.RELATING &&
-        ((
-            <EuiFlexItem css={{ cursor: 'pointer' }} onClick={deleteAction}>
-                <EuiButtonIcon
-                    iconType={() => <WfoTrash color={theme.colors.primary} />}
-                    aria-label={t('deleteQuestion')}
-                />
-            </EuiFlexItem>
-        ) || <></>)
+        (processState === ServiceTicketProcessState.NEW &&
+            transitionAction !== ServiceTicketTransition.RELATING && (
+                <EuiFlexItem css={{ cursor: 'pointer' }} onClick={deleteAction}>
+                    <EuiButtonIcon
+                        iconType={() => (
+                            <WfoTrash color={theme.colors.primary} />
+                        )}
+                        aria-label={t('deleteQuestion')}
+                    />
+                </EuiFlexItem>
+            )) || <></>
     );
 };
