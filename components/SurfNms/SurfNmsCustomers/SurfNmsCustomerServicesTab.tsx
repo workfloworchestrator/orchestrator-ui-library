@@ -64,10 +64,12 @@ export const SurfNmsCustomerServicesTab: FC<
             'customerId' | 'description'
         >[],
     ) => {
-        return customerDescriptions.find(
-            (customerDescription) =>
-                customerDescription.customerId === customerId,
-        )?.description;
+        return (
+            customerDescriptions.find(
+                (customerDescription) =>
+                    customerDescription.customerId === customerId,
+            )?.description ?? ''
+        );
     };
 
     if (isLoading) {
