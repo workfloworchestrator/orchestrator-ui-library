@@ -1,4 +1,3 @@
-import { isArray } from '@elastic/eui/src/services/predicate/lodash_predicates';
 import {
     BaseQueryTypes,
     orchestratorApi,
@@ -12,10 +11,10 @@ import {
 } from '@/types';
 
 export const vlansForPortSubscription = `
-query VlansForPortSubscription($id: ID!) {
+query VlansForPortSubscription($id: ID!, $inUseBySubscriptionStatusFilter: [String!]) {
   subscription(id: $id) {
     subscriptionId
-    inUseBy {
+    inUseBy(filter: { statuses: $inUseBySubscriptionStatusFilter }) {
       __typename
       subscriptionId
       description
@@ -128,6 +127,7 @@ query VlansForPortSubscription($id: ID!) {
 
 export type VlansForPortSubscriptionQueryVariables = {
     id: string;
+    inUseBySubscriptionStatusFilter: string;
 };
 
 type VlansForPortSubscriptionResponse = {
