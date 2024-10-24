@@ -6,8 +6,11 @@ import Link from 'next/link';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    TABLE_ROW_HEIGHT,
     WfoLoading,
     WfoTableColumnConfig,
+    WfoWrench,
+    useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge, WfoNestedTable } from '@/components';
@@ -16,6 +19,7 @@ import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
 import { portComparator } from '../utils';
+import { SurfMaintenanceModeContextMenu } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
 export type SurfNmsChassisDetailPortsProps = {
@@ -28,6 +32,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     isFetching,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
+
+    const { theme } = useOrchestratorTheme();
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -70,6 +76,29 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             label: t('patch'),
             isFilterable: false,
             isSortable: false,
+        },
+        // Todo: consider combining both maintenanceMode and contextMenu into one column
+        maintenanceMode: {
+            columnType: ColumnType.CONTROL, // todo should be data
+            width: '24px',
+            disableDefaultCellStyle: true,
+            renderControl: (row) =>
+                row.speed === 'VCG' && (
+                    <div css={{ height: TABLE_ROW_HEIGHT }}>
+                        <WfoWrench
+                            width={16}
+                            height={16}
+                            color={theme.colors.primaryText}
+                        />
+                    </div>
+                ),
+        },
+        contextMenu: {
+            columnType: ColumnType.CONTROL,
+            // Fixed width to stick on the right side of the table
+            width: '50px',
+            renderControl: (row) =>
+                row.speed === 'VCG' && <SurfMaintenanceModeContextMenu />,
         },
     };
 

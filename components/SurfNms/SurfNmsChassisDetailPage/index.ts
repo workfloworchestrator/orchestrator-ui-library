@@ -1,3 +1,4 @@
+export * from './Ports';
 export * from './SurfChassisPortVlanRangesTable';
 export * from './SurfNmsChassisDetailPage';
 export * from './SurfNmsChassisDetailPorts';
