@@ -493,6 +493,18 @@ export type NmsChassisPort = {
     portId: number;
     speed: string;
     subscriptionId: string;
+    subscription: null | {
+        product: {
+            type: ProductType;
+        };
+        productBlocks: [
+            {
+                resourceTypes: {
+                    maintenance_mode?: boolean;
+                };
+            },
+        ];
+    };
 };
 
 export type NmsPortTableColumns = {
@@ -502,6 +514,8 @@ export type NmsPortTableColumns = {
     description: string;
     patch: string;
     speed: string;
+    productType?: ProductType;
+    isInMaintenanceMode: boolean;
 };
 
 export enum NmsChassisDetailTab {

@@ -1,3 +1,5 @@
+import { first } from 'lodash';
+
 import {
     GraphQLSort,
     GraphqlFilter,
@@ -56,16 +58,19 @@ export const mapGraphQlSubscriptionsResultToChassisListItems = (
 
 export const mapNmsPortsToNmsPortTableListItems = (
     ports: NmsChassisPort[],
-): NmsPortTableColumns[] => {
-    return ports.map((port) => ({
+): NmsPortTableColumns[] =>
+    ports.map((port) => ({
         patch: port.patch,
         description: port.description,
         port: port.name,
         speed: port.speed,
         status: NmsServiceStatus.NOT_AVAILABLE,
         subscriptionId: port.subscriptionId,
+        productType: port.subscription?.product.type,
+        isInMaintenanceMode:
+            first(port.subscription?.productBlocks)?.resourceTypes
+                .maintenance_mode ?? false,
     }));
-};
 
 export const mapNmsSubscriptionToNmsVlanListItems = (
     subscriptionWithInUseBy?: SubscriptionWithInUseBySubscriptions,

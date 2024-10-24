@@ -9,18 +9,26 @@ import { ApiName, NmsChassisPort } from '@/types';
 
 export const portsForChassisQuery = `
 query PortsForChassis($chassisName: String!) {
-  chassis(filter: {name: $chassisName}) {
-    id
-    ports {
-      subscriptionId
-      speed
-      portId
-      patch
-      name
-      description
-      circuitId
+    chassis(filter: {name: $chassisName}) {
+        id
+        ports {
+            subscriptionId
+            speed
+            portId
+            patch
+            name
+            description
+            circuitId
+            subscription {
+                productBlocks(resourceTypes: ["maintenance_mode"]) {
+                    resourceTypes
+                }
+                product {
+                    type
+                }
+            }
+        }
     }
-  }
 }`;
 
 export type PortsForChassisQueryVariables = {

@@ -13,6 +13,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
+    ProductType,
     SurfNmsServiceStatusBadge,
     WfoNestedTable,
     mapNmsPortsToNmsPortTableListItems,
@@ -35,8 +36,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const t = useTranslations('nms.chassis.detail.ports');
 
     const { theme } = useOrchestratorTheme();
-
-    const isInMaintenance = true;
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -63,10 +62,9 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             isFilterable: false,
             isSortable: false,
             renderData: (value, record) => {
-                // todo:
-                // - if speed NOT "vcg" -- DONE
-                // - IS corelink -- TODO
-                const isLinkMember = record.speed !== 'VCG';
+                const isLinkMember =
+                    record.productType === ProductType.CORELINK &&
+                    record.speed !== 'VCG';
                 return (
                     <SurfPortDescription
                         description={value}
@@ -92,31 +90,29 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         maintenanceModeContexMenu: {
             columnType: ColumnType.CONTROL,
             width: '80px',
-            renderControl: (row) => {
-                return (
-                    <div
+            renderControl: (row) => (
+                <div
+                    css={{
+                        display: 'flex',
+                        height: TABLE_ROW_HEIGHT,
+                        alignItems: 'center',
+                        gap: theme.size.s,
+                    }}
+                >
+                    <WfoWrench
                         css={{
-                            display: 'flex',
-                            height: TABLE_ROW_HEIGHT,
-                            alignItems: 'center',
-                            gap: theme.size.s,
+                            visibility:
+                                row.isInMaintenanceMode && row.speed === 'VCG'
+                                    ? 'visible'
+                                    : 'hidden',
                         }}
-                    >
-                        <WfoWrench
-                            css={{
-                                visibility:
-                                    isInMaintenance && row.speed === 'VCG'
-                                        ? 'visible'
-                                        : 'hidden',
-                            }}
-                            width={16}
-                            height={16}
-                            color={theme.colors.danger}
-                        />
-                        <SurfMaintenanceModeContextMenu />
-                    </div>
-                );
-            },
+                        width={16}
+                        height={16}
+                        color={theme.colors.danger}
+                    />
+                    <SurfMaintenanceModeContextMenu />
+                </div>
+            ),
         },
     };
 
