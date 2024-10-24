@@ -6,10 +6,12 @@ import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
 import { EuiFlexGroup, EuiPageHeader } from '@elastic/eui';
 import {
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     WfoContentHeader,
     WfoError,
     WfoErrorWithMessage,
     WfoFilterTab,
+    groupData,
     mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import {
@@ -20,12 +22,14 @@ import {
 import { SurfNmsChassisDetailPorts } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailPorts';
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
+import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import {
     PortsForChassisQueryVariables,
     useGetPortsForChassisQuery,
+    useGetRelatedSubscriptionsForChassisQuery,
 } from '@/rtk';
 import { useGetChassisDetailQuery } from '@/rtk/endpoints/chassisDetail';
-import { NmsChassisDetailTab } from '@/types';
+import { NmsChassisDetailTab, RelatedSubscriptionForChassis } from '@/types';
 
 import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
 
@@ -59,11 +63,53 @@ export const SurfNmsChassisDetailPage = () => {
         skip: !portsData,
     });
     const { chassis } = chassisData ?? {};
+    const chassisId = chassis?.subscriptionId ?? '';
+
+    const { data: servicesData, isFetching: isServicesFetching } =
+        useGetRelatedSubscriptionsForChassisQuery(
+            {
+                first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+                after: 0,
+                subscriptionId: chassisId,
+                relatedSubscriptionsFilter: [
+                    {
+                        field: 'status',
+                        value: FILTER_NON_TERMINATED_VALUE,
+                    },
+                ],
+            },
+            {
+                skip: !chassis,
+            },
+        );
+    const services: RelatedSubscriptionForChassis[] | undefined =
+        servicesData?.relatedSubscriptions;
+
+    const { data: customersData, isFetching: isCustomersFetching } =
+        useGetRelatedSubscriptionsForChassisQuery({
+            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            after: 0,
+            subscriptionId: chassisId,
+            relatedSubscriptionsFilter: [
+                {
+                    field: 'status',
+                    value: FILTER_NON_TERMINATED_VALUE,
+                },
+            ],
+        });
+    const customersServices = customersData?.relatedSubscriptions;
+    const groupedServiceDataByCustomer =
+        customersServices &&
+        groupData(customersServices, [
+            (subscription) => subscription.customer.fullname,
+            (subscription) => subscription.product.productType,
+        ]);
 
     const chassisDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
         {
             id: NmsChassisDetailTab.PORTS,
             translationKey: 'ports',
+            append: ports && `(${ports.length})`,
         },
         {
             id: NmsChassisDetailTab.GENERAL,
@@ -72,10 +118,14 @@ export const SurfNmsChassisDetailPage = () => {
         {
             id: NmsChassisDetailTab.SERVICES,
             translationKey: 'services',
+            append: services && `(${services.length})`,
         },
         {
             id: NmsChassisDetailTab.CUSTOMERS,
             translationKey: 'customers',
+            append:
+                groupedServiceDataByCustomer &&
+                `(${Object.keys(groupedServiceDataByCustomer).length})`,
         },
     ];
 
@@ -132,12 +182,14 @@ export const SurfNmsChassisDetailPage = () => {
                 )}
             {activeTab === NmsChassisDetailTab.SERVICES && chassis && (
                 <SurfNmsChassisDetailServices
-                    chassisId={chassis.subscriptionId}
+                    isFetching={isServicesFetching}
+                    services={services}
                 />
             )}
             {activeTab === NmsChassisDetailTab.CUSTOMERS && chassis && (
                 <SurfNmsChassisCustomersPage
-                    chassisId={chassis.subscriptionId}
+                    isFetching={isCustomersFetching}
+                    groupedData={groupedServiceDataByCustomer}
                 />
             )}
         </>

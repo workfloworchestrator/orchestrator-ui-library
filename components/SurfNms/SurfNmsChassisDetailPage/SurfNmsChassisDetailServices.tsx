@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoLoading,
@@ -15,40 +14,24 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components';
-import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
-import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisDetailServicesProps = {
-    chassisId: string;
+    services: RelatedSubscriptionForChassis[] | undefined;
+    isFetching: boolean;
 };
 
 export const SurfNmsChassisDetailServices: FC<
     SurfNmsChassisDetailServicesProps
-> = ({ chassisId }) => {
+> = ({ services, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
 
-    const { data, isFetching } = useGetRelatedSubscriptionsForChassisQuery({
-        first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-        after: 0,
-        subscriptionId: chassisId,
-        relatedSubscriptionsFilter: [
-            {
-                field: 'status',
-                value: FILTER_NON_TERMINATED_VALUE,
-            },
-        ],
-    });
-
-    if (!data) {
+    if (!services) {
         return <WfoLoading />;
     }
 
-    const chassisDetailServiceList: RelatedSubscriptionForChassis[] =
-        data?.relatedSubscriptions || [];
-
-    const groupedData = groupData(chassisDetailServiceList, [
+    const groupedData = groupData(services, [
         (subscription) => subscription.product.productType,
     ]);
 

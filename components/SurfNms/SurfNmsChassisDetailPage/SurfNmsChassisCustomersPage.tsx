@@ -6,50 +6,30 @@ import Link from 'next/link';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    GroupedData,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoLoading,
     WfoTableColumnConfig,
-    groupData,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
-import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
-import { useGetRelatedSubscriptionsForChassisQuery } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisCustomersPageProps = {
-    chassisId: string;
+    groupedData: GroupedData<RelatedSubscriptionForChassis> | undefined;
+    isFetching: boolean;
 };
 
 export const SurfNmsChassisCustomersPage: FC<
     SurfNmsChassisCustomersPageProps
-> = ({ chassisId }) => {
+> = ({ groupedData, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
 
-    const { data, isLoading, isFetching } =
-        useGetRelatedSubscriptionsForChassisQuery({
-            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-            after: 0,
-            subscriptionId: chassisId,
-            relatedSubscriptionsFilter: [
-                {
-                    field: 'status',
-                    value: FILTER_NON_TERMINATED_VALUE,
-                },
-            ],
-        });
-
-    if (!data || isLoading) {
+    if (!groupedData || isFetching) {
         return <WfoLoading />;
     }
-
-    const groupedData = groupData(data.relatedSubscriptions, [
-        (subscription) => subscription.customer.fullname,
-        (subscription) => subscription.product.productType,
-    ]);
 
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {

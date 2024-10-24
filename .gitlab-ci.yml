@@ -2,6 +2,8 @@ stages:
   - pre-build
   - test
   - build
+  - request deployment
+  - update deployment request
   - deploy
 
 variables:
