@@ -1,7 +1,6 @@
 import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
@@ -13,13 +12,15 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServiceStatusBadge, WfoNestedTable } from '@/components';
-import { mapNmsPortsToNmsPortTableListItems } from '@/components';
-import { PATH_NMS_SERVICES } from '@/constants-surf';
+import {
+    SurfNmsServiceStatusBadge,
+    WfoNestedTable,
+    mapNmsPortsToNmsPortTableListItems,
+} from '@/components';
 import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
 import { portComparator } from '../utils';
-import { SurfMaintenanceModeContextMenu } from './Ports';
+import { SurfMaintenanceModeContextMenu, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
 export type SurfNmsChassisDetailPortsProps = {
@@ -34,6 +35,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const t = useTranslations('nms.chassis.detail.ports');
 
     const { theme } = useOrchestratorTheme();
+
+    const isInMaintenance = true;
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -53,16 +56,25 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
             ),
         },
+
         description: {
             columnType: ColumnType.DATA,
             label: t('description'),
             isFilterable: false,
             isSortable: false,
-            renderData: (value, record) => (
-                <Link href={`${PATH_NMS_SERVICES}/${record.subscriptionId}`}>
-                    {value}
-                </Link>
-            ),
+            renderData: (value, record) => {
+                // todo:
+                // - if speed NOT "vcg" -- DONE
+                // - IS corelink -- TODO
+                const isLinkMember = record.speed !== 'VCG';
+                return (
+                    <SurfPortDescription
+                        description={value}
+                        isLinkMember={isLinkMember}
+                        subscriptionId={record.subscriptionId}
+                    />
+                );
+            },
         },
         speed: {
             columnType: ColumnType.DATA,
@@ -77,28 +89,34 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             isFilterable: false,
             isSortable: false,
         },
-        // Todo: consider combining both maintenanceMode and contextMenu into one column
-        maintenanceMode: {
-            columnType: ColumnType.CONTROL, // todo should be data
-            width: '24px',
-            disableDefaultCellStyle: true,
-            renderControl: (row) =>
-                row.speed === 'VCG' && (
-                    <div css={{ height: TABLE_ROW_HEIGHT }}>
+        maintenanceModeContexMenu: {
+            columnType: ColumnType.CONTROL,
+            width: '80px',
+            renderControl: (row) => {
+                return (
+                    <div
+                        css={{
+                            display: 'flex',
+                            height: TABLE_ROW_HEIGHT,
+                            alignItems: 'center',
+                            gap: theme.size.s,
+                        }}
+                    >
                         <WfoWrench
+                            css={{
+                                visibility:
+                                    isInMaintenance && row.speed === 'VCG'
+                                        ? 'visible'
+                                        : 'hidden',
+                            }}
                             width={16}
                             height={16}
-                            color={theme.colors.primaryText}
+                            color={theme.colors.danger}
                         />
+                        <SurfMaintenanceModeContextMenu />
                     </div>
-                ),
-        },
-        contextMenu: {
-            columnType: ColumnType.CONTROL,
-            // Fixed width to stick on the right side of the table
-            width: '50px',
-            renderControl: (row) =>
-                row.speed === 'VCG' && <SurfMaintenanceModeContextMenu />,
+                );
+            },
         },
     };
 
