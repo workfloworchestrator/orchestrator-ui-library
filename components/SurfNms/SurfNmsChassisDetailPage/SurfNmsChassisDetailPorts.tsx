@@ -110,7 +110,11 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                         height={16}
                         color={theme.colors.danger}
                     />
-                    <SurfMaintenanceModeContextMenu />
+                    <SurfMaintenanceModeContextMenu
+                        subscriptionId={row.subscriptionId}
+                        isAllowedToToggleMaintenanceMode={row.speed === 'VCG'}
+                        isInMaintenanceMode={row.isInMaintenanceMode}
+                    />
                 </div>
             ),
         },
