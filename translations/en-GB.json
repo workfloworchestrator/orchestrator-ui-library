@@ -204,10 +204,12 @@
                         "maintenanceMode": {
                             "enable": "Enable maintenance mode",
                             "disable": "Disable maintenance mode",
-                            "question": "Are you sure you want to do this? This will impact the routing of traffic in the network.",
+                            "question": "Are you sure you want to {updatedStatus} maintenance mode? This will impact the routing of traffic in the network.",
                             "success": {
                                 "title": "Success",
-                                "text": "Maintenance mode enabled successfully"
+                                "text": "Workflow to {updatedStatus} maintenance mode started: {workflowId}",
+                                "enabled": "enable",
+                                "disabled": "disable"
                             },
                             "error": {
                                 "title": "Error",

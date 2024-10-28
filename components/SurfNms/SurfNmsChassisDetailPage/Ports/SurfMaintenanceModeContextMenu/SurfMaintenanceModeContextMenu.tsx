@@ -2,8 +2,10 @@ import React, { FC, useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiContextMenuPanelDescriptor } from '@elastic/eui';
-import { EuiContextMenuPanelItemDescriptor } from '@elastic/eui/src/components/context_menu/context_menu';
+import {
+    EuiContextMenuPanelDescriptor,
+    EuiContextMenuPanelItemDescriptor,
+} from '@elastic/eui';
 import {
     ConfirmationDialogContext,
     SubscriptionAction,
@@ -16,8 +18,9 @@ import {
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getContextMenuItems } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/SurfMaintenanceModeContextMenu/getContextMenuIItems';
 import { useSetSubscriptionInMaintenanceModeMutation } from '@/rtk';
+
+import { getContextMenuItems } from './getContextMenuIItems';
 
 export type SurfMaintenanceModeContextMenuProps = {
     subscriptionId: string;
@@ -51,13 +54,21 @@ export const SurfMaintenanceModeContextMenu: FC<
     const [setSubscriptionInMaintenanceMode] =
         useSetSubscriptionInMaintenanceModeMutation();
 
-    const setInMaintenanceMode = (updateIsInMaintenanceMode: boolean) => {
-        setSubscriptionInMaintenanceMode(subscriptionId)
+    const setInMaintenanceMode = (updatedIsInMaintenanceMode: boolean) => {
+        setSubscriptionInMaintenanceMode({
+            subscriptionId,
+            updatedIsInMaintenanceMode,
+        })
             .unwrap()
-            .then(() => {
+            .then(({ id }) => {
                 showToastMessage(
                     ToastTypes.SUCCESS,
-                    t('success.text'),
+                    t('success.text', {
+                        updatedStatus: updatedIsInMaintenanceMode
+                            ? t('success.enabled')
+                            : t('success.disabled'),
+                        workflowId: id,
+                    }),
                     t('success.title'),
                 );
             })
@@ -68,17 +79,21 @@ export const SurfMaintenanceModeContextMenu: FC<
                     t('error.title'),
                 );
                 console.error(
-                    `Error setting maintenance mode to ${!updateIsInMaintenanceMode}`,
+                    `Error setting maintenance mode to ${!updatedIsInMaintenanceMode}`,
                     error,
                 );
             });
     };
 
     const toggleMaintenanceMode = (isCurrentlyInMaintenanceMode: boolean) => {
+        const updatedIsInMaintenanceMode = !isCurrentlyInMaintenanceMode;
         showConfirmDialog({
-            question: t('question'),
-            onConfirm: () =>
-                setInMaintenanceMode(!isCurrentlyInMaintenanceMode),
+            question: t('question', {
+                updatedStatus: updatedIsInMaintenanceMode
+                    ? t('success.enabled')
+                    : t('success.disabled'),
+            }),
+            onConfirm: () => setInMaintenanceMode(updatedIsInMaintenanceMode),
         });
     };
 
@@ -95,7 +110,7 @@ export const SurfMaintenanceModeContextMenu: FC<
     const actions: EuiContextMenuPanelItemDescriptor[] = [
         ...toOptionalArrayEntry(
             {
-                name: isInMaintenanceMode ? t('enable') : t('disable'),
+                name: isInMaintenanceMode ? t('disable') : t('enable'),
                 icon: <WfoWrench width={16} height={16} />,
                 disabled: maintenanceModeOptionIsDisabled,
                 toolTipContent:

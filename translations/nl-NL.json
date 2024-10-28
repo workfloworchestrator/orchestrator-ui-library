@@ -203,10 +203,12 @@
                         "maintenanceMode": {
                             "enable": "Onderhoudsmodus inschakelen",
                             "disable": "Onderhoudsmodus uitschakelen",
-                            "question": "Weet je zeker dat je dit wilt doen? Dit zal de routering van verkeer in het netwerk beïnvloeden.",
+                            "question": "Weet je zeker dat je de onderhoudsmodus wilt {updatedStatus}? Dit kan invloed hebben op de routering van verkeer in het netwerk.",
                             "success": {
                                 "title": "Succes",
-                                "text": "Onderhoudsmodus succesvol ingeschakeld"
+                                "text": "Workflow voor het {updatedStatus} van de onderhoudsmodus gestart: {workflowId}",
+                                "enabled": "inschakelen",
+                                "disabled": "uitschakelen"
                             },
                             "error": {
                                 "title": "Fout",
