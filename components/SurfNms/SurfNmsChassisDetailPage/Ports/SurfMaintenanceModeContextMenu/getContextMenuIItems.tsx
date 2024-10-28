@@ -5,28 +5,32 @@ import {
     EuiLoadingSpinner,
 } from '@elastic/eui';
 
-export const loadingActionsPanel: EuiContextMenuPanelItemDescriptor = {
-    name: 'Loading actions...',
+export const getLoadingActionsPanel: (
+    translationHandler: (key: string) => string,
+) => EuiContextMenuPanelItemDescriptor = (translationHandler) => ({
+    name: translationHandler('loadingActions'),
     disabled: true,
     icon: <EuiLoadingSpinner />,
-};
+});
 
-export const noActionsAvailablePanel: EuiContextMenuPanelItemDescriptor = {
-    name: 'No actions available',
+export const getNoActionsAvailablePanel: (
+    translationHandler: (key: string) => string,
+) => EuiContextMenuPanelItemDescriptor = (translationHandler) => ({
+    name: translationHandler('noActionsAvailable'),
     disabled: true,
-};
+});
 
-// Todo: add translation handler here and convert above consts to functions returning translated items
 export const getContextMenuItems = (
     isLoading: boolean,
     menuItems: EuiContextMenuPanelItemDescriptor[],
+    translationHandler: (key: string) => string,
 ): EuiContextMenuPanelItemDescriptor[] => {
     if (isLoading) {
-        return [loadingActionsPanel];
+        return [getLoadingActionsPanel(translationHandler)];
     }
 
     if (menuItems.length === 0) {
-        return [noActionsAvailablePanel];
+        return [getNoActionsAvailablePanel(translationHandler)];
     }
 
     return menuItems;

@@ -1,5 +1,7 @@
 import React, { FC, useContext } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { EuiContextMenuPanelDescriptor } from '@elastic/eui';
 import { EuiContextMenuPanelItemDescriptor } from '@elastic/eui/src/components/context_menu/context_menu';
 import {
@@ -8,6 +10,7 @@ import {
     ToastTypes,
     WfoRowContextMenu,
     WfoWrench,
+    flattenArrayProps,
     toOptionalArrayEntry,
     useLazyGetSubscriptionActionsQuery,
     useShowToastMessage,
@@ -29,6 +32,11 @@ export const SurfMaintenanceModeContextMenu: FC<
     isInMaintenanceMode,
     isAllowedToToggleMaintenanceMode,
 }) => {
+    const tActions = useTranslations('subscriptions.detail.actions');
+    const t = useTranslations(
+        'nms.chassis.detail.ports.actionsContextMenu.maintenanceMode',
+    );
+
     const { showConfirmDialog } = useContext(ConfirmationDialogContext);
     const { showToastMessage } = useShowToastMessage();
 
@@ -49,22 +57,17 @@ export const SurfMaintenanceModeContextMenu: FC<
             .then(() => {
                 showToastMessage(
                     ToastTypes.SUCCESS,
-                    'Todo-text-success',
-                    'Todo-title-success',
-                );
-                console.log(
-                    `Maintenance mode set to ${!updateIsInMaintenanceMode}`,
+                    t('success.text'),
+                    t('success.title'),
                 );
             })
             .catch((error) => {
                 showToastMessage(
                     ToastTypes.ERROR,
-                    error?.data?.detail
-                        ? error.data.detail
-                        : 'Todo-text-failed',
-                    'Todo-title-failed',
+                    error?.data?.detail ? error.data.detail : t('error.text'),
+                    t('error.title'),
                 );
-                console.log(
+                console.error(
                     `Error setting maintenance mode to ${!updateIsInMaintenanceMode}`,
                     error,
                 );
@@ -73,14 +76,9 @@ export const SurfMaintenanceModeContextMenu: FC<
 
     const toggleMaintenanceMode = (isCurrentlyInMaintenanceMode: boolean) => {
         showConfirmDialog({
-            // Todo: add translations
-            question: 'Some question?',
-            onConfirm: () => {
-                console.log(
-                    `Some question confirmed -- Setting maintenance mode to ${!isCurrentlyInMaintenanceMode}`,
-                );
-                setInMaintenanceMode(!isCurrentlyInMaintenanceMode);
-            },
+            question: t('question'),
+            onConfirm: () =>
+                setInMaintenanceMode(!isCurrentlyInMaintenanceMode),
         });
     };
 
@@ -94,16 +92,18 @@ export const SurfMaintenanceModeContextMenu: FC<
         isErrorFetchingActions ||
         subscriptionMaintenanceAction?.reason !== undefined;
 
-    // Todo: add translations
     const actions: EuiContextMenuPanelItemDescriptor[] = [
         ...toOptionalArrayEntry(
             {
-                name: isInMaintenanceMode
-                    ? 'Disable Maintenance Mode'
-                    : 'Enable Maintenance Mode',
+                name: isInMaintenanceMode ? t('enable') : t('disable'),
                 icon: <WfoWrench width={16} height={16} />,
                 disabled: maintenanceModeOptionIsDisabled,
-                toolTipContent: subscriptionMaintenanceAction?.reason, // todo there is a translation available (subscription detail)
+                toolTipContent:
+                    subscriptionMaintenanceAction?.reason &&
+                    tActions(
+                        subscriptionMaintenanceAction.reason,
+                        flattenArrayProps(subscriptionMaintenanceAction),
+                    ),
                 onClick: () => toggleMaintenanceMode(isInMaintenanceMode),
             },
             isAllowedToToggleMaintenanceMode &&
@@ -114,11 +114,9 @@ export const SurfMaintenanceModeContextMenu: FC<
     const panels: EuiContextMenuPanelDescriptor[] = [
         {
             id: 0,
-            items: getContextMenuItems(isFetchingActions, actions),
+            items: getContextMenuItems(isFetchingActions, actions, t),
         },
     ];
-
-    console.log({ subscriptionActions, subscriptionMaintenanceAction });
 
     return (
         <WfoRowContextMenu

@@ -199,7 +199,24 @@
                     "status": "Status",
                     "description": "Description",
                     "speed": "Speed",
-                    "patch": "Patch"
+                    "patch": "Patch",
+                    "actionsContextMenu": {
+                        "maintenanceMode": {
+                            "enable": "Enable maintenance mode",
+                            "disable": "Disable maintenance mode",
+                            "question": "Are you sure you want to do this? This will impact the routing of traffic in the network.",
+                            "success": {
+                                "title": "Success",
+                                "text": "Maintenance mode enabled successfully"
+                            },
+                            "error": {
+                                "title": "Error",
+                                "text": "Failed to update maintenance mode"
+                            },
+                            "loadingActions": "Loading actions...",
+                            "noActionsAvailable": "No actions available"
+                        }
+                    }
                 },
                 "services": {
                     "serviceType": "Service type"
