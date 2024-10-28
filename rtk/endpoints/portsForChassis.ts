@@ -1,6 +1,8 @@
 import {
     BaseQueryTypes,
+    CacheTagType,
     WfoGraphqlErrorsMeta,
+    getCacheTag,
     handleGraphqlMetaErrors,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -67,6 +69,7 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
                     ports: result.chassis.ports ?? [],
                 };
             },
+            providesTags: getCacheTag(CacheTagType.subscriptions),
             extraOptions: {
                 apiName: ApiName.GRAPHQL_FEDERATION,
                 baseQueryType: BaseQueryTypes.graphql,
