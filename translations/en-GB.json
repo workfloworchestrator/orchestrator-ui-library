@@ -237,7 +237,7 @@
                 "serviceConfiguration": "Service configuration",
                 "general": "General",
                 "relatedServices": "Related services",
-                "plannedWork": "Planned Work",
+                "workflows": "Workflows",
                 "ports": "Ports"
             },
             "general": {
@@ -267,19 +267,6 @@
                 "connector": "Connector",
                 "fiberType": "Fiber type",
                 "patch": "Patch"
-            },
-            "plannedWork": {
-                "upcoming": "Upcoming",
-                "days": "days",
-                "plannedWork": "Planned Work",
-                "startTime": "Start Time",
-                "endTime": "End Time",
-                "impact": "Impact",
-                "actualPlannedWorkOrIncidents": "Actual Planned Work or Incidents",
-                "lastYear": "Last year",
-                "noActualWork": "No actual work being done at the moment.",
-                "noUpcomingWork": "No upcoming work in the next",
-                "noWorkLastYear": "No work done in the last year."
             }
         },
         "customers": {

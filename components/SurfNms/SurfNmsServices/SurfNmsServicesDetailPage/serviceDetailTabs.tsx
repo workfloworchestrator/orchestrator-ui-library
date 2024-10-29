@@ -2,10 +2,10 @@ import React from 'react';
 
 import { EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 import {
-    WfoActualWork,
     WfoCogFill,
     WfoCubeSolid,
     WfoFilterTab,
+    WfoPlayCircle,
     WfoPort,
     WfoShare,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -42,12 +42,23 @@ export const serviceDetailTabs: WfoFilterTab<ServiceDetailTab>[] = [
         ),
     },
     {
-        id: ServiceDetailTab.PLANNED_WORK,
-        translationKey: 'plannedWork',
+        id: ServiceDetailTab.RELATED_SERVICES_TAB,
+        translationKey: 'relatedServices',
         prepend: (
             <EuiFlexGroup justifyContent={'center'}>
                 <EuiFlexItem>
-                    <WfoActualWork
+                    <WfoShare width="16" height="16" color="currentColor" />
+                </EuiFlexItem>
+            </EuiFlexGroup>
+        ),
+    },
+    {
+        id: ServiceDetailTab.PLANNED_WORK,
+        translationKey: 'workflows',
+        prepend: (
+            <EuiFlexGroup justifyContent={'center'}>
+                <EuiFlexItem>
+                    <WfoPlayCircle
                         width="18"
                         height="18"
                         color="currentColor"
@@ -63,17 +74,6 @@ export const serviceDetailTabs: WfoFilterTab<ServiceDetailTab>[] = [
             <EuiFlexGroup justifyContent={'center'}>
                 <EuiFlexItem>
                     <WfoPort width="24" height="24" color="currentColor" />
-                </EuiFlexItem>
-            </EuiFlexGroup>
-        ),
-    },
-    {
-        id: ServiceDetailTab.RELATED_SERVICES_TAB,
-        translationKey: 'relatedServices',
-        prepend: (
-            <EuiFlexGroup justifyContent={'center'}>
-                <EuiFlexItem>
-                    <WfoShare width="16" height="16" color="currentColor" />
                 </EuiFlexItem>
             </EuiFlexGroup>
         ),

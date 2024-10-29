@@ -23,7 +23,6 @@ import {
     SurfRealTimeSpeed,
 } from '@/components';
 import { SurfNmsServiceDetailGeneral } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailGeneral/SurfNmsServiceDetailGeneral';
-import { SurfNmsServicesDetailPlannedWork } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPlannedWork/SurfNmsServicesDetailPlannedWork';
 import {
     ServiceDetailTab,
     serviceDetailTabs,
@@ -129,9 +128,7 @@ export const SurfNmsServicesDetailPage = () => {
                     )}
 
                     {selectedTab === ServiceDetailTab.PLANNED_WORK && (
-                        <SurfNmsServicesDetailPlannedWork
-                            subscriptionId={subscriptionDetail.subscriptionId}
-                        />
+                        <h1>Planned Work</h1>
                     )}
                     {selectedTab === ServiceDetailTab.PORTS && (
                         <SurfNmsServicesDetailPorts
