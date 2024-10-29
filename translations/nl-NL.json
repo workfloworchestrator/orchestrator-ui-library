@@ -201,6 +201,8 @@
                     "patch": "Patch",
                     "actionsContextMenu": {
                         "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren.",
+                        "loadingActions": "Acties laden...",
+                        "noActionsAvailable": "Geen acties beschikbaar",
                         "maintenanceMode": {
                             "enable": "Onderhoudsmodus inschakelen",
                             "disable": "Onderhoudsmodus uitschakelen",
@@ -214,9 +216,7 @@
                             "error": {
                                 "title": "Fout",
                                 "text": "Onderhoudsmodus bijwerken mislukt"
-                            },
-                            "loadingActions": "Acties laden...",
-                            "noActionsAvailable": "Geen acties beschikbaar"
+                            }
                         }
                     }
                 },
