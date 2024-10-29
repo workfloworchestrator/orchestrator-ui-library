@@ -20,6 +20,7 @@ export const SurfImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
     isOverride,
 }) => {
     const { theme, toSecondaryColor } = useOrchestratorTheme();
+    const impactLowercase = impactedObjectImpact.toLowerCase();
 
     const getBadgeColorFromImpactLevel = () => {
         const {
@@ -33,7 +34,7 @@ export const SurfImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
             dangerText,
         } = theme.colors;
 
-        switch (impactedObjectImpact) {
+        switch (impactLowercase) {
             case Impact.NO_IMPACT:
                 return {
                     badgeColor: toSecondaryColor(success),
@@ -62,9 +63,7 @@ export const SurfImpactLevelBadge: FC<WfoProcessStatusBadgeProps> = ({
     };
 
     const { badgeColor, textColor } = getBadgeColorFromImpactLevel();
-    const badgeText = isOverride
-        ? impactedObjectImpact + ' *'
-        : impactedObjectImpact;
+    const badgeText = isOverride ? impactLowercase + ' *' : impactLowercase;
 
     return (
         <WfoBadge textColor={textColor} color={badgeColor} size={size ?? 'xs'}>

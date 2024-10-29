@@ -15,6 +15,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType } from '@/components';
+import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
 
 // Incomplete list, only the workflows that need to be hardcoded in the UI
 export enum OrchestratorWorkflow {
@@ -661,4 +662,23 @@ export type NmsServiceProductBlock = NmsServiceProductBlockInstance & {
     productBlockName: ProductBlockName;
     children: NmsServiceProductBlock[];
     vlanId?: string;
+};
+
+export type GroupedPlannedWork = {
+    actualWork: NmsPlannedWork[];
+    upcomingWork: NmsPlannedWork[];
+    pastWork: NmsPlannedWork[];
+};
+
+export enum NmsWorkPeriod {
+    ACTUAL_WORK,
+    UPCOMING_WORK,
+    PAST_WORK,
+}
+
+export type NmsWorkSection = {
+    work: NmsPlannedWork[];
+    workPeriod: NmsWorkPeriod;
+    title: string;
+    noWorkMessage: string;
 };
