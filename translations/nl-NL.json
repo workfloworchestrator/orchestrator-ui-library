@@ -200,6 +200,7 @@
                     "speed": "Snelheid",
                     "patch": "Patch",
                     "actionsContextMenu": {
+                        "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren.",
                         "maintenanceMode": {
                             "enable": "Onderhoudsmodus inschakelen",
                             "disable": "Onderhoudsmodus uitschakelen",

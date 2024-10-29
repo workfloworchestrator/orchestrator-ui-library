@@ -201,6 +201,7 @@
                     "speed": "Speed",
                     "patch": "Patch",
                     "actionsContextMenu": {
+                        "notAuthorized": "You are not authorized to perform this action.",
                         "maintenanceMode": {
                             "enable": "Enable maintenance mode",
                             "disable": "Disable maintenance mode",

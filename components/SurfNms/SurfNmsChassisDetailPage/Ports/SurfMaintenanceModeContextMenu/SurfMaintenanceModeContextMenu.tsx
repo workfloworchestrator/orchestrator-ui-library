@@ -8,6 +8,7 @@ import {
 } from '@elastic/eui';
 import {
     ConfirmationDialogContext,
+    PolicyResource,
     SubscriptionAction,
     ToastTypes,
     WfoRowContextMenu,
@@ -15,12 +16,15 @@ import {
     flattenArrayProps,
     toOptionalArrayEntry,
     useLazyGetSubscriptionActionsQuery,
+    usePolicy,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useSetSubscriptionInMaintenanceModeMutation } from '@/rtk';
 
 import { getContextMenuItems } from './getContextMenuIItems';
+
+const MODIFY_CORE_LINK_MAINTENANCE = 'modify_core_link_maintenance';
 
 export type SurfMaintenanceModeContextMenuProps = {
     subscriptionId: string;
@@ -36,12 +40,11 @@ export const SurfMaintenanceModeContextMenu: FC<
     isAllowedToToggleMaintenanceMode,
 }) => {
     const tActions = useTranslations('subscriptions.detail.actions');
-    const t = useTranslations(
-        'nms.chassis.detail.ports.actionsContextMenu.maintenanceMode',
-    );
+    const t = useTranslations('nms.chassis.detail.ports.actionsContextMenu');
 
     const { showConfirmDialog } = useContext(ConfirmationDialogContext);
     const { showToastMessage } = useShowToastMessage();
+    const { isAllowed } = usePolicy();
 
     const [
         getSubscriptionActions,
@@ -63,20 +66,22 @@ export const SurfMaintenanceModeContextMenu: FC<
             .then(({ id }) => {
                 showToastMessage(
                     ToastTypes.SUCCESS,
-                    t('success.text', {
+                    t('maintenanceMode.success.text', {
                         updatedStatus: updatedIsInMaintenanceMode
-                            ? t('success.enabled')
-                            : t('success.disabled'),
+                            ? t('maintenanceMode.success.enabled')
+                            : t('maintenanceMode.success.disabled'),
                         workflowId: id,
                     }),
-                    t('success.title'),
+                    t('maintenanceMode.success.title'),
                 );
             })
             .catch((error) => {
                 showToastMessage(
                     ToastTypes.ERROR,
-                    error?.data?.detail ? error.data.detail : t('error.text'),
-                    t('error.title'),
+                    error?.data?.detail
+                        ? error.data.detail
+                        : t('maintenanceMode.error.text'),
+                    t('maintenanceMode.error.title'),
                 );
                 console.error(
                     `Error setting maintenance mode to ${!updatedIsInMaintenanceMode}`,
@@ -88,37 +93,56 @@ export const SurfMaintenanceModeContextMenu: FC<
     const toggleMaintenanceMode = (isCurrentlyInMaintenanceMode: boolean) => {
         const updatedIsInMaintenanceMode = !isCurrentlyInMaintenanceMode;
         showConfirmDialog({
-            question: t('question', {
+            question: t('maintenanceMode.question', {
                 updatedStatus: updatedIsInMaintenanceMode
-                    ? t('success.enabled')
-                    : t('success.disabled'),
+                    ? t('maintenanceMode.success.enabled')
+                    : t('maintenanceMode.success.disabled'),
             }),
             onConfirm: () => setInMaintenanceMode(updatedIsInMaintenanceMode),
         });
     };
 
     const subscriptionMaintenanceAction: SubscriptionAction | undefined =
-        subscriptionActions?.modify.find((action) => {
-            return action.name === 'modify_core_link_maintenance';
-        });
+        subscriptionActions?.modify.find(
+            (action) => action.name === MODIFY_CORE_LINK_MAINTENANCE,
+        );
 
     const maintenanceModeOptionIsDisabled =
         isFetchingActions ||
         isErrorFetchingActions ||
         subscriptionMaintenanceAction?.reason !== undefined;
 
+    const getTooltipContentForSubscriptionAction = (
+        isAllowedToPerformAction: boolean,
+        subscriptionAction?: SubscriptionAction,
+    ) => {
+        if (!isAllowedToPerformAction) {
+            return t('notAuthorized');
+        }
+
+        return (
+            subscriptionAction?.reason &&
+            tActions(
+                subscriptionAction.reason,
+                flattenArrayProps(subscriptionAction),
+            )
+        );
+    };
+
     const actions: EuiContextMenuPanelItemDescriptor[] = [
         ...toOptionalArrayEntry(
             {
-                name: isInMaintenanceMode ? t('disable') : t('enable'),
+                name: isInMaintenanceMode
+                    ? t('maintenanceMode.disable')
+                    : t('maintenanceMode.enable'),
                 icon: <WfoWrench width={16} height={16} />,
                 disabled: maintenanceModeOptionIsDisabled,
-                toolTipContent:
-                    subscriptionMaintenanceAction?.reason &&
-                    tActions(
-                        subscriptionMaintenanceAction.reason,
-                        flattenArrayProps(subscriptionMaintenanceAction),
+                toolTipContent: getTooltipContentForSubscriptionAction(
+                    isAllowed(
+                        PolicyResource.SUBSCRIPTION_MODIFY + subscriptionId,
                     ),
+                    subscriptionMaintenanceAction,
+                ),
                 onClick: () => toggleMaintenanceMode(isInMaintenanceMode),
             },
             isAllowedToToggleMaintenanceMode &&
