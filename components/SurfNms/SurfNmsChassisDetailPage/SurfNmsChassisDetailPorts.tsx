@@ -66,7 +66,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             renderData: (value, record) => {
                 const isLinkMember =
                     record.productType === ProductType.CORELINK &&
-                    record.speed !== 'VCG';
+                    record.speed !== PORT_SPEED_VCG;
                 return (
                     <SurfPortDescription
                         description={value}
