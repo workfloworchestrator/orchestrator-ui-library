@@ -21,10 +21,9 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useSetSubscriptionInMaintenanceModeMutation } from '@/rtk';
+import { OrchestratorWorkflow } from '@/types';
 
 import { getContextMenuItems } from './getContextMenuIItems';
-
-const MODIFY_CORE_LINK_MAINTENANCE = 'modify_core_link_maintenance';
 
 export type SurfMaintenanceModeContextMenuProps = {
     subscriptionId: string;
@@ -104,7 +103,9 @@ export const SurfMaintenanceModeContextMenu: FC<
 
     const subscriptionMaintenanceAction: SubscriptionAction | undefined =
         subscriptionActions?.modify.find(
-            (action) => action.name === MODIFY_CORE_LINK_MAINTENANCE,
+            (action) =>
+                action.name ===
+                OrchestratorWorkflow.MODIFY_CORE_LINK_MAINTENANCE,
         );
 
     const maintenanceModeOptionIsDisabled =

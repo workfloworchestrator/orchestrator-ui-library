@@ -16,6 +16,11 @@ import {
 
 import { ProductType } from '@/components';
 
+// Incomplete list, only the workflows that need to be hardcoded in the UI
+export enum OrchestratorWorkflow {
+    MODIFY_CORE_LINK_MAINTENANCE = 'modify_core_link_maintenance',
+}
+
 export interface CreateServiceTicketPayload {
     ims_pw_id: string | null;
     jira_ticket_id: string;

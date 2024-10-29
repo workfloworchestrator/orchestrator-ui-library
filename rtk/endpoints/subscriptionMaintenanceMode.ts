@@ -1,8 +1,11 @@
 import {
     BaseQueryTypes,
     CacheTagType,
+    PROCESSES_ENDPOINT,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { OrchestratorWorkflow } from '@/types';
 
 const subscriptionMaintenanceModeApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
@@ -14,7 +17,7 @@ const subscriptionMaintenanceModeApi = orchestratorApi.injectEndpoints({
             }
         >({
             query: ({ subscriptionId, updatedIsInMaintenanceMode }) => ({
-                url: `processes/modify_core_link_maintenance`,
+                url: `${PROCESSES_ENDPOINT}/${OrchestratorWorkflow.MODIFY_CORE_LINK_MAINTENANCE}`,
                 method: 'POST',
                 body: JSON.stringify([
                     { subscription_id: subscriptionId },

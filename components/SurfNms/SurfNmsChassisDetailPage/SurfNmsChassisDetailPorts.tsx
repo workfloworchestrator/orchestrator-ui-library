@@ -24,6 +24,8 @@ import { portComparator } from '../utils';
 import { SurfMaintenanceModeContextMenu, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
+const PORT_SPEED_VCG = 'VCG';
+
 export type SurfNmsChassisDetailPortsProps = {
     ports: NmsChassisPort[];
     isFetching: boolean;
@@ -102,7 +104,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                     <WfoWrench
                         css={{
                             visibility:
-                                row.isInMaintenanceMode && row.speed === 'VCG'
+                                row.isInMaintenanceMode &&
+                                row.speed === PORT_SPEED_VCG
                                     ? 'visible'
                                     : 'hidden',
                         }}
@@ -112,7 +115,9 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                     />
                     <SurfMaintenanceModeContextMenu
                         subscriptionId={row.subscriptionId}
-                        isAllowedToToggleMaintenanceMode={row.speed === 'VCG'}
+                        isAllowedToToggleMaintenanceMode={
+                            row.speed === PORT_SPEED_VCG
+                        }
                         isInMaintenanceMode={row.isInMaintenanceMode}
                     />
                 </div>
