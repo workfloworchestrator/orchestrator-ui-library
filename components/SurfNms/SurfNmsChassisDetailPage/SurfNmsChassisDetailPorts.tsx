@@ -5,11 +5,8 @@ import { useTranslations } from 'next-intl';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    TABLE_ROW_HEIGHT,
     WfoLoading,
     WfoTableColumnConfig,
-    WfoWrench,
-    useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -18,13 +15,12 @@ import {
     WfoNestedTable,
     mapNmsPortsToNmsPortTableListItems,
 } from '@/components';
+import { PORT_SPEED_VCG } from '@/constants-surf';
 import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
 import { portComparator } from '../utils';
-import { SurfMaintenanceModeContextMenu, SurfPortDescription } from './Ports';
+import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
-
-const PORT_SPEED_VCG = 'VCG';
 
 export type SurfNmsChassisDetailPortsProps = {
     ports: NmsChassisPort[];
@@ -36,8 +32,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     isFetching,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
-
-    const { theme } = useOrchestratorTheme();
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -92,35 +86,12 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         maintenanceModeContexMenu: {
             columnType: ColumnType.CONTROL,
             width: '80px',
-            renderControl: (row) => (
-                <div
-                    css={{
-                        display: 'flex',
-                        height: TABLE_ROW_HEIGHT,
-                        alignItems: 'center',
-                        gap: theme.size.s,
-                    }}
-                >
-                    <WfoWrench
-                        css={{
-                            visibility:
-                                row.isInMaintenanceMode &&
-                                row.speed === PORT_SPEED_VCG
-                                    ? 'visible'
-                                    : 'hidden',
-                        }}
-                        width={16}
-                        height={16}
-                        color={theme.colors.danger}
-                    />
-                    <SurfMaintenanceModeContextMenu
-                        subscriptionId={row.subscriptionId}
-                        isAllowedToToggleMaintenanceMode={
-                            row.speed === PORT_SPEED_VCG
-                        }
-                        isInMaintenanceMode={row.isInMaintenanceMode}
-                    />
-                </div>
+            renderControl: ({ subscriptionId, speed, isInMaintenanceMode }) => (
+                <SurfActionsTableCell
+                    subscriptionId={subscriptionId}
+                    speed={speed}
+                    isInMaintenanceMode={isInMaintenanceMode}
+                />
             ),
         },
     };

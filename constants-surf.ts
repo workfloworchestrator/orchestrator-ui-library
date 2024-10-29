@@ -7,6 +7,8 @@ import {
 export const ISSUE_LIST =
     'https://confluence.ia.surf.nl/display/SURFNOC/Known+issues+Orchestrator-UI+V2';
 
+export const PORT_SPEED_VCG = 'VCG';
+
 // Endpoints
 export const PATH_SERVICE_TICKETS = '/service-tickets';
 export const PATH_NMS = '/nms';
