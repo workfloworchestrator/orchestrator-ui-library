@@ -22,14 +22,14 @@ query ChassisList (
     query: $query
   ) {
     page {
+      description
+      status
+      subscriptionId
+      note
       ... on NodeSubscription {
         node {
           nodeLocation
         }
-        description
-        status
-        subscriptionId
-        note
       }
     }
     pageInfo {
