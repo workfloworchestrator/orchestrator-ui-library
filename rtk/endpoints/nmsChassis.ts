@@ -5,7 +5,7 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { NmsChassis } from '@/types';
+import type { NmsChassisSubscription } from '@/types';
 
 export const chassis = `
 query ChassisList (
@@ -44,10 +44,10 @@ query ChassisList (
 `;
 
 export type NmsChassisResponse = {
-    chassis: NmsChassis[];
+    chassis: NmsChassisSubscription[];
 } & BaseGraphQlResult;
 
-interface NmsChassisResult<T = NmsChassis> {
+interface NmsChassisResult<T = NmsChassisSubscription> {
     subscriptions: GraphQlResultPage<T>;
 }
 
@@ -55,7 +55,7 @@ const chassisApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
         getChassis: builder.query<
             NmsChassisResponse,
-            GraphqlQueryVariables<NmsChassis>
+            GraphqlQueryVariables<NmsChassisSubscription>
         >({
             query: (variables) => ({
                 document: chassis,

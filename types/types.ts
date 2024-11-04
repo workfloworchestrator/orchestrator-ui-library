@@ -132,6 +132,7 @@ export interface ImpactedCustomer {
     customer_abbrev: string;
     customer_minl: ImpactNotificationLevel;
 }
+
 export interface ServiceTicketBackgroundJobCount {
     number_of_active_jobs: number;
 }
@@ -465,21 +466,6 @@ export enum IpamState {
 }
 
 // NMS
-export type NmsChassisDetail = {
-    productType: ProductType;
-    chassisDescription: string;
-    name: string;
-    chassisId: string;
-    owner: string;
-    status: string;
-    inSync: boolean;
-    model: string;
-    loopbackAddress: string;
-    swLoad: string;
-    note: string;
-    imsLink: string;
-    grafanaLink: string;
-};
 
 export type NmsNodeChassis = {
     nodeLocation: string;
@@ -536,13 +522,23 @@ export enum NmsServicesDetailTab {
     PLANNED_WORK = 'plannedWork',
 }
 
-export type NmsChassis = {
+export type NmsChassisSubscription = {
     node: NmsNodeChassis;
-} & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'>;
+} & Pick<
+    Subscription,
+    'description' | 'status' | 'subscriptionId' | 'note' | 'insync'
+>;
+
+export type NmsChassisDetail = Pick<
+    NmsChassisSubscription,
+    'description' | 'subscriptionId' | 'status' | 'insync' | 'note'
+> &
+    GnmiChassisDetails;
 
 export type NmsChassisListItem = {
     location: string;
-} & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'>;
+} & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'> &
+    Pick<GnmiChassisDetails, 'chassisType' | 'softwareVersion'>;
 
 export type NmsService = Pick<
     Subscription,
@@ -576,6 +572,36 @@ export type NmsCustomerDetailPortsListItem = {
     patch: string;
     subscriptionId?: string;
     portSubscriptionId?: string;
+};
+
+export type NmsServiceDetail = Omit<
+    SubscriptionDetail,
+    'productBlockInstances'
+> & {
+    productBlockInstances: NmsServiceProductBlockInstance[];
+};
+
+export type NmsServiceProductBlockInstance = Omit<
+    ProductBlockInstance,
+    'subscription'
+> & {
+    subscription: Pick<
+        Subscription,
+        'subscriptionId' | 'description' | 'customer'
+    >;
+};
+
+export type NmsServiceProductBlock = NmsServiceProductBlockInstance & {
+    title: string;
+    productBlockName: ProductBlockName;
+    children: NmsServiceProductBlock[];
+    vlanId?: string;
+};
+
+export type GnmiChassisDetails = {
+    softwareVersion?: string;
+    chassisType?: string;
+    ipv4Loopback?: string;
 };
 
 export type Sap = {
@@ -638,27 +664,3 @@ export enum ProductBlockName {
     NODE = 'Node',
     UNKNOWN = 'Unknown',
 }
-
-export type NmsServiceDetail = Omit<
-    SubscriptionDetail,
-    'productBlockInstances'
-> & {
-    productBlockInstances: NmsServiceProductBlockInstance[];
-};
-
-export type NmsServiceProductBlockInstance = Omit<
-    ProductBlockInstance,
-    'subscription'
-> & {
-    subscription: Pick<
-        Subscription,
-        'subscriptionId' | 'description' | 'customer'
-    >;
-};
-
-export type NmsServiceProductBlock = NmsServiceProductBlockInstance & {
-    title: string;
-    productBlockName: ProductBlockName;
-    children: NmsServiceProductBlock[];
-    vlanId?: string;
-};

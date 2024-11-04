@@ -4,7 +4,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
-import { ApiName, NmsChassis } from '@/types';
+import { ApiName, NmsChassisSubscription } from '@/types';
 
 export const portsForCustomer = `
 query PortsForCustomer($customerId: String!) {
@@ -33,7 +33,7 @@ query PortsForCustomer($customerId: String!) {
 
 export type NmsCustomerDetailPortsResponse = {
     customer: {
-        subscriptions: NmsChassis[];
+        subscriptions: NmsChassisSubscription[];
     };
 };
 
@@ -44,7 +44,7 @@ export type NmsCustomerDetailPortsQueryVariables = {
 const portsForCustomerApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getPortsForCustomer: build.query<
-            NmsChassis[],
+            NmsChassisSubscription[],
             NmsCustomerDetailPortsQueryVariables
         >({
             query: (variables) => ({
@@ -53,7 +53,7 @@ const portsForCustomerApi = orchestratorApi.injectEndpoints({
             }),
             transformResponse: (
                 result: NmsCustomerDetailPortsResponse,
-            ): NmsChassis[] => {
+            ): NmsChassisSubscription[] => {
                 return result.customer.subscriptions;
             },
             transformErrorResponse(error: FetchBaseQueryError): unknown {

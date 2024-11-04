@@ -5,3 +5,4 @@ export * from './relatedSubscriptionsForChassis';
 export * from './subscriptionsForCustomer';
 export * from './subscriptionMaintenanceMode';
 export * from './tickets';
+export * from './gnmi';

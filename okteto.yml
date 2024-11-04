@@ -24,6 +24,7 @@ deploy:
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}" >> $OKTETO_ENV
           echo "DEFAULT_OIDC_CONF_FULL_WELL_KNOWN_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
@@ -34,6 +35,7 @@ deploy:
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://orchestrator.dev.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://netwerkdashboard.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_SECRET=${NEXTAUTH_SECRET_DEV}" >> $OKTETO_ENV
           echo "DEFAULT_OIDC_CONF_FULL_WELL_KNOWN_URL=https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
@@ -84,6 +86,8 @@ deploy:
         --set env.GRAPHQL_ENDPOINT_SURF="${GRAPHQL_ENDPOINT_SURF:-${DEFAULT_BACKEND_URL}/cim/graphql}"
         --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL:-https://grafana.surf.net}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL:-$DEFAULT_NETWORK_DASHBOARD_BASE_URL}"
+        --set env.FEDERATION_GRAPHQL_HOST="${FEDERATION_GRAPHQL_HOST:-$DEFAULT_FEDERATION_GRAPHQL_HOST}"
+        --set env.FEDERATION_GRAPHQL_PATH="${FEDERATION_GRAPHQL_PATH:-/endpoint/graphql}"
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.NEXTAUTH_PROVIDER_ID="${NEXTAUTH_PROVIDER_ID:-keycloak}"
         --set env.NEXTAUTH_PROVIDER_NAME="${NEXTAUTH_PROVIDER_NAME:-Keycloak}"

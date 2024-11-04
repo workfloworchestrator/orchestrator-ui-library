@@ -23,13 +23,17 @@ export type ChassisDetailResponse = {
     chassis: SubscriptionDetail;
 };
 
+export type ChassisDetailQueryVariables = {
+    query: string;
+};
+
 const subscriptionListApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
         getChassisDetail: builder.query<
             ChassisDetailResponse,
             GraphqlQueryVariables<Subscription>
         >({
-            query: (variables) => ({
+            query: (variables: ChassisDetailQueryVariables) => ({
                 document: chassisDetailQuery + subscriptionDetailFragment,
                 variables,
             }),

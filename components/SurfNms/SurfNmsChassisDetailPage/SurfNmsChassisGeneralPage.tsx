@@ -7,6 +7,7 @@ import {
     EuiFlexGrid,
     EuiFlexItem,
     EuiLink,
+    EuiLoadingSpinner,
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
@@ -14,7 +15,6 @@ import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
-    WfoKeyValueTableDataType,
     WfoLoading,
     WfoSubscriptionDetailGeneralConfiguration,
     WfoSubscriptionStatusBadge,
@@ -23,14 +23,20 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ProductType, getGrafanaPath } from '@/components';
+import {
+    ProductType,
+    SurfNmsServiceStatusBadge,
+    getGrafanaPath,
+} from '@/components';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts';
+import { useAddGnmiChassisDetails } from '@/hooks';
+import { NmsChassisDetail, NmsServiceStatus } from '@/types';
 
 interface SurfNmsChassisGeneralPageProps {
-    isLoading: boolean;
     isFetching: boolean;
-    chassisDetail: SubscriptionDetail;
+    chassisSubscription: SubscriptionDetail;
+    chassisName: string;
     imsNodeId: string;
 }
 
@@ -38,61 +44,90 @@ const GRAFANA_LINK_TITLE = 'Grafana';
 const IMS_LINK_TITLE = 'IMS';
 
 export const SurfNmsChassisGeneralPage = ({
-    isLoading,
     isFetching,
-    chassisDetail,
+    chassisSubscription,
     imsNodeId,
+    chassisName,
 }: SurfNmsChassisGeneralPageProps) => {
     const { theme } = useOrchestratorTheme();
-    const t = useTranslations('nms.chassis.detail.general');
+    const t = useTranslations('nms.chassis');
+    const tDetail = useTranslations('nms.chassis.detail.general');
+
     const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
     const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
-    const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(chassisDetail)}`;
+    const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(chassisSubscription)}`;
 
-    const { description, subscriptionId, note, status } = chassisDetail;
+    const chassisDetail: NmsChassisDetail = {
+        description: chassisSubscription.description,
+        subscriptionId: chassisSubscription.subscriptionId,
+        status: chassisSubscription.status,
+        insync: chassisSubscription.insync,
+        note: chassisSubscription.note,
+    };
 
-    const getSubscriptionDetailBlockData = (): WfoKeyValueTableDataType[] => [
+    const { chassisDetailWithGnmiInfo, isGnmiFetching, isGnmiError } =
+        useAddGnmiChassisDetails(chassisDetail, chassisName);
+
+    const getGnmiNodeDetail = (gnmiKey: keyof NmsChassisDetail) => {
+        return (
+            (isGnmiFetching && !isGnmiError && <EuiLoadingSpinner />) ||
+            (isGnmiError && (
+                <SurfNmsServiceStatusBadge
+                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
+                />
+            )) ||
+            chassisDetailWithGnmiInfo[gnmiKey]
+        );
+    };
+
+    const subscriptionDetailBlockData = [
         {
-            key: t('subscriptionDescription'),
-            value: description,
+            key: tDetail('subscriptionDescription'),
+            value: chassisDetailWithGnmiInfo.description,
         },
         {
-            key: t('subscriptionId'),
+            key: tDetail('subscriptionId'),
             value: (
-                <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
-                    {subscriptionId}
+                <Link
+                    href={`${PATH_NMS_SERVICES}/${chassisDetailWithGnmiInfo.subscriptionId}`}
+                >
+                    {chassisDetailWithGnmiInfo.subscriptionId}
                 </Link>
             ),
-            textToCopy: subscriptionId,
+            textToCopy: chassisDetailWithGnmiInfo.subscriptionId,
         },
         {
-            key: t('status'),
-            value: <WfoSubscriptionStatusBadge status={status} />,
+            key: tDetail('status'),
+            value: (
+                <WfoSubscriptionStatusBadge
+                    status={chassisDetailWithGnmiInfo.status}
+                />
+            ),
         },
         {
-            key: t('insync'),
+            key: tDetail('insync'),
             value: (
                 <WfoInSyncField
-                    subscriptionDetail={chassisDetail}
+                    subscriptionDetail={chassisSubscription}
                     isFetching={isFetching}
                 />
             ),
         },
         {
-            key: t('model'),
-            value: 'Example model',
+            key: t('chassisType'),
+            value: getGnmiNodeDetail('chassisType'),
         },
         {
-            key: t('loopbackAddress'),
-            value: 'Example loopback address',
+            key: t('ipv4Loopback'),
+            value: getGnmiNodeDetail('ipv4Loopback'),
         },
         {
-            key: t('swLoad'),
-            value: 'Example swLoad',
+            key: t('softwareVersion'),
+            value: getGnmiNodeDetail('softwareVersion'),
         },
         {
-            key: t('note'),
-            value: note ?? '-',
+            key: tDetail('note'),
+            value: chassisDetailWithGnmiInfo.note ?? '-',
         },
     ];
 
@@ -120,8 +155,8 @@ export const SurfNmsChassisGeneralPage = ({
             id: 'blockTitleSubscriptionDetails',
             node: (
                 <SubscriptionKeyValueBlock
-                    title={t('blockTitleSubscriptionDetails')}
-                    keyValues={getSubscriptionDetailBlockData()}
+                    title={tDetail('blockTitleSubscriptionDetails')}
+                    keyValues={subscriptionDetailBlockData}
                 />
             ),
         },
@@ -133,7 +168,7 @@ export const SurfNmsChassisGeneralPage = ({
                         grow={false}
                         css={{ fontWeight: theme.font.weight.semiBold }}
                     >
-                        {t('externalLinks')}
+                        {tDetail('externalLinks')}
                     </EuiText>
                     <EuiSpacer size={'m'} />
                     <WfoValueOnlyTable
@@ -145,7 +180,7 @@ export const SurfNmsChassisGeneralPage = ({
         },
     ];
 
-    return isLoading ? (
+    return isFetching ? (
         <WfoLoading />
     ) : (
         <EuiFlexGrid direction="row">

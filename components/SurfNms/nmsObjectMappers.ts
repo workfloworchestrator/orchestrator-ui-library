@@ -9,9 +9,9 @@ import { NmsPortTableExpandedRowColumns } from '@/components/SurfNms/SurfNmsChas
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import {
     InUseBySubscription,
-    NmsChassis,
     NmsChassisListItem,
     NmsChassisPort,
+    NmsChassisSubscription,
     NmsCustomerDetailPortsListItem,
     NmsPortTableColumns,
     NmsService,
@@ -42,19 +42,16 @@ export const mapGraphQlSubscriptionsResultToServicesListItems = (
     });
 
 export const mapGraphQlSubscriptionsResultToChassisListItems = (
-    subscriptions: NmsChassis[],
-): NmsChassisListItem[] =>
-    subscriptions.map((subscription: NmsChassis) => {
-        const { description, node, status, subscriptionId, note } =
-            subscription;
-        return {
-            description,
-            status,
-            location: node?.nodeLocation,
-            subscriptionId,
-            note,
-        };
-    });
+    subscriptions: NmsChassisSubscription[],
+): NmsChassisListItem[] => {
+    return subscriptions.map((subscription: NmsChassisSubscription) => ({
+        location: subscription.node.nodeLocation,
+        description: subscription.description,
+        status: subscription.status,
+        subscriptionId: subscription.subscriptionId,
+        note: subscription.note,
+    }));
+};
 
 export const mapNmsPortsToNmsPortTableListItems = (
     ports: NmsChassisPort[],
@@ -94,7 +91,7 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
 };
 
 export const mapSubscriptionsToNmsCustomersPortListItems = (
-    subscriptions: NmsChassis[],
+    subscriptions: NmsChassisSubscription[],
 ): NmsCustomerDetailPortsListItem[] => {
     return subscriptions.flatMap((subscription) => {
         const { node, subscriptionId } = subscription;
@@ -147,30 +144,27 @@ export const graphQlNmsServicesFilterMapper = (
 
 const chassisFieldMapper = (
     field: keyof NmsChassisListItem,
-): keyof NmsChassis => {
+): keyof NmsChassisSubscription => {
     switch (field) {
-        case 'description':
-            return 'description';
         case 'status':
             return 'status';
         case 'location':
             return 'node';
-        default:
-            return field;
     }
+    return 'description';
 };
 
 export const graphQlNmsChassisSortMapper = ({
     field,
     order,
-}: GraphQLSort<NmsChassisListItem>): GraphQLSort<NmsChassis> => ({
+}: GraphQLSort<NmsChassisListItem>): GraphQLSort<NmsChassisSubscription> => ({
     field: chassisFieldMapper(field),
     order,
 });
 
 export const graphQlNmsChassisFilterMapper = (
     data?: GraphqlFilter<NmsChassisListItem>[],
-): GraphqlFilter<NmsChassis>[] | undefined => {
+): GraphqlFilter<NmsChassisSubscription>[] | undefined => {
     return data?.map(({ field, value }) => ({
         field: chassisFieldMapper(field),
         value,

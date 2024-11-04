@@ -28,7 +28,10 @@ import {
     useGetPortsForChassisQuery,
     useGetRelatedSubscriptionsForChassisQuery,
 } from '@/rtk';
-import { useGetChassisDetailQuery } from '@/rtk/endpoints/chassisDetail';
+import {
+    ChassisDetailQueryVariables,
+    useGetChassisDetailQuery,
+} from '@/rtk/endpoints/chassisDetail';
 import { NmsChassisDetailTab, RelatedSubscriptionForChassis } from '@/types';
 
 import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
@@ -41,29 +44,31 @@ export const SurfNmsChassisDetailPage = () => {
         'activeTab',
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
+
     const chassisName = chassisNameQuery?.toString() || '';
+
     const chassisGraphqlQueryVariables: PortsForChassisQueryVariables = {
         chassisName: chassisName,
     };
+
     const {
         data: portsData,
-        isLoading: isPortsLoading,
+        isFetching: isPortsFetching,
         error: portsError,
     } = useGetPortsForChassisQuery(chassisGraphqlQueryVariables);
     const { ports, imsNodeId } = portsData ?? {};
 
-    const chassisDetailGraphqlQueryVariables = {
-        query: imsNodeId,
+    const chassisDetailGraphqlQueryVariables: ChassisDetailQueryVariables = {
+        query: imsNodeId ?? '',
     };
-    const {
-        data: chassisData,
-        isLoading: isChassisDetailLoading,
-        isFetching: isChassisDetailFetching,
-    } = useGetChassisDetailQuery(chassisDetailGraphqlQueryVariables, {
-        skip: !portsData,
-    });
-    const { chassis } = chassisData ?? {};
-    const chassisId = chassis?.subscriptionId ?? '';
+
+    const { data: chassisData, isFetching: isChassisDetailFetching } =
+        useGetChassisDetailQuery(chassisDetailGraphqlQueryVariables, {
+            skip: !imsNodeId,
+        });
+
+    const { chassis: chassisSubscription } = chassisData ?? {};
+    const chassisId = chassisSubscription?.subscriptionId ?? '';
 
     const { data: servicesData, isFetching: isServicesFetching } =
         useGetRelatedSubscriptionsForChassisQuery(
@@ -79,7 +84,7 @@ export const SurfNmsChassisDetailPage = () => {
                 ],
             },
             {
-                skip: !chassis,
+                skip: !chassisSubscription,
             },
         );
     const services: RelatedSubscriptionForChassis[] | undefined =
@@ -136,7 +141,7 @@ export const SurfNmsChassisDetailPage = () => {
     const pageTitle = (
         <EuiFlexGroup alignItems={'center'} gutterSize="s">
             <p>{t('chassis')}</p>
-            {!isPortsLoading && (
+            {!isPortsFetching && (
                 <h1>
                     <p>– {chassisName}</p>
                 </h1>
@@ -144,12 +149,18 @@ export const SurfNmsChassisDetailPage = () => {
         </EuiFlexGroup>
     );
 
+    const isFetching: boolean =
+        isPortsFetching ||
+        isChassisDetailFetching ||
+        isServicesFetching ||
+        isCustomersFetching;
+
     return (
         <>
             <WfoContentHeader title={<EuiPageHeader pageTitle={pageTitle} />}>
                 <WfoSubscriptionActions
-                    subscriptionId={chassis?.subscriptionId ?? ''}
-                    isLoading={!chassis}
+                    subscriptionId={chassisSubscription?.subscriptionId ?? ''}
+                    isLoading={isFetching}
                 />
             </WfoContentHeader>
 
@@ -167,31 +178,34 @@ export const SurfNmsChassisDetailPage = () => {
             {activeTab === NmsChassisDetailTab.PORTS && ports && (
                 <SurfNmsChassisDetailPorts
                     ports={ports}
-                    isFetching={isPortsLoading}
+                    isFetching={isPortsFetching}
                 />
             )}
             {activeTab === NmsChassisDetailTab.GENERAL &&
-                chassis?.processes &&
+                chassisSubscription?.processes &&
                 imsNodeId && (
                     <SurfNmsChassisGeneralPage
-                        isLoading={isChassisDetailLoading}
                         isFetching={isChassisDetailFetching}
-                        chassisDetail={chassis}
+                        chassisSubscription={chassisSubscription}
+                        chassisName={chassisName}
                         imsNodeId={imsNodeId}
                     />
                 )}
-            {activeTab === NmsChassisDetailTab.SERVICES && chassis && (
-                <SurfNmsChassisDetailServices
-                    isFetching={isServicesFetching}
-                    services={services}
-                />
-            )}
-            {activeTab === NmsChassisDetailTab.CUSTOMERS && chassis && (
-                <SurfNmsChassisCustomersPage
-                    isFetching={isCustomersFetching}
-                    groupedData={groupedServiceDataByCustomer}
-                />
-            )}
+
+            {activeTab === NmsChassisDetailTab.SERVICES &&
+                chassisSubscription && (
+                    <SurfNmsChassisDetailServices
+                        isFetching={isServicesFetching}
+                        services={services}
+                    />
+                )}
+            {activeTab === NmsChassisDetailTab.CUSTOMERS &&
+                chassisSubscription && (
+                    <SurfNmsChassisCustomersPage
+                        isFetching={isCustomersFetching}
+                        groupedData={groupedServiceDataByCustomer}
+                    />
+                )}
         </>
     );
 };

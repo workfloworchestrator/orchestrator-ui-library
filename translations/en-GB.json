@@ -161,6 +161,9 @@
             "location": "Location",
             "status": "Status",
             "note": "Note",
+            "chassisType": "Chassis type",
+            "ipv4Loopback": " Loopback address (IPv4)",
+            "softwareVersion": "Software version",
             "detail": {
                 "customers": {
                     "customer": "Customer"
@@ -179,9 +182,6 @@
                     "owner": "Owner",
                     "status": "Status",
                     "insync": "In sync",
-                    "model": "Model",
-                    "loopbackAddress": "Loopback address",
-                    "swLoad": "SW load",
                     "note": "Note",
                     "externalLinks": "External links"
                 },

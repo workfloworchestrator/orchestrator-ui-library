@@ -160,6 +160,9 @@
             "location": "Locatie",
             "status": "Status",
             "note": "Notitie",
+            "chassisType": "Chassis type",
+            "ipv4Loopback": " Loopback address (IPv4)",
+            "softwareVersion": "Software versie",
             "detail": {
                 "customers": {
                     "customer": "Klant"
@@ -178,9 +181,6 @@
                     "owner": "Eigenaar",
                     "status": "Status",
                     "insync": "In sync",
-                    "model": "Model",
-                    "loopbackAddress": "Loopback adres",
-                    "swLoad": "SW versie",
                     "note": "Notitie",
                     "externalLinks": "Externe links"
                 },
