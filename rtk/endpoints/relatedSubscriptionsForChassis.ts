@@ -20,7 +20,8 @@ query RelatedSubscriptions($subscriptionId: String!, $first: Int!, $after: Int!,
                 first: $first
                 after: $after
                 sortBy: $sortBy
-                filterBy: $relatedSubscriptionsFilter
+                filterBy: $relatedSubscriptionsFilter,
+                inUseByFilter: {statuses: ["active"], recurseProductTypes: ["Port", "IPPP"]}
             ) {
                 page {
                     subscriptionId
