@@ -1,17 +1,21 @@
 import React, { FC } from 'react';
 
-import { EuiFlexGroup, EuiSpacer } from '@elastic/eui';
-import { WfoLoading } from '@orchestrator-ui/orchestrator-ui-components';
+import { EuiSpacer } from '@elastic/eui';
+import {
+    WfoLoading,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
-    SurfNmsServicePortGroup,
+    SurfNmsServicesPortGroup,
     flattenESIs,
     getEsis,
     getSaps,
-    makeProductBlockGrid,
     mapProductBlockInstanceValuesToNmsProductBlocks,
 } from '@/components';
 import { useGetPortsForServiceQuery } from '@/rtk/endpoints/portsForService';
+
+import { getSurfNmsServicesPortStyles } from './styles';
 
 export type SurfNmsChassisDetailPortsProps = {
     subscriptionId: string;
@@ -20,6 +24,9 @@ export type SurfNmsChassisDetailPortsProps = {
 export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     subscriptionId,
 }) => {
+    const { portGroupStyle } = useWithOrchestratorTheme(
+        getSurfNmsServicesPortStyles,
+    );
     const { data } = useGetPortsForServiceQuery({
         subscriptionId,
     });
@@ -35,25 +42,20 @@ export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const esis = getEsis(nmsProductBlocks);
     const saps = getSaps(nmsProductBlocks);
     const flattenedEsis = flattenESIs(esis);
-    const serviceProductBlocks = [...flattenedEsis, ...saps];
-    const gridRows = makeProductBlockGrid(serviceProductBlocks);
+    const serviceProductBlocks = [...flattenedEsis, ...saps].sort(
+        (portGroupA, portGroupB) => {
+            return portGroupB.children.length - portGroupA.children.length;
+        },
+    );
 
     return (
         <>
             <EuiSpacer />
-            {gridRows.map((row, index) => (
-                <>
-                    <EuiFlexGroup key={index}>
-                        {row.map((productBlock) => (
-                            <SurfNmsServicePortGroup
-                                key={productBlock.id}
-                                productBlock={productBlock}
-                            />
-                        ))}
-                    </EuiFlexGroup>
-                    <EuiSpacer />
-                </>
-            ))}
+            <div css={portGroupStyle}>
+                {serviceProductBlocks.map((row) => (
+                    <SurfNmsServicesPortGroup key={row.id} productBlock={row} />
+                ))}
+            </div>
         </>
     );
 };

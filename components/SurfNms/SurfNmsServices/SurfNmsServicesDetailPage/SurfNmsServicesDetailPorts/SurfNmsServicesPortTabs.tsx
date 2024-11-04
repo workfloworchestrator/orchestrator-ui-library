@@ -4,10 +4,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import { EuiPanel, EuiSpacer, EuiTab, EuiTabs } from '@elastic/eui';
-import {
-    FieldValue,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     SurfKeyValueProductBlockSection,
@@ -18,7 +15,7 @@ import {
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
 
-import { getSurfNmsServicesPortTabsStyles } from './styles';
+import { getSurfNmsServicesPortStyles } from './styles';
 
 interface SurfNmsServicePortTabsProps {
     productBlocks: NmsServiceProductBlock[];
@@ -32,9 +29,8 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicePortTabsProps> = ({
     productBlocks,
 }) => {
     const t = useTranslations('nms.services.ports');
-    const { euiTabStyle, euiPanelStyle } = useWithOrchestratorTheme(
-        getSurfNmsServicesPortTabsStyles,
-    );
+    const { euiTabStyle, euiPanelStyle, tabContainerStyle } =
+        useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
     const [selectedProductBlockIndex, setSelectedProductBlockIndex] =
         useState<number>(0);
     const selectedProductBlock = productBlocks[selectedProductBlockIndex];
@@ -78,12 +74,11 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicePortTabsProps> = ({
         { field: t('patch'), value: getNmsFieldValue(port, 'patch') },
     ];
 
-    const tabs = productBlocks.map((child, index) => {
+    const tabs = productBlocks.map((_, index) => {
         return { id: index, name: `Port ${index + 1}` };
     });
-
     return (
-        <>
+        <div css={tabContainerStyle}>
             <EuiTabs expand>
                 {tabs.map((tab, index) => (
                     <EuiTab
@@ -98,10 +93,8 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicePortTabsProps> = ({
             </EuiTabs>
             <EuiPanel hasShadow={false} hasBorder={true} css={euiPanelStyle}>
                 <EuiSpacer size="xs" />
-                <SurfKeyValueProductBlockSection
-                    fieldValues={fieldValues as FieldValue[]}
-                />
+                <SurfKeyValueProductBlockSection fieldValues={fieldValues} />
             </EuiPanel>
-        </>
+        </div>
     );
 };

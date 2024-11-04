@@ -32,7 +32,7 @@ interface SurfNmsServicePortProps {
     productBlock: NmsServiceProductBlock;
 }
 
-export const SurfNmsServicePort: FC<SurfNmsServicePortProps> = ({
+export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
     productBlock,
 }) => {
     const t = useTranslations('nms.services.ports');
@@ -64,7 +64,25 @@ export const SurfNmsServicePort: FC<SurfNmsServicePortProps> = ({
                         alignItems={'center'}
                         justifyContent="spaceBetween"
                     >
-                        <EuiFlexItem>
+                        <EuiAvatar
+                            name="port"
+                            type="space"
+                            color={toSecondaryColor(theme.colors.primary)}
+                            iconType={() => (
+                                <WfoPort
+                                    color={theme.colors.primaryText}
+                                    width={theme.base * 3}
+                                    height={theme.base * 3}
+                                />
+                            )}
+                            size="xl"
+                        />
+                        <EuiFlexItem
+                            css={{
+                                height: theme.base * 4,
+                                justifyContent: 'center',
+                            }}
+                        >
                             <Link
                                 href={`${PATH_SUBSCRIPTIONS}/${productBlock.subscription.subscriptionId}`}
                             >
@@ -80,26 +98,13 @@ export const SurfNmsServicePort: FC<SurfNmsServicePortProps> = ({
                                 />
                             </div>
                         </EuiFlexItem>
-                        <EuiAvatar
-                            name="port"
-                            type="space"
-                            color={toSecondaryColor(theme.colors.primary)}
-                            iconType={() => (
-                                <WfoPort
-                                    color={theme.colors.primaryText}
-                                    width={theme.base * 3}
-                                    height={theme.base * 3}
-                                />
-                            )}
-                            size="xl"
-                        />
                     </EuiFlexGroup>
-                    <EuiSpacer />
+                    <EuiSpacer size="m" />
                     <SurfKeyValueProductBlockSection
                         fieldValues={fieldValues}
                     />
                 </div>
-                <EuiSpacer />
+                <EuiSpacer size="m" />
                 <SurfNmsServicesPortTabs
                     productBlocks={
                         isPort(productBlock) ? [productBlock] : children
