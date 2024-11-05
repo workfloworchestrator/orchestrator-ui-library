@@ -28,7 +28,9 @@ export const SurfServiceTicketDropdownButton = ({
     const isDisabled = hasNoInformCustomers || isImpactNotAccepted;
     const getToolTipContent = () => {
         if (hasNoInformCustomers && isImpactNotAccepted) {
-            return `${t('buttons.noAcceptedImpact')} ${t('buttons.and')} ${t('buttons.noCustomersToInform').toLowerCase()}`;
+            return `${t('buttons.noAcceptedImpact')} ${t('buttons.and')} ${t(
+                'buttons.noCustomersToInform',
+            ).toLowerCase()}`;
         } else if (hasNoInformCustomers) {
             return t('buttons.noCustomersToInform');
         } else if (isImpactNotAccepted) {

@@ -55,7 +55,9 @@ export const SurfNmsChassisGeneralPage = ({
 
     const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
     const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
-    const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(chassisSubscription)}`;
+    const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(
+        chassisSubscription,
+    )}`;
 
     const chassisDetail: NmsChassisDetail = {
         description: chassisSubscription.description,

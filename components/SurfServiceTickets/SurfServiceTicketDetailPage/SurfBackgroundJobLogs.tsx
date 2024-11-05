@@ -25,7 +25,9 @@ export const SurfBackgroundJobLogs = ({
     const handleCloseBackgroundJobModal = () =>
         setIsBackgroundJobModalOpen(false);
     const handleOpenBackgroundJobModal = () => {
-        hasBackgroundLogs && setIsBackgroundJobModalOpen(true);
+        if (hasBackgroundLogs) {
+            setIsBackgroundJobModalOpen(true);
+        }
     };
 
     return (

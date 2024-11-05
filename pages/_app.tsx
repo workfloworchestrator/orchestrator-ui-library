@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import NoSSR from 'react-no-ssr';
 
 import { SessionProvider } from 'next-auth/react';
 import { NextAdapter } from 'next-query-params';
@@ -98,55 +97,49 @@ function CustomApp({
                         }
                         customApis={customApis}
                     >
-                        <NoSSR>
-                            <SessionProvider session={pageProps.session}>
-                                <SurfAuthWithPolicy>
-                                    <EuiProvider
-                                        colorMode={themeMode}
-                                        modify={defaultOrchestratorTheme}
-                                    >
-                                        <TranslationsProvider>
-                                            <Head>
-                                                <link
-                                                    rel="icon"
-                                                    href="/favicon.png"
-                                                />
-                                                <title>
-                                                    Workflow Orchestrator
-                                                </title>
-                                            </Head>
-                                            <main className="app">
-                                                <ConfirmationDialogContextWrapper>
-                                                    <SurfPageTemplate
-                                                        getAppLogo={getAppLogo}
-                                                        onThemeSwitch={
-                                                            handleThemeSwitch
-                                                        }
+                        <SessionProvider session={pageProps.session}>
+                            <SurfAuthWithPolicy>
+                                <EuiProvider
+                                    colorMode={themeMode}
+                                    modify={defaultOrchestratorTheme}
+                                >
+                                    <TranslationsProvider>
+                                        <Head>
+                                            <link
+                                                rel="icon"
+                                                href="/favicon.png"
+                                            />
+                                            <title>Workflow Orchestrator</title>
+                                        </Head>
+                                        <main className="app">
+                                            <ConfirmationDialogContextWrapper>
+                                                <SurfPageTemplate
+                                                    getAppLogo={getAppLogo}
+                                                    onThemeSwitch={
+                                                        handleThemeSwitch
+                                                    }
+                                                >
+                                                    <QueryParamProvider
+                                                        adapter={NextAdapter}
+                                                        options={{
+                                                            removeDefaultsFromUrl:
+                                                                false,
+                                                            enableBatching:
+                                                                true,
+                                                        }}
                                                     >
-                                                        <QueryParamProvider
-                                                            adapter={
-                                                                NextAdapter
-                                                            }
-                                                            options={{
-                                                                removeDefaultsFromUrl:
-                                                                    false,
-                                                                enableBatching:
-                                                                    true,
-                                                            }}
-                                                        >
-                                                            <Component
-                                                                {...pageProps}
-                                                            />
-                                                        </QueryParamProvider>
-                                                    </SurfPageTemplate>
-                                                </ConfirmationDialogContextWrapper>
-                                                <WfoToastsList />
-                                            </main>
-                                        </TranslationsProvider>
-                                    </EuiProvider>
-                                </SurfAuthWithPolicy>
-                            </SessionProvider>
-                        </NoSSR>
+                                                        <Component
+                                                            {...pageProps}
+                                                        />
+                                                    </QueryParamProvider>
+                                                </SurfPageTemplate>
+                                            </ConfirmationDialogContextWrapper>
+                                            <WfoToastsList />
+                                        </main>
+                                    </TranslationsProvider>
+                                </EuiProvider>
+                            </SurfAuthWithPolicy>
+                        </SessionProvider>
                     </StoreProvider>
                 </SurfConfigProvider>
             </OrchestratorConfigProvider>

@@ -207,7 +207,9 @@ const ticketDetailApi = orchestratorApi
                 { payload: EmailServiceTicketPayload; emailType: EmailType }
             >({
                 query: ({ payload, emailType }) => ({
-                    url: `${CIM_TICKETS_ENDPOINT}/${payload.cim_ticket_id}/${snakeToKebab(emailType)}`,
+                    url: `${CIM_TICKETS_ENDPOINT}/${
+                        payload.cim_ticket_id
+                    }/${snakeToKebab(emailType)}`,
                     method: 'POST',
                     body: JSON.stringify(payload),
                     headers: {

@@ -48,7 +48,9 @@ export const SurfServiceTicketNewEmailPage = () => {
                 .then(() => {
                     showToastMessage(
                         ToastTypes.SUCCESS,
-                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${translate('ticketFormSubmitted')}`,
+                        `${upperCaseFirstChar(
+                            snakeToHuman(newEmailType),
+                        )} ${translate('ticketFormSubmitted')}`,
                         translate('success'),
                     );
                     router.push(`${PATH_SERVICE_TICKETS}/${serviceTicketId}`);
@@ -56,7 +58,9 @@ export const SurfServiceTicketNewEmailPage = () => {
                 .catch(() => {
                     showToastMessage(
                         ToastTypes.ERROR,
-                        `${upperCaseFirstChar(snakeToHuman(newEmailType))} ${translate('ticketFormError')}`,
+                        `${upperCaseFirstChar(
+                            snakeToHuman(newEmailType),
+                        )} ${translate('ticketFormError')}`,
                         translate('error'),
                     );
                 });

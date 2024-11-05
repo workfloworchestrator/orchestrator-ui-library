@@ -65,8 +65,9 @@ export const SurfNmsCustomersList = () => {
                 rowHeight: theme.base * 3,
             }}
             onChange={(_, __, selectedOption) => {
-                selectedOption.data?.shortcode &&
+                if (selectedOption.data?.shortcode) {
                     handleClickCustomer(selectedOption.data.shortcode);
+                }
             }}
             renderOption={renderCustom}
             isLoading={isLoading}

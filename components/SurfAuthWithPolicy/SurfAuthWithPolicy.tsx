@@ -64,7 +64,7 @@ export const SurfAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({
                     loadedPolicy,
                     policyLoadingStatus: PolicyLoadingStatus.SUCCESS,
                 });
-            } catch (e) {
+            } catch {
                 setPolicy({
                     loadedPolicy: null,
                     policyLoadingStatus: PolicyLoadingStatus.FAILED,

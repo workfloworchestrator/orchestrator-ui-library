@@ -43,7 +43,9 @@ export const SurfNmsCustomerDetailPage = () => {
         return data?.find((customer) => customer.shortcode === abbr);
     };
     const currentCustomer = findCustomerByAbbr(customerAbbr as string);
-    const pageSubTitle = `${currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')} (${customerAbbr})`;
+    const pageSubTitle = `${
+        currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')
+    } (${customerAbbr})`;
 
     if (isLoading) {
         return <WfoLoading />;
