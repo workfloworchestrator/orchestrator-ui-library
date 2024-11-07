@@ -7,7 +7,6 @@ import {
     ColumnType,
     DEFAULT_PAGE_SIZES,
     DataDisplayParams,
-    FilterQuery,
     GraphqlQueryVariables,
     Pagination,
     TableColumnKeys,
@@ -22,8 +21,8 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
+import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import {
-    graphQlNmsServicesFilterMapper,
     graphQlNmsServicesSortMapper,
     mapGraphQlSubscriptionsResultToServicesListItems,
 } from '@/components/SurfNms/nmsObjectMappers';
@@ -32,7 +31,6 @@ import { useGetServicesQuery } from '@/rtk/endpoints/nmsServices';
 import { NmsServiceListItem, NmsServiceStatus } from '@/types';
 
 export type WfoNmsChassisListProps = {
-    alwaysOnFilters?: FilterQuery<NmsServiceListItem>[];
     defaultHiddenColumns: TableColumnKeys<NmsServiceListItem> | undefined;
     localStorageKey: string;
     dataDisplayParams: DataDisplayParams<NmsServiceListItem>;
@@ -45,7 +43,6 @@ export type WfoNmsChassisListProps = {
 };
 
 export const SurfNmsServicesList = ({
-    alwaysOnFilters,
     dataDisplayParams,
     setDataDisplayParam,
     localStorageKey,
@@ -106,8 +103,13 @@ export const SurfNmsServicesList = ({
         first: pageSize,
         after: pageIndex * pageSize,
         sortBy: graphQlNmsServicesSortMapper(sortBy),
-        filterBy: graphQlNmsServicesFilterMapper(alwaysOnFilters),
         query: queryString || undefined,
+        filterBy: [
+            {
+                field: 'status',
+                value: FILTER_NON_TERMINATED_VALUE,
+            },
+        ],
     };
 
     const { data, isFetching } = useGetServicesQuery(processListQueryVars);
