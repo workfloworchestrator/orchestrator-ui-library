@@ -7,7 +7,6 @@ import {
     EuiFlexGrid,
     EuiFlexItem,
     EuiLink,
-    EuiLoadingSpinner,
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
@@ -23,15 +22,12 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import {
-    ProductType,
-    SurfNmsServiceStatusBadge,
-    getGrafanaPath,
-} from '@/components';
+import { ProductType, getGrafanaPath } from '@/components';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts';
-import { useAddGnmiChassisDetails } from '@/hooks';
-import { NmsChassisDetail, NmsServiceStatus } from '@/types';
+import { NmsChassisDetail } from '@/types';
+
+import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
 
 interface SurfNmsChassisGeneralPageProps {
     isFetching: boolean;
@@ -67,44 +63,25 @@ export const SurfNmsChassisGeneralPage = ({
         note: chassisSubscription.note,
     };
 
-    const { chassisDetailWithGnmiInfo, isGnmiFetching, isGnmiError } =
-        useAddGnmiChassisDetails(chassisDetail, chassisName);
-
-    const getGnmiNodeDetail = (gnmiKey: keyof NmsChassisDetail) => {
-        return (
-            (isGnmiFetching && !isGnmiError && <EuiLoadingSpinner />) ||
-            (isGnmiError && (
-                <SurfNmsServiceStatusBadge
-                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
-                />
-            )) ||
-            chassisDetailWithGnmiInfo[gnmiKey]
-        );
-    };
-
     const subscriptionDetailBlockData = [
         {
             key: tDetail('subscriptionDescription'),
-            value: chassisDetailWithGnmiInfo.description,
+            value: chassisDetail.description,
         },
         {
             key: tDetail('subscriptionId'),
             value: (
                 <Link
-                    href={`${PATH_NMS_SERVICES}/${chassisDetailWithGnmiInfo.subscriptionId}`}
+                    href={`${PATH_NMS_SERVICES}/${chassisDetail.subscriptionId}`}
                 >
-                    {chassisDetailWithGnmiInfo.subscriptionId}
+                    {chassisDetail.subscriptionId}
                 </Link>
             ),
-            textToCopy: chassisDetailWithGnmiInfo.subscriptionId,
+            textToCopy: chassisDetail.subscriptionId,
         },
         {
             key: tDetail('status'),
-            value: (
-                <WfoSubscriptionStatusBadge
-                    status={chassisDetailWithGnmiInfo.status}
-                />
-            ),
+            value: <WfoSubscriptionStatusBadge status={chassisDetail.status} />,
         },
         {
             key: tDetail('insync'),
@@ -117,19 +94,34 @@ export const SurfNmsChassisGeneralPage = ({
         },
         {
             key: t('chassisType'),
-            value: getGnmiNodeDetail('chassisType'),
+            value: (
+                <SurfNmsGnmiFieldsChassisDetail
+                    chassisName={chassisName}
+                    field="chassisType"
+                />
+            ),
         },
         {
             key: t('ipv4Loopback'),
-            value: getGnmiNodeDetail('ipv4Loopback'),
+            value: (
+                <SurfNmsGnmiFieldsChassisDetail
+                    chassisName={chassisName}
+                    field="ipv4Loopback"
+                />
+            ),
         },
         {
             key: t('softwareVersion'),
-            value: getGnmiNodeDetail('softwareVersion'),
+            value: (
+                <SurfNmsGnmiFieldsChassisDetail
+                    chassisName={chassisName}
+                    field="softwareVersion"
+                />
+            ),
         },
         {
             key: tDetail('note'),
-            value: chassisDetailWithGnmiInfo.note ?? '-',
+            value: chassisDetail.note ?? '-',
         },
     ];
 

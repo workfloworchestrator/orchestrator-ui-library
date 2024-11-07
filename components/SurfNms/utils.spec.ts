@@ -1,7 +1,4 @@
-import {
-    mergeGnmiDataIntoItem,
-    portComparator,
-} from '@/components/SurfNms/utils';
+import { portComparator } from '@/components/SurfNms/utils';
 
 describe('utils()', () => {
     describe('portComparator()', () => {
@@ -68,37 +65,6 @@ describe('utils()', () => {
                 'Z-Port',
             ];
             expect(result).toEqual(expected);
-        });
-    });
-
-    describe('mergeGnmiDataIntoItem()', () => {
-        it('merges gnmi data into an item', () => {
-            type ItemType = {
-                key1: string;
-                key2: string;
-                key3: string;
-            };
-
-            const item: ItemType = {
-                key1: 'value1',
-                key2: 'value2',
-                key3: 'value3',
-            };
-
-            const data: Partial<ItemType> = {
-                key1: 'new value1',
-                key2: 'new value2',
-            };
-
-            const expectedData: ItemType = {
-                key1: 'new value1',
-                key2: 'new value2',
-                key3: 'value3',
-            };
-
-            const result = mergeGnmiDataIntoItem<ItemType>(item, data);
-
-            expect(result).toEqual(expectedData);
         });
     });
 });

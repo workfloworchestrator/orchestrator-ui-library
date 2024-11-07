@@ -30,6 +30,8 @@ import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { useGetChassisQuery } from '@/rtk/endpoints/nmsChassis';
 import { NmsChassisListItem } from '@/types';
 
+import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
+
 export type WfoNmsChassisListProps = {
     alwaysOnFilters?: FilterQuery<NmsChassisListItem>[];
     defaultHiddenColumns: TableColumnKeys<NmsChassisListItem> | undefined;
@@ -65,6 +67,38 @@ export const SurfNmsChassisList = ({
                         <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
                             {chassisName}
                         </Link>
+                    );
+                },
+            },
+            chassisType: {
+                columnType: ColumnType.DATA,
+                label: t('chassisType'),
+                renderData: (_, row) => {
+                    const chassisName =
+                        getChassisNameFromSubscriptionDescription(
+                            row['description'],
+                        );
+                    return (
+                        <SurfNmsGnmiFieldsChassisDetail
+                            field={'chassisType'}
+                            chassisName={chassisName}
+                        />
+                    );
+                },
+            },
+            softwareVersion: {
+                columnType: ColumnType.DATA,
+                label: t('softwareVersion'),
+                renderData: (_, row) => {
+                    const chassisName =
+                        getChassisNameFromSubscriptionDescription(
+                            row['description'],
+                        );
+                    return (
+                        <SurfNmsGnmiFieldsChassisDetail
+                            field={'softwareVersion'}
+                            chassisName={chassisName}
+                        />
                     );
                 },
             },

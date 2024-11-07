@@ -84,24 +84,29 @@ export const SurfNmsChassisDetailPage = () => {
                 ],
             },
             {
-                skip: !chassisSubscription,
+                skip: !chassisId,
             },
         );
     const services: RelatedSubscriptionForChassis[] | undefined =
         servicesData?.relatedSubscriptions;
 
     const { data: customersData, isFetching: isCustomersFetching } =
-        useGetRelatedSubscriptionsForChassisQuery({
-            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-            after: 0,
-            subscriptionId: chassisId,
-            relatedSubscriptionsFilter: [
-                {
-                    field: 'status',
-                    value: FILTER_NON_TERMINATED_VALUE,
-                },
-            ],
-        });
+        useGetRelatedSubscriptionsForChassisQuery(
+            {
+                first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+                after: 0,
+                subscriptionId: chassisId,
+                relatedSubscriptionsFilter: [
+                    {
+                        field: 'status',
+                        value: FILTER_NON_TERMINATED_VALUE,
+                    },
+                ],
+            },
+            {
+                skip: !chassisId,
+            },
+        );
     const customersServices = customersData?.relatedSubscriptions;
     const groupedServiceDataByCustomer =
         customersServices &&
