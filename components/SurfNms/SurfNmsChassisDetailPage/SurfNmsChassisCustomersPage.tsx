@@ -9,6 +9,7 @@ import {
     GroupedData,
     WfoFirstPartUUID,
     WfoGroupedTable,
+    WfoInlineNoteEdit,
     WfoLoading,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -34,22 +35,19 @@ export const SurfNmsChassisCustomersPage: FC<
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
             label: t('common.service'),
+            width: '100',
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
         },
         status: {
             label: t('common.status'),
             columnType: ColumnType.DATA,
+            width: '50',
             renderData: () => (
                 <SurfNmsServiceStatusBadge
                     serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
                 />
             ),
-        },
-        subscriptionId: {
-            label: t('common.subscriptionId'),
-            columnType: ColumnType.DATA,
-            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         description: {
             label: t('common.description'),
@@ -60,9 +58,23 @@ export const SurfNmsChassisCustomersPage: FC<
                 </Link>
             ),
         },
+        subscriptionId: {
+            label: t('common.subscriptionId'),
+            width: '75',
+            columnType: ColumnType.DATA,
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+        },
         note: {
             label: t('common.note'),
+            width: '15%',
             columnType: ColumnType.DATA,
+            renderData: (value, row) => (
+                <WfoInlineNoteEdit
+                    subscriptionId={row.subscriptionId}
+                    value={value}
+                    onlyShowOnHover={true}
+                />
+            ),
         },
     };
 

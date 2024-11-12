@@ -236,7 +236,9 @@
                 "serviceConfiguration": "Service configuratie",
                 "general": "Algemeen",
                 "relatedServices": "Gerelateerde services",
-                "workflows": "Workflows"
+                "workflows": "Workflows",
+                "plannedWork": "Geplande werkzaamheden",
+                "ports": "Poorten"
             },
             "general": {
                 "detail": {

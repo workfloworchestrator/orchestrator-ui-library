@@ -8,6 +8,7 @@ import {
     ColumnType,
     WfoFirstPartUUID,
     WfoGroupedTable,
+    WfoInlineNoteEdit,
     WfoLoading,
     WfoTableColumnConfig,
     groupData,
@@ -50,19 +51,13 @@ export const SurfNmsChassisDetailServices: FC<
         },
         status: {
             label: t('common.status'),
-            width: '100',
+            width: '50',
             columnType: ColumnType.DATA,
             renderData: () => (
                 <SurfNmsServiceStatusBadge
                     serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
                 />
             ),
-        },
-        subscriptionId: {
-            label: t('common.subscriptionId'),
-            width: '120',
-            columnType: ColumnType.DATA,
-            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         description: {
             label: t('common.description'),
@@ -82,9 +77,23 @@ export const SurfNmsChassisDetailServices: FC<
                 </Link>
             ),
         },
+        subscriptionId: {
+            label: t('common.subscriptionId'),
+            width: '75',
+            columnType: ColumnType.DATA,
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+        },
         note: {
             label: t('common.note'),
             columnType: ColumnType.DATA,
+            width: '20%',
+            renderData: (value, row) => (
+                <WfoInlineNoteEdit
+                    subscriptionId={row.subscriptionId}
+                    value={value}
+                    onlyShowOnHover={true}
+                />
+            ),
         },
     };
 

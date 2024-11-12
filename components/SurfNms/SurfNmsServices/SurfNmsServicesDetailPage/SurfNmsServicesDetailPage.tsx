@@ -9,6 +9,7 @@ import {
     WfoError,
     WfoFilterTabs,
     WfoLoading,
+    WfoProcessesTimeline,
     WfoRelatedSubscriptions,
     WfoSubscriptionActions,
     WfoSubscriptionDetailTree,
@@ -41,11 +42,11 @@ export const SurfNmsServicesDetailPage = () => {
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',
-        withDefault(StringParam, ServiceDetailTab.SERVICE_CONFIGURATION_TAB),
+        withDefault(StringParam, ServiceDetailTab.SERVICE_CONFIGURATION),
     );
     const selectedTab =
         serviceDetailTabs.find(({ id }) => id === activeTab)?.id ||
-        ServiceDetailTab.SERVICE_CONFIGURATION_TAB;
+        ServiceDetailTab.SERVICE_CONFIGURATION;
 
     const { data, isLoading, isFetching, isError } =
         useGetSubscriptionDetailQuery({
@@ -102,9 +103,7 @@ export const SurfNmsServicesDetailPage = () => {
                         translationNamespace="nms.services.tabs"
                         onChangeTab={onSelectedTabChanged}
                     />
-
-                    {selectedTab ===
-                        ServiceDetailTab.SERVICE_CONFIGURATION_TAB && (
+                    {selectedTab === ServiceDetailTab.SERVICE_CONFIGURATION && (
                         <TreeProvider>
                             <WfoSubscriptionDetailTree
                                 productBlockInstances={
@@ -114,20 +113,17 @@ export const SurfNmsServicesDetailPage = () => {
                             />
                         </TreeProvider>
                     )}
-
-                    {selectedTab === ServiceDetailTab.GENERAL_TAB && (
+                    {selectedTab === ServiceDetailTab.GENERAL && (
                         <SurfNmsServiceDetailGeneral
                             subscriptionDetail={subscriptionDetail}
                             isFetching={isFetching}
                         />
                     )}
-
-                    {selectedTab === ServiceDetailTab.RELATED_SERVICES_TAB && (
+                    {selectedTab === ServiceDetailTab.RELATED_SERVICES && (
                         <WfoRelatedSubscriptions
                             subscriptionId={subscriptionDetail.subscriptionId}
                         />
                     )}
-
                     {selectedTab === ServiceDetailTab.PLANNED_WORK && (
                         <SurfNmsServicesDetailPlannedWork
                             subscriptionId={subscriptionDetail.subscriptionId}
@@ -136,6 +132,13 @@ export const SurfNmsServicesDetailPage = () => {
                     {selectedTab === ServiceDetailTab.PORTS && (
                         <SurfNmsServicesDetailPorts
                             subscriptionId={subscriptionId}
+                        />
+                    )}
+                    {selectedTab === ServiceDetailTab.WORKFLOWS && (
+                        <WfoProcessesTimeline
+                            subscriptionDetailProcesses={
+                                subscriptionDetail.processes.page
+                            }
                         />
                     )}
                 </>

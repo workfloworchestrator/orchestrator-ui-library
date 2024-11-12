@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
+import { EuiCallOut, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     Customer,
@@ -153,6 +154,12 @@ export const SurfNmsCustomerPortsList = ({
 
     return (
         <>
+            <EuiCallOut
+                title="Not yet available - Work in progress"
+                color="warning"
+                iconType="warning"
+            />
+            <EuiSpacer />
             <WfoTable
                 data={pageOfItems}
                 columnConfig={defaultTableColumns}

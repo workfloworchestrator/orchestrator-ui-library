@@ -11,6 +11,7 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
+    PATH_SUBSCRIPTIONS,
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
@@ -23,7 +24,6 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType, getGrafanaPath } from '@/components';
-import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { SurfConfigContext } from '@/contexts';
 import { NmsChassisDetail } from '@/types';
 
@@ -72,7 +72,7 @@ export const SurfNmsChassisGeneralPage = ({
             key: tDetail('subscriptionId'),
             value: (
                 <Link
-                    href={`${PATH_NMS_SERVICES}/${chassisDetail.subscriptionId}`}
+                    href={`${PATH_SUBSCRIPTIONS}/${chassisDetail.subscriptionId}`}
                 >
                     {chassisDetail.subscriptionId}
                 </Link>

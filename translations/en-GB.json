@@ -238,7 +238,8 @@
                 "general": "General",
                 "relatedServices": "Related services",
                 "plannedWork": "Planned Work",
-                "ports": "Ports"
+                "ports": "Ports",
+                "workflows": "Workflows"
             },
             "general": {
                 "detail": {
