@@ -4,6 +4,9 @@
 import * as Sentry from '@sentry/nextjs';
 
 Sentry.init({
+    // Todo: use environment variable
+    environment: 'development',
+
     dsn: 'https://eea0243f56039025858f12f2462dc34a@sentry.automation.surf.net/19',
 
     // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.

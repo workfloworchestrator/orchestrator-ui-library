@@ -54,6 +54,15 @@ function CustomApp({
         localStorage.setItem('themeMode', newThemeMode);
     };
 
+    // Todo: remove before PR
+    // eslint-disable-next-line no-console
+    console.log('Current environment (NODE_ENV): ', process.env.NODE_ENV);
+    // eslint-disable-next-line no-console
+    console.log(
+        'Current environment (NEXT_RUNTIME): ',
+        process.env.NEXT_RUNTIME,
+    );
+
     useEffect(() => {
         // Initialize theme mode from localStorage or set it to 'light' if not present
         const storedTheme = localStorage.getItem('themeMode');
