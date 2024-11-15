@@ -3,11 +3,21 @@ import React, { useState } from 'react';
 
 import { NextPage } from 'next';
 
-import { WfoJsonCodeBlock } from '@orchestrator-ui/orchestrator-ui-components';
-import { captureMessage } from '@sentry/core';
+import {
+    WfoJsonCodeBlock,
+    useWfoSession,
+} from '@orchestrator-ui/orchestrator-ui-components';
+import { captureMessage, setUser } from '@sentry/core';
 
 const TestErrorPage: NextPage = () => {
     const [apiResponse, setApiResponse] = useState({});
+
+    // Todo: POC resolving the username -- place somewhere else
+    const { session } = useWfoSession();
+    const username = session?.user?.name ?? '';
+    setUser({
+        username,
+    });
 
     const getDataFromApi = async () => {
         const response = await fetch('/api/test');
