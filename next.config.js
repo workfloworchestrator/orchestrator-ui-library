@@ -8,6 +8,10 @@ module.exports = {
         defaultLocale: 'en-GB',
     },
     transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
+    productionBrowserSourceMaps: true,
+    sentry: {
+        widenClientFileUpload: true,
+    },
 };
 
 // Injected content via Sentry wizard below
@@ -23,7 +27,8 @@ module.exports = withSentryConfig(module.exports, {
     sentryUrl: 'https://sentry.automation.surf.net/',
 
     // Only print logs for uploading source maps in CI
-    silent: !process.env.CI,
+    // Todo: uncomment before closing ticket https://github.com/workfloworchestrator/orchestrator-ui-library/issues/692
+    // silent: !process.env.CI,
 
     // For all available options, see:
     // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
@@ -43,7 +48,8 @@ module.exports = withSentryConfig(module.exports, {
     tunnelRoute: '/monitoring',
 
     // Hides source maps from generated client bundles
-    hideSourceMaps: true,
+    // Todo: uncomment before closing ticket https://github.com/workfloworchestrator/orchestrator-ui-library/issues/692
+    // hideSourceMaps: true,
 
     // Automatically tree-shake Sentry logger statements to reduce bundle size
     disableLogger: true,
@@ -53,4 +59,7 @@ module.exports = withSentryConfig(module.exports, {
     // https://docs.sentry.io/product/crons/
     // https://vercel.com/docs/cron-jobs
     automaticVercelMonitors: true,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    ignore: [],
+    dryRun: false,
 });

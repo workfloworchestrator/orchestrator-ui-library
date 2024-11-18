@@ -1,41 +1,18 @@
-// Todo remove before merging to main
-import React, { useState } from 'react';
+// Todo remove before closing ticket:
+// https://github.com/workfloworchestrator/orchestrator-ui-library/issues/692
+import React from 'react';
 
 import { NextPage } from 'next';
 
-import {
-    WfoJsonCodeBlock,
-    useWfoSession,
-} from '@orchestrator-ui/orchestrator-ui-components';
-import { captureMessage, setUser } from '@sentry/core';
+import { captureException, captureMessage } from '@sentry/core';
 
 const TestErrorPage: NextPage = () => {
-    const [apiResponse, setApiResponse] = useState({});
-
-    // Todo: POC resolving the username -- place somewhere else
-    const { session } = useWfoSession();
-    const username = session?.user?.name ?? '';
-    setUser({
-        username,
-    });
-
-    const getDataFromApi = async () => {
-        const response = await fetch('/api/test');
-        const data = await response.json();
-        setApiResponse(data);
-    };
-
     return (
         <div>
             <h1>Test Error Page</h1>
             <p>This is a test error page.</p>
-            <button
-                onClick={() => {
-                    getDataFromApi();
-                }}
-            >
-                [api 500]
-            </button>
+
+            {/* Error will be logged in the console of the browser and sent to sentry*/}
             <button
                 onClick={() => {
                     throw new Error('Error thrown by clicking on button');
@@ -43,12 +20,22 @@ const TestErrorPage: NextPage = () => {
             >
                 [throw error]
             </button>
+
+            {/* Just a message for sentry, made the level ERROR manually, seems to no appear in the prio list in Sentry */}
             <button
-                onClick={() => captureMessage('Something went wrong', 'error')}
+                onClick={() => captureMessage('Something went wrong: MESSAGE')}
+            >
+                [direct sentry message]
+            </button>
+
+            {/* Exception will not be logged in the console of the browser, but will be sent to sentry */}
+            <button
+                onClick={() =>
+                    captureException(new Error('Something went wrong: ERROR'))
+                }
             >
                 [direct sentry error]
             </button>
-            <WfoJsonCodeBlock data={apiResponse} />
         </div>
     );
 };
