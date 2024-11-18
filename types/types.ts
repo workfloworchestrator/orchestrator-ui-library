@@ -629,7 +629,7 @@ export type SubscriptionWithInUseBySubscriptions = {
 // - access is given to another customer through the subscription metadata
 export type SubscriptionWithCustomerDescriptions = Pick<
     Subscription,
-    'subscriptionId' | 'description' | 'product'
+    'subscriptionId' | 'description' | 'product' | 'note'
 > & {
     customerDescriptions: Pick<
         CustomerDescriptions,

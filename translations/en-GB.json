@@ -301,7 +301,8 @@
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Description",
-                    "customerDescription": "Customer description"
+                    "customerDescription": "Customer description",
+                    "note": "Note"
                 }
             }
         }

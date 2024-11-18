@@ -45,6 +45,7 @@ query SubscriptionsForCustomerQuery($shortcode: String!, $numberOfSubscriptionsP
                         description
                         customerId
                     }
+                    note
                 }
             }
         }

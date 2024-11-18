@@ -275,7 +275,8 @@
                     "service": "Service",
                     "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
-                    "customerDescription": "Klant omschrijving"
+                    "customerDescription": "Klant omschrijving",
+                    "note": "Notitie"
                 }
             }
         }

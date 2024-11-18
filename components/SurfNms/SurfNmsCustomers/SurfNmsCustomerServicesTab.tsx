@@ -11,6 +11,7 @@ import {
     Subscription,
     WfoFirstPartUUID,
     WfoGroupedTable,
+    WfoInlineNoteEdit,
     WfoLoading,
     WfoTableColumnConfig,
     groupData,
@@ -25,7 +26,7 @@ import {
 
 type CustomerServiceListItem = Pick<
     Subscription,
-    'subscriptionId' | 'description' | 'product'
+    'subscriptionId' | 'description' | 'product' | 'note'
 > & {
     customerDescriptions: Pick<
         CustomerDescriptions,
@@ -108,6 +109,17 @@ export const SurfNmsCustomerServicesTab: FC<
             width: '120',
             columnType: ColumnType.DATA,
             renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+        },
+        note: {
+            columnType: ColumnType.DATA,
+            label: t('note'),
+            renderData: (value, row) => (
+                <WfoInlineNoteEdit
+                    value={value}
+                    subscriptionId={row.subscriptionId}
+                    onlyShowOnHover={true}
+                />
+            ),
         },
     };
 
