@@ -39,13 +39,16 @@ export const SurfNmsCustomerDetailPage = () => {
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
     const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
-    const findCustomerByAbbr = (abbr: string) => {
-        return data?.find((customer) => customer.shortcode === abbr);
+    const findCustomerByAbbr = (abbr: string | undefined) => {
+        return data?.find(
+            (customer) =>
+                customer.shortcode.toUpperCase() === abbr?.toUpperCase(),
+        );
     };
-    const currentCustomer = findCustomerByAbbr(customerAbbr as string);
+    const currentCustomer = findCustomerByAbbr(customerAbbr?.toString());
     const pageSubTitle = `${
         currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')
-    } (${customerAbbr})`;
+    } (${currentCustomer?.shortcode})`;
 
     if (isLoading) {
         return <WfoLoading />;
