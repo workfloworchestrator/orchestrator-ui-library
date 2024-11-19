@@ -7,7 +7,6 @@ import {
     TreeProvider,
     WfoContentHeader,
     WfoError,
-    WfoFilterTabs,
     WfoLoading,
     WfoProcessesTimeline,
     WfoRelatedSubscriptions,
@@ -19,17 +18,17 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
+    ServiceDetailTab,
+    SurfNmsServiceDetailGeneral,
+    SurfNmsServiceDetailTabs,
     SurfNmsServiceStatusBadge,
+    SurfNmsServicesDetailPlannedWork,
     SurfNmsServicesDetailPorts,
     SurfRealTimeSpeed,
+    nmsPlannedWorkGroupMapper,
 } from '@/components';
-import { SurfNmsServiceDetailGeneral } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailGeneral/SurfNmsServiceDetailGeneral';
-import { SurfNmsServicesDetailPlannedWork } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPlannedWork/SurfNmsServicesDetailPlannedWork';
-import {
-    ServiceDetailTab,
-    serviceDetailTabs,
-} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/serviceDetailTabs';
 import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/styles';
+import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
 import { NmsServiceStatus } from '@/types';
 
 export const SurfNmsServicesDetailPage = () => {
@@ -44,14 +43,20 @@ export const SurfNmsServicesDetailPage = () => {
         'activeTab',
         withDefault(StringParam, ServiceDetailTab.SERVICE_CONFIGURATION),
     );
-    const selectedTab =
-        serviceDetailTabs.find(({ id }) => id === activeTab)?.id ||
-        ServiceDetailTab.SERVICE_CONFIGURATION;
 
     const { data, isLoading, isFetching, isError } =
         useGetSubscriptionDetailQuery({
             subscriptionId,
         });
+
+    const { data: plannedWorkData, isLoading: isPlannedWorkLoading } =
+        useGetPlannedWorkForServiceQuery({
+            subscriptionIds: [subscriptionId],
+        });
+    const groupedPlannedWork = nmsPlannedWorkGroupMapper(plannedWorkData ?? []);
+    const plannedWorkCount =
+        groupedPlannedWork.actualWork.length +
+        groupedPlannedWork.upcomingWork.length;
 
     const onSelectedTabChanged = (tab: ServiceDetailTab) => {
         setActiveTab(tab);
@@ -97,13 +102,12 @@ export const SurfNmsServicesDetailPage = () => {
                         />
                     </WfoContentHeader>
 
-                    <WfoFilterTabs
-                        tabs={serviceDetailTabs}
-                        selectedTab={selectedTab}
-                        translationNamespace="nms.services.tabs"
+                    <SurfNmsServiceDetailTabs
+                        plannedWorkCount={plannedWorkCount}
+                        activeTab={activeTab}
                         onChangeTab={onSelectedTabChanged}
                     />
-                    {selectedTab === ServiceDetailTab.SERVICE_CONFIGURATION && (
+                    {activeTab === ServiceDetailTab.SERVICE_CONFIGURATION && (
                         <TreeProvider>
                             <WfoSubscriptionDetailTree
                                 productBlockInstances={
@@ -113,28 +117,29 @@ export const SurfNmsServicesDetailPage = () => {
                             />
                         </TreeProvider>
                     )}
-                    {selectedTab === ServiceDetailTab.GENERAL && (
+                    {activeTab === ServiceDetailTab.GENERAL && (
                         <SurfNmsServiceDetailGeneral
                             subscriptionDetail={subscriptionDetail}
                             isFetching={isFetching}
                         />
                     )}
-                    {selectedTab === ServiceDetailTab.RELATED_SERVICES && (
+                    {activeTab === ServiceDetailTab.RELATED_SERVICES && (
                         <WfoRelatedSubscriptions
                             subscriptionId={subscriptionDetail.subscriptionId}
                         />
                     )}
-                    {selectedTab === ServiceDetailTab.PLANNED_WORK && (
+                    {activeTab === ServiceDetailTab.PLANNED_WORK && (
                         <SurfNmsServicesDetailPlannedWork
-                            subscriptionId={subscriptionDetail.subscriptionId}
+                            groupedPlannedWork={groupedPlannedWork}
+                            isLoading={isPlannedWorkLoading}
                         />
                     )}
-                    {selectedTab === ServiceDetailTab.PORTS && (
+                    {activeTab === ServiceDetailTab.PORTS && (
                         <SurfNmsServicesDetailPorts
                             subscriptionId={subscriptionId}
                         />
                     )}
-                    {selectedTab === ServiceDetailTab.WORKFLOWS && (
+                    {activeTab === ServiceDetailTab.WORKFLOWS && (
                         <WfoProcessesTimeline
                             subscriptionDetailProcesses={
                                 subscriptionDetail.processes.page

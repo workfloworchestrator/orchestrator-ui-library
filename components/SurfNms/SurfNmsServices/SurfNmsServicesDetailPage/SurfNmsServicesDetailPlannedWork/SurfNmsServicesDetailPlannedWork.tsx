@@ -8,27 +8,20 @@ import { WfoLoading } from '@orchestrator-ui/orchestrator-ui-components';
 import {
     NUMBER_OF_UPCOMING_DAYS,
     SurfNmsPlannedWorkSection,
-    nmsPlannedWorkGroupMapper,
 } from '@/components';
-import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
-import { NmsWorkPeriod, NmsWorkSection } from '@/types';
+import { GroupedPlannedWork, NmsWorkPeriod, NmsWorkSection } from '@/types';
 
 interface SurfNmsServicesDetailPlannedWorkProps {
-    subscriptionId: string;
+    groupedPlannedWork: GroupedPlannedWork;
+    isLoading: boolean;
 }
 
 export const SurfNmsServicesDetailPlannedWork: FC<
     SurfNmsServicesDetailPlannedWorkProps
-> = ({ subscriptionId }) => {
+> = ({ groupedPlannedWork, isLoading }) => {
     const t = useTranslations('nms.services.plannedWork');
 
-    const { data, isLoading } = useGetPlannedWorkForServiceQuery({
-        subscriptionIds: [subscriptionId],
-    });
-    const plannedWorks = data ?? [];
-
-    const { actualWork, upcomingWork, pastWork } =
-        nmsPlannedWorkGroupMapper(plannedWorks);
+    const { actualWork, upcomingWork, pastWork } = groupedPlannedWork;
 
     const sections = [
         {
