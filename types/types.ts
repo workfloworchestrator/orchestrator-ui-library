@@ -409,6 +409,10 @@ export type SurfConfig = {
     cimGraphqlEndpoint: string;
     grafanaBaseUrl: string;
     networkDashboardBaseUrl: string;
+    sentry: {
+        environment: string;
+        dsn: string;
+    };
     jiraAppBaseUrl: string;
 };
 

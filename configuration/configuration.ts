@@ -69,6 +69,8 @@ export const getInitialSurfConfig = (): SurfConfig => {
         NETWORK_DASHBOARD_BASE_URL,
         FEDERATION_GRAPHQL_HOST,
         FEDERATION_GRAPHQL_PATH,
+        SENTRY_ENVIRONMENT,
+        SENTRY_DSN_URL,
         JIRA_APPLICATION_URL,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
@@ -81,6 +83,8 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'NETWORK_DASHBOARD_BASE_URL',
         'FEDERATION_GRAPHQL_HOST',
         'FEDERATION_GRAPHQL_PATH',
+        'SENTRY_ENVIRONMENT',
+        'SENTRY_DSN_URL',
         'JIRA_APPLICATION_URL',
     ]);
 
@@ -99,6 +103,10 @@ export const getInitialSurfConfig = (): SurfConfig => {
         cimGraphqlEndpoint: `${CIM_API_HOST}${CIM_GRAPHQL_PATH}`,
         grafanaBaseUrl: GRAFANA_BASE_URL,
         networkDashboardBaseUrl: NETWORK_DASHBOARD_BASE_URL,
+        sentry: {
+            environment: SENTRY_ENVIRONMENT,
+            dsn: SENTRY_DSN_URL,
+        },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,
     };
 };

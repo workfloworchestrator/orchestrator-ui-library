@@ -22,6 +22,10 @@ const emptySurfConfig: SurfConfig = {
     cimGraphqlEndpoint: '',
     grafanaBaseUrl: '',
     networkDashboardBaseUrl: '',
+    sentry: {
+        environment: '',
+        dsn: '',
+    },
     jiraAppBaseUrl: '',
 };
 

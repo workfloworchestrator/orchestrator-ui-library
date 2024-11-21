@@ -32,17 +32,32 @@ export type SurfErrorMonitoringProviderProps = {
 export const SurfErrorMonitoringProvider: FC<
     SurfErrorMonitoringProviderProps
 > = ({ children }) => {
-    const surfConfig = useContext(SurfConfigContext);
+    const { sentry } = useContext(SurfConfigContext);
+    const { environment, dsn } = sentry;
 
-    // Todo: Conditionally initialize Sentry (NOT on local dev / Okteto
-    useEffect(() => {
+    // Todo: update type of environment to be a enum
+    const initializeSentry = () => {
+        if (Sentry.getClient()) {
+            // Only one instance of Sentry is allowed
+            return;
+        }
+
+        if (
+            environment !== 'development' &&
+            environment !== 'production' &&
+            !dsn
+        ) {
+            console.warn(
+                `Sentry is not initialized: environment="${environment}", dsn="${dsn}"`,
+            );
+            return;
+        }
+
         // eslint-disable-next-line no-console
-        console.log('Initializing Sentry, here is the surfConfig', surfConfig);
+        console.log('Initializing Sentry, here is the surfConfig', sentry);
         Sentry.init({
-            // Todo: use value from surfConfig which is eventually from environment variable
-            environment: 'development',
-
-            dsn: 'https://eea0243f56039025858f12f2462dc34a@sentry.automation.surf.net/19',
+            environment,
+            dsn,
 
             // Add optional integrations for additional features
             integrations: [Sentry.replayIntegration()],
@@ -62,7 +77,11 @@ export const SurfErrorMonitoringProvider: FC<
             // Todo: remove before closing ticket https://github.com/workfloworchestrator/orchestrator-ui-library/issues/692
             debug: true,
         });
-    }, []);
+    };
+
+    useEffect(() => {
+        initializeSentry();
+    }, []); // todo: add surfConfig to dependency array
 
     const someVariableName: SurfErrorMonitoring = {
         reportError: (error) =>
