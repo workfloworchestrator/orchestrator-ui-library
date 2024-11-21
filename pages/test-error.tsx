@@ -4,9 +4,11 @@ import React from 'react';
 
 import { NextPage } from 'next';
 
-import { captureException, captureMessage } from '@sentry/core';
+import { useSurfErrorMonitoring } from '@/hooks';
 
 const TestErrorPage: NextPage = () => {
+    const { reportError, reportMessage } = useSurfErrorMonitoring();
+
     return (
         <div>
             <h1>Test Error Page</h1>
@@ -23,7 +25,7 @@ const TestErrorPage: NextPage = () => {
 
             {/* Just a message for sentry, made the level ERROR manually, seems to no appear in the prio list in Sentry */}
             <button
-                onClick={() => captureMessage('Something went wrong: MESSAGE')}
+                onClick={() => reportMessage('Something went wrong: MESSAGE')}
             >
                 [direct sentry message]
             </button>
@@ -31,7 +33,7 @@ const TestErrorPage: NextPage = () => {
             {/* Exception will not be logged in the console of the browser, but will be sent to sentry */}
             <button
                 onClick={() =>
-                    captureException(new Error('Something went wrong: ERROR'))
+                    reportError(new Error('Something went wrong: ERROR'))
                 }
             >
                 [direct sentry error]

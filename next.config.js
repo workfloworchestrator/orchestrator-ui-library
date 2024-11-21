@@ -22,6 +22,9 @@ module.exports = withSentryConfig(module.exports, {
     // For all available options, see:
     // https://github.com/getsentry/sentry-webpack-plugin#options
 
+    // release: process.env.NEXT_PUBLIC_COMMIT_SHA || 'unknown',
+    release: '0.0.0-test001',
+
     org: 'sentry',
     project: 'orchestrator-ui',
     sentryUrl: 'https://sentry.automation.surf.net/',

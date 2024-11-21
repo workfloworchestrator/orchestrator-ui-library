@@ -27,6 +27,7 @@ import {
     getInitialSurfConfig,
 } from '@/configuration';
 import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
+import { SurfErrorMonitoringProvider } from '@/contexts/SurfErrorMonitoringProvider';
 import { startPageOverrides } from '@/pages/index';
 import { subscriptionDetailOverrides } from '@/pages/subscriptions/[subscriptionId]';
 import { TranslationsProvider } from '@/translations/translationsProvider';
@@ -110,49 +111,55 @@ function CustomApp({
                         }
                         customApis={customApis}
                     >
-                        <SessionProvider session={pageProps.session}>
-                            <SurfAuthWithPolicy>
-                                <EuiProvider
-                                    colorMode={themeMode}
-                                    modify={defaultOrchestratorTheme}
-                                >
-                                    <TranslationsProvider>
-                                        <Head>
-                                            <link
-                                                rel="icon"
-                                                href="/favicon.png"
-                                            />
-                                            <title>Workflow Orchestrator</title>
-                                        </Head>
-                                        <main className="app">
-                                            <ConfirmationDialogContextWrapper>
-                                                <SurfPageTemplate
-                                                    getAppLogo={getAppLogo}
-                                                    onThemeSwitch={
-                                                        handleThemeSwitch
-                                                    }
-                                                >
-                                                    <QueryParamProvider
-                                                        adapter={NextAdapter}
-                                                        options={{
-                                                            removeDefaultsFromUrl:
-                                                                false,
-                                                            enableBatching:
-                                                                true,
-                                                        }}
+                        <SurfErrorMonitoringProvider>
+                            <SessionProvider session={pageProps.session}>
+                                <SurfAuthWithPolicy>
+                                    <EuiProvider
+                                        colorMode={themeMode}
+                                        modify={defaultOrchestratorTheme}
+                                    >
+                                        <TranslationsProvider>
+                                            <Head>
+                                                <link
+                                                    rel="icon"
+                                                    href="/favicon.png"
+                                                />
+                                                <title>
+                                                    Workflow Orchestrator
+                                                </title>
+                                            </Head>
+                                            <main className="app">
+                                                <ConfirmationDialogContextWrapper>
+                                                    <SurfPageTemplate
+                                                        getAppLogo={getAppLogo}
+                                                        onThemeSwitch={
+                                                            handleThemeSwitch
+                                                        }
                                                     >
-                                                        <Component
-                                                            {...pageProps}
-                                                        />
-                                                    </QueryParamProvider>
-                                                </SurfPageTemplate>
-                                            </ConfirmationDialogContextWrapper>
-                                            <WfoToastsList />
-                                        </main>
-                                    </TranslationsProvider>
-                                </EuiProvider>
-                            </SurfAuthWithPolicy>
-                        </SessionProvider>
+                                                        <QueryParamProvider
+                                                            adapter={
+                                                                NextAdapter
+                                                            }
+                                                            options={{
+                                                                removeDefaultsFromUrl:
+                                                                    false,
+                                                                enableBatching:
+                                                                    true,
+                                                            }}
+                                                        >
+                                                            <Component
+                                                                {...pageProps}
+                                                            />
+                                                        </QueryParamProvider>
+                                                    </SurfPageTemplate>
+                                                </ConfirmationDialogContextWrapper>
+                                                <WfoToastsList />
+                                            </main>
+                                        </TranslationsProvider>
+                                    </EuiProvider>
+                                </SurfAuthWithPolicy>
+                            </SessionProvider>
+                        </SurfErrorMonitoringProvider>
                     </StoreProvider>
                 </SurfConfigProvider>
             </OrchestratorConfigProvider>
