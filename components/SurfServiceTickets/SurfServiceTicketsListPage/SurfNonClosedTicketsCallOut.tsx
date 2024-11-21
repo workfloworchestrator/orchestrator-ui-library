@@ -10,22 +10,33 @@ import {
     EuiLink,
     EuiSpacer,
 } from '@elastic/eui';
-import { FilterQuery } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    FilterQuery,
+    GraphqlQueryVariables,
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
-import { useGetCimTicketsQuery } from '@/rtk';
-import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
+import { useGetCimTicketsGraphQlQuery } from '@/rtk';
+import { ServiceTicketListColumns, ServiceTicketProcessState } from '@/types';
 
 export const SurfNonClosedTicketsCallOut = ({
     filters,
 }: {
-    filters?: FilterQuery<ServiceTicketDefinition>[];
+    filters?: FilterQuery<ServiceTicketListColumns>[];
 }) => {
     const t = useTranslations('cim.serviceTickets');
     const router = useRouter();
-    const { data } = useGetCimTicketsQuery({
-        filters: filters,
-    });
+
+    const serviceTicketListQueryVars: GraphqlQueryVariables<ServiceTicketListColumns> =
+        {
+            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            after: 0,
+            filterBy: filters,
+        };
+
+    const { data } = useGetCimTicketsGraphQlQuery(serviceTicketListQueryVars);
+    const serviceTickets = data?.serviceTickets ?? [];
 
     const now = new Date();
     const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
@@ -36,10 +47,10 @@ export const SurfNonClosedTicketsCallOut = ({
     ];
 
     const nonClosedTickets =
-        data?.filter(
+        serviceTickets.filter(
             (ticket) =>
-                openProcessStates.includes(ticket.process_state) &&
-                oneDayAgo > new Date(ticket.start_date),
+                openProcessStates.includes(ticket.processState) &&
+                oneDayAgo > new Date(ticket.startDate),
         ) ?? [];
     if (nonClosedTickets.length < 1) {
         return null;
@@ -56,15 +67,15 @@ export const SurfNonClosedTicketsCallOut = ({
                     <EuiFlexGroup gutterSize={'xs'} direction="column">
                         {nonClosedTickets.map((ticket) => {
                             return (
-                                <EuiFlexItem grow={false} key={ticket._id}>
+                                <EuiFlexItem grow={false} key={ticket.id}>
                                     <EuiLink
                                         onClick={() =>
                                             router.push(
-                                                `${PATH_SERVICE_TICKETS}/${ticket._id}`,
+                                                `${PATH_SERVICE_TICKETS}/${ticket.id}`,
                                             )
                                         }
                                     >
-                                        {ticket.jira_ticket_id}
+                                        {ticket.jiraTicketId}
                                     </EuiLink>
                                 </EuiFlexItem>
                             );

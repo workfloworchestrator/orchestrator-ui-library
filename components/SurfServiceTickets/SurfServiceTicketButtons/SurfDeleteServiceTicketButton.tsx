@@ -12,10 +12,14 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useDeleteTicketMutation } from '@/rtk/endpoints/ticketDetail';
-import { ServiceTicketProcessState, ServiceTicketTransition } from '@/types';
+import {
+    ServiceTicketProcessState,
+    ServiceTicketTransition,
+    ServiceTicketTransitionValue,
+} from '@/types';
 
 interface WfoDeleteServiceTicketButtonProps {
-    transitionAction: ServiceTicketTransition | undefined;
+    transitionAction: ServiceTicketTransition;
     processState: ServiceTicketProcessState;
     serviceTicketId: string;
 }
@@ -56,7 +60,7 @@ export const SurfDeleteServiceTicketButton = ({
 
     return (
         (processState === ServiceTicketProcessState.NEW &&
-            transitionAction !== ServiceTicketTransition.RELATING && (
+            transitionAction !== ServiceTicketTransitionValue.RELATING && (
                 <EuiFlexItem css={{ cursor: 'pointer' }} onClick={deleteAction}>
                     <EuiButtonIcon
                         iconType={() => (

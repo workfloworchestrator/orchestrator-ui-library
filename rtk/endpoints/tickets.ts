@@ -1,10 +1,10 @@
 import {
+    BaseGraphQlResult,
     BaseQueryTypes,
-    FetchFilter,
+    GraphQlResultPage,
+    GraphqlQueryVariables,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { filterDataByCriteria } from '@orchestrator-ui/orchestrator-ui-components';
-import { FetchBaseQueryMeta } from '@reduxjs/toolkit/query';
 
 import { CIM_TICKETS_ENDPOINT } from '@/constants-surf';
 import {
@@ -12,34 +12,84 @@ import {
     CimCacheTags,
     CreateServiceTicketPayload,
     ServiceTicketDefinition,
+    ServiceTicketListColumns,
 } from '@/types';
+
+export const serviceTicketListQuery = `
+    query ServiceTicketListQuery(
+        $first: Int!
+        $after: Int!
+        $sortBy: [GraphqlSort!]
+        $filterBy: [GraphqlFilter!]
+        $query: String
+    ) {
+      notificationsWfo(
+            first: $first
+            after: $after
+            sortBy: $sortBy
+            filterBy: $filterBy
+            query: $query
+       ) {
+            page {
+                id
+                jiraTicketId
+                priority
+                openedBy
+                processState
+                startDate
+                createDate
+                lastUpdateTime
+                endDate
+                titleEn
+                titleNl
+                transitionAction
+            }
+            pageInfo {
+                endCursor
+                filterFields
+                hasNextPage
+                hasPreviousPage
+                startCursor
+                totalItems
+                sortFields
+            }
+        }
+    }
+`;
+
+type ServiceTicketListResult<T = ServiceTicketListColumns> = {
+    notificationsWfo: GraphQlResultPage<T>;
+};
+
+export type ServiceTicketListResponse = {
+    serviceTickets: ServiceTicketListColumns[];
+} & BaseGraphQlResult;
 
 const ticketsApi = orchestratorApi
     .enhanceEndpoints({ addTagTypes: [CimCacheTags.serviceTickets] })
     .injectEndpoints({
         endpoints: (build) => ({
-            getCimTickets: build.query<
-                ServiceTicketDefinition[],
-                { filters?: FetchFilter<ServiceTicketDefinition>[] }
+            getCimTicketsGraphQl: build.query<
+                ServiceTicketListResponse,
+                GraphqlQueryVariables<ServiceTicketListColumns>
             >({
-                query: () => CIM_TICKETS_ENDPOINT,
-                extraOptions: {
-                    apiName: ApiName.CIM,
-                    baseQueryType: BaseQueryTypes.fetch,
-                },
+                query: (variables) => ({
+                    document: serviceTicketListQuery,
+                    variables,
+                }),
                 transformResponse: (
-                    response: ServiceTicketDefinition[],
-                    meta: NonNullable<unknown> | FetchBaseQueryMeta | undefined,
-                    arg: { filters?: FetchFilter<ServiceTicketDefinition>[] },
-                ):
-                    | ServiceTicketDefinition[]
-                    | Promise<ServiceTicketDefinition[]> => {
-                    return arg.filters
-                        ? filterDataByCriteria<ServiceTicketDefinition>(
-                              response,
-                              arg.filters,
-                          )
-                        : response;
+                    response: ServiceTicketListResult,
+                ): ServiceTicketListResponse => {
+                    const serviceTickets = response.notificationsWfo.page;
+
+                    return {
+                        serviceTickets,
+                        pageInfo: response.notificationsWfo?.pageInfo || {},
+                    };
+                },
+                extraOptions: {
+                    apiName: ApiName.GRAPHQL_CIM,
+                    baseQueryType: BaseQueryTypes.graphql,
                 },
                 providesTags: [CimCacheTags.serviceTickets],
             }),
@@ -64,4 +114,5 @@ const ticketsApi = orchestratorApi
         }),
     });
 
-export const { useGetCimTicketsQuery, useCreateTicketMutation } = ticketsApi;
+export const { useCreateTicketMutation, useGetCimTicketsGraphQlQuery } =
+    ticketsApi;

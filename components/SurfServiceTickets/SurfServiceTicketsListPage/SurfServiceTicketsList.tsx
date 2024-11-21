@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 
 import { EuiText } from '@elastic/eui';
 import {
     ColumnType,
+    DEFAULT_PAGE_SIZES,
     DataDisplayParams,
     FilterQuery,
-    PAGE_SIZES_INCLUDING_SHOW_ALL,
+    GraphqlQueryVariables,
     Pagination,
     SortOrder,
     TableColumnKeys,
@@ -16,20 +17,18 @@ import {
     WfoTable,
     WfoTableColumnConfig,
     formatDate,
+    getDataSortHandler,
+    getPageIndexChangeHandler,
+    getPageSizeChangeHandler,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
-import { SurfTransitionActionBadge } from '@/components/SurfBadges/SurfTransitionActionBadge';
-import { SurfDeleteServiceTicketButton } from '@/components/SurfServiceTickets/SurfServiceTicketButtons/SurfDeleteServiceTicketButton';
-import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
-import { useGetCimTicketsQuery } from '@/rtk';
-import { ServiceTicketDefinition, ServiceTicketProcessState } from '@/types';
+import { SurfServiceTicketStatusBadge } from '@/components';
+import { SurfTransitionActionBadge } from '@/components';
+import { SurfDeleteServiceTicketButton } from '@/components';
+import { useGetCimTicketsGraphQlQuery } from '@/rtk';
+import { ServiceTicketListColumns, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
-import { paginateData, sortData } from '@/utils/listPageUtils';
-
-const SERVICE_TICKET_FIELD_LAST_UPDATE: keyof ServiceTicketDefinition =
-    'last_update_time';
 
 const {
     NEW,
@@ -43,40 +42,43 @@ const {
 } = ServiceTicketProcessState;
 
 export type WfoServiceTicketsListProps = {
-    alwaysOnFilters?: FilterQuery<ServiceTicketDefinition>[];
-    defaultHiddenColumns: TableColumnKeys<ServiceTicketDefinition> | undefined;
+    alwaysOnFilters?: FilterQuery<ServiceTicketListColumns>[];
+    defaultHiddenColumns: TableColumnKeys<ServiceTicketListColumns> | undefined;
     localStorageKey: string;
-    dataDisplayParams: DataDisplayParams<ServiceTicketDefinition>;
+    dataDisplayParams: DataDisplayParams<ServiceTicketListColumns>;
     setDataDisplayParam: <
         DisplayParamKey extends
-            keyof DataDisplayParams<ServiceTicketDefinition>,
+            keyof DataDisplayParams<ServiceTicketListColumns>,
     >(
         prop: DisplayParamKey,
-        value: DataDisplayParams<ServiceTicketDefinition>[DisplayParamKey],
+        value: DataDisplayParams<ServiceTicketListColumns>[DisplayParamKey],
     ) => void;
 };
 
 export const SurfServiceTicketsList = ({
     alwaysOnFilters,
     dataDisplayParams,
+    setDataDisplayParam,
 }: WfoServiceTicketsListProps) => {
     const { theme } = useOrchestratorTheme();
-    const [pageIndex, setPageIndex] = useState(0);
-    const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
-    const [dataSorting, setDataSorting] = useState<
-        WfoDataSorting<ServiceTicketDefinition>
-    >({
-        field: SERVICE_TICKET_FIELD_LAST_UPDATE,
-        sortOrder: SortOrder.DESC,
-    });
-
     const t = useTranslations('cim.serviceTickets');
+    const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
+    const dataSorting: WfoDataSorting<ServiceTicketListColumns> = {
+        field: sortBy?.field ?? 'lastUpdateTime',
+        sortOrder: sortBy?.order ?? SortOrder.ASC,
+    };
 
-    const { data, isLoading } = useGetCimTicketsQuery(
+    const serviceTicketListQueryVars: GraphqlQueryVariables<ServiceTicketListColumns> =
         {
-            filters: alwaysOnFilters,
-        },
-        { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
+            first: pageSize,
+            after: pageIndex * pageSize,
+            sortBy: sortBy,
+            filterBy: alwaysOnFilters,
+            query: queryString || undefined,
+        };
+
+    const { data, isLoading } = useGetCimTicketsGraphQlQuery(
+        serviceTicketListQueryVars,
     );
 
     const serviceTicketColorMappings: ColorMappings<ServiceTicketProcessState> =
@@ -87,7 +89,7 @@ export const SurfServiceTicketsList = ({
             [theme.colors.lightShade]: [CLOSED, ABORTED, CLOSED_WITHOUT_INFORM],
         };
 
-    const tableColumns: WfoTableColumnConfig<ServiceTicketDefinition> = {
+    const tableColumns: WfoTableColumnConfig<ServiceTicketListColumns> = {
         statusColor: {
             columnType: ColumnType.CONTROL,
             disableDefaultCellStyle: true,
@@ -96,57 +98,61 @@ export const SurfServiceTicketsList = ({
                 <WfoStatusColorField
                     color={getColorForState(
                         serviceTicketColorMappings,
-                        row.process_state,
+                        row.processState,
                     )}
                 />
             ),
         },
-        jira_ticket_id: {
+        jiraTicketId: {
             columnType: ColumnType.DATA,
             label: t('jiraTicketId'),
             width: '100px',
             renderData: (value, object) => (
                 <SurfTransitionActionBadge
-                    transitionAction={object.transition_action ?? null}
-                    processState={object.process_state}
-                    serviceTicketId={object._id}
+                    transitionAction={object.transitionAction ?? null}
+                    processState={object.processState}
+                    serviceTicketId={object.id}
                     jiraTicketId={value}
                 />
             ),
-            renderTooltip: (_, object) => object._id,
+            renderTooltip: (_, object) => object.id,
             isSortable: true,
         },
         priority: {
             columnType: ColumnType.DATA,
             label: t('priority'),
-            width: '50px',
+            width: '55px',
+            isSortable: true,
         },
-        title_nl: {
+        titleNl: {
             columnType: ColumnType.DATA,
             label: t('titleNl'),
             width: '300px',
+            isSortable: true,
         },
-        process_state: {
+        processState: {
             columnType: ColumnType.DATA,
             label: t('processState'),
             width: '100px',
             renderData: (value, object) => (
                 <SurfServiceTicketStatusBadge
-                    serviceTicketState={object.process_state}
+                    serviceTicketState={object.processState}
                 />
             ),
+            isSortable: true,
         },
-        opened_by: {
+        openedBy: {
             columnType: ColumnType.DATA,
             label: t('openedBy'),
             width: '150px',
+            isSortable: true,
         },
-        start_date: {
+        startDate: {
             columnType: ColumnType.DATA,
             label: t('startDate'),
             width: '150px',
             renderData: (date, object) =>
-                object.create_date > date ? (
+                object.createDate > date ? (
                     <EuiText color={theme.colors.dangerText} size={'s'}>
                         {formatDate(date)}
                     </EuiText>
@@ -154,18 +160,21 @@ export const SurfServiceTicketsList = ({
                     <EuiText size="s">{formatDate(date)}</EuiText>
                 ),
             renderTooltip: formatDate,
+            isSortable: true,
         },
-        create_date: {
+        createDate: {
             columnType: ColumnType.DATA,
             label: t('createDate'),
             width: '150px',
             renderData: formatDate,
+            isSortable: true,
         },
-        last_update_time: {
+        lastUpdateTime: {
             columnType: ColumnType.DATA,
             label: t('lastUpdateTime'),
             width: '150px',
             renderData: formatDate,
+            isSortable: true,
         },
         isDeletable: {
             columnType: ColumnType.DATA,
@@ -173,41 +182,33 @@ export const SurfServiceTicketsList = ({
             width: '36px',
             renderData: (_, object) => (
                 <SurfDeleteServiceTicketButton
-                    transitionAction={object.transition_action}
-                    processState={object.process_state}
-                    serviceTicketId={object._id}
+                    transitionAction={object.transitionAction}
+                    processState={object.processState}
+                    serviceTicketId={object.id}
                 />
             ),
         },
     };
 
-    const sortedData = sortData(data ? [...data] : [], dataSorting);
-    const { pageOfItems, totalItemCount } =
-        paginateData<ServiceTicketDefinition>(
-            sortedData ? sortedData : [],
-            pageIndex,
-            pageSize,
-        );
+    const { serviceTickets, pageInfo } = data || {};
 
     const pagination: Pagination = {
-        pageIndex: pageIndex,
         pageSize: pageSize,
-        totalItemCount: totalItemCount,
-        pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
-        onChangePage: setPageIndex,
-        onChangeItemsPerPage: setPageSize,
+        pageIndex: pageIndex,
+        pageSizeOptions: DEFAULT_PAGE_SIZES,
+        totalItemCount: pageInfo?.totalItems ? pageInfo.totalItems : 0,
+        onChangePage: getPageIndexChangeHandler(setDataDisplayParam),
+        onChangeItemsPerPage: getPageSizeChangeHandler(setDataDisplayParam),
     };
 
     return (
         <WfoTable
-            data={pageOfItems ? pageOfItems : []}
+            data={serviceTickets ?? []}
             isLoading={isLoading}
             columnConfig={tableColumns}
             pagination={pagination}
             dataSorting={[dataSorting]}
-            onUpdateDataSorting={(currentSort) => {
-                setDataSorting(currentSort);
-            }}
+            onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
         />
     );
 };

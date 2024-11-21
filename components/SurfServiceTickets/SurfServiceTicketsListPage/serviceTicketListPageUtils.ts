@@ -1,6 +1,6 @@
-import { WfoServiceTicketListTab } from '@/types';
+import { ServiceTicketListColumns, WfoServiceTicketListTab } from '@/types';
 
-export const getServiceTicketListTabTypeFromString = (
+export const serviceTicketListPageUtils = (
     tabId?: string,
 ): WfoServiceTicketListTab | undefined => {
     if (!tabId) {
@@ -17,3 +17,8 @@ export const getServiceTicketListTabTypeFromString = (
             return undefined;
     }
 };
+
+export const SERVICE_TICKET_FIELD_LAST_UPDATE: keyof ServiceTicketListColumns =
+    'lastUpdateTime';
+export const SERVICE_TICKET_FIELD_PROCESS_STATE: keyof ServiceTicketListColumns =
+    'processState';

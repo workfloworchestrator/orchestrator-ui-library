@@ -1,57 +1,38 @@
 import { WfoFilterTab } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SERVICE_TICKET_FIELD_PROCESS_STATE } from '@/components/SurfServiceTickets/SurfServiceTicketsListPage/serviceTicketListPageUtils';
 import {
-    ServiceTicketDefinition,
+    ServiceTicketListColumns,
     ServiceTicketProcessState,
     WfoServiceTicketListTab,
-} from '../../../types';
+} from '@/types';
+
+export const COMPLETED_SERVICE_TICKET_FILTERS = [
+    {
+        field: SERVICE_TICKET_FIELD_PROCESS_STATE,
+        value: `${ServiceTicketProcessState.CLOSED}|${ServiceTicketProcessState.ABORTED}|${ServiceTicketProcessState.CLOSED_WITHOUT_INFORM}`,
+    },
+];
+
+export const ACTIVE_SERVICE_TICKET_FILTERS = [
+    {
+        field: SERVICE_TICKET_FIELD_PROCESS_STATE,
+        value: `${ServiceTicketProcessState.OPEN}|${ServiceTicketProcessState.OPEN_ACCEPTED}|${ServiceTicketProcessState.UPDATED}|${ServiceTicketProcessState.NEW}|${ServiceTicketProcessState.OPEN_RELATED}`,
+    },
+];
 
 export const defaultServiceTicketsListTabs: WfoFilterTab<
     WfoServiceTicketListTab,
-    ServiceTicketDefinition
+    ServiceTicketListColumns
 >[] = [
     {
         id: WfoServiceTicketListTab.ACTIVE,
         translationKey: 'active',
-        alwaysOnFilters: [
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.OPEN,
-            },
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.OPEN_ACCEPTED,
-            },
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.UPDATED,
-            },
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.NEW,
-            },
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.OPEN_RELATED,
-            },
-        ],
+        alwaysOnFilters: ACTIVE_SERVICE_TICKET_FILTERS,
     },
     {
         id: WfoServiceTicketListTab.COMPLETED,
         translationKey: 'completed',
-        alwaysOnFilters: [
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.CLOSED,
-            },
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.ABORTED,
-            },
-            {
-                field: 'process_state',
-                value: ServiceTicketProcessState.CLOSED_WITHOUT_INFORM,
-            },
-        ],
+        alwaysOnFilters: COMPLETED_SERVICE_TICKET_FILTERS,
     },
 ];

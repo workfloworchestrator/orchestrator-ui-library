@@ -20,7 +20,11 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfAvatar } from '@/components/SurfAvatar/SurfAvatar';
-import { ServiceTicketLogType, ServiceTicketWithDetails } from '@/types';
+import {
+    ServiceTicketLogType,
+    ServiceTicketTransition,
+    ServiceTicketWithDetails,
+} from '@/types';
 
 interface WfoSubscriptionGeneralProps {
     serviceTicketDetail: ServiceTicketWithDetails;
@@ -39,7 +43,7 @@ export const SurfServiceTicketNotificationLog = ({
         transitionAction,
     }: {
         logCompleted: boolean;
-        transitionAction?: string;
+        transitionAction?: ServiceTicketTransition;
     }) => {
         switch (true) {
             case logCompleted:

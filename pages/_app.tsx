@@ -74,6 +74,10 @@ function CustomApp({
             apiBaseUrl: surfConfig?.cimApiBaseUrl ?? '',
         },
         {
+            apiName: ApiName.GRAPHQL_CIM,
+            apiBaseUrl: surfConfig?.cimGraphqlEndpoint ?? '',
+        },
+        {
             apiName: ApiName.GRAPHQL_FEDERATION,
             apiBaseUrl: surfConfig?.federationGraphqlEndpoint ?? '',
         },

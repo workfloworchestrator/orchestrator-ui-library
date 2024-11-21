@@ -40,7 +40,7 @@ export enum ServiceTicketProcessState {
     CLOSED_WITHOUT_INFORM = 'closed_without_inform',
 }
 
-export enum ServiceTicketTransition {
+export enum ServiceTicketTransitionValue {
     RELATING = 'relating',
     ACCEPTING = 'accepting',
     ABORTING = 'aborting',
@@ -52,6 +52,11 @@ export enum ServiceTicketTransition {
     CLOSING_WITHOUT_INFORMING = 'closing_without_informing',
 }
 
+export type ServiceTicketTransition = ServiceTicketTransitionValue | null;
+
+/**
+ * @deprecated It will be replaced eventually with ServiceTicketDefinitionGraphQl as well for the detail page
+ */
 export type ServiceTicketDefinition = {
     _id: string;
     statusColorField?: string;
@@ -67,6 +72,26 @@ export type ServiceTicketDefinition = {
     transition_action?: ServiceTicketTransition;
     isDeletable?: boolean;
 };
+
+export type ServiceTicketDefinitionGraphQl = {
+    id: string;
+    jiraTicketId: string;
+    priority: string | null;
+    openedBy: string;
+    processState: ServiceTicketProcessState;
+    startDate: string;
+    createDate: string;
+    lastUpdateTime: string;
+    titleNl: string;
+    titleEn: string | null;
+    transitionAction: ServiceTicketTransition | null;
+};
+
+export type ServiceTicketListColumns = ServiceTicketDefinitionGraphQl &
+    Omit<ServiceTicketDefinitionGraphQl, 'id'> & {
+        statusColorField: string;
+        isDeletable: boolean;
+    };
 
 export type ServiceTicketListItem = Pick<
     Process,
@@ -387,6 +412,7 @@ export type SurfConfig = {
 
 export enum ApiName {
     CIM = 'cim',
+    GRAPHQL_CIM = 'graphqlCim',
     GRAPHQL_FEDERATION = 'graphqlFederation',
 }
 
