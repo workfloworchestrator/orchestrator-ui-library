@@ -6,7 +6,7 @@ import React, {
     useEffect,
 } from 'react';
 
-import { captureException } from '@sentry/core';
+import { captureException, captureMessage } from '@sentry/core';
 import * as Sentry from '@sentry/nextjs';
 
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
@@ -69,7 +69,7 @@ export const SurfErrorMonitoringProvider: FC<
             captureException(
                 typeof error === 'string' ? new Error(error) : error,
             ),
-        reportMessage: (message) => console.error('A message:', message),
+        reportMessage: (message) => captureMessage(message),
     };
 
     return (
