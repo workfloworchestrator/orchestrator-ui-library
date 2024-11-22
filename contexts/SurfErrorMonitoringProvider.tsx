@@ -46,7 +46,6 @@ export const SurfErrorMonitoringProvider: FC<
         SentryEnvironment,
     );
 
-    // Todo: update type of environment to be a enum
     const initializeSentry = () => {
         if (Sentry.getClient()) {
             // Only one instance of Sentry is allowed
