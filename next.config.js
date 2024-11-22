@@ -10,7 +10,6 @@ module.exports = {
         defaultLocale: 'en-GB',
     },
     transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
-    productionBrowserSourceMaps: true,
 };
 
 module.exports = withSentryConfig(module.exports, {
@@ -25,7 +24,6 @@ module.exports = withSentryConfig(module.exports, {
     tunnelRoute: '/monitoring',
     hideSourceMaps: true,
     disableLogger: true,
-    automaticVercelMonitors: true,
     authToken: process.env.SENTRY_AUTH_TOKEN,
     ignore: [],
     dryRun: false,
