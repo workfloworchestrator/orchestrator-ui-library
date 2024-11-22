@@ -104,7 +104,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         grafanaBaseUrl: GRAFANA_BASE_URL,
         networkDashboardBaseUrl: NETWORK_DASHBOARD_BASE_URL,
         sentry: {
-            environment: SENTRY_ENVIRONMENT,
+            environment: SENTRY_ENVIRONMENT.toLowerCase(),
             dsn: SENTRY_DSN_URL,
         },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,

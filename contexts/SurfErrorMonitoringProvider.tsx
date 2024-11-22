@@ -10,6 +10,12 @@ import { captureException, captureMessage } from '@sentry/core';
 import * as Sentry from '@sentry/nextjs';
 
 import { SurfConfigContext } from '@/contexts/SurfConfigContext';
+import { parseStringToEnum } from '@/utils';
+
+export enum SentryEnvironment {
+    development = 'development',
+    production = 'production',
+}
 
 export type SurfErrorMonitoring = {
     reportError: (error: Error | string) => void;
@@ -35,6 +41,11 @@ export const SurfErrorMonitoringProvider: FC<
     const { sentry } = useContext(SurfConfigContext);
     const { environment, dsn } = sentry;
 
+    const parsedSentryEnvironment = parseStringToEnum<SentryEnvironment>(
+        environment,
+        SentryEnvironment,
+    );
+
     // Todo: update type of environment to be a enum
     const initializeSentry = () => {
         if (Sentry.getClient()) {
@@ -42,32 +53,26 @@ export const SurfErrorMonitoringProvider: FC<
             return;
         }
 
-        if (
-            environment !== 'development' &&
-            environment !== 'production' &&
-            !dsn
-        ) {
+        if (parsedSentryEnvironment === null || !dsn) {
             console.warn(
                 `Sentry is not initialized: environment="${environment}", dsn="${dsn}"`,
             );
             return;
         }
 
-        // eslint-disable-next-line no-console
-        console.log('Initializing Sentry, here is the surfConfig', sentry);
         Sentry.init({
-            environment,
             dsn,
+            environment: parsedSentryEnvironment,
             integrations: [Sentry.replayIntegration()],
-            tracesSampleRate: 1,
             replaysSessionSampleRate: 0.1,
             replaysOnErrorSampleRate: 1.0,
+            tracesSampleRate: 1,
         });
     };
 
     useEffect(() => {
         initializeSentry();
-    }, []); // todo: add surfConfig to dependency array
+    }, []);
 
     const someVariableName: SurfErrorMonitoring = {
         reportError: (error) =>
