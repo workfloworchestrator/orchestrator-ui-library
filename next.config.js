@@ -11,9 +11,6 @@ module.exports = {
     },
     transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
     productionBrowserSourceMaps: true,
-    sentry: {
-        widenClientFileUpload: true,
-    },
 };
 
 module.exports = withSentryConfig(module.exports, {
@@ -22,7 +19,6 @@ module.exports = withSentryConfig(module.exports, {
     project: 'orchestrator-ui',
     sentryUrl: 'https://sentry.automation.surf.net/',
     silent: !process.env.CI,
-    widenClientFileUpload: true,
     reactComponentAnnotation: {
         enabled: true,
     },
