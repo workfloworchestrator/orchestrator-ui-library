@@ -98,5 +98,5 @@ deploy:
         --set env.OPA_CLIENT_ID="${OPA_CLIENT_ID:-$DEFAULT_OPA_CLIENT_ID}"
         --set env.NEXTAUTH_URL="${NEXTAUTH_URL:-https://${URL_P}.test.automation.surf.net/api/auth}"
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
-        --set env.CIM_GRAPHQL_PATH="https://${URL_P}.test.automation.surf.net/cim/graphql"
+        --set env.CIM_GRAPHQL_PATH="/cim/graphql"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui
