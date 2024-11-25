@@ -81,6 +81,7 @@ export type ServiceTicketDefinitionGraphQl = {
     processState: ServiceTicketProcessState;
     startDate: string;
     createDate: string;
+    endDate: string;
     lastUpdateTime: string;
     titleNl: string;
     titleEn: string | null;

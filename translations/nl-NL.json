@@ -6,6 +6,7 @@
             "titleNl": "Titel",
             "processState": "Status",
             "startDate": "Starttijd",
+            "endDate": "Eindtijd",
             "openedBy": "Geopened door",
             "createDate": "Aangemaakt",
             "lastUpdateTime": "Laatst aangepast",

@@ -6,6 +6,7 @@
             "titleNl": "Title",
             "processState": "State",
             "startDate": "Start time",
+            "endDate": "End time",
             "openedBy": "Opened by",
             "createDate": "Created on",
             "lastUpdateTime": "Updated on",
