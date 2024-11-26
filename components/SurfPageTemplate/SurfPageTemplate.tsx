@@ -47,6 +47,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                         path={PATH_SERVICE_TICKETS}
                         translationString="Service Tickets"
                         isSelected={router.pathname === PATH_SERVICE_TICKETS}
+                        hasSubItems={true}
                     />
                 ),
             },
