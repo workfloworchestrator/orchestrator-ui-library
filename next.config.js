@@ -12,8 +12,9 @@ module.exports = {
     transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
 };
 
+// TODO only use with sentry if DISABLE_SENTRY == 0
 module.exports = withSentryConfig(module.exports, {
-    release: 'Todo:UseLibVersion',
+    // release: 'Todo:UseLibVersion',
     org: 'sentry',
     project: 'orchestrator-ui',
     sentryUrl: 'https://sentry.automation.surf.net/',

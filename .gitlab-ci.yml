@@ -78,8 +78,20 @@ build app:
     - apt update && apt -y install jq
     - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
     - export NEXT_TELEMETRY_DISABLED=1
+    # TODO Only build with sentry for real dev and production builds and sentry test builds
+    #      e.g. not for merge request events
+    # Do no separate the below 2 lines, echo $? captures the previous' command exit status
+    # production build: triggered by $CI_COMMIT_TAG niet leeg
+    # dev build triggered by $CI_COMMIT_BRANCH == main
+    # sentry test build triggered by manually setting SENTRY_DISABLED to
+    # combine in different test predicates with test .... || test .... and assign to DISABLE_SENTRY
+    - test $CI_PIPELINE_SOURCE = 'merge_request_event'
+    - export DISABLE_SENTRY=(echo $?)
+    # Build
     - npm ci
     - npm run build
+    # Clean up Sentry map files so we can upload build artifacts (too big)
+    - find .next -type f -name '*.map' -delete
   variables:
     APP_NAME: "${APP_NAME}"
     APP_VERSION: "${APP_VERSION}"
