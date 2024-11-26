@@ -77,6 +77,7 @@ build app:
     - echo "Build application ($APP_NAME:$APP_VERSION)"
     - apt update && apt -y install jq
     - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
+    # TODO - echo "const VERSION = ${APP_VERSION};" >> src/app/version.tsx
     - export NEXT_TELEMETRY_DISABLED=1
     # TODO Only build with sentry for real dev and production builds and sentry test builds
     #      e.g. not for merge request events
@@ -98,7 +99,8 @@ build app:
   stage: build
   artifacts:
     paths:
-      - .next
+      - .next/standalone
+      - .next/static
       - public
   needs: ["define build vars", "linting-and-prettier", "unit-tests"]
   rules:
