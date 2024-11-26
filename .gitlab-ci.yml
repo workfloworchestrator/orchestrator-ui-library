@@ -90,8 +90,8 @@ build app:
     # dev build triggered by $CI_COMMIT_BRANCH == main
     # sentry test build triggered by manually setting SENTRY_DISABLED to
     # combine in different test predicates with test .... || test .... and assign to DISABLE_SENTRY
-    - test $CI_PIPELINE_SOURCE = 'merge_request_event'
-    - export DISABLE_SENTRY=(echo $?)
+    # - test $CI_PIPELINE_SOURCE = 'merge_request_event'
+    # - export DISABLE_SENTRY=(echo $?)
     # Build
     - npm ci
     - npm run build
