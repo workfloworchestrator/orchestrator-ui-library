@@ -12,7 +12,7 @@ module.exports = {
     transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
 };
 
-// TODO only use with sentry if DISABLE_SENTRY == 0
+// TODO only use with sentry if TRACING_ENABLED == 1
 module.exports = withSentryConfig(module.exports, {
     // release: 'Todo:UseLibVersion',
     org: 'sentry',
