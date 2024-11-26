@@ -10,7 +10,6 @@ import {
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoInlineNoteEdit,
-    WfoLoading,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -19,7 +18,7 @@ import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisCustomersPageProps = {
-    groupedData: GroupedData<RelatedSubscriptionForChassis> | undefined;
+    groupedData: GroupedData<RelatedSubscriptionForChassis>;
     isFetching: boolean;
 };
 
@@ -27,10 +26,6 @@ export const SurfNmsChassisCustomersPage: FC<
     SurfNmsChassisCustomersPageProps
 > = ({ groupedData, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
-
-    if (!groupedData || isFetching) {
-        return <WfoLoading />;
-    }
 
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
@@ -80,7 +75,7 @@ export const SurfNmsChassisCustomersPage: FC<
 
     return (
         <>
-            <EuiSpacer />
+            <EuiSpacer size="s" />
             <WfoGroupedTable
                 data={groupedData}
                 columnConfig={columnConfig}

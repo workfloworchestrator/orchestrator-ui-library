@@ -15,7 +15,6 @@ import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
-    WfoLoading,
     WfoSubscriptionDetailGeneralConfiguration,
     WfoSubscriptionStatusBadge,
     WfoValueOnlyTable,
@@ -50,6 +49,7 @@ export const SurfNmsChassisGeneralPage = ({
     const tDetail = useTranslations('nms.chassis.detail.general');
 
     const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
+
     const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
     const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(
         chassisSubscription,
@@ -174,9 +174,7 @@ export const SurfNmsChassisGeneralPage = ({
         },
     ];
 
-    return isFetching ? (
-        <WfoLoading />
-    ) : (
+    return (
         <EuiFlexGrid direction="row">
             {defaultConfiguration.map(({ id, node }) => (
                 <EuiFlexItem key={id}>{node}</EuiFlexItem>

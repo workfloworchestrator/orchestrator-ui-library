@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    WfoLoading,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -96,10 +95,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         },
     };
 
-    if (!ports) {
-        return <WfoLoading />;
-    }
-
     const mappedData = mapNmsPortsToNmsPortTableListItems(ports);
     const sortedData = mappedData.toSorted((left, right) =>
         portComparator(left.port, right.port),
@@ -107,7 +102,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
     return (
         <>
-            <EuiSpacer />
+            <EuiSpacer size="xl" />
             <WfoNestedTable
                 data={sortedData}
                 columnConfig={columns}
