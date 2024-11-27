@@ -90,7 +90,7 @@ build app:
     # - export DEV_OR_PRD_BUILD=$(echo $?)  # 0 if pipeline is a branch or main, otherwise 1
     # - export TRACING_ENABLED=$((! $DEV_OR_PRD_BUILD))  # enable if dev or prd build (so 0), otherwise disable
     # - echo $DEV_OR_PRD_BUILD $TRACING_ENABLED
-    - export TRACING_ENABLED=$(( ! $(test "$CI_COMMIT_TAG" != '' -o "$CI_COMMIT_BRANCH" = 'main') ))
+    - export TRACING_ENABLED=$(( ("$CI_COMMIT_TAG" != '') || ("$CI_COMMIT_BRANCH" = 'main') ))
     # Build
     - npm ci
     - npm run build
