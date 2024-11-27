@@ -24,12 +24,16 @@ console.log('Next Config, app version: ', process.env.APP_VERSION);
 
 if (process.env.TRACING_ENABLED === '1') {
     console.log('Tracing is ENABLED');
+    console.log(
+        `Release for sentry: ${process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`}`,
+    );
     module.exports = withSentryConfig(module.exports, {
-        // release: 'Todo:UseLibVersion',
+        release:
+            process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`,
         org: 'sentry',
         project: 'orchestrator-ui',
         sentryUrl: 'https://sentry.automation.surf.net/',
-        // silent: !process.env.CI,
+        silent: !process.env.CI,
         reactComponentAnnotation: {
             enabled: true,
         },
