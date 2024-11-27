@@ -120,6 +120,14 @@ query VlansForPortSubscription($id: ID!, $inUseBySubscriptionStatusFilter: [Stri
             }
           }
         }
+      }   
+      ... on NsistpSubscription {
+        settings {
+          sap {
+            portSubscriptionId
+            vlanrange
+          }
+        }
       }
     }
   }
