@@ -91,6 +91,9 @@ build app:
     # - export TRACING_ENABLED=$((! $DEV_OR_PRD_BUILD))  # enable if dev or prd build (so 0), otherwise disable
     # - echo $DEV_OR_PRD_BUILD $TRACING_ENABLED
     - export TRACING_ENABLED=$(! ( [ "$CI_COMMIT_TAG" != '' ] || [ "$CI_COMMIT_BRANCH" = 'main' ] ); echo $? )
+    - echo CI_COMMIT_TAG=\"$CI_COMMIT_TAG\"
+    - echo CI_COMMIT_BRANCH=\"$CI_COMMIT_BRANCH\"
+    - echo TRACING_ENABLED=\"$TRACING_ENABLED\"
     # Build
     - npm ci
     - npm run build

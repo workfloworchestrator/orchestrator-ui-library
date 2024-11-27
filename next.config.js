@@ -14,7 +14,7 @@ module.exports = {
 
 console.log('Next Config, app version: ', process.env.APP_VERSION);
 
-if (process.env.TRACING_ENABLED) {
+if (process.env.TRACING_ENABLED === '1') {
     console.log('Tracing is ENABLED');
     module.exports = withSentryConfig(module.exports, {
         // release: 'Todo:UseLibVersion',
