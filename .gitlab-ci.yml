@@ -94,6 +94,7 @@ build app:
     - echo CI_COMMIT_TAG=\"$CI_COMMIT_TAG\"
     - echo CI_COMMIT_BRANCH=\"$CI_COMMIT_BRANCH\"
     - echo TRACING_ENABLED=\"$TRACING_ENABLED\"
+    - echo CI=\"$CI\"
     # Build
     - npm ci
     - npm run build

@@ -14,6 +14,14 @@ module.exports = {
 
 console.log('Next Config, app version: ', process.env.APP_VERSION);
 
+// https://www.onlinegdb.com/online_bash_shell
+// export CI_COMMIT_TAG=""
+// export CI_COMMIT_BRANCH="mains"
+// export TRACING_ENABLED=$(! ( [ "$CI_COMMIT_TAG" != '' ] || [ "$CI_COMMIT_BRANCH" = 'main' ] ); echo $? )
+// echo CI_COMMIT_TAG=\"$CI_COMMIT_TAG\"
+// echo CI_COMMIT_BRANCH=\"$CI_COMMIT_BRANCH\"
+// echo TRACING_ENABLED=\"$TRACING_ENABLED\"
+
 if (process.env.TRACING_ENABLED === '1') {
     console.log('Tracing is ENABLED');
     module.exports = withSentryConfig(module.exports, {
@@ -21,7 +29,7 @@ if (process.env.TRACING_ENABLED === '1') {
         org: 'sentry',
         project: 'orchestrator-ui',
         sentryUrl: 'https://sentry.automation.surf.net/',
-        silent: !process.env.CI,
+        // silent: !process.env.CI,
         reactComponentAnnotation: {
             enabled: true,
         },
