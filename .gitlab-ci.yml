@@ -130,6 +130,7 @@ build image:
     - name: 'docker:20.10.12-dind'
       command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
   stage: build
+  needs: ["define build vars", "build app"]
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
@@ -146,6 +147,7 @@ build chart:
     CI_APPLICATION_TAG: "${CI_APPLICATION_TAG}"
   stage: build
   image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+  needs: ["define build vars", "build image"]
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
