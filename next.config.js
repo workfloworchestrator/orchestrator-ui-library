@@ -12,21 +12,7 @@ module.exports = {
     transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
 };
 
-console.log('Next Config, app version: ', process.env.APP_VERSION);
-
-// https://www.onlinegdb.com/online_bash_shell
-// export CI_COMMIT_TAG=""
-// export CI_COMMIT_BRANCH="mains"
-// export TRACING_ENABLED=$(! ( [ "$CI_COMMIT_TAG" != '' ] || [ "$CI_COMMIT_BRANCH" = 'main' ] ); echo $? )
-// echo CI_COMMIT_TAG=\"$CI_COMMIT_TAG\"
-// echo CI_COMMIT_BRANCH=\"$CI_COMMIT_BRANCH\"
-// echo TRACING_ENABLED=\"$TRACING_ENABLED\"
-
 if (process.env.TRACING_ENABLED === '1') {
-    console.log('Tracing is ENABLED');
-    console.log(
-        `Release for sentry: ${process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`}`,
-    );
     module.exports = withSentryConfig(module.exports, {
         release:
             process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`,
@@ -45,5 +31,5 @@ if (process.env.TRACING_ENABLED === '1') {
         dryRun: false,
     });
 } else {
-    console.log('Tracing is DISABLED');
+    console.warn('Tracing is DISABLED');
 }
