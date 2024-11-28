@@ -55,8 +55,6 @@ linting-and-prettier:
     - npm run lint
     - npm run prettier
   rules:
-    - if: $CI_COMMIT_BRANCH == "692-sentry"
-      when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
@@ -69,8 +67,6 @@ unit-tests:
     - npm ci
     - npm run test
   rules:
-    - if: $CI_COMMIT_BRANCH == "692-sentry"
-      when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
@@ -104,9 +100,10 @@ build app:
   stage: build
   artifacts:
     paths:
-      - .next/standalone
-      - .next/static
+      - .next
       - public
+    exclude:
+      - "*.map"
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == "main"
