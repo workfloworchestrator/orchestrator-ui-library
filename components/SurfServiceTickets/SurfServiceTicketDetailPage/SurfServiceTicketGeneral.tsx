@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -8,6 +8,7 @@ import {
     EuiFlexGrid,
     EuiFlexGroup,
     EuiFlexItem,
+    EuiLink,
     EuiLoadingSpinner,
     EuiSpacer,
     EuiText,
@@ -29,6 +30,7 @@ import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBad
 import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
 import { SurfBackgroundJobLogs } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfBackgroundJobLogs';
 import { acceptImpactEnabledValues } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
+import { SurfConfigContext } from '@/contexts';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useAcceptImpactMutation } from '@/rtk/endpoints/ticketDetail';
 import {
@@ -51,6 +53,7 @@ export const SurfServiceTicketGeneral = ({
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
+    const { jiraAppBaseUrl } = useContext(SurfConfigContext);
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
     const customersToInform = serviceTicketDetail.customers_to_inform.length;
@@ -89,7 +92,14 @@ export const SurfServiceTicketGeneral = ({
         },
         {
             key: t('jiraTicketId'),
-            value: serviceTicketDetail.jira_ticket_id,
+            value: (
+                <EuiLink
+                    target="_blank"
+                    href={`${jiraAppBaseUrl}/${serviceTicketDetail.jira_ticket_id}`}
+                >
+                    {serviceTicketDetail.jira_ticket_id}
+                </EuiLink>
+            ),
         },
         ...toOptionalArrayEntry(
             {

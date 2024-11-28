@@ -409,6 +409,7 @@ export type SurfConfig = {
     cimGraphqlEndpoint: string;
     grafanaBaseUrl: string;
     networkDashboardBaseUrl: string;
+    jiraAppBaseUrl: string;
 };
 
 export enum ApiName {

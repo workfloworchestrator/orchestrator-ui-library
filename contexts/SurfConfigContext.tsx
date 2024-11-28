@@ -22,6 +22,7 @@ const emptySurfConfig: SurfConfig = {
     cimGraphqlEndpoint: '',
     grafanaBaseUrl: '',
     networkDashboardBaseUrl: '',
+    jiraAppBaseUrl: '',
 };
 
 export const SurfConfigContext = createContext<SurfConfig>(emptySurfConfig);
