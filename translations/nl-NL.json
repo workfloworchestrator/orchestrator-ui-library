@@ -197,6 +197,7 @@
                     "vlanRange": "VLAN range",
                     "port": "Poort",
                     "status": "Status",
+                    "subscriptionId": "Abonnement ID",
                     "description": "Beschrijving",
                     "speed": "Snelheid",
                     "patch": "Patch",
@@ -233,6 +234,7 @@
             "productType": "Product Type",
             "customer": "Klant",
             "note": "Notitie",
+            "subscriptionId": "Abonnement ID",
             "tabs": {
                 "serviceConfiguration": "Service configuratie",
                 "general": "Algemeen",
@@ -266,6 +268,7 @@
                     "node": "Node",
                     "device": "Poort",
                     "status": "Status",
+                    "subscriptionId": "Abonnement ID",
                     "description": "Omschrijving",
                     "customerDescription": "Klant omschrijving",
                     "speed": "Snelheid",

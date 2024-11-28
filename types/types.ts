@@ -583,7 +583,7 @@ export type NmsServiceListItem = Omit<
 > & {
     productType: string;
     status: NmsServiceStatus;
-    subscriptionId?: Subscription['subscriptionId']; // We make it optional because it's not a column in the table, it's only used to create the link
+    subscriptionId: Subscription['subscriptionId']; // We make it optional because it's not a column in the table, it's only used to create the link
 };
 
 export enum NmsServiceStatus {
@@ -600,7 +600,7 @@ export type NmsCustomerDetailPortsListItem = {
     speed: string;
     patch: string;
     subscriptionId?: string;
-    portSubscriptionId?: string;
+    portSubscriptionId: string;
 };
 
 export type NmsServiceDetail = Omit<

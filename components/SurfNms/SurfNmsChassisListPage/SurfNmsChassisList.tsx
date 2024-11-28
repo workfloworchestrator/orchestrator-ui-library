@@ -14,6 +14,7 @@ import {
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
     WfoInlineNoteEdit,
+    WfoSubscriptionStatusBadge,
     getDataSortHandler,
     getPageIndexChangeHandler,
     getPageSizeChangeHandler,
@@ -110,6 +111,9 @@ export const SurfNmsChassisList = ({
             status: {
                 columnType: ColumnType.DATA,
                 label: t('status'),
+                renderData: (value) => (
+                    <WfoSubscriptionStatusBadge status={value} />
+                ),
             },
             note: {
                 columnType: ColumnType.DATA,

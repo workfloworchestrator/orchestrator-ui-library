@@ -15,6 +15,7 @@ import {
     TableColumnKeys,
     WfoDataSorting,
     WfoError,
+    WfoFirstPartUUID,
     WfoTable,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -90,7 +91,7 @@ export const SurfNmsCustomerPortsList = ({
                 columnType: ColumnType.DATA,
                 label: t('device'),
                 isSortable: true,
-                width: '100',
+                width: '75',
             },
             status: {
                 columnType: ColumnType.DATA,
@@ -100,6 +101,15 @@ export const SurfNmsCustomerPortsList = ({
                 renderData: (value) => (
                     <SurfNmsServiceStatusBadge serviceStatus={value} />
                 ),
+            },
+            subscriptionId: {
+                columnType: ColumnType.DATA,
+                label: t('subscriptionId'),
+                width: '50',
+                renderData: (_, row) => (
+                    <WfoFirstPartUUID UUID={row.portSubscriptionId} />
+                ),
+                renderTooltip: (_, row) => row.portSubscriptionId,
             },
             description: {
                 columnType: ColumnType.DATA,

@@ -15,6 +15,7 @@ import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
+    WfoInlineNoteEdit,
     WfoSubscriptionDetailGeneralConfiguration,
     WfoSubscriptionStatusBadge,
     WfoValueOnlyTable,
@@ -24,7 +25,6 @@ import {
 
 import { ProductType, getGrafanaPath } from '@/components';
 import { SurfConfigContext } from '@/contexts';
-import { NmsChassisDetail } from '@/types';
 
 import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
 
@@ -55,33 +55,25 @@ export const SurfNmsChassisGeneralPage = ({
         chassisSubscription,
     )}`;
 
-    const chassisDetail: NmsChassisDetail = {
-        description: chassisSubscription.description,
-        subscriptionId: chassisSubscription.subscriptionId,
-        status: chassisSubscription.status,
-        insync: chassisSubscription.insync,
-        note: chassisSubscription.note,
-    };
+    const { description, subscriptionId, status, note } = chassisSubscription;
 
     const subscriptionDetailBlockData = [
         {
             key: tDetail('subscriptionDescription'),
-            value: chassisDetail.description,
+            value: description,
         },
         {
             key: tDetail('subscriptionId'),
             value: (
-                <Link
-                    href={`${PATH_SUBSCRIPTIONS}/${chassisDetail.subscriptionId}`}
-                >
-                    {chassisDetail.subscriptionId}
+                <Link href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}>
+                    {subscriptionId}
                 </Link>
             ),
-            textToCopy: chassisDetail.subscriptionId,
+            textToCopy: subscriptionId,
         },
         {
             key: tDetail('status'),
-            value: <WfoSubscriptionStatusBadge status={chassisDetail.status} />,
+            value: <WfoSubscriptionStatusBadge status={status} />,
         },
         {
             key: tDetail('insync'),
@@ -121,7 +113,12 @@ export const SurfNmsChassisGeneralPage = ({
         },
         {
             key: tDetail('note'),
-            value: chassisDetail.note ?? '-',
+            value: (
+                <WfoInlineNoteEdit
+                    subscriptionId={subscriptionId}
+                    value={note}
+                />
+            ),
         },
     ];
 

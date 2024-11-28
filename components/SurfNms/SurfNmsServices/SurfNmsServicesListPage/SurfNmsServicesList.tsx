@@ -13,6 +13,7 @@ import {
     WfoAdvancedTable,
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
+    WfoFirstPartUUID,
     WfoInlineNoteEdit,
     getDataSortHandler,
     getPageIndexChangeHandler,
@@ -51,6 +52,13 @@ export const SurfNmsServicesList = ({
 
     const defaultTableColumns: WfoAdvancedTableColumnConfig<NmsServiceListItem> =
         {
+            subscriptionId: {
+                label: t('subscriptionId'),
+                width: '5%',
+                columnType: ColumnType.DATA,
+                renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+                renderTooltip: (value) => value,
+            },
             description: {
                 columnType: ColumnType.DATA,
                 label: t('description'),
@@ -64,7 +72,7 @@ export const SurfNmsServicesList = ({
             status: {
                 columnType: ColumnType.DATA,
                 label: t('status'),
-                width: '20%',
+                width: '10%',
                 renderData: (cellValue) => (
                     <SurfNmsServiceStatusBadge
                         serviceStatus={(cellValue as NmsServiceStatus) ?? ''}

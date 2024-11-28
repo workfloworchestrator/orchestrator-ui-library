@@ -44,6 +44,13 @@ export const SurfNmsChassisCustomersPage: FC<
                 />
             ),
         },
+        subscriptionId: {
+            label: t('common.subscriptionId'),
+            width: '75',
+            columnType: ColumnType.DATA,
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+            renderTooltip: (value) => value,
+        },
         description: {
             label: t('common.description'),
             columnType: ColumnType.DATA,
@@ -52,12 +59,6 @@ export const SurfNmsChassisCustomersPage: FC<
                     {value}
                 </Link>
             ),
-        },
-        subscriptionId: {
-            label: t('common.subscriptionId'),
-            width: '75',
-            columnType: ColumnType.DATA,
-            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         note: {
             label: t('common.note'),

@@ -90,6 +90,13 @@ export const SurfNmsCustomerServicesTab: FC<
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
         },
+        subscriptionId: {
+            label: t('subscriptionId'),
+            width: '120',
+            columnType: ColumnType.DATA,
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+            renderTooltip: (value) => value,
+        },
         description: {
             label: t('description'),
             columnType: ColumnType.DATA,
@@ -103,12 +110,6 @@ export const SurfNmsCustomerServicesTab: FC<
             label: t('customerDescription'),
             columnType: ColumnType.DATA,
             renderData: (value) => matchCustomerDescription(value),
-        },
-        subscriptionId: {
-            label: t('subscriptionId'),
-            width: '120',
-            columnType: ColumnType.DATA,
-            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
         },
         note: {
             columnType: ColumnType.DATA,

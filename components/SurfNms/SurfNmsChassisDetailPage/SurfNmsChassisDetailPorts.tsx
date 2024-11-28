@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    WfoFirstPartUUID,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -43,14 +44,20 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         status: {
             columnType: ColumnType.DATA,
             label: t('status'),
-            width: '120',
+            width: '50',
             isFilterable: false,
             isSortable: false,
             renderData: (cellValue) => (
                 <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
             ),
         },
-
+        subscriptionId: {
+            columnType: ColumnType.DATA,
+            label: t('subscriptionId'),
+            width: '75',
+            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+            renderTooltip: (value) => value,
+        },
         description: {
             columnType: ColumnType.DATA,
             label: t('description'),
