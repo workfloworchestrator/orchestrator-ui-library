@@ -5,16 +5,23 @@ import { useTranslations } from 'next-intl';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    WfoGroupedTable,
+    WfoLoading,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
+    groupData,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     ProductType,
     SurfNmsServiceStatusBadge,
     WfoNestedTable,
+    WfoTdFullWidth,
     mapNmsPortsToNmsPortTableListItems,
 } from '@/components';
+import { WfoInnerNestedTable } from '@/components/WfoNestedTable/WfoInnerNestedTable';
+import { getWfoNestedTableStyles } from '@/components/WfoNestedTable/styles';
 import { PORT_SPEED_VCG } from '@/constants-surf';
 import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
@@ -32,6 +39,9 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     isFetching,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
+    const { innerTableStyle } = useWithOrchestratorTheme(
+        getWfoNestedTableStyles,
+    );
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -107,8 +117,77 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         portComparator(left.port, right.port),
     );
 
+    // Grouped Data POC
+    type TestData = {
+        testName: string;
+        testGroup: string;
+    };
+
+    const testData: TestData[] = [
+        {
+            testName: 'Test 1',
+            testGroup: 'Group 1',
+        },
+        {
+            testName: 'Test 2',
+            testGroup: 'Group 1',
+        },
+        {
+            testName: 'Test 3',
+            testGroup: 'Group 2',
+        },
+        {
+            testName: 'Test 4',
+            testGroup: 'Group 2',
+        },
+    ];
+
+    const groupedData = groupData(testData, [(data) => data.testGroup]);
+
+    const groupedTableColumnConfig: WfoTableColumnConfig<TestData> = {
+        testName: {
+            columnType: ColumnType.DATA,
+            label: 'Test Name',
+        },
+        testGroup: {
+            columnType: ColumnType.DATA,
+            label: 'Test Group',
+        },
+    };
+
     return (
         <>
+            {/*<h1>Test</h1>*/}
+            {/*/!* Grouped table need more margin left *!/*/}
+            {/*<WfoNestedTable*/}
+            {/*    data={sortedData}*/}
+            {/*    columnConfig={columns}*/}
+            {/*    isLoading={isFetching}*/}
+            {/*    uniqueRowId="port"*/}
+            {/*>*/}
+            {/*    /!*{(row) => (*!/*/}
+            {/*    /!*    <WfoTdFullWidth>*!/*/}
+            {/*    /!*        <WfoGroupedTable*!/*/}
+            {/*    /!*            data={groupedData}*!/*/}
+            {/*    /!*            columnConfig={groupedTableColumnConfig}*!/*/}
+            {/*    /!*            groupNameLabel="Test Data"*!/*/}
+            {/*    /!*            isLoading={false}*!/*/}
+            {/*    /!*            css={innerTableStyle}*!/*/}
+            {/*    /!*        />*!/*/}
+            {/*    /!*    </WfoTdFullWidth>*!/*/}
+            {/*    /!*)}*!/*/}
+            {/*    {(row) => (*/}
+            {/*        <WfoInnerNestedTable*/}
+            {/*            data={groupedData}*/}
+            {/*            columnConfig={groupedTableColumnConfig}*/}
+            {/*            groupNameLabel="Test Data"*/}
+            {/*            isLoading={false}*/}
+            {/*            css={innerTableStyle}*/}
+            {/*        />*/}
+            {/*    )}*/}
+            {/*</WfoNestedTable>*/}
+
+            {/*<div>------------</div>*/}
             <EuiSpacer size="xl" />
             <WfoNestedTable
                 data={sortedData}

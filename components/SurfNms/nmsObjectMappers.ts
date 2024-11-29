@@ -77,7 +77,8 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
     }
     const { inUseBy } = subscriptionWithInUseBy;
 
-    return inUseBy?.flatMap((subscription: InUseBySubscription) => {
+    console.log({ inUseBy });
+    return inUseBy.flatMap((subscription: InUseBySubscription) => {
         const { saps, description, subscriptionId } = subscription;
         return saps?.flatMap((sap: Sap) => {
             return {

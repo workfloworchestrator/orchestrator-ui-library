@@ -14,10 +14,16 @@ export const vlansForPortSubscription = `
 query VlansForPortSubscription($id: ID!, $inUseBySubscriptionStatusFilter: [String!]) {
   subscription(id: $id) {
     subscriptionId
-    inUseBy(filter: { statuses: $inUseBySubscriptionStatusFilter }) {
+    inUseBy(filter: { statuses: $inUseBySubscriptionStatusFilter,  recurseProductTypes: ["Port"], recurseDepthLimit: 10}) {
       __typename
       subscriptionId
       description
+      product {
+        type
+      }
+      inUseBy {
+        subscriptionId
+      }
       ... on Sn8LightPathSubscription {
         vc {
           saps {
@@ -238,6 +244,7 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
                         const filteredSaps = saps.filter(
                             (sap) => sap.portSubscriptionId === subscriptionId,
                         );
+                        console.log({ filteredSaps, saps });
                         return {
                             description: inUseBySubscriptionFromApi.description,
                             saps: filteredSaps,
@@ -246,6 +253,9 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
                         };
                     },
                 );
+
+                console.log({ inUseBy, inUseBySubscriptions });
+
                 return {
                     subscriptionId: subscriptionId,
                     inUseBy: inUseBySubscriptions,

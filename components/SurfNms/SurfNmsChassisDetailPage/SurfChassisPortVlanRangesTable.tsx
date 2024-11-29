@@ -46,7 +46,9 @@ export const SurfChassisPortVlanRangesTable = ({
     const { data, isLoading } = useGetVlansForPortSubscriptionQuery(
         graphqlQueryVariables,
     );
+
     const mappedData = mapNmsSubscriptionToNmsVlanListItems(data);
+    console.log({ data, mappedData }); // Todo: 10 entries gets reduced to 4 --> check why
 
     const columnConfig: WfoTableColumnConfig<NmsPortTableExpandedRowColumns> = {
         vlanRange: {
