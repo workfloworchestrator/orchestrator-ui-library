@@ -1,11 +1,9 @@
-import React, {
-    FC,
-    ReactNode,
-    createContext,
-    useContext,
-    useEffect,
-} from 'react';
+import React, { FC, ReactNode, useContext, useEffect } from 'react';
 
+import {
+    WfoErrorMonitoring,
+    WfoErrorMonitoringProvider,
+} from '@orchestrator-ui/orchestrator-ui-components';
 import { captureException, captureMessage } from '@sentry/core';
 import * as Sentry from '@sentry/nextjs';
 
@@ -16,20 +14,6 @@ export enum SentryEnvironment {
     development = 'development',
     production = 'production',
 }
-
-export type SurfErrorMonitoring = {
-    reportError: (error: Error | string) => void;
-    reportMessage: (message: string) => void;
-};
-
-const emptySurfErrorMonitoring: SurfErrorMonitoring = {
-    reportError: () => {},
-    reportMessage: () => {},
-};
-
-export const SurfErrorMonitoringContext = createContext<SurfErrorMonitoring>(
-    emptySurfErrorMonitoring,
-);
 
 export type SurfErrorMonitoringProviderProps = {
     children: ReactNode;
@@ -73,7 +57,7 @@ export const SurfErrorMonitoringProvider: FC<
         initializeSentry();
     }, []);
 
-    const someVariableName: SurfErrorMonitoring = {
+    const wfoErrorMonitoring: WfoErrorMonitoring = {
         reportError: (error) =>
             captureException(
                 typeof error === 'string' ? new Error(error) : error,
@@ -82,8 +66,8 @@ export const SurfErrorMonitoringProvider: FC<
     };
 
     return (
-        <SurfErrorMonitoringContext.Provider value={someVariableName}>
+        <WfoErrorMonitoringProvider errorMonitoringHandler={wfoErrorMonitoring}>
             {children}
-        </SurfErrorMonitoringContext.Provider>
+        </WfoErrorMonitoringProvider>
     );
 };

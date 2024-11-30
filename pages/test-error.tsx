@@ -4,10 +4,10 @@ import React from 'react';
 
 import { NextPage } from 'next';
 
-import { useSurfErrorMonitoring } from '@/hooks';
+import { useWfoErrorMonitoring } from '@orchestrator-ui/orchestrator-ui-components';
 
 const TestErrorPage: NextPage = () => {
-    const { reportError, reportMessage } = useSurfErrorMonitoring();
+    const { reportError, reportMessage } = useWfoErrorMonitoring();
 
     return (
         <div>
