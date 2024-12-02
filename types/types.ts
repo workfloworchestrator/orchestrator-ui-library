@@ -412,6 +412,7 @@ export type SurfConfig = {
     sentry: {
         environment: string;
         dsn: string;
+        traceSampleRate: string;
     };
     jiraAppBaseUrl: string;
 };

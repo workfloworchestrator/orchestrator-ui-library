@@ -16,9 +16,9 @@ if (process.env.TRACING_ENABLED === '1') {
     module.exports = withSentryConfig(module.exports, {
         release:
             process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`,
-        org: 'sentry',
-        project: 'orchestrator-ui',
-        sentryUrl: 'https://sentry.automation.surf.net/',
+        org: process.env.SENTRY_ORGANIZATION,
+        project: process.env.SENTRY_PROJECT,
+        sentryUrl: process.env.SENTRY_URL,
         silent: !process.env.CI,
         reactComponentAnnotation: {
             enabled: true,

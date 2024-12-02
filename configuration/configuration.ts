@@ -71,6 +71,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         FEDERATION_GRAPHQL_PATH,
         SENTRY_ENVIRONMENT,
         SENTRY_DSN_URL,
+        TRACE_SAMPLE_RATE,
         JIRA_APPLICATION_URL,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
@@ -85,6 +86,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'FEDERATION_GRAPHQL_PATH',
         'SENTRY_ENVIRONMENT',
         'SENTRY_DSN_URL',
+        'TRACE_SAMPLE_RATE',
         'JIRA_APPLICATION_URL',
     ]);
 
@@ -106,6 +108,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         sentry: {
             environment: SENTRY_ENVIRONMENT.toLowerCase(),
             dsn: SENTRY_DSN_URL,
+            traceSampleRate: TRACE_SAMPLE_RATE,
         },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,
     };

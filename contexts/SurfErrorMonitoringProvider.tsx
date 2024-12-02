@@ -23,12 +23,14 @@ export const SurfErrorMonitoringProvider: FC<
     SurfErrorMonitoringProviderProps
 > = ({ children }) => {
     const { sentry } = useContext(SurfConfigContext);
-    const { environment, dsn } = sentry;
+    const { environment, dsn, traceSampleRate } = sentry;
 
     const parsedSentryEnvironment = parseStringToEnum<SentryEnvironment>(
         environment,
         SentryEnvironment,
     );
+
+    const parsedTraceSampleRate = parseFloat(traceSampleRate);
 
     const initializeSentry = () => {
         if (Sentry.getClient()) {
@@ -36,9 +38,13 @@ export const SurfErrorMonitoringProvider: FC<
             return;
         }
 
-        if (parsedSentryEnvironment === null || !dsn) {
+        if (
+            parsedSentryEnvironment === null ||
+            !dsn ||
+            isNaN(parsedTraceSampleRate)
+        ) {
             console.warn(
-                `Sentry is not initialized: environment="${environment}", dsn="${dsn}"`,
+                `Sentry is not initialized: environment="${environment}", dsn="${dsn}", traceSampleRate="${traceSampleRate}"`,
             );
             return;
         }
@@ -49,7 +55,7 @@ export const SurfErrorMonitoringProvider: FC<
             integrations: [Sentry.replayIntegration()],
             replaysSessionSampleRate: 0.1,
             replaysOnErrorSampleRate: 1.0,
-            tracesSampleRate: 1,
+            tracesSampleRate: parsedTraceSampleRate,
         });
     };
 

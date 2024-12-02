@@ -25,6 +25,7 @@ const emptySurfConfig: SurfConfig = {
     sentry: {
         environment: '',
         dsn: '',
+        traceSampleRate: '',
     },
     jiraAppBaseUrl: '',
 };
