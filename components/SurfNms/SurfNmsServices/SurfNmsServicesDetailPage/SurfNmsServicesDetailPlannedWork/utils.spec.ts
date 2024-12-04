@@ -135,6 +135,20 @@ export const testData = [
         urgency: 'HIGH',
         updates: [],
     },
+    {
+        category: PlannedWorkCategory.PLANNEDWORK,
+        endTimestamp: addDays(currentTime, 22), // Ends 22 days from currentTime
+        heading: 'Planned work - SNNP-141414',
+        id: 'a42d3b08-230c-4512-ad9c-a8dbffa03a2d',
+        impact: Impact.RESILIENCE_LOSS,
+        planTimestamp: addDays(currentTime, 15),
+        startTimestamp: addDays(currentTime, 15), // Starts after 15 days
+        status: 'Closed',
+        summary: 'Planned work after 15 days',
+        tags: ['Planned work', 'Resilience_loss'],
+        urgency: 'HIGH',
+        updates: [],
+    },
 ];
 
 describe('nmsPlannedWorkGroupMapper', () => {

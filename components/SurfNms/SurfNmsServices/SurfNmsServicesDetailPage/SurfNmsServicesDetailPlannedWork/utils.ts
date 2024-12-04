@@ -71,7 +71,7 @@ export const nmsPlannedWorkGroupMapper = (
                     startTime < upcomingDays
                 ) {
                     acc.upcomingWork.push(item);
-                } else if (startTime > lastYear) {
+                } else if (startTime > lastYear && startTime < upcomingDays) {
                     acc.pastWork.push(item);
                 }
 
