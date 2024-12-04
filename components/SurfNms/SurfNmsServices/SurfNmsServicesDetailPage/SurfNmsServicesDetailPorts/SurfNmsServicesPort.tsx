@@ -14,6 +14,7 @@ import {
 import {
     PATH_SUBSCRIPTIONS,
     RenderableFieldValue,
+    WfoFirstPartUUID,
     WfoPort,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -90,13 +91,25 @@ export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
                                     <h4>{title}</h4>
                                 </EuiText>
                             </Link>
-                            <div css={{ paddingTop: theme.size.xs }}>
-                                <SurfNmsServiceStatusBadge
-                                    serviceStatus={
-                                        NmsServiceStatus.NOT_AVAILABLE
-                                    }
-                                />
-                            </div>
+                            <EuiFlexGroup alignItems="center" gutterSize="s">
+                                <EuiFlexItem grow={false}>
+                                    <SurfNmsServiceStatusBadge
+                                        serviceStatus={
+                                            NmsServiceStatus.NOT_AVAILABLE
+                                        }
+                                    />
+                                </EuiFlexItem>
+                                <EuiFlexItem
+                                    css={{ paddingTop: theme.size.xxs }}
+                                >
+                                    <WfoFirstPartUUID
+                                        UUID={
+                                            productBlock.subscription
+                                                .subscriptionId
+                                        }
+                                    />
+                                </EuiFlexItem>
+                            </EuiFlexGroup>
                         </EuiFlexItem>
                     </EuiFlexGroup>
                     <EuiSpacer size="m" />

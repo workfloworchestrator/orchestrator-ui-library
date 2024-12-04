@@ -9,7 +9,7 @@ import {
 import { NmsServiceDetail } from '@/types';
 
 export const serviceDetailQuery = `
-    query SubscriptionDetail($subscriptionId: String!) {
+    query ServiceDetail($subscriptionId: String!) {
         subscriptions(
             filterBy: { field: "subscriptionId", value: $subscriptionId }
         ) {
