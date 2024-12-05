@@ -40,14 +40,15 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
             {
                 name: 'Service Tickets',
                 id: '8',
-                isSelected: router.pathname === PATH_SERVICE_TICKETS,
+                isSelected: router.pathname.startsWith(PATH_SERVICE_TICKETS),
                 href: PATH_SERVICE_TICKETS,
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_SERVICE_TICKETS}
                         translationString="Service Tickets"
-                        isSelected={router.pathname === PATH_SERVICE_TICKETS}
-                        hasSubItems={true}
+                        isSelected={router.pathname.startsWith(
+                            PATH_SERVICE_TICKETS,
+                        )}
                     />
                 ),
             },
