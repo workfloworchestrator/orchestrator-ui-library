@@ -99,7 +99,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             isFilterable: false,
             isSortable: false,
         },
-        maintenanceModeContexMenu: {
+        maintenanceModeContextMenu: {
             columnType: ColumnType.CONTROL,
             width: '80px',
             renderControl: ({ subscriptionId, speed, isInMaintenanceMode }) => (
