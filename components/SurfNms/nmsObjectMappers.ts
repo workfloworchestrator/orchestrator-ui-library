@@ -69,75 +69,57 @@ export const mapNmsPortsToNmsPortTableListItems = (
                 .maintenance_mode ?? false,
     }));
 
-// Todo --- For dev purposes (remove when opening PR)
-// export type SubscriptionWithInUseBySubscriptions = {
-//     subscriptionId: string;
-//     inUseBy: InUseBySubscription[]; // 10 of these
-// };
-//
-// export type InUseBySubscription = {
-//     subscriptionId: string;
-//     description: string;
-//     saps: Sap[];
-//     inUseBy: string[];
-// };
-
-// TODO: This function probably should be recursive due to new requirement, see word doc
 export const mapNmsSubscriptionToNmsVlanListItems = (
     subscriptionWithInUseBy?: SubscriptionWithInUseBySubscriptions,
 ): NmsPortTableExpandedRowColumns[] => {
-    console.log(
-        'mapNmsSubscriptionToNmsVlanListItems (start)',
-        subscriptionWithInUseBy,
-    );
-
     if (!subscriptionWithInUseBy) {
         return [];
     }
     const { inUseBy } = subscriptionWithInUseBy;
 
-    // listing all 10 items, missing the inUseBy data here
-    console.log('mapNmsSubscriptionToNmsVlanListItems (before flatMap)', {
-        inUseBy,
-    });
-
-    return inUseBy.flatMap((subscription: InUseBySubscription) => {
-        const {
-            saps,
-            description,
-            subscriptionId,
-            inUseBy: inUseBySubscriptionIds,
-        } = subscription;
-
-        const updatedInUseBy: InUseBySubscription[] = inUseBySubscriptionIds
-            .map((inUseBySubscriptionId) =>
-                inUseBy.find((i) => i.subscriptionId === inUseBySubscriptionId),
+    return (
+        inUseBy
+            // Filters out subscriptions that should not show on this level.
+            // These would appear in any of the inUseBy lists
+            .filter((subscription) =>
+                subscription.saps
+                    .map((a) => a.portSubscriptionId)
+                    .includes(subscriptionWithInUseBy.subscriptionId),
             )
-            .filter((i) => i !== undefined);
+            .flatMap((subscription: InUseBySubscription) => {
+                const {
+                    saps,
+                    description,
+                    subscriptionId,
+                    inUseBy: inUseBySubscriptionIds,
+                } = subscription;
 
-        // Todo: note -- the saps are already filtered, therefore the mappedInUseBy will always contain empty SAPS
-        // To solve this, the filtering should NOT happen in the api-transform function
-        const mappedInUseBy = mapNmsSubscriptionToNmsVlanListItems({
-            subscriptionId: subscriptionId,
-            inUseBy: updatedInUseBy,
-        });
+                const updatedInUseBy: InUseBySubscription[] =
+                    inUseBySubscriptionIds
+                        .map((inUseBySubscriptionId) =>
+                            inUseBy.find(
+                                (i) =>
+                                    i.subscriptionId === inUseBySubscriptionId,
+                            ),
+                        )
+                        .filter((i) => i !== undefined);
 
-        console.log(
-            `Subscription ${subscriptionId} has ${updatedInUseBy.length} inUseBy's`,
-            updatedInUseBy,
-            mappedInUseBy,
-        );
+                const mappedInUseBy = mapNmsSubscriptionToNmsVlanListItems({
+                    subscriptionId: subscriptionId,
+                    inUseBy: updatedInUseBy,
+                });
 
-        return saps?.flatMap((sap: Sap) => {
-            return {
-                description: description,
-                status: NmsServiceStatus.NOT_AVAILABLE,
-                vlanRange: sap.vlanrange,
-                subscriptionId: subscriptionId,
-                inUseBy: mappedInUseBy, // NmsPortTableExpandedRowColumns[]
-            };
-        });
-    });
+                return saps?.flatMap((sap: Sap) => {
+                    return {
+                        description: description,
+                        status: NmsServiceStatus.NOT_AVAILABLE,
+                        vlanRange: sap.vlanrange,
+                        subscriptionId: subscriptionId,
+                        inUseBy: mappedInUseBy, // NmsPortTableExpandedRowColumns[]
+                    };
+                });
+            })
+    );
 };
 
 export const mapSubscriptionsToNmsCustomersPortListItems = (

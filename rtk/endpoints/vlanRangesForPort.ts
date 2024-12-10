@@ -210,6 +210,11 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
             ): SubscriptionWithInUseBySubscriptions => {
                 const { subscription } = result;
                 const { inUseBy, subscriptionId } = subscription;
+
+                const allSubscriptionIds: string[] = inUseBy.map(
+                    (inUseBySubscription) => inUseBySubscription.subscriptionId,
+                );
+
                 const inUseBySubscriptions: InUseBySubscription[] = inUseBy.map(
                     (inUseBySubscriptionFromApi) => {
                         if (
@@ -246,8 +251,12 @@ const vlansForPortApi = orchestratorApi.injectEndpoints({
                                 return parseObject(keyValue[1]);
                             },
                         );
-                        const filteredSaps = saps.filter(
-                            (sap) => sap.portSubscriptionId === subscriptionId,
+
+                        // Keeping only saps that have any relation to any of the listed subscriptions
+                        const filteredSaps = saps.filter((sap) =>
+                            [...allSubscriptionIds, subscriptionId].includes(
+                                sap.portSubscriptionId,
+                            ),
                         );
 
                         return {
