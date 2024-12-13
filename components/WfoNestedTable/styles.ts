@@ -12,7 +12,7 @@ export const getWfoNestedTableStyles = (wfoTheme: WfoTheme) => {
     const { innerTableHeaderStyle } = getWfoGroupedTableStyles(wfoTheme);
 
     const firstColumnLeftMarginStyle = css({
-        '&:first-child > *:first-child': {
+        '&:first-child > *': {
             marginLeft: WIDTH_BUTTON_COLUMN,
         },
     });

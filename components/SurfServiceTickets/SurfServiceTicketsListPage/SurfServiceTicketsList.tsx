@@ -48,8 +48,7 @@ export type WfoServiceTicketsListProps = {
     localStorageKey: string;
     dataDisplayParams: DataDisplayParams<ServiceTicketListColumns>;
     setDataDisplayParam: <
-        DisplayParamKey extends
-            keyof DataDisplayParams<ServiceTicketListColumns>,
+        DisplayParamKey extends keyof DataDisplayParams<ServiceTicketListColumns>,
     >(
         prop: DisplayParamKey,
         value: DataDisplayParams<ServiceTicketListColumns>[DisplayParamKey],

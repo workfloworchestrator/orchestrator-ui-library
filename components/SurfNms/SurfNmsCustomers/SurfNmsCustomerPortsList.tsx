@@ -41,8 +41,7 @@ export type WfoNmsCustomerPortsListProps = {
     localStorageKey: string;
     dataDisplayParams: DataDisplayParams<NmsCustomerDetailPortsListItem>;
     setDataDisplayParam: <
-        DisplayParamKey extends
-            keyof DataDisplayParams<NmsCustomerDetailPortsListItem>,
+        DisplayParamKey extends keyof DataDisplayParams<NmsCustomerDetailPortsListItem>,
     >(
         prop: DisplayParamKey,
         value: DataDisplayParams<NmsCustomerDetailPortsListItem>[DisplayParamKey],
