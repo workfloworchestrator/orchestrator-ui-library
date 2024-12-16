@@ -68,27 +68,6 @@ export const SurfChassisPortVlanRangesTable = ({
 
     // Be careful adding fixed widths, due to the styles of the nested table the data might get hidden
     const columnConfig: WfoTableColumnConfig<NmsPortTableExpandedRowColumns> = {
-        expandButton: {
-            columnType: ColumnType.CONTROL,
-            renderControl: ({ subscriptionId, inUseBy }) => {
-                if (inUseBy.length === 0 || !subscriptionId) {
-                    return null;
-                }
-
-                const isExpanded = uniqueRowIdToExpandedRowMap.hasOwnProperty(
-                    subscriptionId.toString(),
-                );
-
-                return (
-                    <EuiButtonIcon
-                        onClick={() =>
-                            toggleExpandedRow(subscriptionId.toString())
-                        }
-                        iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
-                    />
-                );
-            },
-        },
         vlanRange: {
             columnType: ColumnType.DATA,
             label: t('vlanRange'),
@@ -118,99 +97,6 @@ export const SurfChassisPortVlanRangesTable = ({
             ),
         },
     };
-
-    // Todo: Demo / Dev purpose, remove before PR
-    // Expandable Table POC -----------------------------------------------------
-    // type TestType = {
-    //     testName: string;
-    //     testUniqueId: string;
-    //     inUseBy: TestType[];
-    // };
-    // const testData: TestType[] = [
-    //     {
-    //         testName: 'Test 1',
-    //         testUniqueId: 'row1',
-    //         inUseBy: [],
-    //     },
-    //     {
-    //         testName: 'Test 2',
-    //         testUniqueId: 'row2',
-    //         inUseBy: [
-    //             {
-    //                 testName: 'Test 2.1',
-    //                 testUniqueId: 'row2.1',
-    //                 inUseBy: [],
-    //             },
-    //             {
-    //                 testName: 'Test 2.2',
-    //                 testUniqueId: 'row2.2',
-    //                 inUseBy: [
-    //                     {
-    //                         testName: 'Test 2.2.1',
-    //                         testUniqueId: 'row2.2.1',
-    //                         inUseBy: [],
-    //                     },
-    //                     {
-    //                         testName: 'Test 2.2.2',
-    //                         testUniqueId: 'row2.2.2',
-    //                         inUseBy: [
-    //                             {
-    //                                 testName: 'Test 2.2.2.1',
-    //                                 testUniqueId: 'row2.2.2.1',
-    //                                 inUseBy: [
-    //                                     {
-    //                                         testName: 'Test 2.2.2.1.1',
-    //                                         testUniqueId: 'row2.2.2.1.1',
-    //                                         inUseBy: [],
-    //                                     },
-    //                                 ],
-    //                             },
-    //                         ],
-    //                     },
-    //                 ],
-    //             },
-    //             {
-    //                 testName: 'Test 2.3',
-    //                 testUniqueId: 'row2.3',
-    //                 inUseBy: [],
-    //             },
-    //         ],
-    //     },
-    // ];
-    // const testColConfig: WfoTableColumnConfig<TestType> = {
-    //     testName: {
-    //         columnType: ColumnType.DATA,
-    //         label: 'Test Name',
-    //     },
-    //     testUniqueId: {
-    //         columnType: ColumnType.DATA,
-    //         label: 'Test Unique Id',
-    //     },
-    //     inUseBy: {
-    //         columnType: ColumnType.DATA,
-    //         label: 'In Use By',
-    //         renderData: (cellValue) => `${cellValue.length} items`,
-    //     },
-    // };
-
-    // generate the "uniqueRowIdToExpandedRowMap" based on it data
-    // const uniqueRowIdToExpandedRowMap = testData.map((d) => [
-    //     d.testUniqueId,
-    //     <>
-    //         {testData
-    //             .filter((value) => value.testUniqueId === d.testUniqueId)
-    //             .map((value) => (
-    //                 <WfoTableDataNestedRows
-    //                     key={value.testUniqueId}
-    //                     data={value.inUseBy}
-    //                     columnConfig={testColConfig}
-    //                     uniqueRowId="testUniqueId"
-    //                     nestingLevel={1}
-    //                     getNestedRows={(row) => row.inUseBy}
-    //                 />
-    //             ))}
-    //     </>,
-    // ]);
 
     // All possible expandable rows -- used to render the button
     const allUniqueRowIdToExpandedRowEntries = mappedData.map((dataRow) => [
@@ -245,7 +131,33 @@ export const SurfChassisPortVlanRangesTable = ({
     return (
         <WfoInnerTable
             data={mappedData}
-            columnConfig={columnConfig}
+            columnConfig={{
+                expandButton: {
+                    columnType: ColumnType.CONTROL,
+                    renderControl: ({ subscriptionId, inUseBy }) => {
+                        if (inUseBy.length === 0 || !subscriptionId) {
+                            return null;
+                        }
+
+                        const isExpanded =
+                            uniqueRowIdToExpandedRowMap.hasOwnProperty(
+                                subscriptionId.toString(),
+                            );
+
+                        return (
+                            <EuiButtonIcon
+                                onClick={() =>
+                                    toggleExpandedRow(subscriptionId.toString())
+                                }
+                                iconType={
+                                    isExpanded ? 'arrowDown' : 'arrowRight'
+                                }
+                            />
+                        );
+                    },
+                },
+                ...columnConfig,
+            }}
             isLoading={isLoading}
             rowExpandingConfiguration={{
                 uniqueRowId: 'subscriptionId',
