@@ -6,12 +6,11 @@ import Link from 'next/link';
 import {
     ColumnType,
     WfoTableColumnConfig,
-    WfoTableDataRows,
-    WfoTableDataRowsProps,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     SurfNmsServiceStatusBadge,
+    WfoTableDataNestedRows,
     mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
 import { NON_TERMINATED_SUBSCRIPTION_STATUSES } from '@/components/SurfNms/constants';
@@ -22,65 +21,6 @@ import {
     useGetVlansForPortSubscriptionQuery,
 } from '@/rtk/endpoints/vlanRangesForPort';
 import { NmsPortTableColumns } from '@/types';
-
-//////////////// WfoTableDataNestedRows -- separate file
-
-export type WfoTableDataNestedRowsProps<T extends object> = Pick<
-    WfoTableDataRowsProps<T>,
-    'data' | 'columnConfig' | 'className'
-> & {
-    uniqueRowId: Extract<keyof T, string>;
-    nestingLevel: number;
-    getNestedRows: (row: T) => T[];
-};
-
-export const WfoTableDataNestedRows = <T extends object>({
-    data,
-    columnConfig,
-    uniqueRowId,
-    nestingLevel,
-    getNestedRows,
-    className,
-}: WfoTableDataNestedRowsProps<T>) => {
-    const uniqueRowIdToExpandedRowMap = data.map((d) => [
-        d[uniqueRowId],
-        <>
-            {data
-                .filter((value) => value[uniqueRowId] === d[uniqueRowId])
-                .map((value, index) => (
-                    <WfoTableDataNestedRows
-                        key={index}
-                        data={getNestedRows(value)}
-                        columnConfig={columnConfig}
-                        uniqueRowId={uniqueRowId}
-                        nestingLevel={nestingLevel + 1}
-                        getNestedRows={getNestedRows}
-                    />
-                ))}
-        </>,
-    ]);
-
-    return (
-        <WfoTableDataRows
-            data={data}
-            columnConfig={columnConfig}
-            rowExpandingConfiguration={{
-                uniqueRowId,
-                uniqueRowIdToExpandedRowMap: Object.fromEntries(
-                    uniqueRowIdToExpandedRowMap,
-                ),
-            }}
-            className={className}
-            css={{
-                'td.data-cell:first-child > div': {
-                    marginLeft: `${50 + nestingLevel * 25}px`,
-                },
-            }}
-        />
-    );
-};
-
-////////////////////// End of WfoTableDataNestedRows -- separate file
 
 export type NmsPortTableExpandedRowColumns = Pick<
     NmsPortTableColumns,
@@ -235,18 +175,19 @@ export const SurfChassisPortVlanRangesTable = ({
     //     </>,
     // ]);
 
-    const uniqueRowIdToExpandedRowMap = mappedData.map((d) => [
-        d.subscriptionId,
+    const uniqueRowIdToExpandedRowMap = mappedData.map((dataRow) => [
+        dataRow.subscriptionId,
         <>
             {mappedData
-                .filter((value) => value.subscriptionId === d.subscriptionId)
+                .filter(
+                    (value) => value.subscriptionId === dataRow.subscriptionId,
+                )
                 .map((value) => (
                     <WfoTableDataNestedRows
                         key={value.subscriptionId}
                         data={value.inUseBy}
                         columnConfig={columnConfig}
                         uniqueRowId="subscriptionId"
-                        nestingLevel={1}
                         getNestedRows={(row) => row.inUseBy}
                     />
                 ))}
