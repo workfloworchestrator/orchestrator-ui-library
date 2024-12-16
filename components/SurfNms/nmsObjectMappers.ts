@@ -115,7 +115,7 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
                         status: NmsServiceStatus.NOT_AVAILABLE,
                         vlanRange: sap.vlanrange,
                         subscriptionId: subscriptionId,
-                        inUseBy: mappedInUseBy, // NmsPortTableExpandedRowColumns[]
+                        inUseBy: mappedInUseBy,
                     };
                 });
             })

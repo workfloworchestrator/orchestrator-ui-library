@@ -119,7 +119,6 @@ export const SurfChassisPortVlanRangesTable = ({
     ]);
     const uniqueRowIdToExpandedRowEntries =
         allUniqueRowIdToExpandedRowEntries.filter((value) => {
-            // value[0] is a subscriptionId
             const key = value[0] ?? '';
             return expandedRowIds.includes(key.toString());
         });

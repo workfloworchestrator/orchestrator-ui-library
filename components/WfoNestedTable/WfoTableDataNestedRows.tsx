@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 
 import { EuiButtonIcon } from '@elastic/eui';
 import {
+    CONTROL_CELL_CLASS,
     ColumnType,
+    DATA_CELL_CLASS,
     WfoTableDataRows,
     WfoTableDataRowsProps,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -57,7 +59,6 @@ export const WfoTableDataNestedRows = <T extends object>({
 
     const uniqueRowIdToExpandedRowEntries =
         allUniqueRowIdToExpandedRowEntries.filter((value) => {
-            // value[0] is a subscriptionId
             const key = value[0] ?? '';
             return expandedRowIds.includes(key.toString());
         });
@@ -104,12 +105,11 @@ export const WfoTableDataNestedRows = <T extends object>({
                 uniqueRowIdToExpandedRowMap,
             }}
             className={className}
-            // Todo: introduce variables for the classNames
             css={{
-                'td.control-cell:first-child > div': {
+                [`td.${CONTROL_CELL_CLASS}:first-child > div`]: {
                     marginLeft: `${50 + nestingLevel * 25}px`,
                 },
-                'td.data-cell > div': {
+                [`td.${DATA_CELL_CLASS} > div`]: {
                     marginLeft: `${nestingLevel * 25}px`,
                 },
             }}
