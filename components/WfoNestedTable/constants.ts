@@ -1,1 +1,2 @@
-export const WIDTH_BUTTON_COLUMN = '50px';
+export const WIDTH_BUTTON_COLUMN_VALUE = 50;
+export const WIDTH_BUTTON_COLUMN = `${WIDTH_BUTTON_COLUMN_VALUE}px`;

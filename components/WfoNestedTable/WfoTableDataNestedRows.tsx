@@ -51,9 +51,13 @@ export const WfoTableDataNestedRows = <T extends object>({
                 ),
             }}
             className={className}
+            // Todo: introduce variables for the classNames
             css={{
-                'td.data-cell:first-child > div': {
+                'td.control-cell:first-child > div': {
                     marginLeft: `${50 + nestingLevel * 25}px`,
+                },
+                'td.data-cell > div': {
+                    marginLeft: `25px`,
                 },
             }}
         />
