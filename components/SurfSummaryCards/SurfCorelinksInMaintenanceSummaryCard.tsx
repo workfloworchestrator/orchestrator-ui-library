@@ -9,10 +9,11 @@ import {
     Subscription,
     SummaryCardStatus,
     WfoSummaryCard,
-    mapSubscriptionSummaryToSummaryCardListItem,
     optionalArrayMapper,
     useGetSubscriptionSummaryListQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { mapInMaintenanceCorelinksToSummaryCardListItem } from '@/components/SurfSummaryCards/mappers';
 
 export const SurfCorelinksInMaintenanceSummaryCard = () => {
     const t = useTranslations('startPage.corelinksInMaintenance');
@@ -49,7 +50,7 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
             listTitle={t('listTitle')}
             listItems={optionalArrayMapper(
                 data?.subscriptions,
-                mapSubscriptionSummaryToSummaryCardListItem,
+                mapInMaintenanceCorelinksToSummaryCardListItem,
             )}
             button={{
                 name: t('buttonText'),
