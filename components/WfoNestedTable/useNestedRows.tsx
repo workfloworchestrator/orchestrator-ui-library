@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 
+import { EuiButtonIcon } from '@elastic/eui';
+import {
+    ColumnType,
+    WfoTableColumnConfig,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
 import {
     WfoTableDataNestedRows,
     WfoTableDataNestedRowsProps,
@@ -57,8 +63,34 @@ export const useNestedRows = <T extends object>({
         uniqueRowIdToExpandedRowEntries,
     );
 
+    const innerTableColumnConfig: WfoTableColumnConfig<T> = {
+        expandButton: {
+            columnType: ColumnType.CONTROL,
+            renderControl: (row: T) => {
+                const rowId = row[uniqueRowId];
+                const nestedRows = getNestedRows(row);
+
+                if (nestedRows.length === 0 || !rowId) {
+                    return null;
+                }
+
+                const isExpanded = uniqueRowIdToExpandedRowMap.hasOwnProperty(
+                    rowId.toString(),
+                );
+
+                return (
+                    <EuiButtonIcon
+                        onClick={() => toggleExpandedRow(rowId.toString())}
+                        iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
+                    />
+                );
+            },
+        },
+        ...columnConfig,
+    };
+
     return {
         uniqueRowIdToExpandedRowMap,
-        toggleExpandedRow,
+        innerTableColumnConfig,
     };
 };

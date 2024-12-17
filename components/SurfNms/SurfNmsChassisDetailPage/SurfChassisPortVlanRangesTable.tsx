@@ -3,7 +3,6 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiButtonIcon } from '@elastic/eui';
 import {
     ColumnType,
     WfoTableColumnConfig,
@@ -84,44 +83,18 @@ export const SurfChassisPortVlanRangesTable = ({
         },
     };
 
-    const { uniqueRowIdToExpandedRowMap, toggleExpandedRow } = useNestedRows({
-        data: mappedData ?? [],
-        columnConfig: columnConfig,
-        uniqueRowId: 'subscriptionId',
-        getNestedRows: (row) => row.inUseBy,
-    });
+    const { uniqueRowIdToExpandedRowMap, innerTableColumnConfig } =
+        useNestedRows({
+            data: mappedData ?? [],
+            columnConfig: columnConfig,
+            uniqueRowId: 'subscriptionId',
+            getNestedRows: (row) => row.inUseBy,
+        });
 
     return (
         <WfoInnerTable
             data={mappedData}
-            columnConfig={{
-                // Todo duplicate button!!!
-                expandButton: {
-                    columnType: ColumnType.CONTROL,
-                    renderControl: ({ subscriptionId, inUseBy }) => {
-                        if (inUseBy.length === 0 || !subscriptionId) {
-                            return null;
-                        }
-
-                        const isExpanded =
-                            uniqueRowIdToExpandedRowMap.hasOwnProperty(
-                                subscriptionId.toString(),
-                            );
-
-                        return (
-                            <EuiButtonIcon
-                                onClick={() =>
-                                    toggleExpandedRow(subscriptionId.toString())
-                                }
-                                iconType={
-                                    isExpanded ? 'arrowDown' : 'arrowRight'
-                                }
-                            />
-                        );
-                    },
-                },
-                ...columnConfig,
-            }}
+            columnConfig={innerTableColumnConfig}
             isLoading={isLoading}
             rowExpandingConfiguration={{
                 uniqueRowId: 'subscriptionId',

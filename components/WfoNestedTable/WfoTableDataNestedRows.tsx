@@ -1,9 +1,7 @@
 import React from 'react';
 
-import { EuiButtonIcon } from '@elastic/eui';
 import {
     CONTROL_CELL_CLASS,
-    ColumnType,
     DATA_CELL_CLASS,
     WfoTableDataRows,
     WfoTableDataRowsProps,
@@ -28,47 +26,18 @@ export const WfoTableDataNestedRows = <T extends object>({
     getNestedRows,
     className,
 }: WfoTableDataNestedRowsProps<T>) => {
-    const { uniqueRowIdToExpandedRowMap, toggleExpandedRow } = useNestedRows({
-        data,
-        columnConfig,
-        uniqueRowId,
-        getNestedRows,
-    });
+    const { uniqueRowIdToExpandedRowMap, innerTableColumnConfig } =
+        useNestedRows({
+            data,
+            columnConfig,
+            uniqueRowId,
+            getNestedRows,
+        });
 
     return (
         <WfoTableDataRows
             data={data}
-            columnConfig={{
-                // Todo duplicate button!!!
-                expandButton: {
-                    columnType: ColumnType.CONTROL,
-                    renderControl: (row: T) => {
-                        const rowId = row[uniqueRowId];
-                        const nestedRows = getNestedRows(row);
-
-                        if (nestedRows.length === 0 || !rowId) {
-                            return null;
-                        }
-
-                        const isExpanded =
-                            uniqueRowIdToExpandedRowMap.hasOwnProperty(
-                                rowId.toString(),
-                            );
-
-                        return (
-                            <EuiButtonIcon
-                                onClick={() =>
-                                    toggleExpandedRow(rowId.toString())
-                                }
-                                iconType={
-                                    isExpanded ? 'arrowDown' : 'arrowRight'
-                                }
-                            />
-                        );
-                    },
-                },
-                ...columnConfig,
-            }}
+            columnConfig={innerTableColumnConfig}
             rowExpandingConfiguration={{
                 uniqueRowId,
                 uniqueRowIdToExpandedRowMap,
