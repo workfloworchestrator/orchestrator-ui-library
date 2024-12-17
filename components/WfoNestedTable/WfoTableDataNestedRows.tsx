@@ -1,11 +1,12 @@
 import React from 'react';
 
 import {
-    CONTROL_CELL_CLASS,
-    DATA_CELL_CLASS,
     WfoTableDataRows,
     WfoTableDataRowsProps,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { getWfoNestedTableStyles } from '@/components/WfoNestedTable/styles';
 
 import { useNestedRows } from './useNestedRows';
 
@@ -26,12 +27,16 @@ export const WfoTableDataNestedRows = <T extends object>({
     getNestedRows,
     className,
 }: WfoTableDataNestedRowsProps<T>) => {
+    const { getTableDataNestedRowsStyle } = useWithOrchestratorTheme(
+        getWfoNestedTableStyles,
+    );
     const { uniqueRowIdToExpandedRowMap, innerTableColumnConfig } =
         useNestedRows({
             data,
             columnConfig,
             uniqueRowId,
             getNestedRows,
+            nestingLevel,
         });
 
     return (
@@ -43,14 +48,7 @@ export const WfoTableDataNestedRows = <T extends object>({
                 uniqueRowIdToExpandedRowMap,
             }}
             className={className}
-            css={{
-                [`td.${CONTROL_CELL_CLASS}:first-child > div`]: {
-                    marginLeft: `${50 + nestingLevel * 25}px`,
-                },
-                [`td.${DATA_CELL_CLASS} > div`]: {
-                    marginLeft: `${nestingLevel * 25}px`,
-                },
-            }}
+            css={getTableDataNestedRowsStyle(nestingLevel)}
         />
     );
 };
