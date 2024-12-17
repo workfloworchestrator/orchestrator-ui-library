@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -11,11 +11,10 @@ import {
 
 import {
     SurfNmsServiceStatusBadge,
-    WfoTableDataNestedRows,
     mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
+import { WfoInnerTable, useNestedRows } from '@/components';
 import { NON_TERMINATED_SUBSCRIPTION_STATUSES } from '@/components/SurfNms/constants';
-import { WfoInnerTable } from '@/components/WfoNestedTable/WfoInnerTable';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     VlansForPortSubscriptionQueryVariables,
@@ -40,19 +39,6 @@ export const SurfChassisPortVlanRangesTable = ({
     subscriptionId,
 }: SurfChassisPortVlanRangesTableProps) => {
     const t = useTranslations('nms.chassis.detail.ports');
-
-    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
-    const toggleExpandedRow = (groupName: string) => {
-        setExpandedRowIds((prevState) => {
-            // Collapse group
-            if (prevState.includes(groupName)) {
-                return prevState.filter((value) => value !== groupName);
-            }
-
-            // Expand group
-            return [...prevState, groupName];
-        });
-    };
 
     const graphqlQueryVariables: VlansForPortSubscriptionQueryVariables = {
         id: subscriptionId,
@@ -98,39 +84,18 @@ export const SurfChassisPortVlanRangesTable = ({
         },
     };
 
-    // All possible expandable rows -- used to render the button
-    const allUniqueRowIdToExpandedRowEntries = mappedData.map((dataRow) => [
-        dataRow.subscriptionId,
-        <>
-            {mappedData
-                .filter(
-                    (value) => value.subscriptionId === dataRow.subscriptionId,
-                )
-                .map((value) => (
-                    <WfoTableDataNestedRows
-                        key={value.subscriptionId}
-                        data={value.inUseBy}
-                        columnConfig={columnConfig}
-                        uniqueRowId="subscriptionId"
-                        getNestedRows={(row) => row.inUseBy}
-                    />
-                ))}
-        </>,
-    ]);
-    const uniqueRowIdToExpandedRowEntries =
-        allUniqueRowIdToExpandedRowEntries.filter((value) => {
-            const key = value[0] ?? '';
-            return expandedRowIds.includes(key.toString());
-        });
-
-    const uniqueRowIdToExpandedRowMap = Object.fromEntries(
-        uniqueRowIdToExpandedRowEntries,
-    );
+    const { uniqueRowIdToExpandedRowMap, toggleExpandedRow } = useNestedRows({
+        data: mappedData ?? [],
+        columnConfig: columnConfig,
+        uniqueRowId: 'subscriptionId',
+        getNestedRows: (row) => row.inUseBy,
+    });
 
     return (
         <WfoInnerTable
             data={mappedData}
             columnConfig={{
+                // Todo duplicate button!!!
                 expandButton: {
                     columnType: ColumnType.CONTROL,
                     renderControl: ({ subscriptionId, inUseBy }) => {

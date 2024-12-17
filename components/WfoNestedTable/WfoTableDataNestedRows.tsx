@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { EuiButtonIcon } from '@elastic/eui';
 import {
@@ -8,6 +8,8 @@ import {
     WfoTableDataRows,
     WfoTableDataRowsProps,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { useNestedRows } from './useNestedRows';
 
 export type WfoTableDataNestedRowsProps<T extends object> = Pick<
     WfoTableDataRowsProps<T>,
@@ -26,51 +28,18 @@ export const WfoTableDataNestedRows = <T extends object>({
     getNestedRows,
     className,
 }: WfoTableDataNestedRowsProps<T>) => {
-    const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
-    const toggleExpandedRow = (groupName: string) => {
-        setExpandedRowIds((prevState) => {
-            // Collapse group
-            if (prevState.includes(groupName)) {
-                return prevState.filter((value) => value !== groupName);
-            }
-
-            // Expand group
-            return [...prevState, groupName];
-        });
-    };
-
-    const allUniqueRowIdToExpandedRowEntries = data.map((d) => [
-        d[uniqueRowId],
-        <>
-            {data
-                .filter((value) => value[uniqueRowId] === d[uniqueRowId])
-                .map((value, index) => (
-                    <WfoTableDataNestedRows
-                        key={`${nestingLevel}-${index}`}
-                        data={getNestedRows(value)}
-                        columnConfig={columnConfig}
-                        uniqueRowId={uniqueRowId}
-                        nestingLevel={nestingLevel + 1}
-                        getNestedRows={getNestedRows}
-                    />
-                ))}
-        </>,
-    ]);
-
-    const uniqueRowIdToExpandedRowEntries =
-        allUniqueRowIdToExpandedRowEntries.filter((value) => {
-            const key = value[0] ?? '';
-            return expandedRowIds.includes(key.toString());
-        });
-
-    const uniqueRowIdToExpandedRowMap = Object.fromEntries(
-        uniqueRowIdToExpandedRowEntries,
-    );
+    const { uniqueRowIdToExpandedRowMap, toggleExpandedRow } = useNestedRows({
+        data,
+        columnConfig,
+        uniqueRowId,
+        getNestedRows,
+    });
 
     return (
         <WfoTableDataRows
             data={data}
             columnConfig={{
+                // Todo duplicate button!!!
                 expandButton: {
                     columnType: ColumnType.CONTROL,
                     renderControl: (row: T) => {
