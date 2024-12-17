@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    WfoLoading,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -110,37 +109,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
     return (
         <>
-            {/*<h1>Test</h1>*/}
-            {/*/!* Grouped table need more margin left *!/*/}
-            {/*<WfoNestedTable*/}
-            {/*    data={sortedData}*/}
-            {/*    columnConfig={columns}*/}
-            {/*    isLoading={isFetching}*/}
-            {/*    uniqueRowId="port"*/}
-            {/*>*/}
-            {/*    /!*{(row) => (*!/*/}
-            {/*    /!*    <WfoTdFullWidth>*!/*/}
-            {/*    /!*        <WfoGroupedTable*!/*/}
-            {/*    /!*            data={groupedData}*!/*/}
-            {/*    /!*            columnConfig={groupedTableColumnConfig}*!/*/}
-            {/*    /!*            groupNameLabel="Test Data"*!/*/}
-            {/*    /!*            isLoading={false}*!/*/}
-            {/*    /!*            css={innerTableStyle}*!/*/}
-            {/*    /!*        />*!/*/}
-            {/*    /!*    </WfoTdFullWidth>*!/*/}
-            {/*    /!*)}*!/*/}
-            {/*    {(row) => (*/}
-            {/*        <WfoInnerNestedTable*/}
-            {/*            data={groupedData}*/}
-            {/*            columnConfig={groupedTableColumnConfig}*/}
-            {/*            groupNameLabel="Test Data"*/}
-            {/*            isLoading={false}*/}
-            {/*            css={innerTableStyle}*/}
-            {/*        />*/}
-            {/*    )}*/}
-            {/*</WfoNestedTable>*/}
-
-            {/*<div>------------</div>*/}
             <EuiSpacer size="xl" />
             <WfoNestedTable
                 data={sortedData}
