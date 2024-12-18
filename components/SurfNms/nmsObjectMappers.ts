@@ -83,7 +83,7 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
             // These would appear in any of the inUseBy lists
             .filter((subscription) =>
                 subscription.saps
-                    .map((a) => a.portSubscriptionId)
+                    .map(({ portSubscriptionId }) => portSubscriptionId)
                     .includes(subscriptionWithInUseBy.subscriptionId),
             )
             .flatMap((subscription: InUseBySubscription) => {
@@ -98,8 +98,9 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
                     inUseBySubscriptionIds
                         .map((inUseBySubscriptionId) =>
                             inUseBy.find(
-                                (i) =>
-                                    i.subscriptionId === inUseBySubscriptionId,
+                                (inUseBySubscription) =>
+                                    inUseBySubscription.subscriptionId ===
+                                    inUseBySubscriptionId,
                             ),
                         )
                         .filter((i) => i !== undefined);
