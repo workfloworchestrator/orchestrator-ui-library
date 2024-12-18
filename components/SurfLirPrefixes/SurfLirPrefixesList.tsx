@@ -65,7 +65,8 @@ interface SurfLirPrefixesListProps {
     localStorageKey: string;
     dataDisplayParams: DataDisplayParams<IpPrefixSubscriptionListItem>;
     setDataDisplayParam: <
-        DisplayParamKey extends keyof DataDisplayParams<IpPrefixSubscriptionListItem>,
+        DisplayParamKey extends
+            keyof DataDisplayParams<IpPrefixSubscriptionListItem>,
     >(
         prop: DisplayParamKey,
         value: DataDisplayParams<IpPrefixSubscriptionListItem>[DisplayParamKey],
