@@ -41,7 +41,7 @@ export const SurfNmsServicesDetailPage = () => {
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',
-        withDefault(StringParam, ServiceDetailTab.SERVICE_CONFIGURATION),
+        withDefault(StringParam, ServiceDetailTab.PORTS),
     );
 
     const { data, isLoading, isFetching, isError } =
