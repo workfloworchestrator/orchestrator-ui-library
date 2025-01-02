@@ -14,7 +14,6 @@ import {
     WfoFilterTabs,
     WfoLoading,
     WfoSubscriptionActions,
-    groupData,
     mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -56,7 +55,7 @@ export const SurfNmsChassisDetailPage = () => {
         isFetching: isPortsFetching,
         error: portsError,
     } = useGetPortsForChassisQuery(chassisGraphqlQueryVariables);
-    const { ports, imsNodeId } = portsData ?? {};
+    const { ports, imsNodeId } = portsData ?? {}; // ports: data for ports tab
 
     const chassisDetailGraphqlQueryVariables: ChassisDetailQueryVariables = {
         query: imsNodeId ?? '',
@@ -109,16 +108,12 @@ export const SurfNmsChassisDetailPage = () => {
         );
 
     const customersServices = customersData?.relatedSubscriptions;
-    const groupedServiceDataByCustomer =
-        customersServices &&
-        groupData(customersServices, [
-            (subscription) => subscription.customer.fullname,
-            (subscription) => subscription.product.productType,
-        ]);
 
-    const customersLength =
-        groupedServiceDataByCustomer &&
-        Object.keys(groupedServiceDataByCustomer).length;
+    const customersLength = customersServices?.reduce(
+        (uniqueCustomers, service) =>
+            uniqueCustomers.add(service.customer.customerId),
+        new Set(),
+    ).size;
     const servicesLength = services && services.length;
     const portsLength = ports && ports.length;
 
@@ -199,7 +194,7 @@ export const SurfNmsChassisDetailPage = () => {
                         isFetching={isPortsFetching}
                         onDataExport={() =>
                             console.log(
-                                'Exporting SurfNmsChassisDetailPorts data',
+                                'Exporting SurfNmsChassisDetailPorts data - todo call trigger',
                             )
                         }
                     />
@@ -222,25 +217,15 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisDetailServices
                         isFetching={isServicesFetching}
                         services={services}
-                        onDataExport={() =>
-                            console.log(
-                                'Exporting SurfNmsChassisDetailServices data',
-                            )
-                        }
                     />
                 ) : (
                     <TabLoading />
                 ))}
             {activeTab === NmsChassisDetailTab.CUSTOMERS &&
-                (groupedServiceDataByCustomer ? (
+                (customersServices ? (
                     <SurfNmsChassisCustomersPage
                         isFetching={isCustomersFetching}
-                        groupedData={groupedServiceDataByCustomer}
-                        onDataExport={() =>
-                            console.log(
-                                'Exporting SurfNmsChassisCustomersPage data',
-                            )
-                        }
+                        customersServices={customersServices}
                     />
                 ) : (
                     <TabLoading />

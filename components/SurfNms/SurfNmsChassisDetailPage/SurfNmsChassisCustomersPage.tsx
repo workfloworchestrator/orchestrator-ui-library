@@ -6,11 +6,15 @@ import Link from 'next/link';
 import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    GroupedData,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoInlineNoteEdit,
     WfoTableColumnConfig,
+    csvDownloadHandlerSync,
+    getCsvFileNameWithDate,
+    getPageInfoForSyncExport,
+    groupData,
+    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
@@ -18,15 +22,22 @@ import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisCustomersPageProps = {
-    groupedData: GroupedData<RelatedSubscriptionForChassis>;
+    customersServices: RelatedSubscriptionForChassis[];
     isFetching: boolean;
-    onDataExport?: () => void;
 };
 
 export const SurfNmsChassisCustomersPage: FC<
     SurfNmsChassisCustomersPageProps
-> = ({ groupedData, isFetching, onDataExport }) => {
+> = ({ customersServices, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
+    const { showToastMessage } = useShowToastMessage();
+
+    const groupedServiceDataByCustomer =
+        customersServices &&
+        groupData(customersServices, [
+            (subscription) => subscription.customer.fullname,
+            (subscription) => subscription.product.productType,
+        ]);
 
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
@@ -75,25 +86,58 @@ export const SurfNmsChassisCustomersPage: FC<
         },
     };
 
+    const startExport = () => {
+        csvDownloadHandlerSync(
+            customersServices,
+            (data) =>
+                data.map(
+                    ({
+                        product,
+                        status,
+                        subscriptionId,
+                        description,
+                        customer,
+                        note,
+                    }) => ({
+                        customer: `${customer.shortcode} - ${customer.fullname}`,
+                        productType: product.productType,
+                        product: product.tag,
+                        status: status ?? '',
+                        subscriptionId,
+                        description,
+                        note: note ?? '',
+                    }),
+                ),
+            (data) => getPageInfoForSyncExport(data.length),
+            [
+                'customer',
+                'productType',
+                ...Object.keys(columnConfig).filter(
+                    (colKey) => colKey !== 'customer',
+                ),
+            ],
+            getCsvFileNameWithDate('Chassis Detail - Customers'),
+            showToastMessage,
+            t,
+        );
+    };
+
     return (
         <>
             <EuiSpacer size="m" />
             <WfoGroupedTable
-                data={groupedData}
+                data={groupedServiceDataByCustomer}
                 columnConfig={columnConfig}
                 groupNameLabel={t('customers.customer')}
                 isLoading={isFetching}
-                overrideHeaderSection={
-                    onDataExport &&
-                    ((expandButton) => (
-                        <>
-                            <EuiButtonEmpty size="xs" onClick={onDataExport}>
-                                Export DUMMY
-                            </EuiButtonEmpty>
-                            {expandButton}
-                        </>
-                    ))
-                }
+                overrideHeaderSection={(expandButton) => (
+                    <>
+                        <EuiButtonEmpty size="xs" onClick={startExport}>
+                            Export DUMMY
+                        </EuiButtonEmpty>
+                        {expandButton}
+                    </>
+                )}
             />
         </>
     );
