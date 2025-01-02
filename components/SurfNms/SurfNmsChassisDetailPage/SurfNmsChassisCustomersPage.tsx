@@ -3,7 +3,7 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiSpacer } from '@elastic/eui';
+import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     GroupedData,
@@ -20,11 +20,12 @@ import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 export type SurfNmsChassisCustomersPageProps = {
     groupedData: GroupedData<RelatedSubscriptionForChassis>;
     isFetching: boolean;
+    onDataExport?: () => void;
 };
 
 export const SurfNmsChassisCustomersPage: FC<
     SurfNmsChassisCustomersPageProps
-> = ({ groupedData, isFetching }) => {
+> = ({ groupedData, isFetching, onDataExport }) => {
     const t = useTranslations('nms.chassis.detail');
 
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
@@ -82,6 +83,17 @@ export const SurfNmsChassisCustomersPage: FC<
                 columnConfig={columnConfig}
                 groupNameLabel={t('customers.customer')}
                 isLoading={isFetching}
+                overrideHeaderSection={
+                    onDataExport &&
+                    ((expandButton) => (
+                        <>
+                            <EuiButtonEmpty size="xs" onClick={onDataExport}>
+                                Export DUMMY
+                            </EuiButtonEmpty>
+                            {expandButton}
+                        </>
+                    ))
+                }
             />
         </>
     );

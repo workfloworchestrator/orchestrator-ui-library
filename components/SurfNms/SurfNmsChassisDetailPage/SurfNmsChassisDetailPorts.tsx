@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiSpacer } from '@elastic/eui';
+import { EuiButtonEmpty, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     WfoFirstPartUUID,
@@ -25,11 +25,13 @@ import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable
 export type SurfNmsChassisDetailPortsProps = {
     ports: NmsChassisPort[];
     isFetching: boolean;
+    onDataExport?: () => void;
 };
 
 export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     ports,
     isFetching,
+    onDataExport,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
 
@@ -110,6 +112,15 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     return (
         <>
             <EuiSpacer size="xl" />
+
+            <EuiFlexGroup justifyContent="flexEnd">
+                <EuiButtonEmpty size="xs" onClick={onDataExport}>
+                    Export DUMMY
+                </EuiButtonEmpty>
+            </EuiFlexGroup>
+
+            <EuiSpacer size="xs" />
+
             <WfoNestedTable
                 data={sortedData}
                 columnConfig={columns}

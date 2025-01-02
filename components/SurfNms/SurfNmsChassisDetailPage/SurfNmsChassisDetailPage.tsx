@@ -197,6 +197,11 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisDetailPorts
                         ports={ports}
                         isFetching={isPortsFetching}
+                        onDataExport={() =>
+                            console.log(
+                                'Exporting SurfNmsChassisDetailPorts data',
+                            )
+                        }
                     />
                 ) : (
                     <TabLoading />
@@ -217,6 +222,11 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisDetailServices
                         isFetching={isServicesFetching}
                         services={services}
+                        onDataExport={() =>
+                            console.log(
+                                'Exporting SurfNmsChassisDetailServices data',
+                            )
+                        }
                     />
                 ) : (
                     <TabLoading />
@@ -226,6 +236,11 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisCustomersPage
                         isFetching={isCustomersFetching}
                         groupedData={groupedServiceDataByCustomer}
+                        onDataExport={() =>
+                            console.log(
+                                'Exporting SurfNmsChassisCustomersPage data',
+                            )
+                        }
                     />
                 ) : (
                     <TabLoading />
