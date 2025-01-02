@@ -77,7 +77,7 @@ export const SurfNmsChassisCustomersPage: FC<
 
     return (
         <>
-            <EuiSpacer size="s" />
+            <EuiSpacer size="m" />
             <WfoGroupedTable
                 data={groupedData}
                 columnConfig={columnConfig}

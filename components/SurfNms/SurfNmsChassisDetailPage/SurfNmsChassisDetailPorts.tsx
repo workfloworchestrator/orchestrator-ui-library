@@ -111,7 +111,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
     return (
         <>
-            <EuiSpacer size="xl" />
+            <EuiSpacer size="m" />
 
             <EuiFlexGroup justifyContent="flexEnd">
                 <EuiButtonEmpty size="xs" onClick={onDataExport}>
