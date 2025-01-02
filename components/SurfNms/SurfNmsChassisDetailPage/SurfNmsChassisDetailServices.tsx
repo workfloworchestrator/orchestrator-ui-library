@@ -10,7 +10,11 @@ import {
     WfoGroupedTable,
     WfoInlineNoteEdit,
     WfoTableColumnConfig,
+    csvDownloadHandlerSync,
+    getCsvFileNameWithDate,
+    getPageInfoForSyncExport,
     groupData,
+    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components';
@@ -20,13 +24,13 @@ import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 export type SurfNmsChassisDetailServicesProps = {
     services: RelatedSubscriptionForChassis[];
     isFetching: boolean;
-    onDataExport?: () => void;
 };
 
 export const SurfNmsChassisDetailServices: FC<
     SurfNmsChassisDetailServicesProps
-> = ({ services, isFetching, onDataExport }) => {
+> = ({ services, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
+    const { showToastMessage } = useShowToastMessage();
 
     const groupedData = groupData(services, [
         (subscription) => subscription.product.productType,
@@ -94,6 +98,36 @@ export const SurfNmsChassisDetailServices: FC<
         },
     };
 
+    const startExport = () => {
+        csvDownloadHandlerSync(
+            services,
+            (data) =>
+                data.map(
+                    ({
+                        product,
+                        status,
+                        subscriptionId,
+                        description,
+                        customer,
+                        note,
+                    }) => ({
+                        productType: product.productType,
+                        product: product.tag,
+                        status: status ?? '',
+                        subscriptionId,
+                        description,
+                        customer: `${customer.shortcode} - ${customer.fullname}`,
+                        note: note ?? '',
+                    }),
+                ),
+            (data) => getPageInfoForSyncExport(data.length),
+            ['productType', ...Object.keys(columnConfig)],
+            getCsvFileNameWithDate('Chassis Detail - Services'),
+            showToastMessage,
+            t,
+        );
+    };
+
     return (
         <>
             <EuiSpacer size="m" />
@@ -102,17 +136,14 @@ export const SurfNmsChassisDetailServices: FC<
                 columnConfig={columnConfig}
                 groupNameLabel={t('services.serviceType')}
                 isLoading={isFetching}
-                overrideHeaderSection={
-                    onDataExport &&
-                    ((expandButton) => (
-                        <>
-                            <EuiButtonEmpty size="xs" onClick={onDataExport}>
-                                Export DUMMY
-                            </EuiButtonEmpty>
-                            {expandButton}
-                        </>
-                    ))
-                }
+                overrideHeaderSection={(expandButton) => (
+                    <>
+                        <EuiButtonEmpty size="xs" onClick={startExport}>
+                            Export DUMMY
+                        </EuiButtonEmpty>
+                        {expandButton}
+                    </>
+                )}
             />
         </>
     );
