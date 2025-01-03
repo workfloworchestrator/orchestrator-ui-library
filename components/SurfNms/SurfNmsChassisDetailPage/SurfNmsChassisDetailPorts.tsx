@@ -11,7 +11,6 @@ import {
     csvDownloadHandlerSync,
     getCsvFileNameWithDate,
     getPageInfoForSyncExport,
-    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -39,7 +38,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const t = useTranslations('nms.chassis.detail.ports');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
-    const { showToastMessage } = useShowToastMessage();
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -149,8 +147,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Ports`,
             ),
-            showToastMessage,
-            t,
         );
     };
 

@@ -55,7 +55,7 @@ export const SurfNmsChassisDetailPage = () => {
         isFetching: isPortsFetching,
         error: portsError,
     } = useGetPortsForChassisQuery(chassisGraphqlQueryVariables);
-    const { ports, imsNodeId } = portsData ?? {}; // ports: data for ports tab
+    const { ports, imsNodeId } = portsData ?? {};
 
     const chassisDetailGraphqlQueryVariables: ChassisDetailQueryVariables = {
         query: imsNodeId ?? '',

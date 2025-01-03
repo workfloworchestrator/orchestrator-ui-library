@@ -15,7 +15,6 @@ import {
     getCsvFileNameWithDate,
     getPageInfoForSyncExport,
     groupData,
-    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
@@ -33,7 +32,6 @@ export const SurfNmsChassisCustomersPage: FC<
     const t = useTranslations('nms.chassis.detail');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
-    const { showToastMessage } = useShowToastMessage();
 
     const groupedServiceDataByCustomer =
         customersServices &&
@@ -122,8 +120,6 @@ export const SurfNmsChassisCustomersPage: FC<
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Customers`,
             ),
-            showToastMessage,
-            t,
         );
     };
 
