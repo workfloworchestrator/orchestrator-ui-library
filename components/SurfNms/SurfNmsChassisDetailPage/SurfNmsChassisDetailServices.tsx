@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    StringifyObject,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoInlineNoteEdit,
@@ -99,30 +100,25 @@ export const SurfNmsChassisDetailServices: FC<
         },
     };
 
+    const csvDataMapper = (
+        data: RelatedSubscriptionForChassis[],
+    ): StringifyObject<RelatedSubscriptionForChassis>[] =>
+        data.map((relatedSubscription) => ({
+            productType: relatedSubscription.product.productType,
+            product: relatedSubscription.product.tag,
+            status: relatedSubscription.status ?? '',
+            subscriptionId: relatedSubscription.subscriptionId,
+            description: relatedSubscription.description,
+            customer: `${relatedSubscription.customer.shortcode} - ${relatedSubscription.customer.fullname}`,
+            note: relatedSubscription.note ?? '',
+        }));
+    const csvKeyOrder = ['productType', ...Object.keys(columnConfig)];
     const startExport = () => {
         csvDownloadHandlerSync(
             services,
-            (data) =>
-                data.map(
-                    ({
-                        product,
-                        status,
-                        subscriptionId,
-                        description,
-                        customer,
-                        note,
-                    }) => ({
-                        productType: product.productType,
-                        product: product.tag,
-                        status: status ?? '',
-                        subscriptionId,
-                        description,
-                        customer: `${customer.shortcode} - ${customer.fullname}`,
-                        note: note ?? '',
-                    }),
-                ),
+            csvDataMapper,
             (data) => getPageInfoForSyncExport(data.length),
-            ['productType', ...Object.keys(columnConfig)],
+            csvKeyOrder,
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Services`,
             ),

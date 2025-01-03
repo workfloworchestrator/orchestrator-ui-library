@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    StringifyObject,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoInlineNoteEdit,
@@ -87,36 +88,29 @@ export const SurfNmsChassisCustomersPage: FC<
         },
     };
 
+    const csvDataMapper = (
+        data: RelatedSubscriptionForChassis[],
+    ): StringifyObject<RelatedSubscriptionForChassis>[] =>
+        data.map((relatedSubscription) => ({
+            customer: `${relatedSubscription.customer.shortcode} - ${relatedSubscription.customer.fullname}`,
+            productType: relatedSubscription.product.productType,
+            product: relatedSubscription.product.tag,
+            status: relatedSubscription.status ?? '',
+            subscriptionId: relatedSubscription.subscriptionId,
+            description: relatedSubscription.description,
+            note: relatedSubscription.note ?? '',
+        }));
+    const csvKeyOrder: string[] = [
+        'customer',
+        'productType',
+        ...Object.keys(columnConfig).filter((colKey) => colKey !== 'customer'),
+    ];
     const startExport = () => {
         csvDownloadHandlerSync(
             customersServices,
-            (data) =>
-                data.map(
-                    ({
-                        product,
-                        status,
-                        subscriptionId,
-                        description,
-                        customer,
-                        note,
-                    }) => ({
-                        customer: `${customer.shortcode} - ${customer.fullname}`,
-                        productType: product.productType,
-                        product: product.tag,
-                        status: status ?? '',
-                        subscriptionId,
-                        description,
-                        note: note ?? '',
-                    }),
-                ),
+            csvDataMapper,
             (data) => getPageInfoForSyncExport(data.length),
-            [
-                'customer',
-                'productType',
-                ...Object.keys(columnConfig).filter(
-                    (colKey) => colKey !== 'customer',
-                ),
-            ],
+            csvKeyOrder,
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Customers`,
             ),

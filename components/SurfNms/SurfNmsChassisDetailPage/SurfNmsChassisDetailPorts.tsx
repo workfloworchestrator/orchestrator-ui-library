@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    StringifyObject,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
     csvDownloadHandlerSync,
@@ -113,37 +114,30 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         portComparator(left.port, right.port),
     );
 
+    const csvDataMapper = (
+        data: NmsPortTableColumns[],
+    ): StringifyObject<NmsPortTableColumns>[] =>
+        data.map((nmsPortTableColumns) => ({
+            port: nmsPortTableColumns.port,
+            status: nmsPortTableColumns.status ?? '',
+            subscriptionId: nmsPortTableColumns.subscriptionId,
+            description: nmsPortTableColumns.description,
+            speed: nmsPortTableColumns.speed,
+            patch: nmsPortTableColumns.patch,
+            isInMaintenanceMode:
+                nmsPortTableColumns.isInMaintenanceMode.toString(),
+        }));
+    const csvKeyOrder = [
+        'customer',
+        'productType',
+        ...Object.keys(columns).filter((colKey) => colKey !== 'customer'),
+    ];
     const startExport = () => {
         csvDownloadHandlerSync(
             sortedData,
-            (data) =>
-                data.map(
-                    ({
-                        port,
-                        status,
-                        subscriptionId,
-                        description,
-                        speed,
-                        patch,
-                        isInMaintenanceMode,
-                    }) => ({
-                        port,
-                        status: status ?? '',
-                        subscriptionId,
-                        description,
-                        speed,
-                        patch,
-                        isInMaintenanceMode,
-                    }),
-                ),
+            csvDataMapper,
             (data) => getPageInfoForSyncExport(data.length),
-            [
-                'customer',
-                'productType',
-                ...Object.keys(columns).filter(
-                    (colKey) => colKey !== 'customer',
-                ),
-            ],
+            csvKeyOrder,
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Ports`,
             ),
