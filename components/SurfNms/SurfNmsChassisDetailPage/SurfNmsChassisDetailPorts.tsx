@@ -37,6 +37,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     isFetching,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
+    const tCommon = useTranslations('common');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
 
@@ -150,7 +151,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
             <EuiFlexGroup justifyContent="flexEnd">
                 <EuiButtonEmpty size="xs" onClick={startExport}>
-                    Export DUMMY
+                    {tCommon('export')}
                 </EuiButtonEmpty>
             </EuiFlexGroup>
 

@@ -31,6 +31,7 @@ export const SurfNmsChassisDetailServices: FC<
     SurfNmsChassisDetailServicesProps
 > = ({ services, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
+    const tCommon = useTranslations('common');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
 
@@ -136,7 +137,7 @@ export const SurfNmsChassisDetailServices: FC<
                 overrideHeaderSection={(expandButton) => (
                     <>
                         <EuiButtonEmpty size="xs" onClick={startExport}>
-                            Export DUMMY
+                            {tCommon('export')}
                         </EuiButtonEmpty>
                         {expandButton}
                     </>
