@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
@@ -30,6 +31,8 @@ export const SurfNmsChassisDetailServices: FC<
     SurfNmsChassisDetailServicesProps
 > = ({ services, isFetching }) => {
     const t = useTranslations('nms.chassis.detail');
+    const router = useRouter();
+    const { chassisNameQuery } = router.query;
     const { showToastMessage } = useShowToastMessage();
 
     const groupedData = groupData(services, [
@@ -122,7 +125,9 @@ export const SurfNmsChassisDetailServices: FC<
                 ),
             (data) => getPageInfoForSyncExport(data.length),
             ['productType', ...Object.keys(columnConfig)],
-            getCsvFileNameWithDate('Chassis Detail - Services'),
+            getCsvFileNameWithDate(
+                `Chassis Detail (${chassisNameQuery}) - Services`,
+            ),
             showToastMessage,
             t,
         );

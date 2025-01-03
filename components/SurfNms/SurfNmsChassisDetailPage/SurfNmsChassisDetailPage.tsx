@@ -192,11 +192,6 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisDetailPorts
                         ports={ports}
                         isFetching={isPortsFetching}
-                        onDataExport={() =>
-                            console.log(
-                                'Exporting SurfNmsChassisDetailPorts data - todo call trigger',
-                            )
-                        }
                     />
                 ) : (
                     <TabLoading />

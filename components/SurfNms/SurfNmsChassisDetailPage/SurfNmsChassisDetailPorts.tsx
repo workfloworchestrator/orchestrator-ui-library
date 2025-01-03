@@ -1,12 +1,17 @@
 import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 import { EuiButtonEmpty, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
+    csvDownloadHandlerSync,
+    getCsvFileNameWithDate,
+    getPageInfoForSyncExport,
+    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -25,15 +30,16 @@ import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable
 export type SurfNmsChassisDetailPortsProps = {
     ports: NmsChassisPort[];
     isFetching: boolean;
-    onDataExport?: () => void;
 };
 
 export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     ports,
     isFetching,
-    onDataExport,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
+    const router = useRouter();
+    const { chassisNameQuery } = router.query;
+    const { showToastMessage } = useShowToastMessage();
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -109,12 +115,51 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         portComparator(left.port, right.port),
     );
 
+    const startExport = () => {
+        csvDownloadHandlerSync(
+            sortedData,
+            (data) =>
+                data.map(
+                    ({
+                        port,
+                        status,
+                        subscriptionId,
+                        description,
+                        speed,
+                        patch,
+                        isInMaintenanceMode,
+                    }) => ({
+                        port,
+                        status: status ?? '',
+                        subscriptionId,
+                        description,
+                        speed,
+                        patch,
+                        isInMaintenanceMode,
+                    }),
+                ),
+            (data) => getPageInfoForSyncExport(data.length),
+            [
+                'customer',
+                'productType',
+                ...Object.keys(columns).filter(
+                    (colKey) => colKey !== 'customer',
+                ),
+            ],
+            getCsvFileNameWithDate(
+                `Chassis Detail (${chassisNameQuery}) - Ports`,
+            ),
+            showToastMessage,
+            t,
+        );
+    };
+
     return (
         <>
             <EuiSpacer size="m" />
 
             <EuiFlexGroup justifyContent="flexEnd">
-                <EuiButtonEmpty size="xs" onClick={onDataExport}>
+                <EuiButtonEmpty size="xs" onClick={startExport}>
                     Export DUMMY
                 </EuiButtonEmpty>
             </EuiFlexGroup>
