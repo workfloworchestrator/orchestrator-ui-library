@@ -131,7 +131,12 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const csvKeyOrder = [
         'customer',
         'productType',
-        ...Object.keys(columns).filter((colKey) => colKey !== 'customer'),
+        'port',
+        'status',
+        'subscriptionId',
+        'description',
+        'speed',
+        'patch',
     ];
     const startExport = () => {
         csvDownloadHandlerSync(

@@ -113,7 +113,15 @@ export const SurfNmsChassisDetailServices: FC<
             customer: `${relatedSubscription.customer.shortcode} - ${relatedSubscription.customer.fullname}`,
             note: relatedSubscription.note ?? '',
         }));
-    const csvKeyOrder = ['productType', ...Object.keys(columnConfig)];
+    const csvKeyOrder = [
+        'productType',
+        'product',
+        'status',
+        'subscriptionId',
+        'description',
+        'customer',
+        'note',
+    ];
     const startExport = () => {
         csvDownloadHandlerSync(
             services,

@@ -104,7 +104,11 @@ export const SurfNmsChassisCustomersPage: FC<
     const csvKeyOrder: string[] = [
         'customer',
         'productType',
-        ...Object.keys(columnConfig).filter((colKey) => colKey !== 'customer'),
+        'product',
+        'status',
+        'subscriptionId',
+        'description',
+        'note',
     ];
     const startExport = () => {
         csvDownloadHandlerSync(
