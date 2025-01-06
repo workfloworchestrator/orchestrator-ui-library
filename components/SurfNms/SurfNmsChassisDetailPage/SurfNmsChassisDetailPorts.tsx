@@ -55,8 +55,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
             width: '75',
-            renderData: (value) => <WfoFirstPartUUID UUID={value} />,
-            renderTooltip: (value) => value,
+            renderData: (value) => value && <WfoFirstPartUUID UUID={value} />,
+            renderTooltip: (value) => value ?? '',
         },
         description: {
             columnType: ColumnType.DATA,
@@ -116,12 +116,14 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 isLoading={isFetching}
                 uniqueRowId="port"
             >
-                {(row) => (
-                    <SurfChassisPortVlanRangesTable
-                        key={row.port}
-                        subscriptionId={row.subscriptionId}
-                    />
-                )}
+                {(row) =>
+                    row.subscriptionId && (
+                        <SurfChassisPortVlanRangesTable
+                            key={row.port}
+                            subscriptionId={row.subscriptionId}
+                        />
+                    )
+                }
             </WfoNestedTable>
         </>
     );

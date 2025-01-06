@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 
 export type SurfPortDescriptionProps = {
-    description: string; // todo can be null -- http://localhost:3001/nms/chassis/aciddev2?activeTab=ports
+    description: string;
     isLinkMember: boolean;
     subscriptionId: string | null;
 };
@@ -36,18 +36,4 @@ export const SurfPortDescription: FC<SurfPortDescriptionProps> = ({
         default:
             return getDescriptionText(description, isLinkMember);
     }
-
-    // const descriptionText = isLinkMember
-    //     ? `Link member: ${description}`
-    //     : description;
-    //
-    // if (!subscriptionId) {
-    //     return descriptionText;
-    // }
-    //
-    // return (
-    //     <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
-    //         {descriptionText}
-    //     </Link>
-    // );
 };
