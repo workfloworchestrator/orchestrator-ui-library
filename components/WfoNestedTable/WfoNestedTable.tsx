@@ -21,6 +21,7 @@ export type WfoNestedTable<T extends object> = Pick<
     | 'onUpdateDataSorting'
 > & {
     uniqueRowId: keyof WfoTableColumnConfig<T>;
+    canExpandPredicate?: (row: T) => boolean;
     children: (row: T) => React.ReactNode;
 };
 
@@ -31,6 +32,7 @@ export const WfoNestedTable = <T extends object>({
     uniqueRowId,
     isLoading,
     onUpdateDataSorting,
+    canExpandPredicate,
     children,
 }: WfoNestedTable<T>) => {
     const t = useTranslations('wfoComponents');
@@ -66,24 +68,31 @@ export const WfoNestedTable = <T extends object>({
             columnType: ColumnType.CONTROL,
             width: WIDTH_BUTTON_COLUMN,
             renderControl: (row) => {
-                const indexKey = row[uniqueRowId];
-                const isExpanded = uniqueRowIdToExpandedRowMap.hasOwnProperty(
-                    indexKey?.toString() ?? '',
-                );
+                if (!canExpandPredicate || canExpandPredicate(row)) {
+                    const indexKey = row[uniqueRowId];
+                    const isExpanded =
+                        uniqueRowIdToExpandedRowMap.hasOwnProperty(
+                            indexKey?.toString() ?? '',
+                        );
 
-                return indexKey ? (
-                    <EuiButtonIcon
-                        onClick={() => toggleExpandedRow(indexKey.toString())}
-                        aria-label={isExpanded ? t('collapse') : t('expand')}
-                        iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
-                    />
-                ) : (
-                    <EuiButtonIcon
-                        disabled
-                        iconType="arrowRight"
-                        aria-label={t('expanded')}
-                    />
-                );
+                    return indexKey ? (
+                        <EuiButtonIcon
+                            onClick={() =>
+                                toggleExpandedRow(indexKey.toString())
+                            }
+                            aria-label={
+                                isExpanded ? t('collapse') : t('expand')
+                            }
+                            iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
+                        />
+                    ) : (
+                        <EuiButtonIcon
+                            disabled
+                            iconType="arrowRight"
+                            aria-label={t('expanded')}
+                        />
+                    );
+                }
             },
         },
     };

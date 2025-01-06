@@ -113,6 +113,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             <WfoNestedTable
                 data={sortedData}
                 columnConfig={columns}
+                canExpandPredicate={(row) => !!row.subscriptionId}
                 isLoading={isFetching}
                 uniqueRowId="port"
             >
