@@ -5,6 +5,7 @@ import {
     GraphqlFilter,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { getProductTypeFromString } from '@/components';
 import { NmsPortTableExpandedRowColumns } from '@/components/SurfNms/SurfNmsChassisDetailPage';
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import {
@@ -57,13 +58,15 @@ export const mapNmsPortsToNmsPortTableListItems = (
     ports: NmsChassisPort[],
 ): NmsPortTableColumns[] =>
     ports.map((port) => ({
-        patch: port.patch,
-        description: port.description,
-        port: port.name,
-        speed: port.speed,
-        status: NmsServiceStatus.NOT_AVAILABLE,
         subscriptionId: port.subscriptionId,
-        productType: port.subscription?.product.type,
+        port: port.name ?? '',
+        status: NmsServiceStatus.NOT_AVAILABLE,
+        description: port.description ?? '',
+        patch: port.patch ?? '',
+        speed: port.speed ?? '',
+        productType:
+            port.subscription &&
+            getProductTypeFromString(port.subscription.product.type),
         isInMaintenanceMode:
             first(port.subscription?.productBlocks)?.resourceTypes
                 .maintenance_mode ?? false,
@@ -131,10 +134,10 @@ export const mapSubscriptionsToNmsCustomersPortListItems = (
         return node.chassis.ports.map((port) => {
             return {
                 node: node.chassis.name,
-                description: port.description,
+                description: port.description ?? '',
                 device: port.name,
-                patch: port.patch,
-                speed: port.speed,
+                patch: port.patch ?? '',
+                speed: port.speed ?? '',
                 status: NmsServiceStatus.NOT_AVAILABLE,
                 subscriptionId: subscriptionId,
                 portSubscriptionId: port.subscriptionId,

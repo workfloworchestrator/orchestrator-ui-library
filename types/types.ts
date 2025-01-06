@@ -511,13 +511,13 @@ export type NmsNodeChassis = {
 };
 
 export type NmsChassisPort = {
-    circuitId: number;
-    description: string;
-    name: string;
-    patch: string;
+    subscriptionId: string | null;
+    speed: string | null;
     portId: number;
-    speed: string;
-    subscriptionId: string;
+    patch: string | null;
+    name: string;
+    description: string | null;
+    circuitId: number | null;
     subscription: null | {
         product: {
             type: ProductType;
@@ -533,13 +533,13 @@ export type NmsChassisPort = {
 };
 
 export type NmsPortTableColumns = {
-    subscriptionId: string;
+    subscriptionId: string | null;
     port: string;
     status: NmsServiceStatus;
     description: string;
     patch: string;
     speed: string;
-    productType?: ProductType;
+    productType: ProductType | null;
     isInMaintenanceMode: boolean;
 };
 
@@ -604,8 +604,8 @@ export type NmsCustomerDetailPortsListItem = {
     description: string;
     speed: string;
     patch: string;
-    subscriptionId?: string;
-    portSubscriptionId: string;
+    subscriptionId: string | null;
+    portSubscriptionId: string | null;
 };
 
 export type NmsServiceDetail = Omit<

@@ -14,6 +14,13 @@ export enum ProductType {
     WIRELESS = 'Wireless',
 }
 
+export const getProductTypeFromString = (
+    productTypeString: string,
+): ProductType | null =>
+    Object.values(ProductType).find(
+        (type) => type.toLowerCase() === productTypeString.toLowerCase(),
+    ) ?? null;
+
 export const getGrafanaPath = (subscription: SubscriptionDetail) => {
     if (
         (subscription.product.productType === ProductType.PORT ||
