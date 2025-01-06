@@ -109,11 +109,11 @@ export const SurfNmsChassisDetailPage = () => {
 
     const customersServices = customersData?.relatedSubscriptions;
 
-    const customersLength = customersServices?.reduce(
-        (uniqueCustomers, service) =>
-            uniqueCustomers.add(service.customer.customerId),
-        new Set(),
-    ).size;
+    const customerIds = customersServices?.map(
+        (service) => service.customer.customerId,
+    );
+    const numberOfUniqueCustomers = new Set(customerIds).size;
+
     const servicesLength = services && services.length;
     const portsLength = ports && ports.length;
 
@@ -135,7 +135,7 @@ export const SurfNmsChassisDetailPage = () => {
         {
             id: NmsChassisDetailTab.CUSTOMERS,
             translationKey: 'customers',
-            append: <SurfNmsTabCounter count={customersLength} />,
+            append: <SurfNmsTabCounter count={numberOfUniqueCustomers} />,
         },
     ];
 
