@@ -12,10 +12,9 @@ import {
     WfoGroupedTable,
     WfoInlineNoteEdit,
     WfoTableColumnConfig,
-    csvDownloadHandlerSync,
     getCsvFileNameWithDate,
-    getPageInfoForSyncExport,
     groupData,
+    initiateCsvFileDownload,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
@@ -89,32 +88,30 @@ export const SurfNmsChassisCustomersPage: FC<
         },
     };
 
-    const csvDataMapper = (
-        data: RelatedSubscriptionForChassis[],
-    ): StringifyObject<RelatedSubscriptionForChassis>[] =>
-        data.map((relatedSubscription) => ({
-            customer: `${relatedSubscription.customer.shortcode} - ${relatedSubscription.customer.fullname}`,
-            productType: relatedSubscription.product.productType,
-            product: relatedSubscription.product.tag,
-            status: relatedSubscription.status ?? '',
-            subscriptionId: relatedSubscription.subscriptionId,
-            description: relatedSubscription.description,
-            note: relatedSubscription.note ?? '',
-        }));
-    const csvKeyOrder: string[] = [
-        'customer',
-        'productType',
-        'product',
-        'status',
-        'subscriptionId',
-        'description',
-        'note',
-    ];
     const startExport = () => {
-        csvDownloadHandlerSync(
-            customersServices,
-            csvDataMapper,
-            (data) => getPageInfoForSyncExport(data.length),
+        const customersServicesStringified: StringifyObject<RelatedSubscriptionForChassis>[] =
+            customersServices.map((customerService) => ({
+                customer: `${customerService.customer.shortcode} - ${customerService.customer.fullname}`,
+                productType: customerService.product.productType,
+                product: customerService.product.tag,
+                status:
+                    customerService.status ?? NmsServiceStatus.NOT_AVAILABLE,
+                subscriptionId: customerService.subscriptionId,
+                description: customerService.description,
+                note: customerService.note ?? '',
+            }));
+        const csvKeyOrder: string[] = [
+            'customer',
+            'productType',
+            'product',
+            'status',
+            'subscriptionId',
+            'description',
+            'note',
+        ];
+
+        initiateCsvFileDownload(
+            customersServicesStringified,
             csvKeyOrder,
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Customers`,

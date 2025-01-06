@@ -12,10 +12,9 @@ import {
     WfoGroupedTable,
     WfoInlineNoteEdit,
     WfoTableColumnConfig,
-    csvDownloadHandlerSync,
     getCsvFileNameWithDate,
-    getPageInfoForSyncExport,
     groupData,
+    initiateCsvFileDownload,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components';
@@ -101,32 +100,29 @@ export const SurfNmsChassisDetailServices: FC<
         },
     };
 
-    const csvDataMapper = (
-        data: RelatedSubscriptionForChassis[],
-    ): StringifyObject<RelatedSubscriptionForChassis>[] =>
-        data.map((relatedSubscription) => ({
-            productType: relatedSubscription.product.productType,
-            product: relatedSubscription.product.tag,
-            status: relatedSubscription.status ?? '',
-            subscriptionId: relatedSubscription.subscriptionId,
-            description: relatedSubscription.description,
-            customer: `${relatedSubscription.customer.shortcode} - ${relatedSubscription.customer.fullname}`,
-            note: relatedSubscription.note ?? '',
-        }));
-    const csvKeyOrder = [
-        'productType',
-        'product',
-        'status',
-        'subscriptionId',
-        'description',
-        'customer',
-        'note',
-    ];
     const startExport = () => {
-        csvDownloadHandlerSync(
-            services,
-            csvDataMapper,
-            (data) => getPageInfoForSyncExport(data.length),
+        const servicesStringified: StringifyObject<RelatedSubscriptionForChassis>[] =
+            services.map((service) => ({
+                productType: service.product.productType,
+                product: service.product.tag,
+                status: service.status ?? NmsServiceStatus.NOT_AVAILABLE,
+                subscriptionId: service.subscriptionId,
+                description: service.description,
+                customer: `${service.customer.shortcode} - ${service.customer.fullname}`,
+                note: service.note ?? '',
+            }));
+        const csvKeyOrder = [
+            'productType',
+            'product',
+            'status',
+            'subscriptionId',
+            'description',
+            'customer',
+            'note',
+        ];
+
+        initiateCsvFileDownload(
+            servicesStringified,
             csvKeyOrder,
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Services`,

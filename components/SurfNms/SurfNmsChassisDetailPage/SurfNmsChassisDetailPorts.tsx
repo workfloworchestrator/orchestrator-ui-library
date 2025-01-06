@@ -9,9 +9,8 @@ import {
     StringifyObject,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
-    csvDownloadHandlerSync,
     getCsvFileNameWithDate,
-    getPageInfoForSyncExport,
+    initiateCsvFileDownload,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -21,7 +20,7 @@ import {
     mapNmsPortsToNmsPortTableListItems,
 } from '@/components';
 import { PORT_SPEED_VCG } from '@/constants-surf';
-import { NmsChassisPort, NmsPortTableColumns } from '@/types';
+import { NmsChassisPort, NmsPortTableColumns, NmsServiceStatus } from '@/types';
 
 import { portComparator } from '../utils';
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
@@ -115,34 +114,33 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         portComparator(left.port, right.port),
     );
 
-    const csvDataMapper = (
-        data: NmsPortTableColumns[],
-    ): StringifyObject<NmsPortTableColumns>[] =>
-        data.map((nmsPortTableColumns) => ({
-            port: nmsPortTableColumns.port,
-            status: nmsPortTableColumns.status ?? '',
-            subscriptionId: nmsPortTableColumns.subscriptionId,
-            description: nmsPortTableColumns.description,
-            speed: nmsPortTableColumns.speed,
-            patch: nmsPortTableColumns.patch,
-            isInMaintenanceMode:
-                nmsPortTableColumns.isInMaintenanceMode.toString(),
-        }));
-    const csvKeyOrder = [
-        'customer',
-        'productType',
-        'port',
-        'status',
-        'subscriptionId',
-        'description',
-        'speed',
-        'patch',
-    ];
     const startExport = () => {
-        csvDownloadHandlerSync(
-            sortedData,
-            csvDataMapper,
-            (data) => getPageInfoForSyncExport(data.length),
+        const portsStringified: StringifyObject<NmsPortTableColumns>[] =
+            sortedData.map((nmsPort) => ({
+                port: nmsPort.port,
+                status: nmsPort.status ?? NmsServiceStatus.NOT_AVAILABLE,
+                subscriptionId: nmsPort.subscriptionId,
+                description: nmsPort.description,
+                speed: nmsPort.speed,
+                patch: nmsPort.patch,
+                isInMaintenanceMode: (
+                    nmsPort.isInMaintenanceMode &&
+                    nmsPort.speed === PORT_SPEED_VCG
+                ).toString(),
+            }));
+        const csvKeyOrder = [
+            'customer',
+            'productType',
+            'port',
+            'status',
+            'subscriptionId',
+            'description',
+            'speed',
+            'patch',
+        ];
+
+        initiateCsvFileDownload(
+            portsStringified,
             csvKeyOrder,
             getCsvFileNameWithDate(
                 `Chassis Detail (${chassisNameQuery}) - Ports`,
