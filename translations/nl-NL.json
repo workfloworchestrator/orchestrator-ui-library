@@ -201,6 +201,9 @@
                     "description": "Beschrijving",
                     "speed": "Snelheid",
                     "patch": "Patch",
+                    "linkMember": "Link member",
+                    "noSubscriptionDescription": "Geen subscription omschrijving",
+                    "noSubscriptionFound": "Subscription niet gevonden",
                     "actionsContextMenu": {
                         "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren.",
                         "loadingActions": "Acties laden...",

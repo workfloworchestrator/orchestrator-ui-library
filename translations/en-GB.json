@@ -202,6 +202,9 @@
                     "description": "Description",
                     "speed": "Speed",
                     "patch": "Patch",
+                    "linkMember": "Link member",
+                    "noSubscriptionDescription": "No subscription description",
+                    "noSubscriptionFound": "No subscription found",
                     "actionsContextMenu": {
                         "notAuthorized": "You are not authorized to perform this action.",
                         "loadingActions": "Loading actions...",

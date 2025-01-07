@@ -1,5 +1,6 @@
 import React, { FC } from 'react';
 
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import { PATH_NMS_SERVICES } from '@/constants-surf';
@@ -16,24 +17,28 @@ export const SurfPortDescription: FC<SurfPortDescriptionProps> = ({
     subscriptionId,
 }) => {
     const getDescriptionText = (description: string, isLinkMember: boolean) =>
-        isLinkMember ? `Link member: ${description}` : description;
+        isLinkMember ? `${t('linkMember')}: ${description}` : description;
+    const t = useTranslations('nms.chassis.detail.ports');
 
-    switch (true) {
-        case !!subscriptionId && !!description:
-            return (
-                <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
-                    {getDescriptionText(description, isLinkMember)}
-                </Link>
-            );
-        case !!subscriptionId && !description:
-            return (
-                <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
-                    No subscription description
-                </Link>
-            );
-        case !subscriptionId && !description:
-            return 'No subscription found';
-        default:
-            return getDescriptionText(description, isLinkMember);
+    if (!subscriptionId && !description) {
+        return t('noSubscriptionFound');
     }
+
+    if (subscriptionId && !description) {
+        return (
+            <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
+                {t('noSubscriptionDescription')}
+            </Link>
+        );
+    }
+
+    if (!subscriptionId && description) {
+        return getDescriptionText(description, isLinkMember);
+    }
+
+    return (
+        <Link href={`${PATH_NMS_SERVICES}/${subscriptionId}`}>
+            {getDescriptionText(description, isLinkMember)}
+        </Link>
+    );
 };
