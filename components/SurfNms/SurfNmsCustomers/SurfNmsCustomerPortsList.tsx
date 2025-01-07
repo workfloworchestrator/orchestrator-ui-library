@@ -41,8 +41,7 @@ export type WfoNmsCustomerPortsListProps = {
     localStorageKey: string;
     dataDisplayParams: DataDisplayParams<NmsCustomerDetailPortsListItem>;
     setDataDisplayParam: <
-        DisplayParamKey extends
-            keyof DataDisplayParams<NmsCustomerDetailPortsListItem>,
+        DisplayParamKey extends keyof DataDisplayParams<NmsCustomerDetailPortsListItem>,
     >(
         prop: DisplayParamKey,
         value: DataDisplayParams<NmsCustomerDetailPortsListItem>[DisplayParamKey],
@@ -106,9 +105,10 @@ export const SurfNmsCustomerPortsList = ({
                 columnType: ColumnType.DATA,
                 label: t('subscriptionId'),
                 width: '50',
-                renderData: (_, row) => (
-                    <WfoFirstPartUUID UUID={row.portSubscriptionId} />
-                ),
+                renderData: (_, { portSubscriptionId }) =>
+                    portSubscriptionId && (
+                        <WfoFirstPartUUID UUID={portSubscriptionId} />
+                    ),
                 renderTooltip: (_, row) => row.portSubscriptionId,
             },
             description: {

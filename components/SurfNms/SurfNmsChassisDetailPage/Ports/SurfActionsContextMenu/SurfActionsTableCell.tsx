@@ -37,11 +37,13 @@ export const SurfActionsTableCell: FC<SurfActionsTableCellProps> = ({
                 height={16}
                 color={theme.colors.danger}
             />
-            <SurfMaintenanceModeContextMenu
-                subscriptionId={subscriptionId}
-                isAllowedToToggleMaintenanceMode={speed === PORT_SPEED_VCG}
-                isInMaintenanceMode={isInMaintenanceMode}
-            />
+            {subscriptionId && (
+                <SurfMaintenanceModeContextMenu
+                    subscriptionId={subscriptionId}
+                    isAllowedToToggleMaintenanceMode={speed === PORT_SPEED_VCG}
+                    isInMaintenanceMode={isInMaintenanceMode}
+                />
+            )}
         </div>
     );
 };
