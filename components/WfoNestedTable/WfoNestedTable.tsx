@@ -32,7 +32,7 @@ export const WfoNestedTable = <T extends object>({
     uniqueRowId,
     isLoading,
     onUpdateDataSorting,
-    canExpandPredicate,
+    canExpandPredicate = () => true,
     children,
 }: WfoNestedTable<T>) => {
     const t = useTranslations('wfoComponents');
@@ -68,7 +68,7 @@ export const WfoNestedTable = <T extends object>({
             columnType: ColumnType.CONTROL,
             width: WIDTH_BUTTON_COLUMN,
             renderControl: (row) => {
-                if (!canExpandPredicate || canExpandPredicate(row)) {
+                if (canExpandPredicate(row)) {
                     const indexKey = row[uniqueRowId];
                     const isExpanded =
                         uniqueRowIdToExpandedRowMap.hasOwnProperty(
