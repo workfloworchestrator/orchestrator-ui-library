@@ -115,19 +115,19 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     );
 
     const startExport = () => {
-        const portsStringified: StringifyObject<Partial<NmsPortTableColumns>>[] =
-            sortedData.map((nmsPort) => ({
-                port: nmsPort.port,
-                status: nmsPort.status ?? NmsServiceStatus.NOT_AVAILABLE,
-                subscriptionId: nmsPort.subscriptionId ?? '',
-                description: nmsPort.description,
-                speed: nmsPort.speed,
-                patch: nmsPort.patch,
-                isInMaintenanceMode: (
-                    nmsPort.isInMaintenanceMode &&
-                    nmsPort.speed === PORT_SPEED_VCG
-                ).toString(),
-            }));
+        const portsStringified: StringifyObject<
+            Partial<NmsPortTableColumns>
+        >[] = sortedData.map((nmsPort) => ({
+            port: nmsPort.port,
+            status: nmsPort.status ?? NmsServiceStatus.NOT_AVAILABLE,
+            subscriptionId: nmsPort.subscriptionId ?? '',
+            description: nmsPort.description,
+            speed: nmsPort.speed,
+            patch: nmsPort.patch,
+            isInMaintenanceMode: (
+                nmsPort.isInMaintenanceMode && nmsPort.speed === PORT_SPEED_VCG
+            ).toString(),
+        }));
         const csvKeyOrder = [
             'customer',
             'productType',
