@@ -115,11 +115,11 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     );
 
     const startExport = () => {
-        const portsStringified: StringifyObject<NmsPortTableColumns>[] =
+        const portsStringified: StringifyObject<Partial<NmsPortTableColumns>>[] =
             sortedData.map((nmsPort) => ({
                 port: nmsPort.port,
                 status: nmsPort.status ?? NmsServiceStatus.NOT_AVAILABLE,
-                subscriptionId: nmsPort.subscriptionId,
+                subscriptionId: nmsPort.subscriptionId ?? '',
                 description: nmsPort.description,
                 speed: nmsPort.speed,
                 patch: nmsPort.patch,
