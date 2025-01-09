@@ -23,8 +23,6 @@ include:
     - if: $CI_COMMIT_TAG
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/deploy-request-deployment.yml
-  - project: netdev/automation/projects/build-container
-    file: gitlab-jobs/deploy-merge-deployment-request.yml
 
 define build vars:
   stage: pre-build
@@ -153,3 +151,31 @@ build chart:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_COMMIT_TAG
+
+# Automerge job
+merge request:
+  allow_failure: false
+  rules:
+    - if: $ALLOW_AUTO_MERGE != "True"  # Only trigger if we want to auto merge
+      when: never
+    - exists:  # Do not trigger if this is a repo with a graphql schema
+        - .gitlab/graphql-schemavar.txt
+      when: never
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "cicd-dev"
+  script:
+    - export CI_COMMIT_BRANCH=main
+    - export GITLAB_TOKEN=$GITOPS_BOT_TOKEN
+    - export NO_PROMPT=1
+    - export NO_COLOR=1
+    - export GITLAB_HOST=git.ia.surfsara.nl
+    - echo "Merging branch $ENVIRONMENT into $CI_COMMIT_BRANCH"
+    - glab mr merge gitops/$ENVIRONMENT --repo automation-admins/kube-apps-configuration --rebase --yes
+  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
+  stage: deploy
+  variables:
+    ENVIRONMENT: development  # Only automerge dev env
+    APP_NAME: "${APP_NAME}"
+    APP_VERSION: "${APP_VERSION}"
+    CI_BUILD_GQL: "${CI_BUILD_GQL}"
+    GIT_STRATEGY: none
