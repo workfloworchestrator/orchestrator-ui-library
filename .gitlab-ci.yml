@@ -169,6 +169,10 @@ merge request:
     - export NO_PROMPT=1
     - export NO_COLOR=1
     - export GITLAB_HOST=git.ia.surfsara.nl
+<<<<<<< HEAD
+=======
+    - sleep 10  # Waiting 10 seconds to grant Gitlab time to create merge request
+>>>>>>> cc61b3f (Adjusted automerge job)
     - echo "Merging branch $ENVIRONMENT into $CI_COMMIT_BRANCH"
     - glab mr merge gitops/$ENVIRONMENT --repo automation-admins/kube-apps-configuration --rebase --yes
   image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
