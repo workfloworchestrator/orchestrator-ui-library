@@ -54,7 +54,7 @@ export const SurfNmsServicesList = ({
         {
             subscriptionId: {
                 label: t('subscriptionId'),
-                width: '5%',
+                width: '100px',
                 columnType: ColumnType.DATA,
                 renderData: (value) => <WfoFirstPartUUID UUID={value} />,
                 renderTooltip: (value) => value,
@@ -62,7 +62,7 @@ export const SurfNmsServicesList = ({
             description: {
                 columnType: ColumnType.DATA,
                 label: t('description'),
-                width: '20%',
+                width: '500px',
                 renderData: (cellValue, row) => (
                     <Link href={`${PATH_NMS_SERVICES}/${row.subscriptionId}`}>
                         {cellValue}
@@ -72,7 +72,7 @@ export const SurfNmsServicesList = ({
             status: {
                 columnType: ColumnType.DATA,
                 label: t('status'),
-                width: '10%',
+                width: '100px',
                 renderData: (cellValue) => (
                     <SurfNmsServiceStatusBadge
                         serviceStatus={(cellValue as NmsServiceStatus) ?? ''}

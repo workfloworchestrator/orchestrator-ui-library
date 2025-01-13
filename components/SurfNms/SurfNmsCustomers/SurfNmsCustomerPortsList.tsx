@@ -79,7 +79,7 @@ export const SurfNmsCustomerPortsList = ({
             node: {
                 columnType: ColumnType.DATA,
                 label: t('node'),
-                width: '250',
+                width: '200px',
                 isSortable: true,
                 renderData: (value, object) => (
                     <Link href={`${PATH_NMS_CHASSIS}/${object.subscriptionId}`}>
@@ -91,12 +91,12 @@ export const SurfNmsCustomerPortsList = ({
                 columnType: ColumnType.DATA,
                 label: t('device'),
                 isSortable: true,
-                width: '75',
+                width: '75px',
             },
             status: {
                 columnType: ColumnType.DATA,
                 label: t('status'),
-                width: '75',
+                width: '75px',
                 isSortable: true,
                 renderData: (value) => (
                     <SurfNmsServiceStatusBadge serviceStatus={value} />
@@ -105,7 +105,7 @@ export const SurfNmsCustomerPortsList = ({
             subscriptionId: {
                 columnType: ColumnType.DATA,
                 label: t('subscriptionId'),
-                width: '50',
+                width: '100px',
                 renderData: (_, { portSubscriptionId }) =>
                     portSubscriptionId && (
                         <WfoFirstPartUUID UUID={portSubscriptionId} />
@@ -115,7 +115,7 @@ export const SurfNmsCustomerPortsList = ({
             description: {
                 columnType: ColumnType.DATA,
                 label: t('description'),
-                width: '400',
+                width: '400px',
                 isSortable: true,
                 renderData: (value, object) => (
                     <Link
@@ -128,13 +128,13 @@ export const SurfNmsCustomerPortsList = ({
             speed: {
                 columnType: ColumnType.DATA,
                 label: t('speed'),
-                width: '200',
+                width: '175px',
                 isSortable: true,
             },
             patch: {
                 columnType: ColumnType.DATA,
                 label: t('patch'),
-                width: '300',
+                width: '400px',
                 isSortable: true,
             },
         };

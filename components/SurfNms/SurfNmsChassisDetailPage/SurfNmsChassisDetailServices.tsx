@@ -47,13 +47,13 @@ export const SurfNmsChassisDetailServices: FC<
     const columnConfig: WfoTableColumnConfig<RelatedSubscriptionForChassis> = {
         product: {
             label: t('common.service'),
-            width: '100',
+            width: '150px',
             columnType: ColumnType.DATA,
             renderData: (value) => value.tag,
         },
         status: {
             label: t('common.status'),
-            width: '50',
+            width: '100px',
             columnType: ColumnType.DATA,
             renderData: () => (
                 <SurfNmsServiceStatusBadge
@@ -63,7 +63,7 @@ export const SurfNmsChassisDetailServices: FC<
         },
         subscriptionId: {
             label: t('common.subscriptionId'),
-            width: '75',
+            width: '100px',
             columnType: ColumnType.DATA,
             renderData: (value) => <WfoFirstPartUUID UUID={value} />,
             renderTooltip: (value) => value,
@@ -89,7 +89,7 @@ export const SurfNmsChassisDetailServices: FC<
         note: {
             label: t('common.note'),
             columnType: ColumnType.DATA,
-            width: '20%',
+            width: '250px',
             renderData: (value, row) => (
                 <WfoInlineNoteEdit
                     subscriptionId={row.subscriptionId}

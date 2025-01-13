@@ -59,7 +59,7 @@ export const SurfNmsChassisList = ({
             description: {
                 columnType: ColumnType.DATA,
                 label: t('chassisName'),
-                width: '20%',
+                width: '250px',
                 isSortable: true,
                 renderData: (value) => {
                     const chassisName =
