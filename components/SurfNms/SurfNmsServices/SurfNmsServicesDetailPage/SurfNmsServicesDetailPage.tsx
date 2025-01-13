@@ -28,6 +28,7 @@ import {
     nmsPlannedWorkGroupMapper,
 } from '@/components';
 import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/styles';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
 import { NmsServiceStatus } from '@/types';
 
@@ -114,6 +115,7 @@ export const SurfNmsServicesDetailPage = () => {
                                     subscriptionDetail.productBlockInstances
                                 }
                                 subscriptionId={subscriptionId}
+                                subscriptionPath={PATH_NMS_SERVICES}
                             />
                         </TreeProvider>
                     )}
@@ -126,6 +128,7 @@ export const SurfNmsServicesDetailPage = () => {
                     {activeTab === ServiceDetailTab.RELATED_SERVICES && (
                         <WfoRelatedSubscriptions
                             subscriptionId={subscriptionDetail.subscriptionId}
+                            subscriptionPath={PATH_NMS_SERVICES}
                         />
                     )}
                     {activeTab === ServiceDetailTab.PLANNED_WORK && (
