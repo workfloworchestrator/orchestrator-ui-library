@@ -136,9 +136,14 @@ export const SurfLirPrefixesList = ({
 
     const CreateOrViewLirPrefixLink = ({
         subscriptionId,
+        ipPrefixSubscription,
     }: {
         subscriptionId: string;
+        ipPrefixSubscription: IpPrefixSubscriptionListItem;
     }) => {
+        const { prefix, prefixLen } = ipPrefixSubscription;
+        const network = prefix.label.split('/')[0];
+
         if (!workflowOptionsLoading && subscriptionId) {
             return (
                 <EuiLink href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}>
@@ -148,7 +153,7 @@ export const SurfLirPrefixesList = ({
         }
         return !workflowOptionsLoading && !subscriptionId ? (
             <EuiLink
-                href={LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX + ipPrefixProductId}
+                href={`${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}&prefix_min=${prefixLen}`}
                 target="_blank"
             >
                 <b>{t('createLirPrefix')}</b>
@@ -213,8 +218,11 @@ export const SurfLirPrefixesList = ({
             label: t('subscriptionId'),
             width: '90px',
             isSortable: true,
-            renderData: (value) => (
-                <CreateOrViewLirPrefixLink subscriptionId={value} />
+            renderData: (value, object) => (
+                <CreateOrViewLirPrefixLink
+                    subscriptionId={value}
+                    ipPrefixSubscription={object}
+                />
             ),
         },
         family: {
