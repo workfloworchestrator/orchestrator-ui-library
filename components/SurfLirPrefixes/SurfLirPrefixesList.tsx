@@ -153,7 +153,7 @@ export const SurfLirPrefixesList = ({
         }
         return !workflowOptionsLoading && !subscriptionId ? (
             <EuiLink
-                href={`${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}&prefix_min=${prefixLen}`}
+                href={`${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}`}
                 target="_blank"
             >
                 <b>{t('createLirPrefix')}</b>
