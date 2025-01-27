@@ -3,7 +3,7 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiSpacer } from '@elastic/eui';
+import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     CustomerDescriptions,
@@ -14,7 +14,7 @@ import {
     WfoInlineNoteEdit,
     WfoLoading,
     WfoTableColumnConfig,
-    groupData,
+    groupData, StringifyObject, initiateCsvFileDownload, getCsvFileNameWithDate,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
@@ -23,6 +23,7 @@ import {
     noWirelessProductFilter,
     useGetSubscriptionsForCustomerQuery,
 } from '@/rtk';
+import { SubscriptionWithCustomerDescriptions } from '@/types';
 
 type CustomerServiceListItem = Pick<
     Subscription,
@@ -41,6 +42,7 @@ export interface SurfNmsCustomerServicesTabProps {
 export const SurfNmsCustomerServicesTab: FC<
     SurfNmsCustomerServicesTabProps
 > = ({ customerShortcode }) => {
+    const tCommon = useTranslations('common');
     const t = useTranslations('nms.customers.detail.services');
 
     const { data, isLoading, isFetching } = useGetSubscriptionsForCustomerQuery(
@@ -64,14 +66,13 @@ export const SurfNmsCustomerServicesTab: FC<
             CustomerDescriptions,
             'customerId' | 'description'
         >[],
-    ) => {
-        return (
+    ) =>
+        (
             customerDescriptions.find(
                 (customerDescription) =>
                     customerDescription.customerId === customerId,
             )?.description ?? ''
         );
-    };
 
     if (isLoading) {
         return <WfoLoading />;
@@ -124,6 +125,35 @@ export const SurfNmsCustomerServicesTab: FC<
         },
     };
 
+    const startExport = () => {
+        const subscriptions: SubscriptionWithCustomerDescriptions[] = data?.subscriptions ?? []
+        const servicesStringified: StringifyObject<Partial<SubscriptionWithCustomerDescriptions>>[] = subscriptions.map(service => ({
+            serviceType: service.product.productType,
+            service: service.product.tag,
+            subscriptionId: service.subscriptionId,
+            description: service.description,
+            customerDescriptions: service.customerDescriptions.join(', '),
+            note: service.note ?? ''
+        }))
+
+        const csvKeyOrder = [
+            'serviceType',
+            'service',
+            'subscriptionId',
+            'description',
+            'customerDescriptions',
+            'note',
+        ];
+
+        initiateCsvFileDownload(
+            servicesStringified,
+            csvKeyOrder,
+            getCsvFileNameWithDate(
+                `Customer (${customerShortcode}) - Services`,
+            ),
+        );
+    }
+
     return (
         <>
             <EuiSpacer />
@@ -132,6 +162,14 @@ export const SurfNmsCustomerServicesTab: FC<
                 columnConfig={columnConfig}
                 groupNameLabel={t('serviceType')}
                 isLoading={isFetching}
+                overrideHeaderSection={(expandButton) => (
+                    <>
+                        <EuiButtonEmpty size="xs" onClick={startExport}>
+                            {tCommon('export')}
+                        </EuiButtonEmpty>
+                        {expandButton}
+                    </>
+                )}
             />
         </>
     );
