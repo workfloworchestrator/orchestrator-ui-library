@@ -8,13 +8,16 @@ import {
     ColumnType,
     CustomerDescriptions,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    StringifyObject,
     Subscription,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoInlineNoteEdit,
     WfoLoading,
     WfoTableColumnConfig,
-    groupData, StringifyObject, initiateCsvFileDownload, getCsvFileNameWithDate,
+    getCsvFileNameWithDate,
+    groupData,
+    initiateCsvFileDownload,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
@@ -67,12 +70,10 @@ export const SurfNmsCustomerServicesTab: FC<
             'customerId' | 'description'
         >[],
     ) =>
-        (
-            customerDescriptions.find(
-                (customerDescription) =>
-                    customerDescription.customerId === customerId,
-            )?.description ?? ''
-        );
+        customerDescriptions.find(
+            (customerDescription) =>
+                customerDescription.customerId === customerId,
+        )?.description ?? '';
 
     if (isLoading) {
         return <WfoLoading />;
@@ -126,15 +127,18 @@ export const SurfNmsCustomerServicesTab: FC<
     };
 
     const startExport = () => {
-        const subscriptions: SubscriptionWithCustomerDescriptions[] = data?.subscriptions ?? []
-        const servicesStringified: StringifyObject<Partial<SubscriptionWithCustomerDescriptions>>[] = subscriptions.map(service => ({
+        const subscriptions: SubscriptionWithCustomerDescriptions[] =
+            data?.subscriptions ?? [];
+        const servicesStringified: StringifyObject<
+            Partial<SubscriptionWithCustomerDescriptions>
+        >[] = subscriptions.map((service) => ({
             serviceType: service.product.productType,
             service: service.product.tag,
             subscriptionId: service.subscriptionId,
             description: service.description,
             customerDescriptions: service.customerDescriptions.join(', '),
-            note: service.note ?? ''
-        }))
+            note: service.note ?? '',
+        }));
 
         const csvKeyOrder = [
             'serviceType',
@@ -152,7 +156,7 @@ export const SurfNmsCustomerServicesTab: FC<
                 `Customer (${customerShortcode}) - Services`,
             ),
         );
-    }
+    };
 
     return (
         <>
