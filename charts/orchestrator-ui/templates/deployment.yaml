@@ -1,22 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.nameOverride }}
   labels:
-    app.kubernetes.io/name: {{ .Values.nameOverride }}
-    helm.sh/chart: {{ include "surf-common.chart" . }}
     app.kubernetes.io/instance: {{ .Release.Name }}
     app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/name: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.nameOverride }}
+      app.kubernetes.io/name: {{ .Release.Name }}
       app.kubernetes.io/instance: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: {{ .Values.nameOverride }}
+        app.kubernetes.io/name: {{ .Release.Name }}
         app.kubernetes.io/instance: {{ .Release.Name }}
       annotations:
         {{- include "surf-common.gitlab-annotations" .Values.gitlab | nindent 8 }}
@@ -33,16 +35,14 @@ spec:
         {{ toYaml .Values.image.secrets | nindent 8 }}
         {{- end }}
       containers:
-        - name: {{ .Values.nameOverride }}
+        - name: {{ .Release.Name }}
           image: {{ .Values.image.repository }}{{- if .Values.image.setTag }}:{{ .Values.image.tag }}{{ end }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           envFrom:
             - configMapRef:
-                name: {{ .Values.configMapName }}-{{ .Release.Namespace }}
-          {{- if .Values.secretProviderClass.enabled }}
+                name: {{ .Release.Name }}-configmap
             - secretRef:
-                name: {{ .Values.nameOverride }}-secret
-           {{- end }}
+                name: {{ .Release.Name }}-secret
           ports:
             - name: http
               containerPort: {{ .Values.service.internalPort }}

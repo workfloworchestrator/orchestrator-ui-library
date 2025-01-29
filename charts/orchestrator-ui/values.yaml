@@ -12,13 +12,6 @@ image:
   secrets:
     - name: gitlab-registry
 
-deployToNewCluster: false
-
-configMapName: "orchestrator-ui-configuration"
-
-nameOverride: "orchestrator-ui"
-fullnameOverride: "orchestrator-ui-service"
-
 service:
   port: 80
   internalPort: 3000
@@ -70,9 +63,8 @@ env:
 opa:
   enabled: false
 
-gitlab:
-  app:
-  env:
+secret:
+    source: secret-provider-class
 
 secretProviderClass:
   name:

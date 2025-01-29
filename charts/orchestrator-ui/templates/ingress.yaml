@@ -4,13 +4,6 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ .Values.nameOverride }}
-  namespace: {{ .Release.Namespace }}
-  labels:
-    app.kubernetes.io/name: {{ .Values.nameOverride }}
-    helm.sh/chart: {{ include "surf-common.chart" . }}
-    app.kubernetes.io/instance: {{ .Release.Name }}
-    app.kubernetes.io/managed-by: {{ .Release.Service }}
   annotations:
     {{- range $key, $value := .Values.ingress.annotations }}
     {{ $key }}: {{ $value | quote }}
@@ -18,6 +11,14 @@ metadata:
     nginx.ingress.kubernetes.io/rewrite-target: /$1
     nginx.ingress.kubernetes.io/service-upstream: "true"
     nginx.ingress.kubernetes.io/whitelist-source-range: {{ join "," $whitelistSourceRange }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/name: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
 spec:
   ingressClassName: {{ .Values.ingress.ingressClassName }}
   tls:
@@ -32,14 +33,14 @@ spec:
           pathType: ImplementationSpecific
           backend:
             service:
-              name: {{ .Values.nameOverride }}
+              name: {{ .Release.Name }}
               port:
                 name: http
         - path: /(api/auth/.*)
           pathType: ImplementationSpecific
           backend:
             service:
-              name: {{ .Values.nameOverride }}
+              name: {{ .Release.Name }}
               port:
                 name: http
 {{- end}}
