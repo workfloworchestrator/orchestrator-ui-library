@@ -7,4 +7,4 @@ ingress:
     - 10.0.0.0/8
 
 secret:
-    source: manual
+  source: manual

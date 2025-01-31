@@ -62,12 +62,12 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- end }}
-          {{- if .Values.secretProviderClass.enabled }}
+          {{- if eq .Values.secret.source "secret-provider-class" }}
           volumeMounts:
             - mountPath: /mnt/secrets
               name: secret-volume
           {{- end }}
-      {{- if .Values.secretProviderClass.enabled }}
+      {{- if eq .Values.secret.source "secret-provider-class" }}
       volumes:
         - name: secret-volume
           csi:

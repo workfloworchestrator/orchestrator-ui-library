@@ -16,7 +16,7 @@ deploy:
       command: surf-deploy prepare_helm charts/orchestrator-ui
     - name: Create application secret
       command: >
-        APP_SECRET=${DEPLOY_NAME:-orchestrator-ui} APP_SHORT=ORCHUI surf-deploy create_application_secret
+        APP_SECRET=${DEPLOY_NAME:-orchestrator-ui}-secret APP_SHORT=ORCHUI surf-deploy create_application_secret
     - name: Set backend URL
       command: >
         if [ $LOCAL_BACKEND = "true" ]; then
