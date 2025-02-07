@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import {
     ColumnType,
+    WfoFirstPartUUID,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -67,6 +68,15 @@ export const SurfChassisPortVlanRangesTable = ({
             renderData: (cellValue) => (
                 <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
             ),
+        },
+        subscriptionId: {
+            columnType: ColumnType.DATA,
+            label: t('subscriptionId'),
+            isFilterable: false,
+            isSortable: false,
+            renderData: (value) =>
+                value ? <WfoFirstPartUUID UUID={value} /> : '',
+            renderTooltip: (value) => value ?? '',
         },
         description: {
             columnType: ColumnType.DATA,
