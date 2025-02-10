@@ -4,7 +4,7 @@ import { BaseQueryTypes } from '@orchestrator-ui/orchestrator-ui-components';
 import { GnmiChassisDetails } from '@/types';
 
 // Until we have a development environment that has gnmi data we will use the production endpoint
-const GNMI_ENDPOINT = 'https://api.automation.surf.net/gnmi/node';
+const GNMI_ENDPOINT = 'https://api.automation.surf.net/gnmi/nodes';
 
 type GnmiChassisDetailsResults = {
     software_version: string;
