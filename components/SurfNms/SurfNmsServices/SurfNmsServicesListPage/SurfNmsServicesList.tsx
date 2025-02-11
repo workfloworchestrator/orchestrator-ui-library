@@ -9,12 +9,15 @@ import {
     DataDisplayParams,
     GraphqlQueryVariables,
     Pagination,
+    Subscription,
+    SubscriptionListResponse,
     TableColumnKeys,
+    UseQuery,
     WfoAdvancedTable,
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
     WfoFirstPartUUID,
-    WfoInlineNoteEdit,
+    WfoSubscriptionNoteEdit,
     getDataSortHandler,
     getPageIndexChangeHandler,
     getPageSizeChangeHandler,
@@ -97,10 +100,16 @@ export const SurfNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('note'),
                 renderData: (value, row) => (
-                    <WfoInlineNoteEdit
-                        value={value}
+                    <WfoSubscriptionNoteEdit
                         subscriptionId={row.subscriptionId}
                         onlyShowOnHover={true}
+                        useQuery={
+                            useGetServicesQuery as unknown as UseQuery<
+                                SubscriptionListResponse,
+                                Subscription
+                            >
+                        }
+                        queryVariables={processListQueryVars}
                     />
                 ),
             },

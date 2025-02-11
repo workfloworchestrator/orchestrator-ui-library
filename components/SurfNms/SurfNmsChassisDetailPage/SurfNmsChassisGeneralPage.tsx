@@ -15,8 +15,8 @@ import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
-    WfoInlineNoteEdit,
     WfoSubscriptionDetailGeneralConfiguration,
+    WfoSubscriptionDetailNoteEdit,
     WfoSubscriptionStatusBadge,
     WfoValueOnlyTable,
     WfoValueOnlyTableDataType,
@@ -55,7 +55,7 @@ export const SurfNmsChassisGeneralPage = ({
         chassisSubscription,
     )}`;
 
-    const { description, subscriptionId, status, note } = chassisSubscription;
+    const { description, subscriptionId, status } = chassisSubscription;
 
     const subscriptionDetailBlockData = [
         {
@@ -114,9 +114,9 @@ export const SurfNmsChassisGeneralPage = ({
         {
             key: tDetail('note'),
             value: (
-                <WfoInlineNoteEdit
+                <WfoSubscriptionDetailNoteEdit
                     subscriptionId={subscriptionId}
-                    value={note}
+                    onlyShowOnHover={true}
                 />
             ),
         },

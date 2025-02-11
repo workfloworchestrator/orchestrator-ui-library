@@ -5,7 +5,6 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { NmsService, NmsServiceListItem } from '@/types';
 
 export const subscriptions = `

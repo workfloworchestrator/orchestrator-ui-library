@@ -10,10 +10,10 @@ import {
     FilterQuery,
     Pagination,
     TableColumnKeys,
+    UseQuery,
     WfoAdvancedTable,
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
-    WfoInlineNoteEdit,
     WfoSubscriptionStatusBadge,
     getDataSortHandler,
     getPageIndexChangeHandler,
@@ -21,6 +21,7 @@ import {
     getQueryStringHandler,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfNmsChassisNoteEdit } from '@/components/SurfNms/SurfNmsChassis/SurfNmsChassisNoteEdit';
 import {
     graphQlNmsChassisFilterMapper,
     graphQlNmsChassisSortMapper,
@@ -28,8 +29,11 @@ import {
 } from '@/components/SurfNms/nmsObjectMappers';
 import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
-import { useGetChassisQuery } from '@/rtk/endpoints/nmsChassis';
-import { NmsChassisListItem } from '@/types';
+import {
+    NmsChassisResponse,
+    useGetChassisQuery,
+} from '@/rtk/endpoints/nmsChassis';
+import { NmsChassisDetail, NmsChassisListItem } from '@/types';
 
 import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
 
@@ -53,6 +57,20 @@ export const SurfNmsChassisList = ({
     localStorageKey,
 }: WfoNmsChassisListProps) => {
     const t = useTranslations('nms.chassis');
+
+    const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
+
+    const processListQueryVars = {
+        first: pageSize,
+        after: pageIndex * pageSize,
+        sortBy: graphQlNmsChassisSortMapper(sortBy),
+        filterBy: graphQlNmsChassisFilterMapper(alwaysOnFilters),
+        query: queryString || undefined,
+    };
+
+    const query = useGetChassisQuery(processListQueryVars);
+    const { data: chassisData, isFetching } = query;
+    const { chassis, pageInfo } = chassisData || {};
 
     const defaultTableColumns: WfoAdvancedTableColumnConfig<NmsChassisListItem> =
         {
@@ -119,28 +137,20 @@ export const SurfNmsChassisList = ({
                 columnType: ColumnType.DATA,
                 label: t('note'),
                 renderData: (value, row) => (
-                    <WfoInlineNoteEdit
+                    <SurfNmsChassisNoteEdit
                         subscriptionId={row.subscriptionId}
-                        value={value}
                         onlyShowOnHover={true}
+                        useQuery={
+                            useGetChassisQuery as unknown as UseQuery<
+                                NmsChassisResponse,
+                                NmsChassisDetail
+                            >
+                        }
+                        graphqlQueryVariables={processListQueryVars}
                     />
                 ),
             },
         };
-
-    const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
-
-    const processListQueryVars = {
-        first: pageSize,
-        after: pageIndex * pageSize,
-        sortBy: graphQlNmsChassisSortMapper(sortBy),
-        filterBy: graphQlNmsChassisFilterMapper(alwaysOnFilters),
-        query: queryString || undefined,
-    };
-
-    const { data: chassisData, isFetching } =
-        useGetChassisQuery(processListQueryVars);
-    const { chassis, pageInfo } = chassisData || {};
 
     const pagination: Pagination = {
         pageSize,

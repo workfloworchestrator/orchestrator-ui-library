@@ -8,9 +8,12 @@ import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     StringifyObject,
+    Subscription,
+    SubscriptionListResponse,
+    UseQuery,
     WfoFirstPartUUID,
     WfoGroupedTable,
-    WfoInlineNoteEdit,
+    WfoSubscriptionNoteEdit,
     WfoTableColumnConfig,
     getCsvFileNameWithDate,
     groupData,
@@ -19,16 +22,21 @@ import {
 
 import { SurfNmsServiceStatusBadge } from '@/components';
 import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
+import {
+    RelatedSubscriptionsForChassisVariables,
+    useGetRelatedSubscriptionsForChassisQuery,
+} from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisDetailServicesProps = {
     services: RelatedSubscriptionForChassis[];
     isFetching: boolean;
+    servicesGraphqlQueryVariables: RelatedSubscriptionsForChassisVariables;
 };
 
 export const SurfNmsChassisDetailServices: FC<
     SurfNmsChassisDetailServicesProps
-> = ({ services, isFetching }) => {
+> = ({ services, isFetching, servicesGraphqlQueryVariables }) => {
     const t = useTranslations('nms.chassis.detail');
     const tCommon = useTranslations('common');
     const router = useRouter();
@@ -89,12 +97,18 @@ export const SurfNmsChassisDetailServices: FC<
         note: {
             label: t('common.note'),
             columnType: ColumnType.DATA,
-            width: '250px',
+            width: '300px',
             renderData: (value, row) => (
-                <WfoInlineNoteEdit
+                <WfoSubscriptionNoteEdit
+                    queryVariables={servicesGraphqlQueryVariables}
                     subscriptionId={row.subscriptionId}
-                    value={value}
                     onlyShowOnHover={true}
+                    useQuery={
+                        useGetRelatedSubscriptionsForChassisQuery as UseQuery<
+                            SubscriptionListResponse,
+                            Subscription
+                        >
+                    }
                 />
             ),
         },

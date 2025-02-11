@@ -59,10 +59,10 @@ fragment CustomerInfo on SubscriptionInterface {
 `;
 
 export type RelatedSubscriptionsForChassisResponse = {
-    relatedSubscriptions: RelatedSubscriptionForChassis[];
+    subscriptions: RelatedSubscriptionForChassis[];
 } & BaseGraphQlResult;
 
-type RelatedSubscriptionsForChassisVariables =
+export type RelatedSubscriptionsForChassisVariables =
     GraphqlQueryVariables<RelatedSubscriptionForChassis> &
         Pick<Subscription, 'subscriptionId'> & {
             relatedSubscriptionsFilter?: GraphqlFilter<Subscription>[];
@@ -85,7 +85,7 @@ const relatedSubscriptionsForChassisApi = orchestratorApi.injectEndpoints({
                 const relatedSubscriptionResultForSubscription =
                     result.subscriptions.page[0] || [];
 
-                const relatedSubscriptions =
+                const subscriptions =
                     relatedSubscriptionResultForSubscription
                         .inUseBySubscriptions.page || [];
                 const pageInfo =
@@ -93,7 +93,7 @@ const relatedSubscriptionsForChassisApi = orchestratorApi.injectEndpoints({
                         .inUseBySubscriptions.pageInfo || {};
 
                 return {
-                    relatedSubscriptions,
+                    subscriptions,
                     pageInfo,
                 };
             },

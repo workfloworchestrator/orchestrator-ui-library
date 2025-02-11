@@ -8,7 +8,7 @@ import {
     SubscriptionDetail,
     SubscriptionKeyValueBlock,
     WfoInSyncField,
-    WfoInlineNoteEdit,
+    WfoSubscriptionDetailNoteEdit,
     WfoSubscriptionStatusBadge,
     formatDate,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -33,7 +33,6 @@ export const SurfNmsServiceDetailSection: FC<
         endDate,
         status,
         customer,
-        note,
     } = subscriptionDetail;
 
     const subscriptionDetailBlockData = [
@@ -97,9 +96,9 @@ export const SurfNmsServiceDetailSection: FC<
         {
             key: t('note'),
             value: (
-                <WfoInlineNoteEdit
+                <WfoSubscriptionDetailNoteEdit
                     subscriptionId={subscriptionId}
-                    value={note}
+                    onlyShowOnHover={true}
                 />
             ),
         },

@@ -24,6 +24,7 @@ import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetail
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import {
     PortsForChassisQueryVariables,
+    RelatedSubscriptionsForChassisVariables,
     useGetPortsForChassisQuery,
     useGetRelatedSubscriptionsForChassisQuery,
 } from '@/rtk';
@@ -69,45 +70,49 @@ export const SurfNmsChassisDetailPage = () => {
     const { chassis: chassisSubscription } = chassisData ?? {};
     const chassisId = chassisSubscription?.subscriptionId ?? '';
 
+    const servicesGraphqlQueryVariables: RelatedSubscriptionsForChassisVariables =
+        {
+            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            after: 0,
+            subscriptionId: chassisId,
+            relatedSubscriptionsFilter: [
+                {
+                    field: 'status',
+                    value: FILTER_NON_TERMINATED_VALUE,
+                },
+            ],
+        };
     const { data: servicesData, isFetching: isServicesFetching } =
         useGetRelatedSubscriptionsForChassisQuery(
-            {
-                first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-                after: 0,
-                subscriptionId: chassisId,
-                relatedSubscriptionsFilter: [
-                    {
-                        field: 'status',
-                        value: FILTER_NON_TERMINATED_VALUE,
-                    },
-                ],
-            },
+            servicesGraphqlQueryVariables,
             {
                 skip: !chassisId,
             },
         );
     const services: RelatedSubscriptionForChassis[] | undefined =
-        servicesData?.relatedSubscriptions;
+        servicesData?.subscriptions;
 
+    const customerServicesGraphqlQueryVariables: RelatedSubscriptionsForChassisVariables =
+        {
+            first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+            after: 0,
+            subscriptionId: chassisId,
+            relatedSubscriptionsFilter: [
+                {
+                    field: 'status',
+                    value: FILTER_NON_TERMINATED_VALUE,
+                },
+            ],
+        };
     const { data: customersData, isFetching: isCustomersFetching } =
         useGetRelatedSubscriptionsForChassisQuery(
-            {
-                first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-                after: 0,
-                subscriptionId: chassisId,
-                relatedSubscriptionsFilter: [
-                    {
-                        field: 'status',
-                        value: FILTER_NON_TERMINATED_VALUE,
-                    },
-                ],
-            },
+            customerServicesGraphqlQueryVariables,
             {
                 skip: !chassisId,
             },
         );
 
-    const customersServices = customersData?.relatedSubscriptions;
+    const customersServices = customersData?.subscriptions;
 
     const customerIds = customersServices?.map(
         (service) => service.customer.customerId,
@@ -212,6 +217,9 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisDetailServices
                         isFetching={isServicesFetching}
                         services={services}
+                        servicesGraphqlQueryVariables={
+                            servicesGraphqlQueryVariables
+                        }
                     />
                 ) : (
                     <TabLoading />
@@ -221,6 +229,9 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisCustomersPage
                         isFetching={isCustomersFetching}
                         customersServices={customersServices}
+                        servicesGraphqlQueryVariables={
+                            customerServicesGraphqlQueryVariables
+                        }
                     />
                 ) : (
                     <TabLoading />

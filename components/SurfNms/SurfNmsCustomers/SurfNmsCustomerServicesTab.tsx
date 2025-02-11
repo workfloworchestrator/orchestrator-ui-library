@@ -10,10 +10,12 @@ import {
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     StringifyObject,
     Subscription,
+    SubscriptionListResponse,
+    UseQuery,
     WfoFirstPartUUID,
     WfoGroupedTable,
-    WfoInlineNoteEdit,
     WfoLoading,
+    WfoSubscriptionNoteEdit,
     WfoTableColumnConfig,
     getCsvFileNameWithDate,
     groupData,
@@ -23,6 +25,7 @@ import {
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
+    SubscriptionsForCustomerQueryVariables,
     noWirelessProductFilter,
     useGetSubscriptionsForCustomerQuery,
 } from '@/rtk';
@@ -48,20 +51,21 @@ export const SurfNmsCustomerServicesTab: FC<
     const tCommon = useTranslations('common');
     const t = useTranslations('nms.customers.detail.services');
 
-    const { data, isLoading, isFetching } = useGetSubscriptionsForCustomerQuery(
-        {
-            shortcode: customerShortcode,
-            numberOfSubscriptionsPerCustomer:
-                NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
-            filterSubscriptionBy: [
-                noWirelessProductFilter,
-                {
-                    field: 'status',
-                    value: FILTER_NON_TERMINATED_VALUE,
-                },
-            ],
-        },
-    );
+    const queryVars: SubscriptionsForCustomerQueryVariables = {
+        shortcode: customerShortcode,
+        numberOfSubscriptionsPerCustomer:
+            NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+        filterSubscriptionBy: [
+            noWirelessProductFilter,
+            {
+                field: 'status',
+                value: FILTER_NON_TERMINATED_VALUE,
+            },
+        ],
+    };
+
+    const { data, isLoading, isFetching } =
+        useGetSubscriptionsForCustomerQuery(queryVars);
     const customerId = data?.customerId;
 
     const matchCustomerDescription = (
@@ -117,10 +121,16 @@ export const SurfNmsCustomerServicesTab: FC<
             columnType: ColumnType.DATA,
             label: t('note'),
             renderData: (value, row) => (
-                <WfoInlineNoteEdit
-                    value={value}
+                <WfoSubscriptionNoteEdit
                     subscriptionId={row.subscriptionId}
                     onlyShowOnHover={true}
+                    useQuery={
+                        useGetSubscriptionsForCustomerQuery as UseQuery<
+                            SubscriptionListResponse,
+                            Subscription
+                        >
+                    }
+                    queryVariables={queryVars}
                 />
             ),
         },
