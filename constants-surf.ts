@@ -4,9 +4,6 @@ import {
     PATH_START_NEW_WORKFLOW,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const ISSUE_LIST =
-    'https://confluence.ia.surf.nl/display/SURFNOC/Known+issues+Orchestrator-UI+V2';
-
 export const PORT_SPEED_VCG = 'VCG';
 
 // Endpoints

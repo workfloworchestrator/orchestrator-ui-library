@@ -1,10 +1,21 @@
 import React, { FC } from 'react';
 
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import { EuiSideNavItemType } from '@elastic/eui';
 import {
+    PATH_METADATA,
+    PATH_METADATA_PRODUCTS,
+    PATH_METADATA_PRODUCT_BLOCKS,
+    PATH_METADATA_RESOURCE_TYPES,
+    PATH_METADATA_TASKS,
+    PATH_METADATA_WORKFLOWS,
+    PATH_SETTINGS,
+    PATH_START,
     PATH_SUBSCRIPTIONS,
+    PATH_TASKS,
+    PATH_WORKFLOWS,
     WfoMenuItemLink,
     WfoPageTemplate,
     WfoPageTemplateProps,
@@ -15,7 +26,6 @@ import {
 
 import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 import {
-    ISSUE_LIST,
     PATH_LIR_PREFIXES,
     PATH_NMS,
     PATH_NMS_CHASSIS,
@@ -34,19 +44,180 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
     const router = useRouter();
     const { isAllowed } = usePolicy();
 
-    const getMenuItems = (
-        defaultMenuItems: EuiSideNavItemType<object>[],
-    ): EuiSideNavItemType<object>[] => {
-        const startMenuItem = defaultMenuItems.find(
-            (menuItem) => menuItem.id === 'start',
-        );
+    const t = useTranslations('main');
 
-        const otherMenuItems = defaultMenuItems.filter(
-            (menuItem) => menuItem.id !== 'start',
-        );
+    const orchestratorMenuItems: EuiSideNavItemType<object>[] = [
+        {
+            name: t('subscriptions'),
+            id: 'subscriptions',
+            isSelected: router.pathname.startsWith(PATH_SUBSCRIPTIONS),
+            href: PATH_SUBSCRIPTIONS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SUBSCRIPTIONS}
+                    translationString="subscriptions"
+                    isSelected={router.pathname.startsWith(PATH_SUBSCRIPTIONS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: t('workflows'),
+            id: 'workflows',
+            isSelected: router.pathname.startsWith(PATH_WORKFLOWS),
+            href: PATH_WORKFLOWS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_WORKFLOWS}
+                    translationString="workflows"
+                    isSelected={router.pathname.startsWith(PATH_WORKFLOWS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: t('tasks'),
+            isSelected: router.pathname.startsWith(PATH_TASKS),
+            id: 'tasks',
+            href: PATH_TASKS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_TASKS}
+                    translationString="tasks"
+                    isSelected={router.pathname.startsWith(PATH_TASKS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: t('metadata'),
+            id: 'metadata',
+            href: PATH_METADATA,
+            isSelected:
+                router.pathname.substring(0, PATH_METADATA.length) ===
+                PATH_METADATA,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_METADATA_PRODUCTS}
+                    translationString="metadata"
+                    hasSubItems={true}
+                    isSubItem={true}
+                />
+            ),
+            items: [
+                {
+                    name: t('metadataProducts'),
+                    id: 'metadata-products',
+                    href: PATH_METADATA_PRODUCTS,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_METADATA_PRODUCTS}
+                            translationString="metadataProducts"
+                            isSelected={
+                                router.pathname === PATH_METADATA_PRODUCTS
+                            }
+                            isSubItem={true}
+                        />
+                    ),
+                },
+                {
+                    name: t('metadataProductblocks'),
+                    id: 'metadata-productblocks',
+                    isSelected:
+                        router.pathname === PATH_METADATA_PRODUCT_BLOCKS,
+                    href: PATH_METADATA_PRODUCT_BLOCKS,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_METADATA_PRODUCT_BLOCKS}
+                            translationString="metadataProductblocks"
+                            isSelected={
+                                router.pathname === PATH_METADATA_PRODUCT_BLOCKS
+                            }
+                            isSubItem={true}
+                        />
+                    ),
+                },
+                {
+                    name: t('metadataResourceTypes'),
+                    id: 'metadata-resourceTypes',
+                    href: PATH_METADATA_RESOURCE_TYPES,
+                    isSelected:
+                        router.pathname === PATH_METADATA_RESOURCE_TYPES,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_METADATA_RESOURCE_TYPES}
+                            translationString="metadataResourceTypes"
+                            isSelected={
+                                router.pathname === PATH_METADATA_RESOURCE_TYPES
+                            }
+                            isSubItem={true}
+                        />
+                    ),
+                },
+                {
+                    name: t('metadataWorkflows'),
+                    id: 'metadata-workflows',
+                    isSelected: router.pathname === PATH_METADATA_WORKFLOWS,
+                    href: PATH_METADATA_WORKFLOWS,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_METADATA_WORKFLOWS}
+                            translationString="metadataWorkflows"
+                            isSelected={
+                                router.pathname === PATH_METADATA_WORKFLOWS
+                            }
+                            isSubItem={true}
+                        />
+                    ),
+                },
+                {
+                    name: t('metadataTasks'),
+                    id: 'metadata-tasks',
+                    isSelected: router.pathname === PATH_METADATA_TASKS,
+                    href: PATH_METADATA_TASKS,
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={PATH_METADATA_TASKS}
+                            translationString="metadataTasks"
+                            isSelected={router.pathname === PATH_METADATA_TASKS}
+                            isSubItem={true}
+                        />
+                    ),
+                },
+            ],
+        },
+        {
+            name: t('settings'),
+            id: 'settings',
+            isSelected: router.pathname === PATH_SETTINGS,
+            href: PATH_SETTINGS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SETTINGS}
+                    translationString="settings"
+                    isSelected={router.pathname === PATH_SETTINGS}
+                    isSubItem={true}
+                />
+            ),
+        },
+    ].filter(({ href }) => menuItemIsAllowed(href, urlPolicyMap, isAllowed));
 
-        return [
-            ...(startMenuItem ? [startMenuItem, sideNavMenuDivider] : []),
+    const getMenuItems = (): EuiSideNavItemType<object>[] =>
+        [
+            {
+                name: t('start'),
+                id: 'start',
+                isSelected: router.pathname === PATH_START,
+                href: PATH_START,
+                renderItem: () => (
+                    <WfoMenuItemLink
+                        path={PATH_START}
+                        translationString="start"
+                        isSelected={router.pathname === PATH_START}
+                    />
+                ),
+            },
+            sideNavMenuDivider,
             {
                 name: 'Chassis',
                 id: 'nms-chassis',
@@ -132,32 +303,15 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     />
                 ),
             },
-            {
-                name: 'Known issues UI V2',
-                id: 'known-issues-ui-v2',
-                isSelected: router.pathname === ISSUE_LIST,
-                href: ISSUE_LIST,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={ISSUE_LIST}
-                        target="_blank"
-                        translationString="Known issues UI V2"
-                    />
-                ),
-            },
             sideNavMenuDivider,
             {
                 name: 'Orchestrator',
                 id: 'orchestrator',
-                items: otherMenuItems,
+                items: orchestratorMenuItems,
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_SUBSCRIPTIONS}
                         translationString="Orchestrator"
-                        // isSelected={
-                        //     router.pathname.substring(0, PATH_NMS.length) ===
-                        //     PATH_NMS
-                        // }
                         hasSubItems={true}
                     />
                 ),
@@ -165,7 +319,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
         ].filter(({ href }) =>
             menuItemIsAllowed(href, urlPolicyMap, isAllowed),
         );
-    };
 
     return (
         <WfoPageTemplate {...props} overrideMenuItems={getMenuItems}>
