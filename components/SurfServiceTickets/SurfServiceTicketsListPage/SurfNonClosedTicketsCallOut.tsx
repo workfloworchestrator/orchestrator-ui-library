@@ -41,9 +41,11 @@ export const SurfNonClosedTicketsCallOut = ({
     const now = new Date();
     const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
     const openProcessStates = [
+        ServiceTicketProcessState.NEW,
         ServiceTicketProcessState.OPEN,
         ServiceTicketProcessState.OPEN_RELATED,
         ServiceTicketProcessState.OPEN_ACCEPTED,
+        ServiceTicketProcessState.UPDATED,
     ];
 
     const nonClosedTickets =
