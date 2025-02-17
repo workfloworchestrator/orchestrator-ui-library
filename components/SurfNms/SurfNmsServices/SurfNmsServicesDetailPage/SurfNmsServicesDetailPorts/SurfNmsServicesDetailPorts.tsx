@@ -48,6 +48,13 @@ export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         },
     );
 
+    // example in NMS parser:
+    // http://localhost:3001/nms/services/4c1ca431-d617-4b18-a71c-9f1618147f4a
+    //
+    // Example with complex output:
+    // http://localhost:3001/nms/services/78ed72ce-26f0-401c-a402-dc32785e8e9c
+    console.log({ esis, saps, flattenedEsis, serviceProductBlocks, data });
+
     return (
         <>
             <EuiSpacer />

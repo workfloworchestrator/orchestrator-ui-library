@@ -24,6 +24,7 @@ import {
     SurfNmsServiceStatusBadge,
     SurfNmsServicesDetailPlannedWork,
     SurfNmsServicesDetailPorts,
+    SurfNmsServicesDetailPortsNew,
     SurfRealTimeSpeed,
     nmsPlannedWorkGroupMapper,
 } from '@/components';
@@ -137,6 +138,11 @@ export const SurfNmsServicesDetailPage = () => {
                     )}
                     {activeTab === ServiceDetailTab.PORTS && (
                         <SurfNmsServicesDetailPorts
+                            subscriptionId={subscriptionId}
+                        />
+                    )}
+                    {activeTab === ServiceDetailTab.PORTS_BETA && (
+                        <SurfNmsServicesDetailPortsNew
                             subscriptionId={subscriptionId}
                         />
                     )}

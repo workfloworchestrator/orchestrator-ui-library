@@ -1,6 +1,11 @@
 import React, { FC } from 'react';
 
-import { EuiFlexGroup, EuiFlexItem, EuiNotificationBadge } from '@elastic/eui';
+import {
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiNotificationBadge,
+    EuiText,
+} from '@elastic/eui';
 import {
     WfoActualWork,
     WfoCogFill,
@@ -15,6 +20,7 @@ import {
 
 export enum ServiceDetailTab {
     PORTS = 'ports',
+    PORTS_BETA = 'ports-beta',
     SERVICE_CONFIGURATION = 'service-configuration',
     GENERAL = 'general',
     WORKFLOWS = 'workflows',
@@ -45,6 +51,18 @@ export const SurfNmsServiceDetailTabs: FC<NmsServiceDetailTabsProps> = ({
                     </EuiFlexItem>
                 </EuiFlexGroup>
             ),
+        },
+        {
+            id: ServiceDetailTab.PORTS_BETA,
+            translationKey: 'ports',
+            prepend: (
+                <EuiFlexGroup justifyContent={'center'}>
+                    <EuiFlexItem>
+                        <WfoPort width="24" height="24" color="currentColor" />
+                    </EuiFlexItem>
+                </EuiFlexGroup>
+            ),
+            append: <EuiText size="xs">(Beta)</EuiText>,
         },
         {
             id: ServiceDetailTab.SERVICE_CONFIGURATION,
@@ -132,8 +150,7 @@ export const SurfNmsServiceDetailTabs: FC<NmsServiceDetailTabsProps> = ({
     ];
 
     const selectedTab =
-        tabs.find(({ id }) => id === activeTab)?.id ||
-        ServiceDetailTab.SERVICE_CONFIGURATION;
+        tabs.find(({ id }) => id === activeTab)?.id || ServiceDetailTab.PORTS;
 
     return (
         <WfoFilterTabs
