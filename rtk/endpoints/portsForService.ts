@@ -1,12 +1,13 @@
 import {
     BaseGraphQlResult,
+    BaseQueryTypes,
     CacheTagType,
     GraphQlResultPage,
     getCacheTag,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { NmsServiceDetail } from '@/types';
+import { ApiName, NmsServiceDetail } from '@/types';
 
 export const serviceDetailQuery = `
     query ServiceDetail($subscriptionId: String!) {
@@ -38,6 +39,24 @@ fragment ServiceWithProductBlocks on SubscriptionInterface {
         subscriptionInstanceId
     }
 }
+`;
+
+export const portsForServicesQuery = `
+query MyQuery($subscriptionId: UUID!) {
+    servicePortsList(subscriptionId: $subscriptionId) {
+        children {
+            patch
+            connector
+            fiberType
+            interface
+            nodeName
+        }
+        service {
+            name
+        }
+    }
+}
+
 `;
 
 export type NmsServiceDetailResponse = {
@@ -79,7 +98,22 @@ const portsForServicesApi = orchestratorApi.injectEndpoints({
                 return [];
             },
         }),
+        getPortsForServiceNew: builder.query<
+            // Todo add type
+            unknown,
+            { subscriptionId: string }
+        >({
+            query: (variables) => ({
+                document: portsForServicesQuery,
+                variables,
+            }),
+            extraOptions: {
+                baseQueryType: BaseQueryTypes.graphql,
+                apiName: ApiName.GRAPHQL_NMS_PARSER,
+            },
+        }),
     }),
 });
 
-export const { useGetPortsForServiceQuery } = portsForServicesApi;
+export const { useGetPortsForServiceQuery, useGetPortsForServiceNewQuery } =
+    portsForServicesApi;
