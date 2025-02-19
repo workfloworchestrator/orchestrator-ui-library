@@ -53,7 +53,7 @@ export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     //
     // Example with complex output:
     // http://localhost:3001/nms/services/78ed72ce-26f0-401c-a402-dc32785e8e9c
-    console.log({ esis, saps, flattenedEsis, serviceProductBlocks, data });
+    // console.log({ esis, saps, flattenedEsis, serviceProductBlocks, data });
 
     return (
         <>
