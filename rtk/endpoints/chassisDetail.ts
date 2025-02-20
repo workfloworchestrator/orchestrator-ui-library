@@ -14,6 +14,11 @@ export const chassisDetailQuery = `query ChassisDetail(
         subscriptions(query: $query) {
             page {
                 ...SubscriptionDetail
+                ... on NodeSubscription {
+                    node {
+                        imsNodeId
+                    }
+                }
             }
         }
     }
@@ -40,6 +45,11 @@ const subscriptionListApi = orchestratorApi.injectEndpoints({
             transformResponse: (
                 response: SubscriptionsResult<SubscriptionDetail>,
             ): ChassisDetailResponse => {
+                if (response.subscriptions.page.length > 1) {
+                    console.error(
+                        `The ChassisDetail query returned ${response.subscriptions.page.length} results but expected 1`
+                    );
+                }
                 const chassis = response.subscriptions.page[0] || [];
                 return {
                     chassis,
