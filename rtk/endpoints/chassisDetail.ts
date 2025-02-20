@@ -47,7 +47,7 @@ const subscriptionListApi = orchestratorApi.injectEndpoints({
             ): ChassisDetailResponse => {
                 if (response.subscriptions.page.length > 1) {
                     console.error(
-                        `The ChassisDetail query returned ${response.subscriptions.page.length} results but expected 1`
+                        `The ChassisDetail query returned ${response.subscriptions.page.length} results but expected 1`,
                     );
                 }
                 const chassis = response.subscriptions.page[0] || [];
