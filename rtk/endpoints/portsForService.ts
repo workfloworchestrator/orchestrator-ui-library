@@ -45,11 +45,16 @@ export const portsForServicesQuery = `
 query MyQuery($subscriptionId: UUID!) {
     servicePortsList(subscriptionId: $subscriptionId) {
         children {
-            patch
             connector
             fiberType
             interface
             nodeName
+            patch
+            physicalPort
+            owner
+            portMode
+            title
+            vlanRange
         }
         service {
             name
