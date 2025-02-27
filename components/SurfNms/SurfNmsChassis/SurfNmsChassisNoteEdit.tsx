@@ -6,7 +6,7 @@ import {
     INVISIBLE_CHARACTER,
     Subscription,
     UseQuery,
-    WfoInlineNoteEdit,
+    WfoInlineEdit,
     useStartProcessMutation,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -58,14 +58,14 @@ export const SurfNmsChassisNoteEdit: FC<SurfNmsChassisNoterEditProps> = ({
     };
 
     return (
-        <WfoInlineNoteEdit
+        <WfoInlineEdit
             value={
                 selectedItem?.note?.trim()
                     ? selectedItem.note
                     : INVISIBLE_CHARACTER
             }
             onlyShowOnHover={onlyShowOnHover}
-            triggerNoteModifyWorkflow={triggerNoteModifyWorkflow}
+            onSave={triggerNoteModifyWorkflow}
         />
     );
 };
