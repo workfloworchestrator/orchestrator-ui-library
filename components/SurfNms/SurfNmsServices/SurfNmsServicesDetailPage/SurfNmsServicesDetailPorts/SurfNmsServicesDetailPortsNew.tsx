@@ -166,11 +166,11 @@ export const SurfNmsServicesDetailPortsNew: FC<
         getSurfNmsServicesPortStyles,
     );
     // Todo: this is the real call, below is the mock
-    // const { data, isLoading } = useGetPortsForServiceNewQuery({
-    //     subscriptionId,
-    // });
-    const data = parsedMockResponse;
-    const isLoading = false;
+    const { data, isLoading } = useGetPortsForServiceNewQuery({
+        subscriptionId,
+    });
+    // const data = parsedMockResponse;
+    // const isLoading = false;
 
     if (!data) {
         return <div>No data</div>;
@@ -180,31 +180,33 @@ export const SurfNmsServicesDetailPortsNew: FC<
     // The function basically converts (id, parent) => (children)
     // FlatStructure (id, parent) => NestedStructure (children)
 
-    const result2: Array<
+    const nestedMockResponse: Array<
         (NmsPort | NmsPortSubscription) &
             NestedStructure<NmsPort | NmsPortSubscription>
-    > = mapFlatStructureToNestedStructure(data.children);
-    console.log('result2', result2);
+    > = mapFlatStructureToNestedStructure(parsedMockResponse.children);
 
     return (
         <>
-            <h1>Ports from NMS-Parser:</h1>
-            <div>Subscription ID: {subscriptionId}</div>
+            <div>Subscription ID used to fetch data: {subscriptionId}</div>
             {isLoading && <WfoLoading />}
             {!isLoading && data && (
                 <>
+                    <h1>Based on mock data:</h1>
                     <div css={portGroupStyle}>
-                        {result2[0].type === 'port-subscription' && (
+                        {nestedMockResponse[0].type === 'port-subscription' && (
                             <SurfNmsPortSubscription
-                                portSubscriptionData={result2[0]}
+                                portSubscriptionData={nestedMockResponse[0]}
                             />
                         )}
-                        {result2[0].type === 'port-subscription' && (
+                        {nestedMockResponse[0].type === 'port-subscription' && (
                             <SurfNmsPortSubscription
-                                portSubscriptionData={result2[0]}
+                                portSubscriptionData={nestedMockResponse[0]}
                             />
                         )}
                     </div>
+                    <h1>Mock data:</h1>
+                    <WfoJsonCodeBlock data={parsedMockResponse as object} />
+                    <h1>Real data:</h1>
                     <WfoJsonCodeBlock data={data as object} />
                 </>
             )}
