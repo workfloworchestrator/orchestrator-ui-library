@@ -22,8 +22,6 @@ import {
 import {
     SurfKeyValueProductBlockSection,
     SurfNmsServiceStatusBadge,
-    getNmsFieldValue,
-    isPort,
 } from '@/components';
 import { SurfNmsServicesPortTabs } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsServicesPortTabs';
 import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
@@ -44,8 +42,6 @@ export type SurfNmsPortSubscriptionProps = {
 export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
     portSubscriptionData,
 }) => {
-    console.log('SurfNmsPortSubscription', { portSubscriptionData });
-
     const ports = portSubscriptionData.children.filter(
         (item) => item.type === 'port',
     );

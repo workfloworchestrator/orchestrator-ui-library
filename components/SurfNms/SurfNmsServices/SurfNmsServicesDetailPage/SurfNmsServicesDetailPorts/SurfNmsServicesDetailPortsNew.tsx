@@ -16,7 +16,6 @@ import {
     NmsPort,
     NmsPortSubscription,
     PortsForServicesResponse,
-    ServicePortMetaData,
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
 

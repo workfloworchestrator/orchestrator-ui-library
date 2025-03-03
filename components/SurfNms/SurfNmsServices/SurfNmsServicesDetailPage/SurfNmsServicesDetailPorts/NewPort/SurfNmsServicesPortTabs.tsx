@@ -38,8 +38,6 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicesPortTabsProps> = ({
         },
     ];
 
-    console.log('PortTabs', { ports, selectedPort });
-
     return (
         <div css={tabContainerStyle}>
             <EuiTabs expand>
