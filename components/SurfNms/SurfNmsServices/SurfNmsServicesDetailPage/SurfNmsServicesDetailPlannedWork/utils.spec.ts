@@ -1,4 +1,5 @@
 import {
+    NUMBER_OF_UPCOMING_DAYS,
     addDays,
     currentTime,
     nmsPlannedWorkGroupMapper,
@@ -10,12 +11,12 @@ import { Impact } from '@/types';
 export const testData = [
     {
         category: PlannedWorkCategory.PLANNEDWORK,
-        endTimestamp: addDays(currentTime, 5), // Ends in 5 days from currentTime
-        planTimestamp: subtractDays(currentTime, 10), // Planned 10 days before currentTime
+        endTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS / 3), // Ends in 5 days from currentTime
+        planTimestamp: subtractDays(currentTime, NUMBER_OF_UPCOMING_DAYS - 4), // Planned 10 days before currentTime
         heading: 'Planned work - SNNP-94023',
         id: '6032d73a-dff7-4ff0-8dcf-a6dd48c1d6ee',
         impact: Impact.RESILIENCE_LOSS,
-        startTimestamp: subtractDays(currentTime, 5), // Started 5 days ago
+        startTimestamp: subtractDays(currentTime, NUMBER_OF_UPCOMING_DAYS / 3), // Started 5 days ago
         status: 'Closed',
         updates: [],
         summary:
@@ -26,11 +27,11 @@ export const testData = [
     {
         category: PlannedWorkCategory.MALFUNCTION,
         endTimestamp: null,
-        planTimestamp: subtractDays(currentTime, 10),
+        planTimestamp: subtractDays(currentTime, NUMBER_OF_UPCOMING_DAYS - 4),
         heading: 'Incident - SNTT-94732',
         id: '4f4fae29-ecfb-4df3-a368-2a51f3f9ebc4',
         impact: Impact.DOWN,
-        startTimestamp: subtractDays(currentTime, 9),
+        startTimestamp: subtractDays(currentTime, NUMBER_OF_UPCOMING_DAYS - 5),
         status: 'Closed',
         summary: 'Sample incident description',
         tags: ['Incident', 'Down'],
@@ -40,7 +41,7 @@ export const testData = [
     {
         category: PlannedWorkCategory.MALFUNCTION,
         endTimestamp: null,
-        planTimestamp: subtractDays(currentTime, 17),
+        planTimestamp: subtractDays(currentTime, NUMBER_OF_UPCOMING_DAYS + 3),
         heading: 'Incident - SNTT-66666',
         id: '4f4fae29-ecfb-4df3-a368-2a51f3f9ebc4',
         impact: Impact.DOWN,
@@ -71,7 +72,10 @@ export const testData = [
         heading: 'Planned work - SNNP-97299',
         id: '62d119aa-c035-4258-9675-f8c26e412033',
         impact: Impact.UNKNOWN,
-        planTimestamp: subtractDays(currentTime, 365 * 2 + 9), // Planned two years and 9 days ago
+        planTimestamp: subtractDays(
+            currentTime,
+            365 * 2 + NUMBER_OF_UPCOMING_DAYS - 5,
+        ), // Planned two years and 9 days ago
         startTimestamp: subtractDays(currentTime, 365 * 2 + 2), // Started two years and 2 days ago
         status: 'Closed',
         summary: 'CONFIG - 2 Years AGO',
@@ -109,12 +113,12 @@ export const testData = [
     },
     {
         category: PlannedWorkCategory.PLANNEDWORK,
-        endTimestamp: addDays(currentTime, 7), // Ends in a week
+        endTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS / 2), // Ends in a week
         heading: 'Planned work - SNNP-96527',
         id: '7fb3ea40-7d4a-48bc-9786-d7c2581f9d76',
         impact: Impact.RESILIENCE_LOSS,
-        planTimestamp: subtractDays(currentTime, 5), // Planned 5 days ago
-        startTimestamp: addDays(currentTime, 5), // Starts in 5 days
+        planTimestamp: subtractDays(currentTime, NUMBER_OF_UPCOMING_DAYS / 3), // Planned 5 days ago
+        startTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS / 3), // Starts in 5 days
         status: 'Open',
         summary: 'INSTALL - [EN] Preventive maintenance ASD003A - 2024',
         tags: ['Planned work', 'Resilience_loss'],
@@ -123,11 +127,11 @@ export const testData = [
     },
     {
         category: PlannedWorkCategory.PLANNEDWORK,
-        endTimestamp: addDays(currentTime, 20), // Ends 20 days from currentTime
+        endTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS + 6), // Ends 20 days from currentTime
         heading: 'Planned work - SNNP-94676',
         id: 'a42d3b08-230c-4512-ad9c-a8dbffa03a2d',
         impact: Impact.RESILIENCE_LOSS,
-        planTimestamp: addDays(currentTime, 10),
+        planTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS - 4),
         startTimestamp: addDays(currentTime, 1), // Starts tomorrow
         status: 'Closed',
         summary: 'Sample planned work Start tomorrow, End in 20 days',
@@ -137,12 +141,12 @@ export const testData = [
     },
     {
         category: PlannedWorkCategory.PLANNEDWORK,
-        endTimestamp: addDays(currentTime, 22), // Ends 22 days from currentTime
+        endTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS + 8), // Ends 22 days from currentTime
         heading: 'Planned work - SNNP-141414',
         id: 'a42d3b08-230c-4512-ad9c-a8dbffa03a2d',
         impact: Impact.RESILIENCE_LOSS,
-        planTimestamp: addDays(currentTime, 15),
-        startTimestamp: addDays(currentTime, 15), // Starts after 15 days
+        planTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS + 1),
+        startTimestamp: addDays(currentTime, NUMBER_OF_UPCOMING_DAYS + 1), // Starts after 15 days
         status: 'Closed',
         summary: 'Planned work after 15 days',
         tags: ['Planned work', 'Resilience_loss'],

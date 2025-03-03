@@ -348,6 +348,11 @@
             "buttonText": "Show all in-maintenance corelinks",
             "headerTitle": "Total in-maintenance corelinks",
             "listTitle": "Most recent in-maintenance corelinks"
+        },
+        "plannedWorks": {
+            "buttonText": "Show all Planned works and Incidents",
+            "headerTitle": "Total Planned works and Incidents",
+            "listTitle": "Actual Planned works and Incidents"
         }
     },
     "wfoComponents": {

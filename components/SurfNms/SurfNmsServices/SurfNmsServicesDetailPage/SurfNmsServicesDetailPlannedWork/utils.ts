@@ -3,7 +3,7 @@ import { parseDate } from '@orchestrator-ui/orchestrator-ui-components';
 import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
 import { GroupedPlannedWork, ServiceTicketProcessState } from '@/types';
 
-export const NUMBER_OF_UPCOMING_DAYS = 14;
+export const NUMBER_OF_UPCOMING_DAYS = 7;
 const ACTUAL_WORK_HOURS_AFTER_NOW = 24;
 const ACTUAL_WORK_HOURS_BEFORE_NOW = 24;
 

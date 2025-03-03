@@ -6,20 +6,34 @@ import {
 
 import { ApiName, Impact } from '@/types';
 
+const cimNotificationFragment = `
+    fragment NotificationFields on Notification {
+      category
+      endTimestamp
+      heading
+      id
+      impact
+      planTimestamp
+      startTimestamp
+      status
+      summary
+      tags
+      urgency
+    }
+`;
+
 export const cimNotificationsSubscription = `
 query CimNotificationsSubscription($subscriptionIds: [UUID!]) {
   notifications(filter: {subscriptionIds: $subscriptionIds}) {
-    category
-    endTimestamp
-    heading
-    id
-    impact
-    planTimestamp
-    startTimestamp
-    status
-    summary
-    tags
-    urgency
+    ...NotificationFields
+  }
+}
+`;
+
+export const cimAllNotifications = `
+query CimNotifications {
+  notifications {
+    ...NotificationFields
   }
 }
 `;
@@ -59,8 +73,21 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
         getPlannedWorkForService: builder.query({
             query: (variables) => ({
-                document: cimNotificationsSubscription,
+                document:
+                    cimNotificationsSubscription + cimNotificationFragment,
                 variables,
+            }),
+            transformResponse: (response: NotificationsResponse) => {
+                return response.notifications;
+            },
+            extraOptions: {
+                apiName: ApiName.GRAPHQL_FEDERATION,
+                baseQueryType: BaseQueryTypes.graphql,
+            },
+        }),
+        getAllPlannedWorks: builder.query<NmsPlannedWork[], void>({
+            query: () => ({
+                document: cimAllNotifications + cimNotificationFragment,
             }),
             transformResponse: (response: NotificationsResponse) => {
                 return response.notifications;
@@ -73,4 +100,5 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
     }),
 });
 
-export const { useGetPlannedWorkForServiceQuery } = servicesPlannedWorkApi;
+export const { useGetPlannedWorkForServiceQuery, useGetAllPlannedWorksQuery } =
+    servicesPlannedWorkApi;

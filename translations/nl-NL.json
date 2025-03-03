@@ -322,6 +322,11 @@
             "buttonText": "Toon alle in-maintenance corelinks",
             "headerTitle": "Totaal aantal in-maintenance corelinks",
             "listTitle": "Meest recente in-maintenance corelinks"
+        },
+        "plannedWorks": {
+            "buttonText": "Toon alle Geplande werken en Incidenten",
+            "headerTitle": "Totaal aantal Geplande werken en Incidenten",
+            "listTitle": "Actuele Geplande werken en Incidenten"
         }
     },
     "wfoComponents": {
