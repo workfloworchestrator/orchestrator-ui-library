@@ -21,6 +21,7 @@ export type SurfNmsChassisDetailPortsProps = {
     subscriptionId: string;
 };
 
+// Todo: deprecated, replaced with SurfNmsServicesDetailPortsNew
 export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     subscriptionId,
 }) => {

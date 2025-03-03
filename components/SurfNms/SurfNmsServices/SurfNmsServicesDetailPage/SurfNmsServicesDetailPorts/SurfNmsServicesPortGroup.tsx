@@ -43,6 +43,7 @@ const EsiWrapper: FC<EsiWrapperProps> = ({ title, children }) => {
     );
 };
 
+// Todo: this component is replaced with: SurfNmsPortSubscription
 export const SurfNmsServicesPortGroup: FC<NmsServiceProductBlockProps> = ({
     productBlock,
 }) => {

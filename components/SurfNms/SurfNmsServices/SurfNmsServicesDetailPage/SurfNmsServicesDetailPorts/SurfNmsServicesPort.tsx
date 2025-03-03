@@ -35,6 +35,7 @@ interface SurfNmsServicePortProps {
     productBlock: NmsServiceProductBlock;
 }
 
+// Todo: Deprecated, replaced with SurfNmsServicesPortSubscription
 export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
     productBlock,
 }) => {
