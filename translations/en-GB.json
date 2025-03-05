@@ -361,5 +361,12 @@
             "expand": "Expand",
             "expanded": "Expanded"
         }
+    },
+    "main": {
+        "serviceTickets": "Service Tickets",
+        "lirPrefixes": "LIR Prefixes",
+        "chassis": "Chassis",
+        "services": "Services",
+        "customers": "Customers"
     }
 }

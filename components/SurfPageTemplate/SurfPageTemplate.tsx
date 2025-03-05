@@ -225,7 +225,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_NMS_CHASSIS}
-                        translationString="Chassis"
+                        translationString="chassis"
                         isSelected={
                             router.pathname.substring(
                                 0,
@@ -244,7 +244,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_NMS_SERVICES}
-                        translationString="Services"
+                        translationString="services"
                         isSelected={
                             router.pathname.substring(
                                 0,
@@ -263,7 +263,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_NMS_CUSTOMERS}
-                        translationString="Customers"
+                        translationString="customers"
                         isSelected={
                             router.pathname.substring(
                                 0,
@@ -283,7 +283,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_SERVICE_TICKETS}
-                        translationString="Service Tickets"
+                        translationString="serviceTickets"
                         isSelected={router.pathname.startsWith(
                             PATH_SERVICE_TICKETS,
                         )}
@@ -298,7 +298,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 renderItem: () => (
                     <WfoMenuItemLink
                         path={PATH_LIR_PREFIXES}
-                        translationString="LIR Prefixes"
+                        translationString="lirPrefixes"
                         isSelected={router.pathname === PATH_LIR_PREFIXES}
                     />
                 ),

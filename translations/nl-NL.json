@@ -65,7 +65,7 @@
                         "type": "Type",
                         "defaultSendingLevel": "Default notificatie level",
                         "defaultSendingLevelModalTitle": "Default notificatie level of CIM",
-                        "defaultSendingLevelModalText": "Het Default Notificatie Level (DNL) van CIM definieert de minimale impactniveaus waarvoor CIM e-mails naar klanten moet sturen. Geïmpacteerde subscriptions met een lagere impact dan de DNL worden niet opgenomen in de e-mail notificatie naar de klant. Als de klant echter het Minimale Impact Notificatie Level (MINL) van het abonnement heeft ingesteld op een lagere impact dan DNL, wordt de subscription wel opgenomen in de e-mail.",
+                        "defaultSendingLevelModalText": "Het Default Notificatie Level (DNL) van CIM definieert de minimale impactniveaus waarvoor CIM e-mails naar klanten moet sturen. Geïmpacteerde subscriptions met een lagere impact dan de DNL worden niet opgenomen in de e-mail notificatie naar de klant. Als de klant echter het Minimale Impact Notificatie Level (MINL) van het subscription heeft ingesteld op een lagere impact dan DNL, wordt de subscription wel opgenomen in de e-mail.",
                         "impactOnSubscriptions": "Impact op subscriptions",
                         "acceptImpact": "Acccepteer impact",
                         "customersToInform": "Klanten om te informeren",
@@ -157,13 +157,13 @@
             "customers": "Klanten"
         },
         "chassis": {
-            "name": "Chassis Naam",
+            "chassisName": "Chassisnaam",
             "location": "Locatie",
             "status": "Status",
             "note": "Notitie",
-            "chassisType": "Chassis type",
+            "chassisType": "Chassistype",
             "ipv4Loopback": " Loopback address (IPv4)",
-            "softwareVersion": "Software versie",
+            "softwareVersion": "Softwareversie",
             "detail": {
                 "customers": {
                     "customer": "Klant"
@@ -197,7 +197,7 @@
                     "vlanRange": "VLAN range",
                     "port": "Poort",
                     "status": "Status",
-                    "subscriptionId": "Abonnement ID",
+                    "subscriptionId": "Subscription ID",
                     "description": "Beschrijving",
                     "speed": "Snelheid",
                     "patch": "Patch",
@@ -237,7 +237,7 @@
             "productType": "Product Type",
             "customer": "Klant",
             "note": "Notitie",
-            "subscriptionId": "Abonnement ID",
+            "subscriptionId": "Subscription ID",
             "tabs": {
                 "serviceConfiguration": "Service configuratie",
                 "general": "Algemeen",
@@ -252,7 +252,7 @@
                     "productType": "Product soort",
                     "description": "Omschrijving",
                     "customerAlias": "Klant alias",
-                    "subscriptionId": "Abonnement ID",
+                    "subscriptionId": "Subscription ID",
                     "customer": "Klant",
                     "status": "Status",
                     "productName": "Product naam",
@@ -271,7 +271,7 @@
                     "node": "Node",
                     "device": "Poort",
                     "status": "Status",
-                    "subscriptionId": "Abonnement ID",
+                    "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
                     "customerDescription": "Klant omschrijving",
                     "speed": "Snelheid",
@@ -335,5 +335,12 @@
             "expand": "Uitklappen",
             "expanded": "Uitgeklapt"
         }
+    },
+    "main": {
+        "serviceTickets": "Service-tickets",
+        "lirPrefixes": "LIR-prefixes",
+        "chassis": "Chassis",
+        "services": "Services",
+        "customers": "Klanten"
     }
 }
