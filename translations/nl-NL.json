@@ -261,6 +261,31 @@
                     "insync": "In sync",
                     "note": "Notitie"
                 }
+            },
+            "ports": {
+                "owner": "Eigenaar",
+                "mode": "Modus",
+                "vlanId": "Vlan Id",
+                "status": "Status",
+                "node": "Node",
+                "interface": "Interface",
+                "physicalPort": "Fysieke poort",
+                "connector": "Connector",
+                "fiberType": "Fiber type",
+                "patch": "Patch"
+            },
+            "plannedWork": {
+                "upcoming": "Komend",
+                "days": "dagen",
+                "plannedWork": "Gepland werkzaamheden",
+                "startTime": "Starttijd",
+                "endTime": "Eindtijd",
+                "impact": "Impact",
+                "actualPlannedWorkOrIncidents": "Actueel gepland werkzaamheden of Incidenten",
+                "lastYear": "Vorig jaar",
+                "noActualWork": "Op dit moment wordt er geen actueel werkzaamheden verricht.",
+                "noUpcomingWork": "Geen komend werkzaamheden in de volgende",
+                "noWorkLastYear": "Geen werkzaamheden verricht in het afgelopen jaar."
             }
         },
         "customers": {

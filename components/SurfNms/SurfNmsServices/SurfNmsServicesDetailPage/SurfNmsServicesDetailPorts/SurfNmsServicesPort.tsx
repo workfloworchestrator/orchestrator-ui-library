@@ -17,6 +17,7 @@ import {
     WfoFirstPartUUID,
     WfoPort,
     useOrchestratorTheme,
+    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -26,6 +27,7 @@ import {
     getNmsFieldValue,
     isPort,
 } from '@/components';
+import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
 
@@ -38,7 +40,9 @@ export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
 }) => {
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
-    const { title, id, children, subscription } = productBlock;
+    const { portGeneralInfoStyles, nmsServicesPortStyles } =
+        useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
+    const { title, children, subscription } = productBlock;
     const customerName = subscription.customer?.shortcode;
     const fieldValues: RenderableFieldValue[] = [
         {
@@ -52,78 +56,76 @@ export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
         { field: t('mode'), value: getNmsFieldValue(productBlock, 'portMode') },
         { field: t('vlanId'), value: productBlock.vlanId ?? '-' },
     ];
-    return (
-        <EuiFlexItem key={id}>
-            <EuiPanel paddingSize="none" color={'subdued'} hasShadow={false}>
-                <div
-                    css={{
-                        paddingInline: theme.size.l,
-                        paddingTop: theme.size.l,
-                    }}
+
+    const SurfNmsPortGeneralInfo = () => {
+        return (
+            <div css={portGeneralInfoStyles}>
+                <EuiFlexGroup
+                    alignItems={'center'}
+                    justifyContent="spaceBetween"
                 >
-                    <EuiFlexGroup
-                        alignItems={'center'}
-                        justifyContent="spaceBetween"
-                    >
-                        <EuiAvatar
-                            name="port"
-                            type="space"
-                            color={toSecondaryColor(theme.colors.primary)}
-                            iconType={() => (
-                                <WfoPort
-                                    color={theme.colors.primaryText}
-                                    width={theme.base * 3}
-                                    height={theme.base * 3}
-                                />
-                            )}
-                            size="xl"
-                        />
-                        <EuiFlexItem
-                            css={{
-                                height: theme.base * 4,
-                                justifyContent: 'center',
-                            }}
-                        >
-                            <Link
-                                href={`${PATH_SUBSCRIPTIONS}/${productBlock.subscription.subscriptionId}`}
-                            >
-                                <EuiText>
-                                    <h4>{title}</h4>
-                                </EuiText>
-                            </Link>
-                            <EuiFlexGroup alignItems="center" gutterSize="s">
-                                <EuiFlexItem grow={false}>
-                                    <SurfNmsServiceStatusBadge
-                                        serviceStatus={
-                                            NmsServiceStatus.NOT_AVAILABLE
-                                        }
-                                    />
-                                </EuiFlexItem>
-                                <EuiFlexItem
-                                    css={{ paddingTop: theme.size.xxs }}
-                                >
-                                    <WfoFirstPartUUID
-                                        UUID={
-                                            productBlock.subscription
-                                                .subscriptionId
-                                        }
-                                    />
-                                </EuiFlexItem>
-                            </EuiFlexGroup>
-                        </EuiFlexItem>
-                    </EuiFlexGroup>
-                    <EuiSpacer size="m" />
-                    <SurfKeyValueProductBlockSection
-                        fieldValues={fieldValues}
+                    <EuiAvatar
+                        name="port"
+                        type="space"
+                        color={toSecondaryColor(theme.colors.primary)}
+                        iconType={() => (
+                            <WfoPort
+                                color={theme.colors.primaryText}
+                                width={theme.base * 3}
+                                height={theme.base * 3}
+                            />
+                        )}
+                        size="xl"
                     />
-                </div>
+                    <EuiFlexItem
+                        css={{
+                            height: theme.base * 4,
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <Link
+                            href={`${PATH_SUBSCRIPTIONS}/${productBlock.subscription.subscriptionId}`}
+                        >
+                            <EuiText>
+                                <h4>{title}</h4>
+                            </EuiText>
+                        </Link>
+                        <EuiFlexGroup alignItems="center" gutterSize="s">
+                            <EuiFlexItem grow={false}>
+                                <SurfNmsServiceStatusBadge
+                                    serviceStatus={
+                                        NmsServiceStatus.NOT_AVAILABLE
+                                    }
+                                />
+                            </EuiFlexItem>
+                            <EuiFlexItem css={{ paddingTop: theme.size.xxs }}>
+                                <WfoFirstPartUUID
+                                    UUID={
+                                        productBlock.subscription.subscriptionId
+                                    }
+                                />
+                            </EuiFlexItem>
+                        </EuiFlexGroup>
+                    </EuiFlexItem>
+                </EuiFlexGroup>
                 <EuiSpacer size="m" />
-                <SurfNmsServicesPortTabs
-                    productBlocks={
-                        isPort(productBlock) ? [productBlock] : children
-                    }
-                />
-            </EuiPanel>
-        </EuiFlexItem>
+                <SurfKeyValueProductBlockSection fieldValues={fieldValues} />
+            </div>
+        );
+    };
+
+    return (
+        <EuiPanel
+            hasBorder={false}
+            paddingSize="none"
+            color={'subdued'}
+            hasShadow={false}
+            css={nmsServicesPortStyles}
+        >
+            <SurfNmsPortGeneralInfo />
+            <SurfNmsServicesPortTabs
+                productBlocks={isPort(productBlock) ? [productBlock] : children}
+            />
+        </EuiPanel>
     );
 };

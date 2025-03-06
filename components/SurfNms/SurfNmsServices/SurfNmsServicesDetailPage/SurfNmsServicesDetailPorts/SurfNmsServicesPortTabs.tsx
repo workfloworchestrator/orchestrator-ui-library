@@ -91,7 +91,7 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicePortTabsProps> = ({
                     </EuiTab>
                 ))}
             </EuiTabs>
-            <EuiPanel hasShadow={false} hasBorder={true} css={euiPanelStyle}>
+            <EuiPanel hasShadow={false} hasBorder={false} css={euiPanelStyle}>
                 <EuiSpacer size="xs" />
                 <SurfKeyValueProductBlockSection fieldValues={fieldValues} />
             </EuiPanel>

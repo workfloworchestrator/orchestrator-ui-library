@@ -4,6 +4,7 @@ import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
 export const getSurfNmsServicesPortStyles = ({
     theme,
     toSecondaryColor,
+    isDarkThemeActive,
 }: WfoTheme) => {
     const euiTabStyle = css({
         maxWidth: theme.base * 8,
@@ -29,7 +30,7 @@ export const getSurfNmsServicesPortStyles = ({
         },
     });
 
-    const esiWrapperStyles = css({
+    const esiWrapperTitleStyles = css({
         height: theme.base * 3,
         borderBottomLeftRadius: 0,
         borderBottomRightRadius: 0,
@@ -39,6 +40,14 @@ export const getSurfNmsServicesPortStyles = ({
         display: 'flex',
         alignItems: 'center',
     });
+
+    const esiWrapperStyles =
+        isDarkThemeActive &&
+        css({
+            boxShadow: `${toSecondaryColor(
+                theme.colors.primary,
+            )} 0px 0px 0px 2px`,
+        });
 
     const nonWrapperStyles = css({
         paddingTop: theme.base * 3.5,
@@ -56,13 +65,26 @@ export const getSurfNmsServicesPortStyles = ({
         overflow: 'scroll',
     });
 
+    const portGeneralInfoStyles = css({
+        paddingInline: theme.size.l,
+        paddingTop: theme.size.l,
+        paddingBottom: theme.size.m,
+    });
+
+    const nmsServicesPortStyles = css({
+        border: `1px solid ${theme.colors.lightShade}`,
+    });
+
     return {
         euiTabStyle,
         euiPanelStyle,
         portGroupStyle,
         esiWrapperStyles,
+        esiWrapperTitleStyles,
         nonWrapperStyles,
         servicePortGroupStyle: esiGroupStyle,
         tabContainerStyle,
+        portGeneralInfoStyles,
+        nmsServicesPortStyles,
     };
 };

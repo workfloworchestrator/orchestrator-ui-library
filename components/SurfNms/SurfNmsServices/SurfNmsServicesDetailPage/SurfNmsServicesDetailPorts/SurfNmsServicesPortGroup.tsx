@@ -1,6 +1,12 @@
 import React, { FC, ReactNode } from 'react';
 
-import { EuiFlexGroup, EuiPanel, EuiSpacer, EuiText } from '@elastic/eui';
+import {
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiPanel,
+    EuiSpacer,
+    EuiText,
+} from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServicesPort } from '@/components';
@@ -18,12 +24,15 @@ interface EsiWrapperProps {
 }
 
 const EsiWrapper: FC<EsiWrapperProps> = ({ title, children }) => {
-    const { esiWrapperStyles } = useWithOrchestratorTheme(
-        getSurfNmsServicesPortStyles,
-    );
+    const { esiWrapperTitleStyles, esiWrapperStyles } =
+        useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
     return (
-        <EuiPanel paddingSize="none">
-            <EuiPanel css={esiWrapperStyles} paddingSize="s" hasShadow={false}>
+        <EuiPanel paddingSize="none" css={esiWrapperStyles}>
+            <EuiPanel
+                css={esiWrapperTitleStyles}
+                paddingSize="s"
+                hasShadow={false}
+            >
                 <EuiText>
                     <h4>{title}</h4>
                 </EuiText>
@@ -44,7 +53,9 @@ export const SurfNmsServicesPortGroup: FC<NmsServiceProductBlockProps> = ({
     const servicesPorts = (
         <EuiFlexGroup gutterSize="s" css={servicePortGroupStyle}>
             {children.map((child: NmsServiceProductBlock) => (
-                <SurfNmsServicesPort key={child.id} productBlock={child} />
+                <EuiFlexItem key={child.id}>
+                    <SurfNmsServicesPort key={child.id} productBlock={child} />
+                </EuiFlexItem>
             ))}
         </EuiFlexGroup>
     );
