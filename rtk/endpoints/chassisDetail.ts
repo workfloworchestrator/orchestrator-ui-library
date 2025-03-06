@@ -14,11 +14,6 @@ export const chassisDetailQuery = `query ChassisDetail(
         subscriptions(query: $query) {
             page {
                 ...SubscriptionDetail
-                ... on NodeSubscription {
-                    node {
-                        imsNodeId
-                    }
-                }
             }
         }
     }
