@@ -6,70 +6,27 @@ stages:
   - update deployment request
   - deploy
 
-variables:
-    DOCKER_DRIVER: overlay2
-    DOCKER_TLS_CERTDIR: ''
-    ROLLOUT_RESOURCE_TYPE: 'deployment'
-    GIT_SUBMODULE_STRATEGY: 'normal'
-    DOCKER_BUILDKIT: 1
-    STANDARD_AGENT_NAME: 'development'
-
 include:
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/before_script-setup-docker.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/pre-build-define-env-vars.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/test-validate-chart.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/test-test-node-app.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/build-build-chart.yml
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/build-generate-supergraph.yml
+  - project: netdev/automation/projects/developer-toolkit
+    file: templates/gitlab/trigger-okteto-build.yml
     rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
+      - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/deploy-request-deployment.yml
-
-define build vars:
-  stage: pre-build
-  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-  script:
-    - echo "Defining build vars"
-    - echo APP_NAME=$CI_PROJECT_NAME >> build.env
-    - echo APP_VERSION=`auto-publish get_version_string` >> build.env
-    - echo CI_BUILD_GQL=$(if [[ -f .gitlab/graphql-schemavar.txt ]]; then echo yes; else echo no; fi) >> build.env
-    - echo APP_GQL_SUBGRAPH_B64="" >> build.env
-    - echo CI_APPLICATION_TAG=`auto-publish get_version_string` >> build.env
-    - echo CI_APPLICATION_REPOSITORY=`auto-publish get_image_path` >> build.env
-    - cat build.env
-  artifacts:
-    reports:
-      # Necessary to forward the variables in the trigger step
-      dotenv: build.env
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
-
-linting-and-prettier:
-  stage: test
-  image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
-  script:
-    - echo "Linting and prettier"
-    - npm ci
-    - npm run tsc
-    - npm run lint
-    - npm run prettier
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
-
-unit-tests:
-  stage: test
-  image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
-  script:
-    - echo "Unit Tests"
-    - npm ci
-    - npm run test
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
+  - project: netdev/automation/projects/build-container
+    file: gitlab-jobs/deploy-merge-deployment-request.yml
 
 build app:
   image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:18
@@ -106,9 +63,10 @@ build app:
       - .next/cache/**/*
       - .next/server/**/*
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "cicd-dev"
 
 build image:
   image: "registry.gitlab.com/gitlab-org/cluster-integration/auto-build-image:v1.38.1"
@@ -132,51 +90,7 @@ build image:
   stage: build
   needs: ["define build vars", "build app"]
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_TAG
-
-build chart:
-  script:
-    - echo "Build Helm chart"
-    - auto-publish update_helm_chart_versions
-    - auto-publish publish_helm_chart
-  variables:
-    APP_NAME: "${APP_NAME}"
-    APP_VERSION: "${APP_VERSION}"
-    CI_APPLICATION_REPOSITORY: "${CI_APPLICATION_REPOSITORY}"
-    CI_APPLICATION_TAG: "${CI_APPLICATION_TAG}"
-  stage: build
-  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-  needs: ["define build vars", "build image"]
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_TAG
-
-# Automerge job
-merge request:
-  allow_failure: false
-  rules:
-    - if: $ALLOW_AUTO_MERGE != "True"  # Only trigger if we want to auto merge
-      when: never
-    - exists:  # Do not trigger if this is a repo with a graphql schema
-        - .gitlab/graphql-schemavar.txt
-      when: never
-    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_BRANCH == "cicd-dev"
-  script:
-    - export CI_COMMIT_BRANCH=main
-    - export GITLAB_TOKEN=$GITOPS_BOT_TOKEN
-    - export NO_PROMPT=1
-    - export NO_COLOR=1
-    - export GITLAB_HOST=git.ia.surfsara.nl
-    - sleep 10  # Waiting 10 seconds to grant Gitlab time to create merge request
-    - echo "Merging branch $ENVIRONMENT into $CI_COMMIT_BRANCH"
-    - glab mr merge gitops/$ENVIRONMENT --repo automation-admins/kube-apps-configuration --rebase --yes
-  image: git.ia.surfsara.nl:5050/netdev/automation/projects/build-container/master
-  stage: deploy
-  variables:
-    ENVIRONMENT: development  # Only automerge dev env
-    APP_NAME: "${APP_NAME}"
-    APP_VERSION: "${APP_VERSION}"
-    CI_BUILD_GQL: "${CI_BUILD_GQL}"
-    GIT_STRATEGY: none

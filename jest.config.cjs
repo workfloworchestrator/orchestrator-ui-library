@@ -11,7 +11,27 @@ const createJestConfig = nextJest({
 const customJestConfig = {
     ...base,
     displayName: 'Wfo-UI Tests',
-    moduleNameMapper: { "^uuid$": "uuid" },
+    moduleNameMapper: { '^uuid$': 'uuid' },
+    collectCoverage: true,
+    collectCoverageFrom: [
+        './utils/**',
+        './types/**',
+        './pages/**',
+        './configuration/**',
+        './components/**',
+    ],
+    coverageReporters: ['cobertura'],
+    coverageDirectory: 'coverage/tests-chrome/',
+    reporters: [
+        'default',
+        [
+            'jest-junit',
+            {
+                outputDirectory: 'coverage/tests-chrome/',
+                outputName: 'junit.xml',
+            },
+        ],
+    ],
 };
 
 module.exports = createJestConfig(customJestConfig);
