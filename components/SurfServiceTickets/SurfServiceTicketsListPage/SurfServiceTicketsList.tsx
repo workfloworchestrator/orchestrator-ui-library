@@ -107,7 +107,7 @@ export const SurfServiceTicketsList = ({
         jiraTicketId: {
             columnType: ColumnType.DATA,
             label: t('jiraTicketId'),
-            width: '100px',
+            width: '125px',
             renderData: (value, object) => (
                 <SurfTransitionActionBadge
                     transitionAction={object.transitionAction ?? null}
@@ -122,7 +122,7 @@ export const SurfServiceTicketsList = ({
         priority: {
             columnType: ColumnType.DATA,
             label: t('priority'),
-            width: '55px',
+            width: '60px',
             isSortable: true,
         },
         titleNl: {
@@ -134,7 +134,7 @@ export const SurfServiceTicketsList = ({
         processState: {
             columnType: ColumnType.DATA,
             label: t('processState'),
-            width: '100px',
+            width: '160px',
             renderData: (value, object) => (
                 <SurfServiceTicketStatusBadge
                     serviceTicketState={object.processState}
@@ -145,13 +145,13 @@ export const SurfServiceTicketsList = ({
         openedBy: {
             columnType: ColumnType.DATA,
             label: t('openedBy'),
-            width: '150px',
+            width: '180px',
             isSortable: true,
         },
         startDate: {
             columnType: ColumnType.DATA,
             label: t('startDate'),
-            width: '150px',
+            width: '160px',
             renderData: (date, object) =>
                 object.createDate > date ? (
                     <EuiText color={theme.colors.dangerText} size={'s'}>
@@ -166,7 +166,7 @@ export const SurfServiceTicketsList = ({
         endDate: {
             columnType: ColumnType.DATA,
             label: t('endDate'),
-            width: '150px',
+            width: '160px',
             renderData: formatDate,
             renderTooltip: formatDate,
             isSortable: true,
@@ -174,7 +174,7 @@ export const SurfServiceTicketsList = ({
         createDate: {
             columnType: ColumnType.DATA,
             label: t('createDate'),
-            width: '90px',
+            width: '95px',
             renderData: (date) => <WfoDateTime dateOrIsoString={date} />,
             renderTooltip: formatDate,
             isSortable: true,
@@ -182,7 +182,7 @@ export const SurfServiceTicketsList = ({
         lastUpdateTime: {
             columnType: ColumnType.DATA,
             label: t('lastUpdateTime'),
-            width: '90px',
+            width: '95px',
             renderData: (date) => <WfoDateTime dateOrIsoString={date} />,
             renderTooltip: formatDate,
             isSortable: true,
