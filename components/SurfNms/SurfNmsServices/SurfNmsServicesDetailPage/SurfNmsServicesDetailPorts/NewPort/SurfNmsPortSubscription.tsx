@@ -26,15 +26,12 @@ import {
 import { SurfNmsServicesPortTabs } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsServicesPortTabs';
 import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
-import {
-    NmsPortSubscription,
-    NmsPortType,
-} from '@/rtk/endpoints/portsForService';
+import { NmsPort, NmsPortSubscription } from '@/rtk/endpoints/portsForService';
 import { NmsServiceStatus } from '@/types';
 
 // Todo incomplete en incorrect prop name
 export type SurfNmsPortSubscriptionProps = {
-    portSubscriptionData: NestedStructure<NmsPortType> & NmsPortSubscription;
+    portSubscriptionData: NestedStructure<NmsPortSubscription, NmsPort>;
 };
 
 // Todo this component represents a whole grey block
@@ -42,16 +39,11 @@ export type SurfNmsPortSubscriptionProps = {
 export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
     portSubscriptionData,
 }) => {
-    const ports = portSubscriptionData.children.filter(
-        (item) => item.type === 'port',
-    );
-
-    const { id, owner, portMode, vlanRange } = portSubscriptionData;
-
-    ////////////////////////
-
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
+
+    const { id, owner, portMode, vlanRange, children } = portSubscriptionData;
+
     // const { title, id, children, subscription } = productBlock;
     // const customerName = subscription.customer?.shortcode;
     const fieldValues: RenderableFieldValue[] = [
@@ -121,23 +113,14 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                     </EuiFlexGroup>
                     <EuiSpacer size="m" />
 
-                    {/* Todo: Table with Owner, Mode and VLAN ID */}
                     <SurfKeyValueProductBlockSection
                         fieldValues={fieldValues}
                     />
                 </div>
                 <EuiSpacer size="m" />
 
-                {/* Todo: Tabs with tables with port details */}
-                <SurfNmsServicesPortTabs ports={ports} />
+                <SurfNmsServicesPortTabs ports={children} />
             </EuiPanel>
         </EuiFlexItem>
     );
-
-    // return (
-    //     <div css={{ backgroundColor: 'hotpink' }}>
-    //         <div>Owner: {portSubscriptionData.owner}</div>
-    //         <SurfNmsServicesPortTabs ports={ports} />
-    //     </div>
-    // );
 };

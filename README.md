@@ -1,5 +1,7 @@
 # SURF Readme v2.
 
+Current node version: `v21.6.1`
+
 ## Smoke tests
 
 See [smoke-tests](docs/smoke-tests.md) documentation.

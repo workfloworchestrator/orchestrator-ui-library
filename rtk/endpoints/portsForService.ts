@@ -45,7 +45,10 @@ fragment ServiceWithProductBlocks on SubscriptionInterface {
 export const portsForServicesQuery = `
 query MyQuery($subscriptionId: UUID!) {
     servicePortsList(subscriptionId: $subscriptionId) {
-        children {
+        id
+        parentId
+        description
+        ports {
             connector
             fiberType
             interface
@@ -56,29 +59,31 @@ query MyQuery($subscriptionId: UUID!) {
             portMode
             title
             vlanRange
-        }
-        service {
-            name
+            id
+            parentId
+            type
         }
     }
 }
 `;
 
-export type ServicePortMetaData = FlatStructure & NmsPortType;
+export type NmsPortType = NmsService | NmsPort | NmsPortSubscription | NmsSp;
 
-export type NmsPortType = NmsPort | NmsPortSubscription;
+export type NmsService = {
+    type: 'SERVICE';
+    description: string;
+};
 
-// This type can be used in the response typ as well as the view-type (for now)
 export type NmsPort = {
-    type: 'port';
+    type: 'port'; // was 'port'
     connector: string;
     fiberType: string;
     interface: string;
     nodeName: string;
     patch: string;
+    physicalPort: string;
 };
 
-// Todo verify if some are nullable
 export type NmsPortSubscription = {
     type: 'port-subscription';
     owner: string;
@@ -86,20 +91,43 @@ export type NmsPortSubscription = {
     vlanRange: string;
 };
 
+// An SP always has ONE port, backend returns in this case a merged type
+export type NmsSp =
+    | Omit<NmsPort, 'type'> &
+          (Omit<NmsPortSubscription, 'type'> & {
+              type: 'SAP';
+          });
+// export type NmsSp = Pick<
+//     NmsPortSubscription,
+//     'portMode' | 'owner' | 'vlanRange'
+// > &
+//     Pick<
+//         NmsPort,
+//         | 'connector'
+//         | 'fiberType'
+//         | 'interface'
+//         | 'nodeName'
+//         | 'patch'
+//         | 'physicalPort'
+//     > & {
+//         type: 'SAP';
+//     };
+
 // Return type from graphql
+export type ServicePortMetaData = FlatStructure<NmsPortType>;
 type PortsForServicesResult = {
     servicePortsList: {
-        children: ServicePortMetaData[];
-        service: {
-            name: string;
-        };
+        id: number;
+        parentId: number | null;
+        description: string;
+        ports: ServicePortMetaData[];
     };
 };
 
 // Return type of the transformResponse()
 export type PortsForServicesResponse = Pick<
     PortsForServicesResult['servicePortsList'],
-    'service' | 'children'
+    'description' | 'ports' | 'id' | 'parentId'
 >;
 
 export type NmsServiceDetailResponse = {

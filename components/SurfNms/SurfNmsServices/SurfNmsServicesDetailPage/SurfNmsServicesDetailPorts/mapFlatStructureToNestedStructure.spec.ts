@@ -16,25 +16,25 @@ describe('mapFlatStructureToNestedStructure', () => {
         //   - item-1
         //     - item-2
         //     - item-3
-        const flatStructure: (FlatStructure & TestObject)[] = [
+        const flatStructure: FlatStructure<TestObject>[] = [
             {
                 id: 0,
-                parent: null,
+                parentId: null,
                 name: 'item-0',
             },
             {
                 id: 1,
-                parent: 0,
+                parentId: 0,
                 name: 'item-1',
             },
             {
                 id: 2,
-                parent: 1,
+                parentId: 1,
                 name: 'item-2',
             },
             {
                 id: 3,
-                parent: 1,
+                parentId: 1,
                 name: 'item-3',
             },
         ];
@@ -65,25 +65,25 @@ describe('mapFlatStructureToNestedStructure', () => {
         //   - item-1
         // - item-2
         //   - item-3
-        const flatStructure: (FlatStructure & TestObject)[] = [
+        const flatStructure: FlatStructure<TestObject>[] = [
             {
                 id: 0,
-                parent: null,
+                parentId: null,
                 name: 'item-0',
             },
             {
                 id: 1,
-                parent: 0,
+                parentId: 0,
                 name: 'item-1',
             },
             {
                 id: 2,
-                parent: null,
+                parentId: null,
                 name: 'item-2',
             },
             {
                 id: 3,
-                parent: 2,
+                parentId: 2,
                 name: 'item-3',
             },
         ];
@@ -116,20 +116,20 @@ describe('mapFlatStructureToNestedStructure', () => {
         //   - item-1
         //
         // Items without parent, not included in response: item-2
-        const flatStructure: (FlatStructure & TestObject)[] = [
+        const flatStructure: FlatStructure<TestObject>[] = [
             {
                 id: 0,
-                parent: null,
+                parentId: null,
                 name: 'item-0',
             },
             {
                 id: 1,
-                parent: 0,
+                parentId: 0,
                 name: 'item-1',
             },
             {
                 id: 2,
-                parent: 999,
+                parentId: 999,
                 name: 'item-2',
             },
         ];
