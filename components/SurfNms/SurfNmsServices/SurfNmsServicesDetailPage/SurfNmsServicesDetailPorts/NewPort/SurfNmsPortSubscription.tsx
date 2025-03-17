@@ -29,13 +29,10 @@ import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { NmsPort, NmsPortSubscription } from '@/rtk/endpoints/portsForService';
 import { NmsServiceStatus } from '@/types';
 
-// Todo incomplete en incorrect prop name
 export type SurfNmsPortSubscriptionProps = {
     portSubscriptionData: NestedStructure<NmsPortSubscription, NmsPort>;
 };
 
-// Todo this component represents a whole grey block
-// A child component in here arranges the tabs with the ports
 export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
     portSubscriptionData,
 }) => {
@@ -44,8 +41,6 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
 
     const { id, owner, portMode, vlanRange, children } = portSubscriptionData;
 
-    // const { title, id, children, subscription } = productBlock;
-    // const customerName = subscription.customer?.shortcode;
     const fieldValues: RenderableFieldValue[] = [
         {
             field: t('owner'),
@@ -90,7 +85,7 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                                 href={`${PATH_SUBSCRIPTIONS}/${'toDoNoSubscriptionIdInData'}`}
                             >
                                 <EuiText>
-                                    <h4>TodoTitle</h4>
+                                    <h4>{'TodoTitle'}</h4>
                                 </EuiText>
                             </Link>
                             <EuiFlexGroup alignItems="center" gutterSize="s">

@@ -24,7 +24,6 @@ export type SurfNmsServicesPortTabsProps = {
     ports: NestedStructure<NmsPort>[];
 };
 
-// Input is multiple tabs, they will be named Port 1, Port 2
 export const SurfNmsServicesPortTabs: FC<SurfNmsServicesPortTabsProps> = ({
     ports,
 }) => {
@@ -36,16 +35,11 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicesPortTabsProps> = ({
         ports.length ? ports[0].id : -1,
     );
 
-    // Todo: map SELECTED port to an array of field values
-
     if (selectedPortId === -1) {
         return null;
     }
 
-    // Todo move to new file
-
     const selectedPort = ports.find((port) => port.id === selectedPortId);
-
     if (!selectedPort) {
         return null;
     }
