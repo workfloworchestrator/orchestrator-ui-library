@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useContext } from 'react';
 
 import {
     EuiFlexGroup,
@@ -7,6 +7,8 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
+    Environment,
+    OrchestratorConfigContext,
     WfoActualWork,
     WfoCogFill,
     WfoCubeSolid,
@@ -15,6 +17,7 @@ import {
     WfoPlayCircle,
     WfoPort,
     WfoShare,
+    toOptionalArrayEntry,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -39,6 +42,7 @@ export const SurfNmsServiceDetailTabs: FC<NmsServiceDetailTabsProps> = ({
     onChangeTab,
 }) => {
     const { theme } = useOrchestratorTheme();
+    const { environmentName } = useContext(OrchestratorConfigContext);
 
     const tabs: WfoFilterTab<ServiceDetailTab>[] = [
         {
@@ -52,18 +56,25 @@ export const SurfNmsServiceDetailTabs: FC<NmsServiceDetailTabsProps> = ({
                 </EuiFlexGroup>
             ),
         },
-        {
-            id: ServiceDetailTab.PORTS_BETA,
-            translationKey: 'ports',
-            prepend: (
-                <EuiFlexGroup justifyContent={'center'}>
-                    <EuiFlexItem>
-                        <WfoPort width="24" height="24" color="currentColor" />
-                    </EuiFlexItem>
-                </EuiFlexGroup>
-            ),
-            append: <EuiText size="xs">(Beta)</EuiText>,
-        },
+        ...toOptionalArrayEntry(
+            {
+                id: ServiceDetailTab.PORTS_BETA,
+                translationKey: 'ports',
+                prepend: (
+                    <EuiFlexGroup justifyContent={'center'}>
+                        <EuiFlexItem>
+                            <WfoPort
+                                width="24"
+                                height="24"
+                                color="currentColor"
+                            />
+                        </EuiFlexItem>
+                    </EuiFlexGroup>
+                ),
+                append: <EuiText size="xs">(Beta)</EuiText>,
+            },
+            environmentName !== Environment.PRODUCTION,
+        ),
         {
             id: ServiceDetailTab.SERVICE_CONFIGURATION,
             translationKey: 'serviceConfiguration',
