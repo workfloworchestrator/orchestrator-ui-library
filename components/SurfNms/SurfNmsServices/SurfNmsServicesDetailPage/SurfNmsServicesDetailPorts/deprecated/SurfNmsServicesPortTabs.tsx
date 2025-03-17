@@ -15,7 +15,7 @@ import {
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
 
-import { getSurfNmsServicesPortStyles } from './styles';
+import { getSurfNmsServicesPortStyles } from '../styles';
 
 interface SurfNmsServicePortTabsProps {
     productBlocks: NmsServiceProductBlock[];

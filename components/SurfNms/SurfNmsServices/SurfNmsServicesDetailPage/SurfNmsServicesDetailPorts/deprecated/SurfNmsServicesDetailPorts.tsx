@@ -15,7 +15,7 @@ import {
 } from '@/components';
 import { useGetPortsForServiceQuery } from '@/rtk/endpoints/portsForService';
 
-import { getSurfNmsServicesPortStyles } from './styles';
+import { getSurfNmsServicesPortStyles } from '../styles';
 
 export type SurfNmsChassisDetailPortsProps = {
     subscriptionId: string;

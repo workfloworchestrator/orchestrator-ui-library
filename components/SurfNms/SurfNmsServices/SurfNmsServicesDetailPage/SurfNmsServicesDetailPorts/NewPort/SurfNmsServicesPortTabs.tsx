@@ -18,7 +18,7 @@ import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { NmsPort } from '@/rtk/endpoints/portsForService';
 import { NmsServiceStatus } from '@/types';
 
-import { getSurfNmsServicesPortStyles } from './styles';
+import { getSurfNmsServicesPortStyles } from '../styles';
 
 export type SurfNmsServicesPortTabsProps = {
     ports: NestedStructure<NmsPort>[];
