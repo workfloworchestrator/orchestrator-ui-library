@@ -40,7 +40,7 @@ deploy:
           echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl/jira/" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
-          echo "DEFAULT_OAUTH2_CLIENT_SECRET=${NEXTAUTH_SECRET_DEV}" >> $OKTETO_ENV
+          echo "DEFAULT_OAUTH2_CLIENT_SECRET=${K8S_ORCHUI_OAUTH2_CLIENT_SECRET}" >> $OKTETO_ENV
           echo "DEFAULT_OIDC_CONF_FULL_WELL_KNOWN_URL=https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://localhost/api/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client" >> $OKTETO_ENV
