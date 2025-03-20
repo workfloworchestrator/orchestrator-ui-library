@@ -51,7 +51,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         status: {
             columnType: ColumnType.DATA,
             label: t('status'),
-            width: '50px',
+            width: '55px',
             isFilterable: false,
             isSortable: false,
             renderData: (cellValue) => (
@@ -61,13 +61,14 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         subscriptionId: {
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
-            width: '100px',
+            width: '105px',
             renderData: (value) => value && <WfoFirstPartUUID UUID={value} />,
             renderTooltip: (value) => value ?? '',
         },
         description: {
             columnType: ColumnType.DATA,
             label: t('description'),
+            width: '500px',
             isFilterable: false,
             isSortable: false,
             renderData: (value, record) => {

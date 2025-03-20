@@ -182,7 +182,7 @@ export const SurfLirPrefixesList = ({
         prefix: {
             columnType: ColumnType.DATA,
             label: t('prefix'),
-            width: '140px',
+            width: '150px',
             isSortable: true,
             renderData: (value) => value.label,
         },
@@ -196,27 +196,27 @@ export const SurfLirPrefixesList = ({
         customerId: {
             columnType: ColumnType.DATA,
             label: t('customer'),
-            width: '175px',
+            width: '325px',
             renderData: (value) => <CustomerIdToName customerId={value} />,
         },
         description: {
             columnType: ColumnType.DATA,
             label: t('description'),
-            width: '200px',
+            width: '300px',
             isSortable: true,
             renderData: (value) => (value ? value : t('freeIpPrefix')),
         },
         state: {
             columnType: ColumnType.DATA,
             label: t('state'),
-            width: '90px',
+            width: '125px',
             isSortable: true,
             renderData: (value) => <SurfLirPrefixStateBadge state={value} />,
         },
         subscriptionId: {
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
-            width: '90px',
+            width: '100px',
             isSortable: true,
             renderData: (value, object) => (
                 <CreateOrViewLirPrefixLink
@@ -228,14 +228,14 @@ export const SurfLirPrefixesList = ({
         family: {
             columnType: ColumnType.DATA,
             label: t('family'),
-            width: '50px',
+            width: '60px',
             isSortable: true,
             renderData: (value) => familyFullName[value] || value,
         },
         parent: {
             columnType: ColumnType.DATA,
             label: t('parent'),
-            width: '140px',
+            width: '150px',
             isSortable: true,
             renderData: (value) => value.label,
         },

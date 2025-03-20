@@ -57,12 +57,14 @@ export const SurfChassisPortVlanRangesTable = ({
         vlanRange: {
             columnType: ColumnType.DATA,
             label: t('vlanRange'),
+            width: '125px',
             isFilterable: false,
             isSortable: false,
         },
         status: {
             columnType: ColumnType.DATA,
             label: t('status'),
+            width: '100px',
             isFilterable: false,
             isSortable: false,
             renderData: (cellValue) => (
@@ -72,6 +74,7 @@ export const SurfChassisPortVlanRangesTable = ({
         subscriptionId: {
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
+            width: '125px',
             isFilterable: false,
             isSortable: false,
             renderData: (value) =>

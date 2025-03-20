@@ -77,7 +77,7 @@ export const SurfNmsChassisList = ({
             description: {
                 columnType: ColumnType.DATA,
                 label: t('chassisName'),
-                width: '250px',
+                width: '350px',
                 isSortable: true,
                 renderData: (value) => {
                     const chassisName =
@@ -92,6 +92,7 @@ export const SurfNmsChassisList = ({
             chassisType: {
                 columnType: ColumnType.DATA,
                 label: t('chassisType'),
+                width: '175px',
                 renderData: (_, row) => {
                     const chassisName =
                         getChassisNameFromSubscriptionDescription(
@@ -108,6 +109,7 @@ export const SurfNmsChassisList = ({
             softwareVersion: {
                 columnType: ColumnType.DATA,
                 label: t('softwareVersion'),
+                width: '175px',
                 renderData: (_, row) => {
                     const chassisName =
                         getChassisNameFromSubscriptionDescription(
@@ -123,12 +125,14 @@ export const SurfNmsChassisList = ({
             },
             location: {
                 columnType: ColumnType.DATA,
+                width: '200px',
                 label: t('location'),
                 renderData: (value) => value,
             },
             status: {
                 columnType: ColumnType.DATA,
                 label: t('status'),
+                width: '175px',
                 renderData: (value) => (
                     <WfoSubscriptionStatusBadge status={value} />
                 ),
@@ -136,6 +140,7 @@ export const SurfNmsChassisList = ({
             note: {
                 columnType: ColumnType.DATA,
                 label: t('note'),
+                width: '270px',
                 renderData: (value, row) => (
                     <SurfNmsChassisNoteEdit
                         subscriptionId={row.subscriptionId}

@@ -57,7 +57,7 @@ export const SurfNmsServicesList = ({
         {
             subscriptionId: {
                 label: t('subscriptionId'),
-                width: '100px',
+                width: '125px',
                 columnType: ColumnType.DATA,
                 renderData: (value) => <WfoFirstPartUUID UUID={value} />,
                 renderTooltip: (value) => value,
@@ -65,7 +65,7 @@ export const SurfNmsServicesList = ({
             description: {
                 columnType: ColumnType.DATA,
                 label: t('description'),
-                width: '500px',
+                width: '520px',
                 renderData: (cellValue, row) => (
                     <Link href={`${PATH_NMS_SERVICES}/${row.subscriptionId}`}>
                         {cellValue}
@@ -85,11 +85,13 @@ export const SurfNmsServicesList = ({
             productType: {
                 columnType: ColumnType.DATA,
                 label: t('productType'),
+                width: '150px',
                 renderData: (cellValue) => cellValue,
             },
             customer: {
                 columnType: ColumnType.DATA,
                 label: t('customer'),
+                width: '150px',
                 renderData: ({ shortcode }) => (
                     <Link href={`${PATH_NMS_CUSTOMERS}/${shortcode}`}>
                         {shortcode}
@@ -99,6 +101,7 @@ export const SurfNmsServicesList = ({
             note: {
                 columnType: ColumnType.DATA,
                 label: t('note'),
+                width: '300px',
                 renderData: (value, row) => (
                     <WfoSubscriptionNoteEdit
                         subscriptionId={row.subscriptionId}
