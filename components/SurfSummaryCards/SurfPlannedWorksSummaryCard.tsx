@@ -28,10 +28,6 @@ export const SurfPlannedWorksSummaryCard = () => {
             (parseDate(a.startTimestamp)?.getTime() ?? 0),
     );
 
-    if (!plannedWorkCount) {
-        return null;
-    }
-
     return (
         <WfoSummaryCard
             headerTitle={t('headerTitle')}
