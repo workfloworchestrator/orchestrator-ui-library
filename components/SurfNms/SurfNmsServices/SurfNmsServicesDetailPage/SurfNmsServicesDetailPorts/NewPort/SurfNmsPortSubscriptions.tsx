@@ -74,14 +74,15 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
             // Instead of
             if (child.children.every((c) => c.__typename === 'ParentType')) {
                 return (
-                    <>
-                        <SurfPortSubscriptionWrapper title={child.description}>
-                            <WfoJsonCodeBlock data={child.children} />
-                        </SurfPortSubscriptionWrapper>
-                    </>
+                    <SurfPortSubscriptionWrapper title={child.description}>
+                        <SurfNmsPortSubscriptions
+                            nestedStructureData={child.children}
+                        />
+                    </SurfPortSubscriptionWrapper>
                 );
             }
 
+            // Todo: caution PortSubscriptions are gone after this
             const children: NestedStructure<NmsPort>[] = child.children.filter(
                 (c): c is NestedStructure<NmsPort> =>
                     c.__typename === 'PortType',
