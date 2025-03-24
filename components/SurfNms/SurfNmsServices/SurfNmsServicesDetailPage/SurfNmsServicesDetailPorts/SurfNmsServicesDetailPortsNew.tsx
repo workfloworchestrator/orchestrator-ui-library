@@ -7,14 +7,10 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsPortSubscriptions } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscriptions';
-import {
-    NestedStructure,
-    mapFlatStructureToNestedStructure,
-} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
+import { mapFlatStructureToNestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import {
     NmsPortType,
-    NmsService,
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
 
@@ -212,14 +208,12 @@ export const SurfNmsServicesDetailPortsNew: FC<
         ...data.ports,
     ]);
 
-    console.log('Recreated tree', { nestedData });
-
     // There is always 1 item in the array, that is the "service" and is the root of the tree
     // Todo: getting the first array item is a bit buggy
-    const nmsService = nestedData[0] as NestedStructure<
-        NmsService,
-        NmsPortType
-    >;
+    // const nmsService = nestedData[0] as NestedStructure<
+    //     NmsService,
+    //     NmsPortType
+    // >;
 
     const nmsService2 = nestedData.find((d) => d.__typename === 'SERVICE');
 

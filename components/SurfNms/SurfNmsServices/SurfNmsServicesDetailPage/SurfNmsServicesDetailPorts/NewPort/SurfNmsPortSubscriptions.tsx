@@ -1,7 +1,5 @@
 import React, { FC } from 'react';
 
-import { WfoJsonCodeBlock } from '@orchestrator-ui/orchestrator-ui-components';
-
 import { SurfNmsPortSubscription } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscription';
 import { SurfPortSubscriptionWrapper } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfPortSubscriptionWrapper';
 import {
@@ -74,7 +72,10 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
             // Instead of
             if (child.children.every((c) => c.__typename === 'ParentType')) {
                 return (
-                    <SurfPortSubscriptionWrapper title={child.description}>
+                    <SurfPortSubscriptionWrapper
+                        key={child.id}
+                        title={child.description}
+                    >
                         <SurfNmsPortSubscriptions
                             nestedStructureData={child.children}
                         />
@@ -97,13 +98,6 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                     }}
                 />
             );
-
-            // return (
-            //     <div css={{ display: 'flex' }}>
-            //         <h1>Parent Type:</h1>
-            //         <WfoJsonCodeBlock data={child} />
-            //     </div>
-            // );
         }
     });
 };
