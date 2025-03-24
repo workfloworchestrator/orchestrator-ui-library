@@ -44,59 +44,79 @@ fragment ServiceWithProductBlocks on SubscriptionInterface {
 
 export const portsForServicesQuery = `
 query MyQuery($subscriptionId: UUID!) {
-    servicePortsList(subscriptionId: $subscriptionId) {
+  servicePortsList(subscriptionId: $subscriptionId) {
+    ports {
+      ... on ParentType {
+        __typename
         id
-        parentId
         description
-        ports {
-            connector
-            fiberType
-            interface
-            nodeName
-            patch
-            physicalPort
-            owner
-            portMode
-            title
-            vlanRange
-            id
-            parentId
-            type
-        }
+        parentId
+        subscriptionId
+      }
+      ... on PortType {
+        __typename
+        id
+        connector
+        fiberType
+        interface
+        nodeName
+        owner
+        parentId
+        patch
+        physicalPort
+        portMode
+        subscriptionId
+        title
+        vlanRange
+      }
     }
+    parentId
+    id
+    description
+  }
 }
 `;
 
-export type NmsPortType = NmsService | NmsPort | NmsPortSubscription | NmsSp;
+export type NmsPortType = NmsService | NmsPort | NmsPortSubscription;
 
 export type NmsService = {
-    type: 'SERVICE';
+    __typename: 'SERVICE';
     description: string;
 };
 
+// Todo consider renaming to PortType
 export type NmsPort = {
-    type: 'port'; // was 'port'
+    __typename: 'PortType';
     connector: string;
     fiberType: string;
     interface: string;
     nodeName: string;
+    owner: string;
     patch: string;
     physicalPort: string;
+    portMode: string;
+    subscriptionId: string;
+    title: string;
+    vlanRange: string | null;
 };
 
+// Todo consider renaming to ParentType
 export type NmsPortSubscription = {
-    type: 'port-subscription';
+    __typename: 'ParentType';
+    description: string;
+    subscriptionId: string;
     owner: string;
     portMode: string;
-    vlanRange: string;
+    vlanRange: string | null;
 };
 
 // An SP always has ONE port, backend returns in this case a merged type
-export type NmsSp =
-    | Omit<NmsPort, 'type'> &
-          (Omit<NmsPortSubscription, 'type'> & {
-              type: 'SAP';
-          });
+// todo might not be needed
+// export type NmsSp =
+//     | Omit<NmsPort, 'type'> &
+//           (Omit<NmsPortSubscription, 'type'> & {
+//               type: 'SAP';
+//           });
 // export type NmsSp = Pick<
 //     NmsPortSubscription,
 //     'portMode' | 'owner' | 'vlanRange'

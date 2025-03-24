@@ -39,7 +39,15 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
-    const { id, owner, portMode, vlanRange, children } = portSubscriptionData;
+    const {
+        id,
+        owner,
+        portMode,
+        vlanRange,
+        children,
+        subscriptionId,
+        description,
+    } = portSubscriptionData;
 
     const fieldValues: RenderableFieldValue[] = [
         {
@@ -82,10 +90,10 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                             }}
                         >
                             <Link
-                                href={`${PATH_SUBSCRIPTIONS}/${'toDoNoSubscriptionIdInData'}`}
+                                href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}
                             >
                                 <EuiText>
-                                    <h4>{'TodoTitle'}</h4>
+                                    <h4>{description}</h4>
                                 </EuiText>
                             </Link>
                             <EuiFlexGroup alignItems="center" gutterSize="s">
@@ -99,9 +107,7 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                                 <EuiFlexItem
                                     css={{ paddingTop: theme.size.xxs }}
                                 >
-                                    <WfoFirstPartUUID
-                                        UUID={'toDoSubscriptionIdMissing'}
-                                    />
+                                    <WfoFirstPartUUID UUID={subscriptionId} />
                                 </EuiFlexItem>
                             </EuiFlexGroup>
                         </EuiFlexItem>
