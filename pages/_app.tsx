@@ -82,6 +82,10 @@ function CustomApp({
             apiName: ApiName.GRAPHQL_FEDERATION,
             apiBaseUrl: surfConfig?.federationGraphqlEndpoint ?? '',
         },
+        {
+            apiName: ApiName.NMS,
+            apiBaseUrl: surfConfig?.nmsApiBaseUrl ?? '',
+        },
     ];
 
     const orchestratorComponentOverride: OrchestratorComponentOverride = {

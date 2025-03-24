@@ -28,6 +28,7 @@ const emptySurfConfig: SurfConfig = {
         traceSampleRate: '',
     },
     jiraAppBaseUrl: '',
+    nmsApiBaseUrl: '',
 };
 
 export const SurfConfigContext = createContext<SurfConfig>(emptySurfConfig);

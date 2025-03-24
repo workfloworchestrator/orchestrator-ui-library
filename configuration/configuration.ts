@@ -73,6 +73,8 @@ export const getInitialSurfConfig = (): SurfConfig => {
         SENTRY_DSN_URL,
         TRACE_SAMPLE_RATE,
         JIRA_APPLICATION_URL,
+        NMS_API_HOST,
+        NMS_API_PATH,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
         'CIM_API_PATH',
@@ -88,9 +90,12 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'SENTRY_DSN_URL',
         'TRACE_SAMPLE_RATE',
         'JIRA_APPLICATION_URL',
+        'NMS_API_HOST',
+        'NMS_API_PATH',
     ]);
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
+    const nmsApiBaseUrl = `${NMS_API_HOST}${NMS_API_PATH}`;
     const federationGraphqlEndpoint = `${FEDERATION_GRAPHQL_HOST}${FEDERATION_GRAPHQL_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
 
@@ -111,5 +116,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
             traceSampleRate: TRACE_SAMPLE_RATE,
         },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,
+        nmsApiBaseUrl: nmsApiBaseUrl,
     };
 };

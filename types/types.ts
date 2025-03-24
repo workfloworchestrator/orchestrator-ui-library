@@ -400,6 +400,7 @@ export type CimAppSettings = {
 
 export type SurfConfig = {
     cimApiBaseUrl: string;
+    nmsApiBaseUrl: string;
     federationGraphqlEndpoint: string;
     imsBaseUrl: string;
     openPolicyAgent: {
@@ -421,6 +422,7 @@ export enum ApiName {
     CIM = 'cim',
     GRAPHQL_CIM = 'graphqlCim',
     GRAPHQL_FEDERATION = 'graphqlFederation',
+    NMS = 'nms',
 }
 
 export enum CimCacheTags {
@@ -717,4 +719,11 @@ export type NmsWorkSection = {
     workPeriod: NmsWorkPeriod;
     title: string;
     noWorkMessage: string;
+};
+
+export type NmsCustomer = {
+    customerId: string;
+    abbreviation: string;
+    name: string;
+    hasActiveSubscriptions: boolean;
 };

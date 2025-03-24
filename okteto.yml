@@ -23,6 +23,7 @@ deploy:
           echo "DEFAULT_BACKEND_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_NMS_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl/jira/" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
@@ -36,6 +37,7 @@ deploy:
           echo "DEFAULT_BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://orchestrator.dev.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_NMS_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://netwerkdashboard.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl/jira/" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
@@ -80,6 +82,8 @@ deploy:
         --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL:-$DEFAULT_ORCHESTRATOR_WEBSOCKET_URL}"
         --set env.CIM_API_HOST="${CIM_API_HOST:-$DEFAULT_CIM_API_HOST}"
         --set env.CIM_API_PATH="${CIM_API_PATH:-/cim}"
+        --set env.NMS_API_HOST="${NMS_API_HOST:-$DEFAULT_NMS_API_HOST}"
+        --set env.NMS_API_PATH="${NMS_API_PATH:-/dashboard}"
         --set env.IMS_BASE_URL="${IMS_BASE_URL:-$DEFAULT_BACKEND_URL}"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-true}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"

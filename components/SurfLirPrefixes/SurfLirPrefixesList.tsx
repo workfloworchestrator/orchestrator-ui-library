@@ -26,7 +26,6 @@ import {
     WfoTableColumnConfig,
     ipamStates,
     parseDate,
-    useGetCustomersWithSubscriptionCountQuery,
     useGetWorkflowOptionsQuery,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -39,6 +38,7 @@ import {
     LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
     LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX,
 } from '@/constants-surf';
+import { useActiveCustomersQuery } from '@/rtk/endpoints/nmsCustomers';
 import {
     IpPrefixSubscription,
     IpPrefixSubscriptionListItem,
@@ -80,7 +80,7 @@ export const SurfLirPrefixesList = ({
 }: SurfLirPrefixesListProps) => {
     const t = useTranslations('lirPrefixes');
     const { theme } = useOrchestratorTheme();
-    const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
+    const { data: customers } = useActiveCustomersQuery();
     const { data: workflowOptions, isFetching: workflowOptionsLoading } =
         useGetWorkflowOptionsQuery();
     const ipPrefixProductId = workflowOptions?.startOptions.find(
@@ -125,7 +125,7 @@ export const SurfLirPrefixesList = ({
 
         return customer ? (
             <EuiText size="s">
-                <p>{customer.fullname}</p>
+                <p>{customer.name}</p>
             </EuiText>
         ) : (
             <EuiText size="s" color={theme.colors.darkShade}>
@@ -273,7 +273,7 @@ export const SurfLirPrefixesList = ({
 
                   return (
                       prefix.prefix.label.includes(queryToLower) ||
-                      customer?.fullname.toLowerCase().includes(queryToLower) ||
+                      customer?.name.toLowerCase().includes(queryToLower) ||
                       (prefix.description !== null &&
                           prefix.description
                               .toLowerCase()
