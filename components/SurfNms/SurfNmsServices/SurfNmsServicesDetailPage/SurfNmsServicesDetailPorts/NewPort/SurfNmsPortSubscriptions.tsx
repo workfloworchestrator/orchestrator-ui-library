@@ -15,20 +15,20 @@ import {
 const mapSapToPortSubscription = (
     sap: FlatStructure<NmsPort>,
 ): NestedStructure<NmsPortSubscription, NmsPort> => ({
+    __typename: 'ParentType',
     parentId: sap.parentId,
     id: sap.id,
-    __typename: 'ParentType',
     owner: sap.owner,
     portMode: sap.portMode,
     vlanRange: sap.vlanRange,
     // might not be needed
-    subscriptionId: '',
-    description: '',
+    subscriptionId: sap.subscriptionId,
+    description: sap.title,
     children: [
         {
+            __typename: 'PortType',
             id: sap.id,
             parentId: sap.parentId,
-            __typename: 'PortType',
             connector: sap.connector,
             fiberType: sap.fiberType,
             interface: sap.interface,

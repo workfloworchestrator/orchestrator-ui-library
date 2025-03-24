@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    WfoJsonCodeBlock,
     WfoLoading,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -232,6 +233,7 @@ export const SurfNmsServicesDetailPortsNew: FC<
                             nestedStructureData={nmsService2.children}
                         />
                     </div>
+                    <WfoJsonCodeBlock data={nmsService2} />
                 </>
             )}
         </>
