@@ -409,6 +409,7 @@ export type SurfConfig = {
         clientId: string;
     };
     cimGraphqlEndpoint: string;
+    nmsParserGraphqlEndpoint: string;
     grafanaBaseUrl: string;
     networkDashboardBaseUrl: string;
     sentry: {

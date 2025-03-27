@@ -20,6 +20,7 @@ const emptySurfConfig: SurfConfig = {
         clientId: '',
     },
     cimGraphqlEndpoint: '',
+    nmsParserGraphqlEndpoint: '',
     grafanaBaseUrl: '',
     networkDashboardBaseUrl: '',
     sentry: {
