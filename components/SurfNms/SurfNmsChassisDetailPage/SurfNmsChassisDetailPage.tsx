@@ -154,11 +154,9 @@ export const SurfNmsChassisDetailPage = () => {
     const pageTitle = (
         <EuiFlexGroup alignItems={'center'} gutterSize="s">
             <p>{t('chassis')}</p>
-            {!isPortsFetching && (
-                <h1>
-                    <p>– {chassisName}</p>
-                </h1>
-            )}
+            <h1>
+                <p>– {chassisName}</p>
+            </h1>
         </EuiFlexGroup>
     );
 

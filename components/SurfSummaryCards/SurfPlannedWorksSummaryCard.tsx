@@ -19,7 +19,7 @@ export const SurfPlannedWorksSummaryCard = () => {
     const t = useTranslations('startPage.plannedWorks');
     const { theme } = useOrchestratorTheme();
 
-    const { data, isLoading } = useGetAllPlannedWorksQuery();
+    const { data, isLoading, isFetching } = useGetAllPlannedWorksQuery();
     const { actualWork, upcomingWork } = nmsPlannedWorkGroupMapper(data ?? []);
     const plannedWorkCount = actualWork.length + upcomingWork.length;
     const sortedPlannedWork = [...actualWork, ...upcomingWork].toSorted(
@@ -31,7 +31,7 @@ export const SurfPlannedWorksSummaryCard = () => {
     return (
         <WfoSummaryCard
             headerTitle={t('headerTitle')}
-            headerValue={plannedWorkCount ?? 0}
+            headerValue={isLoading ? '-' : plannedWorkCount}
             headerBadge={{
                 iconType: () => (
                     <WfoActualWork
@@ -52,6 +52,7 @@ export const SurfPlannedWorksSummaryCard = () => {
                 url: `${PATH_SERVICE_TICKETS}`,
             }}
             isLoading={isLoading}
+            isFetching={isFetching}
         />
     );
 };

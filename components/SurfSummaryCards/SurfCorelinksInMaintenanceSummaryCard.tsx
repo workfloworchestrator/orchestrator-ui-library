@@ -34,7 +34,7 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
         query: '"maintenance_mode true"',
     };
 
-    const { data, isLoading } = useGetSubscriptionSummaryListQuery(
+    const { data, isLoading, isFetching } = useGetSubscriptionSummaryListQuery(
         subscriptionQueryVariables,
     );
 
@@ -45,7 +45,7 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
     return (
         <WfoSummaryCard
             headerTitle={t('headerTitle')}
-            headerValue={data?.pageInfo.totalItems ?? 0}
+            headerValue={data?.pageInfo.totalItems ?? '-'}
             headerStatus={SummaryCardStatus.Error}
             listTitle={t('listTitle')}
             listItems={optionalArrayMapper(
@@ -57,6 +57,7 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
                 url: `${PATH_SUBSCRIPTIONS}?sortBy=field-startDate_order-DESC&queryString="maintenance_mode+true"&activeTab=ACTIVE`,
             }}
             isLoading={isLoading}
+            isFetching={isFetching}
         />
     );
 };
