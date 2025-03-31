@@ -720,10 +720,3 @@ export type NmsWorkSection = {
     title: string;
     noWorkMessage: string;
 };
-
-export type NmsCustomer = {
-    customerId: string;
-    abbreviation: string;
-    name: string;
-    hasActiveSubscriptions: boolean;
-};

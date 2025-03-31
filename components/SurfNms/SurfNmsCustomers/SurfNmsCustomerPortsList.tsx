@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { EuiCallOut, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    Customer,
     DataDisplayParams,
     FilterQuery,
     PAGE_SIZES_INCLUDING_SHOW_ALL,
@@ -28,11 +29,11 @@ import {
     NmsCustomerDetailPortsQueryVariables,
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
-import { NmsCustomer, NmsCustomerDetailPortsListItem } from '@/types';
+import { NmsCustomerDetailPortsListItem } from '@/types';
 import { paginateData, sortData } from '@/utils/listPageUtils';
 
 export type WfoNmsCustomerPortsListProps = {
-    currentCustomer?: NmsCustomer;
+    currentCustomer?: Customer;
     alwaysOnFilters?: FilterQuery<NmsCustomerDetailPortsListItem>[];
     defaultHiddenColumns:
         | TableColumnKeys<NmsCustomerDetailPortsListItem>

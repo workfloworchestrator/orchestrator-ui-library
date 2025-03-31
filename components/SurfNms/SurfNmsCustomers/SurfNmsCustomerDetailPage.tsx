@@ -11,9 +11,9 @@ import {
     WfoFilterTabs,
     WfoLoading,
     toOptionalArrayEntry,
+    useGetCustomersWithSubscriptionCountQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { useActiveCustomersQuery } from '@/rtk/endpoints/nmsCustomers';
 import { NmsChassisDetailTab } from '@/types';
 
 import { SurfNmsCustomerPortsListPage } from './SurfNmsCustomerPortsListPage';
@@ -38,17 +38,17 @@ export const SurfNmsCustomerDetailPage = () => {
         'activeTab',
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
-    const { data, isLoading } = useActiveCustomersQuery();
+    const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
     const findCustomerByAbbr = (abbr: string | undefined) => {
         return data?.find(
             (customer) =>
-                customer.abbreviation.toUpperCase() === abbr?.toUpperCase(),
+                customer.shortcode.toUpperCase() === abbr?.toUpperCase(),
         );
     };
     const currentCustomer = findCustomerByAbbr(customerAbbr?.toString());
     const pageSubTitle = `${
-        currentCustomer ? currentCustomer?.name : t('loadingCustomer')
-    } (${currentCustomer?.abbreviation})`;
+        currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')
+    } (${currentCustomer?.shortcode})`;
 
     if (isLoading) {
         return <WfoLoading />;
@@ -80,7 +80,7 @@ export const SurfNmsCustomerDetailPage = () => {
             )}
             {activeTab === NmsChassisDetailTab.SERVICES && (
                 <SurfNmsCustomerServicesTab
-                    customerShortcode={currentCustomer.abbreviation}
+                    customerShortcode={currentCustomer.shortcode}
                 />
             )}
         </>

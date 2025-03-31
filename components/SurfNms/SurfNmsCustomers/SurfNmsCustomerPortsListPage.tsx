@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    Customer,
     SortOrder,
     StoredTableConfig,
     useDataDisplayParams,
@@ -16,10 +17,10 @@ import {
     DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
     NMS_CUSTOMER_DETAIL_PORTS_LOCAL_STORAGE_KEY,
 } from '@/constants-surf';
-import { NmsCustomer, NmsCustomerDetailPortsListItem } from '@/types';
+import { NmsCustomerDetailPortsListItem } from '@/types';
 
 export type WfoNmsCustomerPortsListProps = {
-    currentCustomer?: NmsCustomer;
+    currentCustomer?: Customer;
 };
 
 export const SurfNmsCustomerPortsListPage = ({

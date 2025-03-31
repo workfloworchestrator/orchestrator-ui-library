@@ -9,33 +9,34 @@ import {
     EuiSelectableOption,
     EuiText,
 } from '@elastic/eui';
-import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    useGetCustomersWithSubscriptionCountQuery,
+    useOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
-import { useActiveCustomersQuery } from '@/rtk/endpoints/nmsCustomers';
-import { NmsCustomer } from '@/types';
 
 interface SurfNmsCustomersListOption {
-    abbreviation?: string;
+    shortcode?: string;
 }
 
 export const SurfNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
-    const { data, isLoading } = useActiveCustomersQuery();
+    const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
     const router = useRouter();
 
-    const handleClickCustomer = (abbreviation: string) => {
-        router.push(`${PATH_NMS_CUSTOMERS}/${abbreviation}`);
+    const handleClickCustomer = (shortcode: string) => {
+        router.push(`${PATH_NMS_CUSTOMERS}/${shortcode}`);
     };
 
     const options: EuiSelectableOption<SurfNmsCustomersListOption>[] =
-        data?.map((customer: NmsCustomer) => {
+        data?.map((customer) => {
             return {
-                label: customer.name,
-                searchableLabel: customer.abbreviation + customer.name,
+                label: customer.fullname,
+                searchableLabel: customer.shortcode + customer.fullname,
                 title: '',
                 data: {
-                    abbreviation: customer.abbreviation ?? '',
+                    shortcode: customer.shortcode ?? '',
                 },
             };
         }) ?? [];
@@ -47,7 +48,7 @@ export const SurfNmsCustomersList = () => {
         <EuiFlexGroup gutterSize="s" alignItems="center">
             <EuiText color={theme.colors.primaryText}>
                 <EuiHighlight search={searchValue}>
-                    {`${option.abbreviation ?? ''} - ${option.label}`}
+                    {`${option.shortcode ?? ''} - ${option.label}`}
                 </EuiHighlight>
             </EuiText>
         </EuiFlexGroup>
@@ -64,8 +65,8 @@ export const SurfNmsCustomersList = () => {
                 rowHeight: theme.base * 3,
             }}
             onChange={(_, __, selectedOption) => {
-                if (selectedOption.data?.abbreviation) {
-                    handleClickCustomer(selectedOption.data.abbreviation);
+                if (selectedOption.data?.shortcode) {
+                    handleClickCustomer(selectedOption.data.shortcode);
                 }
             }}
             renderOption={renderCustom}
