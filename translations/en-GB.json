@@ -302,7 +302,8 @@
                     "description": "Description",
                     "customerDescription": "Customer description",
                     "speed": "Speed",
-                    "patch": "Patch"
+                    "patch": "Patch",
+                    "vlanRange": "VLAN range"
                 },
                 "services": {
                     "serviceType": "Service type",

@@ -301,7 +301,8 @@
                     "description": "Omschrijving",
                     "customerDescription": "Klant omschrijving",
                     "speed": "Snelheid",
-                    "patch": "Patch"
+                    "patch": "Patch",
+                    "vlanRange": "VLAN range"
                 },
                 "services": {
                     "serviceType": "Service type",

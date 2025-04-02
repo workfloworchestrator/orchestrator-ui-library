@@ -27,13 +27,11 @@ import {
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomer, NmsCustomerPortTableColumns } from '@/types';
-import { paginateData, sortData } from '@/utils/listPageUtils';
 
 export type WfoNmsCustomerPortsListProps = {
     currentCustomer?: NmsCustomer;
     alwaysOnFilters?: FilterQuery<NmsCustomerPortTableColumns>[];
     localStorageKey: string;
-    dataDisplayParams: DataDisplayParams<NmsCustomerPortTableColumns>;
     setDataDisplayParam: <
         DisplayParamKey extends
             keyof DataDisplayParams<NmsCustomerPortTableColumns>,
@@ -48,7 +46,6 @@ export const NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE: keyof NmsCustomerPortTableCol
 
 export const SurfNmsCustomerPortsList = ({
     currentCustomer,
-    dataDisplayParams,
 }: WfoNmsCustomerPortsListProps) => {
     const t = useTranslations('nms.customers.detail.ports');
     const graphqlQueryVariables: NmsCustomerDetailPortsQueryVariables = {
@@ -58,16 +55,6 @@ export const SurfNmsCustomerPortsList = ({
     const { data, isLoading, error } = useGetPortsForCustomerQuery(
         graphqlQueryVariables,
         { skip: !currentCustomer },
-    );
-
-    // Todo: this can be removed probably
-    const [pageIndex] = useState(0);
-    const [pageSize] = useState(dataDisplayParams.pageSize);
-    const [dataSorting] = useState<WfoDataSorting<NmsCustomerPortTableColumns>>(
-        {
-            field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE,
-            sortOrder: SortOrder.DESC,
-        },
     );
 
     const defaultTableColumns: WfoTableColumnConfig<NmsCustomerPortTableColumns> =
@@ -130,20 +117,14 @@ export const SurfNmsCustomerPortsList = ({
     const mappedData = data
         ? mapSubscriptionsToNmsCustomerPortTableColumns(data)
         : [];
-    const sortedData = sortData(mappedData ? [...mappedData] : [], dataSorting);
-    const { pageOfItems } = paginateData<NmsCustomerPortTableColumns>(
-        sortedData ? sortedData : [],
-        pageIndex,
-        pageSize,
-    );
 
-    if (error && !data) {
+    if ((error && !data) || !currentCustomer?.customerId) {
         return <WfoError />;
     }
 
     return (
         <WfoNestedTable
-            data={pageOfItems}
+            data={mappedData}
             columnConfig={defaultTableColumns}
             isLoading={isLoading}
             uniqueRowId="subscriptionId"
@@ -156,8 +137,9 @@ export const SurfNmsCustomerPortsList = ({
                         subscriptionId: 'mockId',
                         customerDescriptions: [
                             {
-                                customerId: 'mockId',
-                                description: 'mockDescription',
+                                customerId:
+                                    '025a376f-0d11-e511-80d0-005056956c1a',
+                                description: 'AMPATH customer description',
                             },
                         ],
                         description: 'mockDescription',
@@ -166,11 +148,10 @@ export const SurfNmsCustomerPortsList = ({
                 ];
 
                 return (
-                    <>
-                        <SurfCustomerPortServicesTable
-                            portServices={updatedServices}
-                        />
-                    </>
+                    <SurfCustomerPortServicesTable
+                        customerId={currentCustomer.customerId}
+                        portServices={updatedServices}
+                    />
                 );
             }}
         </WfoNestedTable>

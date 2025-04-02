@@ -1,5 +1,6 @@
 import React, { FC } from 'react';
 
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import {
@@ -13,27 +14,27 @@ import { NmsPortService } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomerPortServicesColumns, NmsServiceStatus } from '@/types';
 
 export type SurfCustomerPortServicesTableProps = {
+    customerId: string;
     portServices: NmsPortService[];
 };
 
 export const SurfCustomerPortServicesTable: FC<
     SurfCustomerPortServicesTableProps
-> = ({ portServices }) => {
-    // Todo translations
+> = ({ portServices, customerId }) => {
+    const t = useTranslations('nms.customers.detail.ports');
+
     const columnConfig: WfoTableColumnConfig<NmsCustomerPortServicesColumns> = {
         vlanrange: {
             columnType: ColumnType.DATA,
-            // label: t('vlanRange'),
-            label: 'VLAN Range',
-            width: '125px',
+            label: t('vlanRange'),
+            width: '150px',
             isFilterable: false,
             isSortable: false,
         },
         status: {
             columnType: ColumnType.DATA,
-            // label: t('status'),
-            label: 'Status',
-            width: '100px',
+            label: t('status'),
+            width: '65px',
             isFilterable: false,
             isSortable: false,
             renderData: (cellValue) => (
@@ -42,9 +43,8 @@ export const SurfCustomerPortServicesTable: FC<
         },
         description: {
             columnType: ColumnType.DATA,
-            // label: t('description'),
-            label: 'Description',
-            // Squeezes all columns to the left, solving spacing problems with the expand button
+            label: t('description'),
+            width: '350px',
             isFilterable: false,
             isSortable: false,
             renderData: (value, record) => (
@@ -55,28 +55,30 @@ export const SurfCustomerPortServicesTable: FC<
         },
         customerDescriptions: {
             columnType: ColumnType.DATA,
-            // label: t('todo'),
-            label: 'Customer Description',
+            label: t('customerDescription'),
             width: '100%',
             isFilterable: false,
             isSortable: false,
-            // Todo: apply propper filtering
-            renderData: (value) => value[0].description ?? 'no description',
+            renderData: (customerDescriptions) =>
+                customerDescriptions.find((cd) => cd.customerId === customerId)
+                    ?.description ?? '',
         },
     };
 
-    // Todo move inline mapper to function
+    const portServicesWithStatus: NmsCustomerPortServicesColumns[] =
+        portServices.map(
+            (t): NmsCustomerPortServicesColumns => ({
+                vlanrange: t.vlanrange,
+                status: NmsServiceStatus.NOT_AVAILABLE,
+                subscriptionId: t.subscriptionId,
+                description: t.description,
+                customerDescriptions: t.customerDescriptions,
+            }),
+        );
+
     return (
         <WfoInnerTable
-            data={portServices.map(
-                (t): NmsCustomerPortServicesColumns => ({
-                    vlanrange: t.vlanrange,
-                    status: NmsServiceStatus.NOT_AVAILABLE,
-                    subscriptionId: t.subscriptionId,
-                    description: t.description,
-                    customerDescriptions: t.customerDescriptions,
-                }),
-            )}
+            data={portServicesWithStatus}
             columnConfig={columnConfig}
         />
     );
