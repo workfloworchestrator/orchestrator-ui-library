@@ -131,7 +131,7 @@ export const mapSubscriptionsToNmsCustomerPortTableColumns = (
     subscriptions: NmsCustomerPort[],
 ): NmsCustomerPortTableColumns[] =>
     subscriptions.map((subscription) => ({
-        port: 'NA',
+        port: 'NA', // todo, missing from backend
         chassis: subscription.nodeName,
         status: NmsServiceStatus.NOT_AVAILABLE,
         subscriptionId: subscription.subscriptionId,
