@@ -3,54 +3,46 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiCallOut, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
-    Customer,
     DataDisplayParams,
     FilterQuery,
-    PAGE_SIZES_INCLUDING_SHOW_ALL,
-    Pagination,
     SortOrder,
-    TableColumnKeys,
     WfoDataSorting,
     WfoError,
     WfoFirstPartUUID,
-    WfoTable,
     WfoTableColumnConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     SurfNmsServiceStatusBadge,
-    mapSubscriptionsToNmsCustomersPortListItems,
+    mapSubscriptionsToNmsCustomerPortTableColumns, WfoNestedTable,
 } from '@/components';
-import { PATH_NMS_CHASSIS, PATH_NMS_SERVICES } from '@/constants-surf';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
-    NmsCustomerDetailPortsQueryVariables,
+    NmsCustomerDetailPortsQueryVariables, NmsPortService,
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
-import { NmsCustomerDetailPortsListItem } from '@/types';
+import { NmsCustomer, NmsCustomerPortTableColumns } from '@/types';
 import { paginateData, sortData } from '@/utils/listPageUtils';
+import { SurfCustomerPortServicesTable } from '@/components/SurfNms/SurfNmsCustomers/SurfCustomerPortServicesTable';
 
 export type WfoNmsCustomerPortsListProps = {
-    currentCustomer?: Customer;
-    alwaysOnFilters?: FilterQuery<NmsCustomerDetailPortsListItem>[];
-    defaultHiddenColumns:
-        | TableColumnKeys<NmsCustomerDetailPortsListItem>
-        | undefined;
+    currentCustomer?: NmsCustomer;
+    alwaysOnFilters?: FilterQuery<NmsCustomerPortTableColumns>[];
     localStorageKey: string;
-    dataDisplayParams: DataDisplayParams<NmsCustomerDetailPortsListItem>;
+    dataDisplayParams: DataDisplayParams<NmsCustomerPortTableColumns>;
     setDataDisplayParam: <
         DisplayParamKey extends
-            keyof DataDisplayParams<NmsCustomerDetailPortsListItem>,
+            keyof DataDisplayParams<NmsCustomerPortTableColumns>,
     >(
         prop: DisplayParamKey,
-        value: DataDisplayParams<NmsCustomerDetailPortsListItem>[DisplayParamKey],
+        value: DataDisplayParams<NmsCustomerPortTableColumns>[DisplayParamKey],
     ) => void;
 };
 
-export const NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE: keyof NmsCustomerDetailPortsListItem =
-    'node';
+export const NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE: keyof NmsCustomerPortTableColumns =
+    'port';
 
 export const SurfNmsCustomerPortsList = ({
     currentCustomer,
@@ -60,44 +52,39 @@ export const SurfNmsCustomerPortsList = ({
     const graphqlQueryVariables: NmsCustomerDetailPortsQueryVariables = {
         customerId: currentCustomer?.customerId ?? '',
     };
+
     const { data, isLoading, error } = useGetPortsForCustomerQuery(
         graphqlQueryVariables,
         { skip: !currentCustomer },
     );
 
-    const [pageIndex, setPageIndex] = useState(0);
-    const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
-    const [dataSorting, setDataSorting] = useState<
-        WfoDataSorting<NmsCustomerDetailPortsListItem>
+    // Todo: this can be removed probably
+    const [pageIndex] = useState(0);
+    const [pageSize] = useState(dataDisplayParams.pageSize);
+    const [dataSorting] = useState<
+        WfoDataSorting<NmsCustomerPortTableColumns>
     >({
         field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE,
         sortOrder: SortOrder.DESC,
     });
 
-    const defaultTableColumns: WfoTableColumnConfig<NmsCustomerDetailPortsListItem> =
+    const defaultTableColumns: WfoTableColumnConfig<NmsCustomerPortTableColumns> =
         {
-            node: {
+            port: {
                 columnType: ColumnType.DATA,
-                label: t('node'),
-                width: '200px',
-                isSortable: true,
-                renderData: (value, object) => (
-                    <Link href={`${PATH_NMS_CHASSIS}/${object.subscriptionId}`}>
-                        {value}
-                    </Link>
-                ),
+                label: t('port'),
+                width: '55px',
+
             },
-            device: {
+            chassis: {
                 columnType: ColumnType.DATA,
-                label: t('device'),
-                isSortable: true,
-                width: '75px',
+                label: t('chassis'),
+                width: '165px',
             },
             status: {
                 columnType: ColumnType.DATA,
                 label: t('status'),
-                width: '75px',
-                isSortable: true,
+                width: '65px',
                 renderData: (value) => (
                     <SurfNmsServiceStatusBadge serviceStatus={value} />
                 ),
@@ -106,81 +93,80 @@ export const SurfNmsCustomerPortsList = ({
                 columnType: ColumnType.DATA,
                 label: t('subscriptionId'),
                 width: '100px',
-                renderData: (_, { portSubscriptionId }) =>
-                    portSubscriptionId && (
-                        <WfoFirstPartUUID UUID={portSubscriptionId} />
+                renderData: (subscriptionId) =>
+                    subscriptionId && (
+                        <WfoFirstPartUUID UUID={subscriptionId} />
                     ),
-                renderTooltip: (_, row) => row.portSubscriptionId,
             },
             description: {
                 columnType: ColumnType.DATA,
                 label: t('description'),
-                width: '400px',
-                isSortable: true,
+                width: '350px',
                 renderData: (value, object) => (
                     <Link
-                        href={`${PATH_NMS_SERVICES}/${object.portSubscriptionId}`}
+                        href={`${PATH_NMS_SERVICES}/${object.subscriptionId}`}
                     >
                         {value}
                     </Link>
                 ),
             },
+            customerDescription: {
+                columnType: ColumnType.DATA,
+                label: t('customerDescription'),
+            },
             speed: {
                 columnType: ColumnType.DATA,
                 label: t('speed'),
-                width: '175px',
-                isSortable: true,
+                width: '100px',
             },
             patch: {
                 columnType: ColumnType.DATA,
                 label: t('patch'),
                 width: '400px',
-                isSortable: true,
             },
         };
 
     const mappedData = data
-        ? mapSubscriptionsToNmsCustomersPortListItems(data)
+        ? mapSubscriptionsToNmsCustomerPortTableColumns(data)
         : [];
     const sortedData = sortData(mappedData ? [...mappedData] : [], dataSorting);
-    const { pageOfItems, totalItemCount } =
-        paginateData<NmsCustomerDetailPortsListItem>(
+    const { pageOfItems } =
+        paginateData<NmsCustomerPortTableColumns>(
             sortedData ? sortedData : [],
             pageIndex,
             pageSize,
         );
-
-    const pagination: Pagination = {
-        pageIndex: pageIndex,
-        pageSize: pageSize,
-        totalItemCount: totalItemCount,
-        pageSizeOptions: PAGE_SIZES_INCLUDING_SHOW_ALL,
-        onChangePage: setPageIndex,
-        onChangeItemsPerPage: setPageSize,
-    };
 
     if (error && !data) {
         return <WfoError />;
     }
 
     return (
-        <>
-            <EuiCallOut
-                title="Not yet available - Work in progress"
-                color="warning"
-                iconType="warning"
-            />
-            <EuiSpacer />
-            <WfoTable
+            <WfoNestedTable
                 data={pageOfItems}
                 columnConfig={defaultTableColumns}
-                pagination={pagination}
-                dataSorting={[dataSorting]}
                 isLoading={isLoading}
-                onUpdateDataSorting={(currentSort) => {
-                    setDataSorting(currentSort);
+                uniqueRowId="subscriptionId"
+            >
+                {({ services }) => {
+                    // Todo: remove this mock
+                    const updatedServices:  NmsPortService[] = [...services, {
+                        subscriptionId: 'mockId',
+                        customerDescriptions: [
+                            {
+                                customerId: 'mockId',
+                                description: 'mockDescription'
+                            }
+                        ],
+                        description: 'mockDescription',
+                        vlanrange: 'mockVlanrange',
+                    }]
+
+                    return (<>
+                        <SurfCustomerPortServicesTable portServices={updatedServices} />
+
+                    </>)
                 }}
-            />
-        </>
+            </WfoNestedTable>
     );
 };

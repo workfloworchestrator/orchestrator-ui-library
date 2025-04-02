@@ -13,7 +13,7 @@ import {
     NmsChassisListItem,
     NmsChassisPort,
     NmsChassisSubscription,
-    NmsCustomerDetailPortsListItem,
+    NmsCustomerPortTableColumns,
     NmsPortTableColumns,
     NmsService,
     NmsServiceListItem,
@@ -21,6 +21,7 @@ import {
     Sap,
     SubscriptionWithInUseBySubscriptions,
 } from '@/types';
+import { NmsCustomerPort } from '@/rtk/endpoints/portsForCustomer';
 
 export const mapGraphQlSubscriptionsResultToPageInfo = (
     subscriptions: NmsServicesResponse,
@@ -126,25 +127,20 @@ export const mapNmsSubscriptionToNmsVlanListItems = (
     );
 };
 
-export const mapSubscriptionsToNmsCustomersPortListItems = (
-    subscriptions: NmsChassisSubscription[],
-): NmsCustomerDetailPortsListItem[] => {
-    return subscriptions.flatMap((subscription) => {
-        const { node, subscriptionId } = subscription;
-        return node.chassis.ports.map((port) => {
-            return {
-                node: node.chassis.name,
-                description: port.description ?? '',
-                device: port.name,
-                patch: port.patch ?? '',
-                speed: port.speed ?? '',
-                status: NmsServiceStatus.NOT_AVAILABLE,
-                subscriptionId: subscriptionId,
-                portSubscriptionId: port.subscriptionId,
-            };
-        });
-    });
-};
+export const mapSubscriptionsToNmsCustomerPortTableColumns = (
+    subscriptions: NmsCustomerPort[],
+): NmsCustomerPortTableColumns[] =>
+    subscriptions.map((subscription) => ({
+        port: 'NA',
+        chassis: subscription.nodeName,
+        status: NmsServiceStatus.NOT_AVAILABLE,
+        subscriptionId: subscription.subscriptionId,
+        description: subscription.description,
+        customerDescription: subscription.customerDescription,
+        speed: subscription.interface,
+        patch: subscription.patch,
+        services: subscription.services,
+    }));
 
 const serviceFieldMapper = (
     field: keyof NmsServiceListItem,

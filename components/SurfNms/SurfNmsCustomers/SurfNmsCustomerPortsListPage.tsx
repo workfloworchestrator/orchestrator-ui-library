@@ -18,6 +18,7 @@ import {
     NMS_CUSTOMER_DETAIL_PORTS_LOCAL_STORAGE_KEY,
 } from '@/constants-surf';
 import { NmsCustomerDetailPortsListItem } from '@/types';
+import { NmsCustomer, NmsCustomerPortTableColumns } from '@/types';
 
 export type WfoNmsCustomerPortsListProps = {
     currentCustomer?: Customer;
@@ -27,12 +28,12 @@ export const SurfNmsCustomerPortsListPage = ({
     currentCustomer,
 }: WfoNmsCustomerPortsListProps) => {
     const [tableDefaults, setTableDefaults] =
-        useState<StoredTableConfig<NmsCustomerDetailPortsListItem>>();
+        useState<StoredTableConfig<NmsCustomerPortTableColumns>>();
 
     const localStorageKey = NMS_CUSTOMER_DETAIL_PORTS_LOCAL_STORAGE_KEY;
 
     const getStoredTableConfig =
-        useStoredTableConfig<NmsCustomerDetailPortsListItem>(localStorageKey);
+        useStoredTableConfig<NmsCustomerPortTableColumns>(localStorageKey);
 
     useEffect(() => {
         const storedConfig = getStoredTableConfig();
@@ -43,7 +44,7 @@ export const SurfNmsCustomerPortsListPage = ({
     }, [getStoredTableConfig]);
 
     const { dataDisplayParams, setDataDisplayParam } =
-        useDataDisplayParams<NmsCustomerDetailPortsListItem>({
+        useDataDisplayParams<NmsCustomerPortTableColumns>({
             // TODO: Improvement: A default pageSize value is set to avoid a graphql error when the query is executed
             // the fist time before the useEffect has populated the tableDefaults. Better is to create a way for
             // the query to wait for the values to be available
@@ -65,7 +66,6 @@ export const SurfNmsCustomerPortsListPage = ({
                 dataDisplayParams={dataDisplayParams}
                 setDataDisplayParam={setDataDisplayParam}
                 localStorageKey={localStorageKey}
-                defaultHiddenColumns={tableDefaults?.hiddenColumns}
             />
         </>
     );

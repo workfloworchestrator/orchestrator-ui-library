@@ -4,37 +4,51 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
-import { ApiName, NmsChassisSubscription } from '@/types';
+import { ApiName } from '@/types';
 
 export const portsForCustomer = `
-query PortsForCustomer($customerId: String!) {
-  customer(organisationId: $customerId) {
-    subscriptions(productsIncludedFilter: "Node") {
+query PortsForCustomer($customerId: UUID!) {
+  customerPortList(customerId: $customerId) {
+    subscriptionId
+    description
+    customerDescription
+    interface
+    nodeName
+    patch
+    services {
+      customerDescriptions {
+        customerId
+        description
+      }
       description
       subscriptionId
-      ... on NodeSubscription {
-        node {
-          chassis {
-            name
-            ports {
-              name
-              description
-              speed
-              patch
-              subscriptionId
-            }
-            id
-          }
-        }
-      }
+      vlanrange
     }
   }
 }`;
 
+export type NmsCustomerDescription = {
+    customerId: string;
+    description: string;
+}
+export type NmsPortService = {
+    customerDescriptions: NmsCustomerDescription[];
+    description: string;
+    subscriptionId: string;
+    vlanrange: string;
+}
+export type NmsCustomerPort = {
+    subscriptionId: string;
+    description: string;
+    customerDescription: string;
+    interface: string;
+    nodeName: string;
+    patch: string;
+    services: NmsPortService[];
+}
+
 export type NmsCustomerDetailPortsResponse = {
-    customer: {
-        subscriptions: NmsChassisSubscription[];
-    };
+    customerPortList: NmsCustomerPort[];
 };
 
 export type NmsCustomerDetailPortsQueryVariables = {
@@ -44,7 +58,7 @@ export type NmsCustomerDetailPortsQueryVariables = {
 const portsForCustomerApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getPortsForCustomer: build.query<
-            NmsChassisSubscription[],
+            NmsCustomerPort[],
             NmsCustomerDetailPortsQueryVariables
         >({
             query: (variables) => ({
@@ -53,18 +67,17 @@ const portsForCustomerApi = orchestratorApi.injectEndpoints({
             }),
             transformResponse: (
                 result: NmsCustomerDetailPortsResponse,
-            ): NmsChassisSubscription[] => {
-                return result.customer.subscriptions;
-            },
+            ): NmsCustomerPort[] => result.customerPortList,
             transformErrorResponse(error: FetchBaseQueryError): unknown {
                 return error;
             },
             extraOptions: {
-                apiName: ApiName.GRAPHQL_FEDERATION,
                 baseQueryType: BaseQueryTypes.graphql,
+                apiName: ApiName.GRAPHQL_NMS_PARSER,
             },
         }),
     }),
 });
+
 
 export const { useGetPortsForCustomerQuery } = portsForCustomerApi;

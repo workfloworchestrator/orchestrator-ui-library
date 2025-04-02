@@ -295,8 +295,8 @@
                 "customer": "Customer",
                 "loadingCustomer": "Loading customer...",
                 "ports": {
-                    "node": "Node",
-                    "device": "Port",
+                    "port": "Port",
+                    "chassis": "Chassis",
                     "status": "Status",
                     "subscriptionId": "Subscription ID",
                     "description": "Description",

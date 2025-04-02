@@ -83,6 +83,10 @@ function CustomApp({
             apiBaseUrl: surfConfig?.federationGraphqlEndpoint ?? '',
         },
         {
+            apiName: ApiName.GRAPHQL_NMS_PARSER,
+            apiBaseUrl: surfConfig?.nmsParserGraphqlEndpoint ?? '',
+        },
+        {
             apiName: ApiName.NMS,
             apiBaseUrl: surfConfig?.nmsApiBaseUrl ?? '',
         },

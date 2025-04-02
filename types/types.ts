@@ -16,6 +16,7 @@ import {
 
 import { ProductType } from '@/components';
 import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
+import { NmsPortService } from '@/rtk/endpoints/portsForCustomer';
 
 // Incomplete list, only the workflows that need to be hardcoded in the UI
 export enum OrchestratorWorkflow {
@@ -423,6 +424,7 @@ export type SurfConfig = {
 export enum ApiName {
     CIM = 'cim',
     GRAPHQL_CIM = 'graphqlCim',
+    GRAPHQL_NMS_PARSER = 'graphqlNmsParser',
     GRAPHQL_FEDERATION = 'graphqlFederation',
     NMS = 'nms',
 }
@@ -601,16 +603,15 @@ export enum NmsServiceStatus {
     NOT_AVAILABLE = 'NA',
 }
 
-export type NmsCustomerDetailPortsListItem = {
-    node: string;
-    device: string;
-    status: NmsServiceStatus;
-    description: string;
-    speed: string;
-    patch: string;
-    subscriptionId: string | null;
-    portSubscriptionId: string | null;
-};
+export type NmsCustomerPortTableColumns = Pick<NmsPortTableColumns, 'port' | 'status' | 'subscriptionId' | 'description' | 'patch' | 'speed'> & {
+    chassis: string;
+    customerDescription: string;
+    services: NmsPortService[];
+}
+
+export type NmsCustomerPortServicesColumns = NmsPortService & {
+    status: NmsServiceStatus
+}
 
 export type NmsServiceDetail = Omit<
     SubscriptionDetail,

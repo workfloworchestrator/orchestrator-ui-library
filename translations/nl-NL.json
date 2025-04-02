@@ -294,8 +294,8 @@
                 "customer": "Klant",
                 "loadingCustomer": "Klant laden...",
                 "ports": {
-                    "node": "Node",
-                    "device": "Poort",
+                    "port": "Poort",
+                    "chassis": "Chassis",
                     "status": "Status",
                     "subscriptionId": "Subscription ID",
                     "description": "Omschrijving",
