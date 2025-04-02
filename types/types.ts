@@ -603,15 +603,18 @@ export enum NmsServiceStatus {
     NOT_AVAILABLE = 'NA',
 }
 
-export type NmsCustomerPortTableColumns = Pick<NmsPortTableColumns, 'port' | 'status' | 'subscriptionId' | 'description' | 'patch' | 'speed'> & {
+export type NmsCustomerPortTableColumns = Pick<
+    NmsPortTableColumns,
+    'port' | 'status' | 'subscriptionId' | 'description' | 'patch' | 'speed'
+> & {
     chassis: string;
     customerDescription: string;
     services: NmsPortService[];
-}
+};
 
 export type NmsCustomerPortServicesColumns = NmsPortService & {
-    status: NmsServiceStatus
-}
+    status: NmsServiceStatus;
+};
 
 export type NmsServiceDetail = Omit<
     SubscriptionDetail,

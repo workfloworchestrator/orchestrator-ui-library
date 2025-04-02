@@ -8,6 +8,7 @@ import {
 import { getProductTypeFromString } from '@/components';
 import { NmsPortTableExpandedRowColumns } from '@/components/SurfNms/SurfNmsChassisDetailPage';
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
+import { NmsCustomerPort } from '@/rtk/endpoints/portsForCustomer';
 import {
     InUseBySubscription,
     NmsChassisListItem,
@@ -21,7 +22,6 @@ import {
     Sap,
     SubscriptionWithInUseBySubscriptions,
 } from '@/types';
-import { NmsCustomerPort } from '@/rtk/endpoints/portsForCustomer';
 
 export const mapGraphQlSubscriptionsResultToPageInfo = (
     subscriptions: NmsServicesResponse,

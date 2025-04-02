@@ -1,19 +1,24 @@
 import React, { FC } from 'react';
-import { SurfNmsServiceStatusBadge, WfoInnerTable } from '@/components';
-import { ColumnType, WfoTableColumnConfig } from '@orchestrator-ui/orchestrator-ui-components';
+
 import Link from 'next/link';
+
+import {
+    ColumnType,
+    WfoTableColumnConfig,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import { SurfNmsServiceStatusBadge, WfoInnerTable } from '@/components';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { NmsPortService } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomerPortServicesColumns, NmsServiceStatus } from '@/types';
 
 export type SurfCustomerPortServicesTableProps = {
-    portServices: NmsPortService[]
-}
+    portServices: NmsPortService[];
+};
 
-export const SurfCustomerPortServicesTable: FC<SurfCustomerPortServicesTableProps> = ({
-    portServices
-                                                                                      }) => {
-
+export const SurfCustomerPortServicesTable: FC<
+    SurfCustomerPortServicesTableProps
+> = ({ portServices }) => {
     // Todo translations
     const columnConfig: WfoTableColumnConfig<NmsCustomerPortServicesColumns> = {
         vlanrange: {
@@ -57,19 +62,21 @@ export const SurfCustomerPortServicesTable: FC<SurfCustomerPortServicesTableProp
             isSortable: false,
             // Todo: apply propper filtering
             renderData: (value) => value[0].description ?? 'no description',
-        }
+        },
     };
 
     // Todo move inline mapper to function
     return (
         <WfoInnerTable
-            data={portServices.map((t):NmsCustomerPortServicesColumns => ({
-                vlanrange: t.vlanrange,
-                status: NmsServiceStatus.NOT_AVAILABLE,
-                subscriptionId: t.subscriptionId,
-                description: t.description,
-                customerDescriptions: t.customerDescriptions,
-            }))}
+            data={portServices.map(
+                (t): NmsCustomerPortServicesColumns => ({
+                    vlanrange: t.vlanrange,
+                    status: NmsServiceStatus.NOT_AVAILABLE,
+                    subscriptionId: t.subscriptionId,
+                    description: t.description,
+                    customerDescriptions: t.customerDescriptions,
+                }),
+            )}
             columnConfig={columnConfig}
         />
     );

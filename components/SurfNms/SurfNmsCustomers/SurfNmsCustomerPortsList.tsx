@@ -16,16 +16,18 @@ import {
 
 import {
     SurfNmsServiceStatusBadge,
-    mapSubscriptionsToNmsCustomerPortTableColumns, WfoNestedTable,
+    WfoNestedTable,
+    mapSubscriptionsToNmsCustomerPortTableColumns,
 } from '@/components';
+import { SurfCustomerPortServicesTable } from '@/components/SurfNms/SurfNmsCustomers/SurfCustomerPortServicesTable';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
-    NmsCustomerDetailPortsQueryVariables, NmsPortService,
+    NmsCustomerDetailPortsQueryVariables,
+    NmsPortService,
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomer, NmsCustomerPortTableColumns } from '@/types';
 import { paginateData, sortData } from '@/utils/listPageUtils';
-import { SurfCustomerPortServicesTable } from '@/components/SurfNms/SurfNmsCustomers/SurfCustomerPortServicesTable';
 
 export type WfoNmsCustomerPortsListProps = {
     currentCustomer?: NmsCustomer;
@@ -61,12 +63,12 @@ export const SurfNmsCustomerPortsList = ({
     // Todo: this can be removed probably
     const [pageIndex] = useState(0);
     const [pageSize] = useState(dataDisplayParams.pageSize);
-    const [dataSorting] = useState<
-        WfoDataSorting<NmsCustomerPortTableColumns>
-    >({
-        field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE,
-        sortOrder: SortOrder.DESC,
-    });
+    const [dataSorting] = useState<WfoDataSorting<NmsCustomerPortTableColumns>>(
+        {
+            field: NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE,
+            sortOrder: SortOrder.DESC,
+        },
+    );
 
     const defaultTableColumns: WfoTableColumnConfig<NmsCustomerPortTableColumns> =
         {
@@ -74,7 +76,6 @@ export const SurfNmsCustomerPortsList = ({
                 columnType: ColumnType.DATA,
                 label: t('port'),
                 width: '55px',
-
             },
             chassis: {
                 columnType: ColumnType.DATA,
@@ -130,43 +131,48 @@ export const SurfNmsCustomerPortsList = ({
         ? mapSubscriptionsToNmsCustomerPortTableColumns(data)
         : [];
     const sortedData = sortData(mappedData ? [...mappedData] : [], dataSorting);
-    const { pageOfItems } =
-        paginateData<NmsCustomerPortTableColumns>(
-            sortedData ? sortedData : [],
-            pageIndex,
-            pageSize,
-        );
+    const { pageOfItems } = paginateData<NmsCustomerPortTableColumns>(
+        sortedData ? sortedData : [],
+        pageIndex,
+        pageSize,
+    );
 
     if (error && !data) {
         return <WfoError />;
     }
 
     return (
-            <WfoNestedTable
-                data={pageOfItems}
-                columnConfig={defaultTableColumns}
-                isLoading={isLoading}
-                uniqueRowId="subscriptionId"
-            >
-                {({ services }) => {
-                    // Todo: remove this mock
-                    const updatedServices:  NmsPortService[] = [...services, {
+        <WfoNestedTable
+            data={pageOfItems}
+            columnConfig={defaultTableColumns}
+            isLoading={isLoading}
+            uniqueRowId="subscriptionId"
+        >
+            {({ services }) => {
+                // Todo: remove this mock
+                const updatedServices: NmsPortService[] = [
+                    ...services,
+                    {
                         subscriptionId: 'mockId',
                         customerDescriptions: [
                             {
                                 customerId: 'mockId',
-                                description: 'mockDescription'
-                            }
+                                description: 'mockDescription',
+                            },
                         ],
                         description: 'mockDescription',
                         vlanrange: 'mockVlanrange',
-                    }]
+                    },
+                ];
 
-                    return (<>
-                        <SurfCustomerPortServicesTable portServices={updatedServices} />
-
-                    </>)
-                }}
-            </WfoNestedTable>
+                return (
+                    <>
+                        <SurfCustomerPortServicesTable
+                            portServices={updatedServices}
+                        />
+                    </>
+                );
+            }}
+        </WfoNestedTable>
     );
 };

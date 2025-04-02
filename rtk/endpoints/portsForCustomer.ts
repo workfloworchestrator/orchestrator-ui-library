@@ -30,13 +30,13 @@ query PortsForCustomer($customerId: UUID!) {
 export type NmsCustomerDescription = {
     customerId: string;
     description: string;
-}
+};
 export type NmsPortService = {
     customerDescriptions: NmsCustomerDescription[];
     description: string;
     subscriptionId: string;
     vlanrange: string;
-}
+};
 export type NmsCustomerPort = {
     subscriptionId: string;
     description: string;
@@ -45,7 +45,7 @@ export type NmsCustomerPort = {
     nodeName: string;
     patch: string;
     services: NmsPortService[];
-}
+};
 
 export type NmsCustomerDetailPortsResponse = {
     customerPortList: NmsCustomerPort[];
@@ -78,6 +78,5 @@ const portsForCustomerApi = orchestratorApi.injectEndpoints({
         }),
     }),
 });
-
 
 export const { useGetPortsForCustomerQuery } = portsForCustomerApi;
