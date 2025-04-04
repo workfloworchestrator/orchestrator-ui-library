@@ -143,7 +143,7 @@ export const SurfNmsCustomerPortsList = ({
                             },
                         ],
                         description: 'mockDescription',
-                        vlanrange: 'mockVlanrange',
+                        vlanRange: 'mockVlanrange',
                     },
                 ];
 

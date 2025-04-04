@@ -15,6 +15,7 @@ query PortsForCustomer($customerId: UUID!) {
     interface
     nodeName
     patch
+    physicalPort
     services {
       customerDescriptions {
         customerId
@@ -22,7 +23,7 @@ query PortsForCustomer($customerId: UUID!) {
       }
       description
       subscriptionId
-      vlanrange
+      vlanRange
     }
   }
 }`;
@@ -35,7 +36,7 @@ export type NmsPortService = {
     customerDescriptions: NmsCustomerDescription[];
     description: string;
     subscriptionId: string;
-    vlanrange: string;
+    vlanRange: string;
 };
 export type NmsCustomerPort = {
     subscriptionId: string;
@@ -44,6 +45,7 @@ export type NmsCustomerPort = {
     interface: string;
     nodeName: string;
     patch: string;
+    physicalPort: string;
     services: NmsPortService[];
 };
 

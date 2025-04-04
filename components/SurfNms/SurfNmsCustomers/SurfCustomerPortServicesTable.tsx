@@ -24,7 +24,7 @@ export const SurfCustomerPortServicesTable: FC<
     const t = useTranslations('nms.customers.detail.ports');
 
     const columnConfig: WfoTableColumnConfig<NmsCustomerPortServicesColumns> = {
-        vlanrange: {
+        vlanRange: {
             columnType: ColumnType.DATA,
             label: t('vlanRange'),
             width: '150px',
@@ -68,7 +68,7 @@ export const SurfCustomerPortServicesTable: FC<
     const portServicesWithStatus: NmsCustomerPortServicesColumns[] =
         portServices.map(
             (t): NmsCustomerPortServicesColumns => ({
-                vlanrange: t.vlanrange,
+                vlanRange: t.vlanRange,
                 status: NmsServiceStatus.NOT_AVAILABLE,
                 subscriptionId: t.subscriptionId,
                 description: t.description,
