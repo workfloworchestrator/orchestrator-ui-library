@@ -128,32 +128,14 @@ export const SurfNmsCustomerPortsList = ({
             columnConfig={defaultTableColumns}
             isLoading={isLoading}
             uniqueRowId="subscriptionId"
+            canExpandPredicate={({ services }) => services.length > 0}
         >
-            {({ services }) => {
-                // Todo: remove this mock
-                const updatedServices: NmsPortService[] = [
-                    ...services,
-                    {
-                        subscriptionId: 'mockId',
-                        customerDescriptions: [
-                            {
-                                customerId:
-                                    '025a376f-0d11-e511-80d0-005056956c1a',
-                                description: 'AMPATH customer description',
-                            },
-                        ],
-                        description: 'mockDescription',
-                        vlanRange: 'mockVlanrange',
-                    },
-                ];
-
-                return (
-                    <SurfCustomerPortServicesTable
-                        customerId={currentCustomer.customerId}
-                        portServices={updatedServices}
-                    />
-                );
-            }}
+            {({ services }) => (
+                <SurfCustomerPortServicesTable
+                    customerId={currentCustomer.customerId}
+                    portServices={services}
+                />
+            )}
         </WfoNestedTable>
     );
 };
