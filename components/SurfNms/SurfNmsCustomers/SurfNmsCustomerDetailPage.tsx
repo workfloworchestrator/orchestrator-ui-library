@@ -14,9 +14,9 @@ import {
     useGetCustomersWithSubscriptionCountQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfNmsCustomerPortsList } from '@/components';
 import { NmsChassisDetailTab } from '@/types';
 
-import { SurfNmsCustomerPortsListPage } from './SurfNmsCustomerPortsListPage';
 import { SurfNmsCustomerServicesTab } from './SurfNmsCustomerServicesTab';
 
 const customerDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
@@ -74,9 +74,7 @@ export const SurfNmsCustomerDetailPage = () => {
                 onChangeTab={(selectedTab) => setActiveTab(selectedTab)}
             />
             {activeTab === NmsChassisDetailTab.PORTS && (
-                <SurfNmsCustomerPortsListPage
-                    currentCustomer={currentCustomer}
-                />
+                <SurfNmsCustomerPortsList currentCustomer={currentCustomer} />
             )}
             {activeTab === NmsChassisDetailTab.SERVICES && (
                 <SurfNmsCustomerServicesTab

@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import {
     ColumnType,
-    DataDisplayParams,
-    FilterQuery,
-    SortOrder,
-    WfoDataSorting,
     WfoError,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
@@ -23,26 +19,13 @@ import { SurfCustomerPortServicesTable } from '@/components/SurfNms/SurfNmsCusto
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     NmsCustomerDetailPortsQueryVariables,
-    NmsPortService,
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomer, NmsCustomerPortTableColumns } from '@/types';
 
 export type WfoNmsCustomerPortsListProps = {
     currentCustomer?: NmsCustomer;
-    alwaysOnFilters?: FilterQuery<NmsCustomerPortTableColumns>[];
-    localStorageKey: string;
-    setDataDisplayParam: <
-        DisplayParamKey extends
-            keyof DataDisplayParams<NmsCustomerPortTableColumns>,
-    >(
-        prop: DisplayParamKey,
-        value: DataDisplayParams<NmsCustomerPortTableColumns>[DisplayParamKey],
-    ) => void;
 };
-
-export const NMS_CUSTOMER_DETAIL_PORTS_FIELD_NODE: keyof NmsCustomerPortTableColumns =
-    'port';
 
 export const SurfNmsCustomerPortsList = ({
     currentCustomer,
