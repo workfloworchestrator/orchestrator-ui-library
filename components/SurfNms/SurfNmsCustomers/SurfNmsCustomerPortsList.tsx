@@ -3,8 +3,10 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
+import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    CustomerWithSubscriptionCount,
     WfoError,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
@@ -21,10 +23,10 @@ import {
     NmsCustomerDetailPortsQueryVariables,
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
-import { NmsCustomer, NmsCustomerPortTableColumns } from '@/types';
+import { NmsCustomerPortTableColumns } from '@/types';
 
 export type WfoNmsCustomerPortsListProps = {
-    currentCustomer?: NmsCustomer;
+    currentCustomer?: CustomerWithSubscriptionCount;
 };
 
 export const SurfNmsCustomerPortsList = ({
@@ -106,19 +108,22 @@ export const SurfNmsCustomerPortsList = ({
     }
 
     return (
-        <WfoNestedTable
-            data={mappedData}
-            columnConfig={defaultTableColumns}
-            isLoading={isLoading}
-            uniqueRowId="subscriptionId"
-            canExpandPredicate={({ services }) => services.length > 0}
-        >
-            {({ services }) => (
-                <SurfCustomerPortServicesTable
-                    customerId={currentCustomer.customerId}
-                    portServices={services}
-                />
-            )}
-        </WfoNestedTable>
+        <>
+            <EuiSpacer />
+            <WfoNestedTable
+                data={mappedData}
+                columnConfig={defaultTableColumns}
+                isLoading={isLoading}
+                uniqueRowId="subscriptionId"
+                canExpandPredicate={({ services }) => services.length > 0}
+            >
+                {({ services }) => (
+                    <SurfCustomerPortServicesTable
+                        customerId={currentCustomer.customerId}
+                        portServices={services}
+                    />
+                )}
+            </WfoNestedTable>
+        </>
     );
 };
