@@ -33,11 +33,6 @@ const ripeDataApi = orchestratorApi.injectEndpoints({
 
                 return response.objects.object[0];
             },
-            transformErrorResponse(
-                error: FetchBaseQueryError,
-            ): FetchBaseQueryError['status'] {
-                return error.status;
-            },
         }),
     }),
 });

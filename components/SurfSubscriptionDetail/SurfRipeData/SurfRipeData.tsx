@@ -2,8 +2,10 @@ import React, { FC, ReactNode, useState } from 'react';
 
 import { EuiBadge } from '@elastic/eui';
 import {
+    WfoErrorWithMessage,
     WfoExpandableField,
     WfoJsonCodeBlock,
+    mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useLazyGetRipeDataForRangeQuery } from '@/rtk/endpoints/ripeData';
@@ -28,8 +30,6 @@ export const SurfRipeData: FC<SurfRipeDataProps> = ({ dummy }) => {
         getRipeDataForRange('99.0.0.0%2F16'); // No Data with errormessage
     };
 
-    console.log('Rendering SurfRipeData', { data });
-
     return (
         <WfoExpandableField
             isExpanded={isExpanded}
@@ -39,8 +39,9 @@ export const SurfRipeData: FC<SurfRipeDataProps> = ({ dummy }) => {
             {/* Todo: map to key-values and map these to a KeyValue component */}
             {data && <WfoJsonCodeBlock data={data.attributes.attribute} />}
 
-            {/* Todo: consider type for this and a component to render it */}
-            {error && <h1>Error status from server: {error.toString()}</h1>}
+            {error && (
+                <WfoErrorWithMessage error={mapRtkErrorToWfoError(error)} />
+            )}
         </WfoExpandableField>
     );
 };
