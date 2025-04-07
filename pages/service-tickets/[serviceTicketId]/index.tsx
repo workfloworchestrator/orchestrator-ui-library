@@ -7,7 +7,7 @@ import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 
 export const ServiceTicketDetailPage = () => (
     <WfoPolicyRenderPageFallback resource={PolicyResourceSurf.SERVICE_TICKETS}>
-        <SurfServiceTicketDetailPage />;
+        <SurfServiceTicketDetailPage />
     </WfoPolicyRenderPageFallback>
 );
 
