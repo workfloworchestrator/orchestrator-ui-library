@@ -90,6 +90,10 @@ function CustomApp({
             apiName: ApiName.NMS,
             apiBaseUrl: surfConfig?.nmsApiBaseUrl ?? '',
         },
+        {
+            apiName: ApiName.RIPE_PROXY,
+            apiBaseUrl: surfConfig?.ripeProxyBaseUrl ?? '',
+        },
     ];
 
     const orchestratorComponentOverride: OrchestratorComponentOverride = {

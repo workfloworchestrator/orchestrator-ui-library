@@ -56,3 +56,6 @@ export const IMS_NODE_BY_ID_PATH = `${IMS_BASE_PATH}/node_by_id`;
 export const IMS_SERVICE_BY_IMS_SERVICE_ID_PATH = `${IMS_BASE_PATH}/service_by_ims_service_id`;
 export const IMS_INTERNAL_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/internal_port_by_ims_port`;
 export const IMS_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/port_by_ims_port`;
+
+// RIPE
+export const RIPE_INETNUM_PATH = '/inet';

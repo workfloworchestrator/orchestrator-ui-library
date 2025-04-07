@@ -418,6 +418,7 @@ export type SurfConfig = {
         traceSampleRate: string;
     };
     jiraAppBaseUrl: string;
+    ripeProxyBaseUrl: string;
 };
 
 export enum ApiName {
@@ -426,6 +427,7 @@ export enum ApiName {
     GRAPHQL_NMS_PARSER = 'graphqlNmsParser',
     GRAPHQL_FEDERATION = 'graphqlFederation',
     NMS = 'nms',
+    RIPE_PROXY = 'ripeProxy',
 }
 
 export enum CimCacheTags {
@@ -745,4 +747,22 @@ export type NmsCustomerPort = {
     patch: string;
     physicalPort: string;
     services: NmsPortService[];
+};
+
+// RIPE Proxy
+export type RipeLink = {
+    type: string;
+    href: string;
+};
+
+export type RipeKeyValue = {
+    name: string;
+    value: string;
+    link: RipeLink | undefined;
+};
+
+export type RipeData = {
+    attributes: {
+        attribute: RipeKeyValue[];
+    };
 };
