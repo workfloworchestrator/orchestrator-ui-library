@@ -1,7 +1,14 @@
 import React from 'react';
 
-import { SurfServiceTicketCreatePage } from '@/components/SurfServiceTickets/SurfServiceTicketCreatePage/SurfServiceTicketCreatePage';
+import { WfoPolicyRenderPageFallback } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const ServiceTicketCreatePage = () => <SurfServiceTicketCreatePage />;
+import { SurfServiceTicketCreatePage } from '@/components/SurfServiceTickets/SurfServiceTicketCreatePage/SurfServiceTicketCreatePage';
+import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
+
+export const ServiceTicketCreatePage = () => (
+    <WfoPolicyRenderPageFallback resource={PolicyResourceSurf.SERVICE_TICKETS}>
+        <SurfServiceTicketCreatePage />
+    </WfoPolicyRenderPageFallback>
+);
 
 export default ServiceTicketCreatePage;

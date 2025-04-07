@@ -19,11 +19,13 @@ import {
     WfoMenuItemLink,
     WfoPageTemplate,
     WfoPageTemplateProps,
+    createSideNavDivider,
     menuItemIsAllowed,
-    sideNavMenuDivider,
+    toOptionalArrayEntries,
     usePolicy,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { getFirstHref } from '@/components/SurfPageTemplate/utils';
 import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 import {
     PATH_LIR_PREFIXES,
@@ -38,6 +40,11 @@ const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_NMS, PolicyResourceSurf.NMS],
     [PATH_LIR_PREFIXES, PolicyResourceSurf.LIR_PREFIXES],
+    [PATH_TASKS, PolicyResourceSurf.TASKS],
+    [PATH_WORKFLOWS, PolicyResourceSurf.WORKFLOWS],
+    [PATH_SUBSCRIPTIONS, PolicyResourceSurf.SUBSCRIPTIONS],
+    [PATH_SETTINGS, PolicyResourceSurf.SETTINGS],
+    [PATH_METADATA, PolicyResourceSurf.METADATA],
 ]);
 
 export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
@@ -202,123 +209,123 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
         },
     ].filter(({ href }) => menuItemIsAllowed(href, urlPolicyMap, isAllowed));
 
-    const getMenuItems = (): EuiSideNavItemType<object>[] =>
-        [
-            {
-                name: t('start'),
-                id: 'start',
-                isSelected: router.pathname === PATH_START,
-                href: PATH_START,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_START}
-                        translationString="start"
-                        isSelected={router.pathname === PATH_START}
-                    />
-                ),
-            },
-            sideNavMenuDivider,
-            {
-                name: 'Chassis',
-                id: 'nms-chassis',
-                href: PATH_NMS_CHASSIS,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_NMS_CHASSIS}
-                        translationString="chassis"
-                        isSelected={
-                            router.pathname.substring(
-                                0,
-                                PATH_NMS_CHASSIS.length,
-                            ) === PATH_NMS_CHASSIS
-                        }
-                        isSubItem={true}
-                    />
-                ),
-            },
-            {
-                name: 'Services',
-                id: 'nms-services',
-                isSelected: router.pathname === PATH_NMS_SERVICES,
-                href: PATH_NMS_SERVICES,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_NMS_SERVICES}
-                        translationString="services"
-                        isSelected={
-                            router.pathname.substring(
-                                0,
-                                PATH_NMS_SERVICES.length,
-                            ) === PATH_NMS_SERVICES
-                        }
-                        isSubItem={true}
-                    />
-                ),
-            },
-            {
-                name: 'Customers',
-                id: 'nms-customers',
-                href: PATH_NMS_CUSTOMERS,
-                isSelected: router.pathname === PATH_NMS_CUSTOMERS,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_NMS_CUSTOMERS}
-                        translationString="customers"
-                        isSelected={
-                            router.pathname.substring(
-                                0,
-                                PATH_NMS_CUSTOMERS.length,
-                            ) === PATH_NMS_CUSTOMERS
-                        }
-                        isSubItem={true}
-                    />
-                ),
-            },
-            sideNavMenuDivider,
-            {
-                name: 'Service Tickets',
-                id: 'serviceTickets',
-                isSelected: router.pathname.startsWith(PATH_SERVICE_TICKETS),
-                href: PATH_SERVICE_TICKETS,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_SERVICE_TICKETS}
-                        translationString="serviceTickets"
-                        isSelected={router.pathname.startsWith(
-                            PATH_SERVICE_TICKETS,
-                        )}
-                    />
-                ),
-            },
-            {
-                name: 'LIR Prefixes',
-                id: 'lir-prefixes',
-                isSelected: router.pathname === PATH_LIR_PREFIXES,
-                href: PATH_LIR_PREFIXES,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_LIR_PREFIXES}
-                        translationString="lirPrefixes"
-                        isSelected={router.pathname === PATH_LIR_PREFIXES}
-                    />
-                ),
-            },
-            sideNavMenuDivider,
-            {
-                name: 'Orchestrator',
-                id: 'orchestrator',
-                items: orchestratorMenuItems,
-                renderItem: () => (
-                    <WfoMenuItemLink
-                        path={PATH_SUBSCRIPTIONS}
-                        translationString="Orchestrator"
-                        hasSubItems={true}
-                    />
-                ),
-            },
-        ].filter(({ href }) =>
-            menuItemIsAllowed(href, urlPolicyMap, isAllowed),
-        );
+    const surfMenuItems: EuiSideNavItemType<object>[] = [
+        {
+            name: 'Service Tickets',
+            id: 'serviceTickets',
+            isSelected: router.pathname.startsWith(PATH_SERVICE_TICKETS),
+            href: PATH_SERVICE_TICKETS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SERVICE_TICKETS}
+                    translationString="serviceTickets"
+                    isSelected={router.pathname.startsWith(
+                        PATH_SERVICE_TICKETS,
+                    )}
+                />
+            ),
+        },
+        {
+            name: 'LIR Prefixes',
+            id: 'lir-prefixes',
+            isSelected: router.pathname === PATH_LIR_PREFIXES,
+            href: PATH_LIR_PREFIXES,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_LIR_PREFIXES}
+                    translationString="lirPrefixes"
+                    isSelected={router.pathname === PATH_LIR_PREFIXES}
+                />
+            ),
+        },
+    ].filter(({ href }) => menuItemIsAllowed(href, urlPolicyMap, isAllowed));
+
+    const nmsMenuItems: EuiSideNavItemType<object>[] = [
+        {
+            name: 'Chassis',
+            id: 'nms-chassis',
+            href: PATH_NMS_CHASSIS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_NMS_CHASSIS}
+                    translationString="chassis"
+                    isSelected={router.pathname.startsWith(PATH_NMS_CHASSIS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: 'Services',
+            id: 'nms-services',
+            isSelected: router.pathname === PATH_NMS_SERVICES,
+            href: PATH_NMS_SERVICES,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_NMS_SERVICES}
+                    translationString="services"
+                    isSelected={router.pathname.startsWith(PATH_NMS_SERVICES)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: 'Customers',
+            id: 'nms-customers',
+            href: PATH_NMS_CUSTOMERS,
+            isSelected: router.pathname === PATH_NMS_CUSTOMERS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_NMS_CUSTOMERS}
+                    translationString="customers"
+                    isSelected={router.pathname.startsWith(PATH_NMS_CUSTOMERS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+    ].filter(({ href }) => menuItemIsAllowed(href, urlPolicyMap, isAllowed));
+
+    const getMenuItems = (): EuiSideNavItemType<object>[] => [
+        {
+            name: t('start'),
+            id: 'start',
+            isSelected: router.pathname === PATH_START,
+            href: PATH_START,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_START}
+                    translationString="start"
+                    isSelected={router.pathname === PATH_START}
+                />
+            ),
+        },
+        ...toOptionalArrayEntries(
+            [createSideNavDivider(), ...nmsMenuItems],
+            nmsMenuItems.length > 0,
+        ),
+        ...toOptionalArrayEntries(
+            [createSideNavDivider(), ...surfMenuItems],
+            surfMenuItems.length > 0,
+        ),
+        ...toOptionalArrayEntries(
+            [
+                createSideNavDivider(),
+                {
+                    name: 'Orchestrator',
+                    id: 'orchestrator',
+                    items: orchestratorMenuItems,
+                    href: getFirstHref(orchestratorMenuItems[0]),
+                    renderItem: () => (
+                        <WfoMenuItemLink
+                            path={getFirstHref(orchestratorMenuItems[0])}
+                            translationString="Orchestrator"
+                            hasSubItems={true}
+                        />
+                    ),
+                },
+            ],
+            orchestratorMenuItems.length > 0,
+        ),
+    ];
 
     return (
         <WfoPageTemplate {...props} overrideMenuItems={getMenuItems}>

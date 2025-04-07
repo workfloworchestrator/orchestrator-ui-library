@@ -1,7 +1,15 @@
 import React from 'react';
 
-import { WfoResourceTypesPage } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    PolicyResource,
+    WfoPolicyRenderPageFallback,
+    WfoResourceTypesPage,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
-export const ResourceTypesPage = () => <WfoResourceTypesPage />;
+export const ResourceTypesPage = () => (
+    <WfoPolicyRenderPageFallback resource={PolicyResource.NAVIGATION_METADATA}>
+        <WfoResourceTypesPage />;
+    </WfoPolicyRenderPageFallback>
+);
 
 export default ResourceTypesPage;
