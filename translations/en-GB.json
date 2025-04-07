@@ -139,6 +139,7 @@
                     "sendUpdateEmail": "Send UPDATE e-mail",
                     "sendOpenCloseEmail": "Send OPEN & CLOSE e-mail",
                     "sendCloseEmail": "Send CLOSE e-mail",
+                    "sendRfoReportEmail": "Send RFO report e-mail",
                     "restartOpenRelate": "Restart open relate",
                     "restartInform": "Restart inform",
                     "backgroundJobLogs": "Background job logs",

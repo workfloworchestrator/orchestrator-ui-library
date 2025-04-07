@@ -139,6 +139,7 @@
                     "sendUpdateEmail": "Verstuur UPDATE e-mail",
                     "sendOpenCloseEmail": "Verstuur OPEN & CLOSE e-mail",
                     "sendCloseEmail": "Verstuur CLOSE e-mail",
+                    "sendRfoReportEmail": "Verstuur RFO report e-mail",
                     "restartOpenRelate": "Herstart OPEN relate actie",
                     "backgroundJobLogs": "Background job logs",
                     "activeBackgroundJobs": "Actieve background jobs",

@@ -372,6 +372,7 @@ export enum EmailType {
     UPDATE = 'update',
     OPEN_CLOSE = 'open_and_close',
     CLOSE = 'close',
+    SEND_RFO_REPORT = 'send_rfo_report',
 }
 
 export interface EmailServiceTicketPayload {
