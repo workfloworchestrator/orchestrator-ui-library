@@ -94,6 +94,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         patch: {
             columnType: ColumnType.DATA,
             label: t('patch'),
+            width: '350px',
             isFilterable: false,
             isSortable: false,
         },

@@ -188,10 +188,10 @@ export const SurfServiceTicketsList = ({
             isSortable: true,
         },
         isDeletable: {
-            columnType: ColumnType.DATA,
+            columnType: ColumnType.CONTROL,
             label: '',
             width: '36px',
-            renderData: (_, object) => (
+            renderControl: (object) => (
                 <SurfDeleteServiceTicketButton
                     transitionAction={object.transitionAction}
                     processState={object.processState}
