@@ -2,10 +2,10 @@ import React, { FC, ReactNode, useState } from 'react';
 
 import { EuiBadge } from '@elastic/eui';
 import {
+    FieldValue,
     ValueOverrideFunction,
     WfoErrorWithMessage,
     WfoExpandableField,
-    getFieldFromProductBlockInstanceValues,
     mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -55,11 +55,14 @@ export const ripeDataRenderFunction: ValueOverrideFunction = (
         return null;
     }
 
-    const titleValue = getFieldFromProductBlockInstanceValues(
-        allFieldValues,
-        'title',
-    );
-    const title = typeof titleValue === 'string' ? titleValue : undefined;
+    const titleValue = allFieldValues.find(
+        (fieldValue) =>
+            fieldValue.field === 'title' &&
+            typeof fieldValue.value === 'string',
+    ) as FieldValue | undefined;
+
+    const title =
+        typeof titleValue?.value === 'string' ? titleValue.value : undefined;
 
     // Todo: temporary parsing title string to get ip range. Waiting for backend ticket:
     // https://git.ia.surfsara.nl/netdev/automation/projects/orchestrator/-/issues/2303
