@@ -10,8 +10,11 @@ import {
 
 import { SurfNmsServiceStatusBadge, WfoInnerTable } from '@/components';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
-import { NmsPortService } from '@/rtk/endpoints/portsForCustomer';
-import { NmsCustomerPortServicesColumns, NmsServiceStatus } from '@/types';
+import {
+    NmsCustomerPortServicesColumns,
+    NmsPortService,
+    NmsServiceStatus,
+} from '@/types';
 
 export type SurfCustomerPortServicesTableProps = {
     customerId: string;

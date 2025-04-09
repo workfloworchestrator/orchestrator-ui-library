@@ -4,7 +4,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
-import { ApiName } from '@/types';
+import { ApiName, NmsCustomerPort } from '@/types';
 
 export const portsForCustomer = `
 query PortsForCustomer($customerId: UUID!) {
@@ -27,27 +27,6 @@ query PortsForCustomer($customerId: UUID!) {
     }
   }
 }`;
-
-export type NmsCustomerDescription = {
-    customerId: string;
-    description: string;
-};
-export type NmsPortService = {
-    customerDescriptions: NmsCustomerDescription[];
-    description: string;
-    subscriptionId: string;
-    vlanRange: string;
-};
-export type NmsCustomerPort = {
-    subscriptionId: string;
-    description: string;
-    customerDescription: string;
-    interface: string;
-    nodeName: string;
-    patch: string;
-    physicalPort: string;
-    services: NmsPortService[];
-};
 
 export type NmsCustomerDetailPortsResponse = {
     customerPortList: NmsCustomerPort[];

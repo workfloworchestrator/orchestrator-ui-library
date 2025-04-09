@@ -8,12 +8,12 @@ import {
 import { getProductTypeFromString } from '@/components';
 import { NmsPortTableExpandedRowColumns } from '@/components/SurfNms/SurfNmsChassisDetailPage';
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
-import { NmsCustomerPort } from '@/rtk/endpoints/portsForCustomer';
 import {
     InUseBySubscription,
     NmsChassisListItem,
     NmsChassisPort,
     NmsChassisSubscription,
+    NmsCustomerPort,
     NmsCustomerPortTableColumns,
     NmsPortTableColumns,
     NmsService,

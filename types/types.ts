@@ -16,7 +16,6 @@ import {
 
 import { ProductType } from '@/components';
 import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
-import { NmsPortService } from '@/rtk/endpoints/portsForCustomer';
 
 // Incomplete list, only the workflows that need to be hardcoded in the UI
 export enum OrchestratorWorkflow {
@@ -725,4 +724,25 @@ export type NmsWorkSection = {
     workPeriod: NmsWorkPeriod;
     title: string;
     noWorkMessage: string;
+};
+
+export type NmsCustomerDescription = {
+    customerId: string;
+    description: string;
+};
+export type NmsPortService = {
+    customerDescriptions: NmsCustomerDescription[];
+    description: string;
+    subscriptionId: string;
+    vlanRange: string;
+};
+export type NmsCustomerPort = {
+    subscriptionId: string;
+    description: string;
+    customerDescription: string;
+    interface: string;
+    nodeName: string;
+    patch: string;
+    physicalPort: string;
+    services: NmsPortService[];
 };
