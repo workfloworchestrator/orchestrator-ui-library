@@ -11,8 +11,8 @@ import {
     getExternalLinksSectionConfig,
     imsRenderFunction,
     ipamRenderFunction,
+    ripeDataRenderFunction,
 } from '@/components';
-import { SurfRipeData } from '@/components/SurfSubscriptionDetail/SurfRipeData/SurfRipeData';
 
 // Page
 const SubscriptionDetailPage = () => <WfoSubscriptionDetailPage />;
@@ -59,20 +59,8 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
                 ImsResourceType.INTERNAL_PORT,
             ),
 
-            // RIPE here
-            writeToRipeDb: (fieldValue) => {
-                // Todo: we probably have a util for this
-                if (
-                    fieldValue.value === null ||
-                    fieldValue.value === undefined
-                ) {
-                    return null;
-                }
-
-                return (
-                    <SurfRipeData dummy={fieldValue.value} range="0.0.0.0/0" />
-                );
-            },
+            // RIPE
+            writeToRipeDb: ripeDataRenderFunction,
         },
         generalSectionConfigurationOverride: (
             defaultSections,

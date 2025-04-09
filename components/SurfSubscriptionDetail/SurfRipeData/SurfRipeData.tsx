@@ -2,46 +2,71 @@ import React, { FC, ReactNode, useState } from 'react';
 
 import { EuiBadge } from '@elastic/eui';
 import {
+    ValueOverrideFunction,
     WfoErrorWithMessage,
     WfoExpandableField,
-    WfoJsonCodeBlock,
+    getFieldFromProductBlockInstanceValues,
     mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useLazyGetRipeDataForRangeQuery } from '@/rtk/endpoints/ripeData';
+import { getFirstIpWithPrefixFromString } from '@/utils';
+
+import { SurfRipeKeyValueTable } from './SurfRipeKeyValueTable';
 
 export type SurfRipeDataProps = {
-    dummy: ReactNode;
+    value: ReactNode;
     range: string;
 };
 
-export const SurfRipeData: FC<SurfRipeDataProps> = ({ dummy }) => {
+export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, range }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [getRipeDataForRange, { data, error }] =
         useLazyGetRipeDataForRangeQuery();
 
-    if (typeof dummy !== 'boolean') {
-        return <>{dummy}</>;
+    if (typeof value !== 'boolean') {
+        return <>{value}</>;
     }
 
     const handleExpandChange = (isExpanded: boolean) => {
         setIsExpanded(isExpanded);
-        // getRipeDataForRange('0.0.0.0%2F0'); // Data
-        getRipeDataForRange('99.0.0.0%2F16'); // No Data with errormessage
+        getRipeDataForRange(range);
     };
 
     return (
         <WfoExpandableField
             isExpanded={isExpanded}
-            title={<EuiBadge>{dummy.toString()}</EuiBadge>}
+            title={<EuiBadge>{value.toString()}</EuiBadge>}
             onExpandedChange={handleExpandChange}
         >
-            {/* Todo: map to key-values and map these to a KeyValue component */}
-            {data && <WfoJsonCodeBlock data={data.attributes.attribute} />}
-
             {error && (
                 <WfoErrorWithMessage error={mapRtkErrorToWfoError(error)} />
             )}
+            {data && <SurfRipeKeyValueTable data={data.attributes.attribute} />}
         </WfoExpandableField>
+    );
+};
+
+export const ripeDataRenderFunction: ValueOverrideFunction = (
+    fieldValue,
+    allFieldValues,
+) => {
+    if (fieldValue.value === null || fieldValue.value === undefined) {
+        return null;
+    }
+
+    const title = getFieldFromProductBlockInstanceValues(
+        allFieldValues,
+        'title',
+    );
+    const finalTitle = typeof title === 'string' ? title : undefined;
+
+    const parsedIpWithPrefix =
+        finalTitle && getFirstIpWithPrefixFromString(finalTitle);
+
+    return parsedIpWithPrefix ? (
+        <SurfRipeData value={fieldValue.value} range={parsedIpWithPrefix} />
+    ) : (
+        <EuiBadge>{fieldValue.value.toString()}</EuiBadge>
     );
 };
