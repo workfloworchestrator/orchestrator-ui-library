@@ -55,14 +55,15 @@ export const ripeDataRenderFunction: ValueOverrideFunction = (
         return null;
     }
 
-    const title = getFieldFromProductBlockInstanceValues(
+    const titleValue = getFieldFromProductBlockInstanceValues(
         allFieldValues,
         'title',
     );
-    const finalTitle = typeof title === 'string' ? title : undefined;
+    const title = typeof titleValue === 'string' ? titleValue : undefined;
 
-    const parsedIpWithPrefix =
-        finalTitle && getFirstIpWithPrefixFromString(finalTitle);
+    // Todo: temporary parsing title string to get ip range. Waiting for backend ticket:
+    // https://git.ia.surfsara.nl/netdev/automation/projects/orchestrator/-/issues/2303
+    const parsedIpWithPrefix = title && getFirstIpWithPrefixFromString(title);
 
     return parsedIpWithPrefix ? (
         <SurfRipeData value={fieldValue.value} range={parsedIpWithPrefix} />
