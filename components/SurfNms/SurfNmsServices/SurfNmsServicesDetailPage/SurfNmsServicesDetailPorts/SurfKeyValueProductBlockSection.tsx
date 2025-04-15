@@ -18,6 +18,7 @@ export const SurfKeyValueProductBlockSection: FC<
                 <WfoProductBlockKeyValueRow
                     key={fieldValue.field}
                     fieldValue={fieldValue}
+                    allFieldValues={fieldValues}
                 />
             ))}
         </>
