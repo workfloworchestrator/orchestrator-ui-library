@@ -23,13 +23,14 @@ const ripeDataApi = orchestratorApi.injectEndpoints({
                 baseQueryType: BaseQueryTypes.fetch,
             },
             transformResponse: (response: RipeDataApiResponse): RipeData => {
-                if (response.objects.object.length > 1) {
+                const responseObject = response.objects.object;
+                if (responseObject.length > 1) {
                     console.error(
                         `The RipeData query returned ${response.objects.object.length} results but expected 1`,
                     );
                 }
 
-                return response.objects.object[0];
+                return responseObject[0];
             },
         }),
     }),

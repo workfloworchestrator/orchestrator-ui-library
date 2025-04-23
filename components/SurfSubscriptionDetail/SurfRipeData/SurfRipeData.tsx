@@ -19,7 +19,7 @@ export type SurfRipeDataProps = {
 };
 
 export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, prefixId }) => {
-    const [isExpanded, setIsExpanded] = useState(false);
+    const [isExpanded, setIsExpanded] = useState<boolean>(false);
     const [getRipeDataForRange, { data, error }] =
         useLazyGetRipeDataForRangeQuery();
 
