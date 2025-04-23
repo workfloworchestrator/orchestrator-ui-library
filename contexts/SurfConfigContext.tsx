@@ -30,7 +30,6 @@ const emptySurfConfig: SurfConfig = {
     },
     jiraAppBaseUrl: '',
     nmsApiBaseUrl: '',
-    ripeProxyBaseUrl: '',
 };
 
 export const SurfConfigContext = createContext<SurfConfig>(emptySurfConfig);

@@ -10,16 +10,15 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useLazyGetRipeDataForRangeQuery } from '@/rtk/endpoints/ripeData';
-import { getFirstIpWithPrefixFromString } from '@/utils';
 
 import { SurfRipeKeyValueTable } from './SurfRipeKeyValueTable';
 
 export type SurfRipeDataProps = {
     value: ReactNode;
-    range: string;
+    prefixId: number;
 };
 
-export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, range }) => {
+export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, prefixId }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const [getRipeDataForRange, { data, error }] =
         useLazyGetRipeDataForRangeQuery();
@@ -30,7 +29,7 @@ export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, range }) => {
 
     const handleExpandChange = (isExpanded: boolean) => {
         setIsExpanded(isExpanded);
-        getRipeDataForRange(range);
+        getRipeDataForRange(prefixId.toString());
     };
 
     return (
@@ -55,21 +54,19 @@ export const ripeDataRenderFunction: ValueOverrideFunction = (
         return null;
     }
 
-    const titleValue = allFieldValues.find(
+    const ipamPrefixIdFieldValue = allFieldValues.find(
         (fieldValue) =>
-            fieldValue.field === 'title' &&
-            typeof fieldValue.value === 'string',
+            fieldValue.field === 'ipamPrefixId' &&
+            typeof fieldValue.value === 'number',
     ) as FieldValue | undefined;
 
-    const title =
-        typeof titleValue?.value === 'string' ? titleValue.value : undefined;
+    const prefixId =
+        typeof ipamPrefixIdFieldValue?.value === 'number'
+            ? ipamPrefixIdFieldValue.value
+            : undefined;
 
-    // Todo: temporary parsing title string to get ip range. Waiting for backend ticket:
-    // https://git.ia.surfsara.nl/netdev/automation/projects/orchestrator/-/issues/2303
-    const parsedIpWithPrefix = title && getFirstIpWithPrefixFromString(title);
-
-    return parsedIpWithPrefix ? (
-        <SurfRipeData value={fieldValue.value} range={parsedIpWithPrefix} />
+    return prefixId ? (
+        <SurfRipeData value={fieldValue.value} prefixId={prefixId} />
     ) : (
         <EuiBadge>{fieldValue.value.toString()}</EuiBadge>
     );

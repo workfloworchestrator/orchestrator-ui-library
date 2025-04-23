@@ -418,7 +418,6 @@ export type SurfConfig = {
         traceSampleRate: string;
     };
     jiraAppBaseUrl: string;
-    ripeProxyBaseUrl: string;
 };
 
 export enum ApiName {
@@ -427,7 +426,6 @@ export enum ApiName {
     GRAPHQL_NMS_PARSER = 'graphqlNmsParser',
     GRAPHQL_FEDERATION = 'graphqlFederation',
     NMS = 'nms',
-    RIPE_PROXY = 'ripeProxy',
 }
 
 export enum CimCacheTags {

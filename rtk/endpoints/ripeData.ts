@@ -2,10 +2,9 @@ import {
     BaseQueryTypes,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 import { RIPE_INETNUM_PATH } from '@/constants-surf';
-import { ApiName, RipeData } from '@/types';
+import { RipeData } from '@/types';
 
 export type RipeDataApiResponse = {
     objects: {
@@ -16,12 +15,11 @@ export type RipeDataApiResponse = {
 const ripeDataApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
         getRipeDataForRange: builder.query<RipeData, string>({
-            query: (range: string) => ({
-                url: `${RIPE_INETNUM_PATH}/${range}`,
+            query: (prefixId: string) => ({
+                url: `${RIPE_INETNUM_PATH}/${prefixId}`,
                 method: 'GET',
             }),
             extraOptions: {
-                apiName: ApiName.RIPE_PROXY,
                 baseQueryType: BaseQueryTypes.fetch,
             },
             transformResponse: (response: RipeDataApiResponse): RipeData => {

@@ -77,8 +77,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
         JIRA_APPLICATION_URL,
         NMS_API_HOST,
         NMS_API_PATH,
-        RIPE_PROXY_HOST,
-        RIPE_PROXY_PATH,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
         'CIM_API_PATH',
@@ -98,15 +96,12 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'JIRA_APPLICATION_URL',
         'NMS_API_HOST',
         'NMS_API_PATH',
-        'RIPE_PROXY_HOST',
-        'RIPE_PROXY_PATH',
     ]);
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
     const nmsApiBaseUrl = `${NMS_API_HOST}${NMS_API_PATH}`;
     const federationGraphqlEndpoint = `${FEDERATION_GRAPHQL_HOST}${FEDERATION_GRAPHQL_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
-    const ripeProxyBaseUrl = `${RIPE_PROXY_HOST}${RIPE_PROXY_PATH}`;
 
     return {
         cimApiBaseUrl,
@@ -127,6 +122,5 @@ export const getInitialSurfConfig = (): SurfConfig => {
         },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,
         nmsApiBaseUrl: nmsApiBaseUrl,
-        ripeProxyBaseUrl: ripeProxyBaseUrl,
     };
 };

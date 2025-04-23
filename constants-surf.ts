@@ -58,4 +58,5 @@ export const IMS_INTERNAL_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/internal_port_by_
 export const IMS_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/port_by_ims_port`;
 
 // RIPE
-export const RIPE_INETNUM_PATH = '/inet';
+export const RIPE_BASE_PATH = '/surf/ripe';
+export const RIPE_INETNUM_PATH = `${RIPE_BASE_PATH}/inet/:ipam_prefix_id`;
