@@ -59,6 +59,7 @@ env:
   USE_THEME_TOGGLE: "true"
   SHOW_WORKFLOW_INFORMATION_LINK: "true"
   WORKFLOW_INFORMATION_LINK_URL: "https://confluence.ia.surf.nl/display/SURFNOC/"
+  NMS_PARSER_GRAPHQL_PATH: "/nms/endpoint/private/graphql"
 
 opa:
   enabled: false
