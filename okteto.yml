@@ -27,6 +27,7 @@ deploy:
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl/jira/" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_NMS_PARSER_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}" >> $OKTETO_ENV
           echo "DEFAULT_OIDC_CONF_FULL_WELL_KNOWN_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
@@ -41,6 +42,7 @@ deploy:
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://netwerkdashboard.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl/jira/" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_NMS_PARSER_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_SECRET=${K8S_ORCHUI_OAUTH2_CLIENT_SECRET}" >> $OKTETO_ENV
           echo "DEFAULT_OIDC_CONF_FULL_WELL_KNOWN_URL=https://oidc-proxy.dev.automation.surf.net/api/v1/auth/.well-known/openid-configuration" >> $OKTETO_ENV
@@ -97,6 +99,8 @@ deploy:
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL:-$DEFAULT_NETWORK_DASHBOARD_BASE_URL}"
         --set env.FEDERATION_GRAPHQL_HOST="${FEDERATION_GRAPHQL_HOST:-$DEFAULT_FEDERATION_GRAPHQL_HOST}"
         --set env.FEDERATION_GRAPHQL_PATH="${FEDERATION_GRAPHQL_PATH:-/endpoint/graphql}"
+        --set env.NMS_PARSER_GRAPHQL_HOST="${NMS_PARSER_GRAPHQL_HOST:-$DEFAULT_NMS_PARSER_GRAPHQL_HOST}"
+        --set env.NMS_PARSER_GRAPHQL_PATH="${NMS_PARSER_GRAPHQL_PATH:-/nms-api/endpoint/private/graphql"
         --set env.CIM_GRAPHQL_PATH="${CIM_GRAPHQL_PATH:-/cim/graphql}"
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.NEXTAUTH_PROVIDER_ID="${NEXTAUTH_PROVIDER_ID:-keycloak}"
