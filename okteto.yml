@@ -100,7 +100,7 @@ deploy:
         --set env.FEDERATION_GRAPHQL_HOST="${FEDERATION_GRAPHQL_HOST:-$DEFAULT_FEDERATION_GRAPHQL_HOST}"
         --set env.FEDERATION_GRAPHQL_PATH="${FEDERATION_GRAPHQL_PATH:-/endpoint/graphql}"
         --set env.NMS_PARSER_GRAPHQL_HOST="${NMS_PARSER_GRAPHQL_HOST:-$DEFAULT_NMS_PARSER_GRAPHQL_HOST}"
-        --set env.NMS_PARSER_GRAPHQL_PATH="${NMS_PARSER_GRAPHQL_PATH:-/nms-api/endpoint/private/graphql"
+        --set env.NMS_PARSER_GRAPHQL_PATH="${NMS_PARSER_GRAPHQL_PATH:-/nms-api/endpoint/private/graphql}"
         --set env.CIM_GRAPHQL_PATH="${CIM_GRAPHQL_PATH:-/cim/graphql}"
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.NEXTAUTH_PROVIDER_ID="${NEXTAUTH_PROVIDER_ID:-keycloak}"
