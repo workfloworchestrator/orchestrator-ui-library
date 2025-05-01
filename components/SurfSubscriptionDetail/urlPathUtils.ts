@@ -39,7 +39,7 @@ export const getGrafanaPath = (subscription: SubscriptionDetail) => {
             );
             return `d/000000020/?&var-Hostname=${nodeName}.dcn.surf.net`;
         }
-        return `d/v6yLvaQmk/surfnet8-subscription-id?orgId=1&refresh=30s&var-datasource=SURFnet-Subscriptions&var-measurement=NetworkMeasurements_bps_5min&var-subid=${subscription.subscriptionId}`;
+        return `d/aejnug1xf2yv4c/var-SUBSCRIPTIONID=${subscription.subscriptionId}`;
     }
     return undefined;
 };
