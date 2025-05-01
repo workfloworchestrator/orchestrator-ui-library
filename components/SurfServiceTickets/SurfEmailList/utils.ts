@@ -8,7 +8,8 @@ export const generateEmailName = (
     const subject = sentEmail.emails[0]?.subject ?? '';
     if (sentEmail.log_type === ServiceTicketLogType.UPDATE) {
         const updateIndex = allUpdateEmails.length - index;
-        return `UPDATE#${updateIndex} - ${subject}`;
+        const updateSubject = subject && `- ${subject}`;
+        return `UPDATE#${updateIndex} ${updateSubject}`;
     }
     return subject;
 };

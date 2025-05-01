@@ -87,6 +87,11 @@ export const getStyles = ({ theme }: WfoTheme) => {
         },
     });
 
+    const deletedEmailStyle = css({
+        color: theme.colors.subduedText,
+        backgroundColor: theme.colors.lightestShade,
+    });
+
     return {
         sendEmailButtonStyle,
         stepDurationStyle,
@@ -100,6 +105,7 @@ export const getStyles = ({ theme }: WfoTheme) => {
         stepRowStyle,
         stepSpacerStyle,
         recipientButtonStyle,
+        deletedEmailStyle,
         getStepHeaderStyle,
         getStepToggleExpandStyle,
     };

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiSpacer, EuiText } from '@elastic/eui';
+import { EuiCallOut, EuiSpacer, EuiText } from '@elastic/eui';
 
 import { SurfEmailList } from '@/components/SurfServiceTickets/SurfEmailList/SurfEmailList';
 import {
@@ -14,6 +14,7 @@ import {
     EmailStep,
     ServiceTicketLogType,
     ServiceTicketProcessState,
+    ServiceTicketType,
     ServiceTicketWithDetails,
 } from '@/types';
 
@@ -133,9 +134,26 @@ export const SurfServiceTicketSentEmails = ({
             isExpanded: true,
         }));
 
+    const MajorDisruptionNotification = () => {
+        return serviceTicketDetail.type ===
+            ServiceTicketType.MAJOR_DISRUPTION ? (
+            <>
+                <EuiCallOut
+                    title={t('majorDisruptionNotification')}
+                    color="warning"
+                    iconType="alert"
+                ></EuiCallOut>
+                <EuiSpacer />
+            </>
+        ) : (
+            <></>
+        );
+    };
+
     return (
         <>
             <EuiSpacer />
+            <MajorDisruptionNotification />
             <SurfEmailList
                 stepListItems={stepListItems}
                 onToggleExpandStepListItem={toggleExpandedStateStepListItem}

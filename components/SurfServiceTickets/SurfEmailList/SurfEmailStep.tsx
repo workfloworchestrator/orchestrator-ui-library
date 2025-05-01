@@ -17,7 +17,7 @@ import { SurfAvatar } from '@/components/SurfAvatar/SurfAvatar';
 import { SurfEmailStepContent } from '@/components/SurfServiceTickets/SurfEmailList/SurfEmailStepContent';
 import { getStyles } from '@/components/SurfServiceTickets/SurfEmailList/styles';
 import { getUniqueCustomersFromEmails } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
-import { EmailListItem } from '@/types';
+import { EmailListItem, ServiceTicketLogType } from '@/types';
 
 export interface WfoEmailStepProps {
     emailListItem: EmailListItem;
@@ -41,6 +41,7 @@ export const SurfEmailStep = React.forwardRef(
             stepListContentBoldTextStyle,
             stepDurationStyle,
             stepRowStyle,
+            deletedEmailStyle,
             getStepToggleExpandStyle,
         } = useWithOrchestratorTheme(getStyles);
 
@@ -57,17 +58,25 @@ export const SurfEmailStep = React.forwardRef(
 
         return (
             <div ref={ref}>
-                <EuiPanel>
+                <EuiPanel css={!hasStepContent && deletedEmailStyle}>
                     <EuiFlexGroup
                         css={getStepHeaderStyle(hasStepContent)}
                         onClick={() => hasStepContent && onToggleStepDetail()}
                     >
                         <SurfAvatar
-                            stepStatus={step.status}
+                            stepStatus={
+                                hasStepContent
+                                    ? step.status
+                                    : ServiceTicketLogType.CLOSE
+                            }
                             icon={<WfoContactEnvelopeFill />}
                             extraIcon={
                                 <WfoCheckmarkCircleFill
-                                    color={theme.colors.success}
+                                    color={
+                                        hasStepContent
+                                            ? theme.colors.success
+                                            : theme.colors.disabled
+                                    }
                                 />
                             }
                         />
@@ -86,9 +95,11 @@ export const SurfEmailStep = React.forwardRef(
                                         grow={0}
                                         css={stepHeaderRightStyle}
                                     >
-                                        <EuiText css={stepDurationStyle}>
-                                            {stepShowLabel}
-                                        </EuiText>
+                                        {hasStepContent && (
+                                            <EuiText css={stepDurationStyle}>
+                                                {stepShowLabel}
+                                            </EuiText>
+                                        )}
                                     </EuiFlexItem>
                                     <EuiFlexItem
                                         grow={0}

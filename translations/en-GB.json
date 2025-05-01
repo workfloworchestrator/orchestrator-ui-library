@@ -128,7 +128,8 @@
                         "show": "Show",
                         "recipientsLabel": "Recipient(s)",
                         "recipient": "recipient",
-                        "recipients": "recipients"
+                        "recipients": "recipients",
+                        "majorDisruptionNotification": "For major disruption service tickets only the last sent email is stored in the DB. All previous emails are being deleted. The content of this email can be read in the last email"
                     }
                 },
                 "buttons": {
