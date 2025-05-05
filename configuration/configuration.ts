@@ -77,6 +77,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         JIRA_APPLICATION_URL,
         NMS_API_HOST,
         NMS_API_PATH,
+        GNMI_WEBSOCKET_URL,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
         'CIM_API_PATH',
@@ -96,6 +97,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'JIRA_APPLICATION_URL',
         'NMS_API_HOST',
         'NMS_API_PATH',
+        'GNMI_WEBSOCKET_URL',
     ]);
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
@@ -122,5 +124,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
         },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,
         nmsApiBaseUrl: nmsApiBaseUrl,
+        gnmiWebsocketUrl: GNMI_WEBSOCKET_URL,
     };
 };

@@ -207,6 +207,8 @@
                     "linkMember": "Link member",
                     "noSubscriptionDescription": "No subscription description",
                     "noSubscriptionFound": "No subscription found",
+                    "adminStatus": "Admin status",
+                    "operationalStatus": "Operational status",
                     "actionsContextMenu": {
                         "notAuthorized": "You are not authorized to perform this action.",
                         "loadingActions": "Loading actions...",

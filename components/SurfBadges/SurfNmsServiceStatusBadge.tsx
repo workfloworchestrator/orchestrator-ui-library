@@ -25,30 +25,34 @@ export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
 
         switch (status.toUpperCase()) {
             case NmsServiceStatus.UP:
-                return {
-                    badgeColor: toSecondaryColor(success),
-                    textColor: successText,
-                };
+                return (
+                    <WfoBadge
+                        textColor={successText}
+                        color={toSecondaryColor(success)}
+                        size={size}
+                    >
+                        UP
+                    </WfoBadge>
+                );
             case NmsServiceStatus.DOWN:
-                return {
-                    badgeColor: toSecondaryColor(danger),
-                    textColor: dangerText,
-                };
+                return (
+                    <WfoBadge
+                        textColor={dangerText}
+                        color={toSecondaryColor(danger)}
+                        size={size}
+                    >
+                        DN
+                    </WfoBadge>
+                );
             case NmsServiceStatus.NOT_AVAILABLE:
             default:
-                return {
-                    badgeColor: lightShade,
-                    textColor: text,
-                };
+                return (
+                    <WfoBadge textColor={text} color={lightShade} size={size}>
+                        NA
+                    </WfoBadge>
+                );
         }
     };
 
-    const { badgeColor, textColor } =
-        getBadgeColorFromNmsServiceStatus(serviceStatus);
-
-    return (
-        <WfoBadge textColor={textColor} color={badgeColor} size={size}>
-            {serviceStatus.toUpperCase()}
-        </WfoBadge>
-    );
+    return getBadgeColorFromNmsServiceStatus(serviceStatus);
 };

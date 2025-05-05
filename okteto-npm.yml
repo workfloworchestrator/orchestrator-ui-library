@@ -20,6 +20,8 @@ deploy:
           echo "DEFAULT_BACKEND_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_NMS_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_GNMI_WEBSOCKET_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NMS_PARSER_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
@@ -34,6 +36,7 @@ deploy:
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://orchestrator.dev.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NMS_API_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_GNMI_WEBSOCKET_URL=wss://api.dev.automation.surf.net/gnmi/ws/nodes" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://netwerkdashboard.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NMS_PARSER_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
@@ -76,6 +79,7 @@ deploy:
         --set env.ORCHESTRATOR_GRAPHQL_HOST="${ORCHESTRATOR_GRAPHQL_HOST:-$DEFAULT_BACKEND_URL}"
         --set env.ORCHESTRATOR_GRAPHQL_PATH="${ORCHESTRATOR_GRAPHQL_PATH:-/api/graphql}"
         --set env.ORCHESTRATOR_WEBSOCKET_URL="${ORCHESTRATOR_WEBSOCKET_URL:-$DEFAULT_ORCHESTRATOR_WEBSOCKET_URL}"
+        --set env.GNMI_WEBSOCKET_URL="${GNMI_WEBSOCKET_URL:-$DEFAULT_GNMI_WEBSOCKET_URL}"
         --set env.CIM_API_HOST="${CIM_API_HOST:-$DEFAULT_CIM_API_HOST}"
         --set env.CIM_API_PATH="${CIM_API_PATH:-/cim}"
         --set env.NMS_API_HOST="${NMS_API_HOST:-$DEFAULT_NMS_API_HOST}"

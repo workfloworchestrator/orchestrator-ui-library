@@ -15,14 +15,16 @@ import {
 
 import {
     ProductType,
-    SurfNmsServiceStatusBadge,
     WfoNestedTable,
     mapNmsPortsToNmsPortTableListItems,
 } from '@/components';
+import { SurfNmsPortStatusBadges } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/SurfNmsPortStatusBadges';
+import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
 import { PORT_SPEED_VCG } from '@/constants-surf';
-import { NmsChassisPort, NmsPortTableColumns, NmsServiceStatus } from '@/types';
+import { useStreamPortStatus } from '@/rtk/endpoints/gnmiWebsocket';
+import { NmsChassisPort, NmsPortTableColumns } from '@/types';
 
-import { portComparator } from '../utils';
+import { getInterfaces, portComparator } from '../utils';
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
@@ -39,6 +41,12 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const tCommon = useTranslations('common');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
+    const interfaces = getInterfaces(ports ?? []);
+    const portsCount = ports.length;
+    const { data: portStatuses = [], isFetching: statusesFetching } =
+        useStreamPortStatus(interfaces, portsCount, `${chassisNameQuery}`);
+    const statusesLoading =
+        portStatuses.length < portsCount * 2 || statusesFetching;
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
@@ -51,11 +59,15 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         status: {
             columnType: ColumnType.DATA,
             label: t('status'),
-            width: '55px',
+            width: '150px',
             isFilterable: false,
             isSortable: false,
-            renderData: (cellValue) => (
-                <SurfNmsServiceStatusBadge serviceStatus={cellValue} />
+            renderData: ({ adminStatus, operationalStatus }) => (
+                <SurfNmsPortStatusBadges
+                    adminStatus={adminStatus}
+                    operationalStatus={operationalStatus}
+                    statusesLoading={statusesLoading}
+                />
             ),
         },
         subscriptionId: {
@@ -116,12 +128,15 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         portComparator(left.port, right.port),
     );
 
+    const portsWithStatuses = mergePortsWithStatus(sortedData, portStatuses);
+
     const startExport = () => {
         const portsStringified: StringifyObject<
             Partial<NmsPortTableColumns>
-        >[] = sortedData.map((nmsPort) => ({
+        >[] = portsWithStatuses.map((nmsPort) => ({
             port: nmsPort.port,
-            status: nmsPort.status ?? NmsServiceStatus.NOT_AVAILABLE,
+            adminStatus: nmsPort.status.adminStatus,
+            operationalStatus: nmsPort.status.operationalStatus,
             subscriptionId: nmsPort.subscriptionId ?? '',
             description: nmsPort.description,
             speed: nmsPort.speed,
@@ -134,7 +149,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             'customer',
             'productType',
             'port',
-            'status',
+            'adminStatus',
+            'operationalStatus',
             'subscriptionId',
             'description',
             'speed',
@@ -163,7 +179,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             <EuiSpacer size="xs" />
 
             <WfoNestedTable
-                data={sortedData}
+                data={portsWithStatuses}
                 columnConfig={columns}
                 canExpandPredicate={(row) => !!row.subscriptionId}
                 isLoading={isFetching}

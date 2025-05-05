@@ -57,6 +57,8 @@ export const IMS_SERVICE_BY_IMS_SERVICE_ID_PATH = `${IMS_BASE_PATH}/service_by_i
 export const IMS_INTERNAL_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/internal_port_by_ims_port`;
 export const IMS_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/port_by_ims_port`;
 
+// GNMI
+export const PATH_METRICS_PORT_STATUS = '/metrics/port-status';
 // RIPE
 export const RIPE_BASE_PATH = '/surf/ripe';
 export const RIPE_INETNUM_PATH = `${RIPE_BASE_PATH}/inet/:ipam_prefix_id`;

@@ -206,6 +206,8 @@
                     "linkMember": "Link member",
                     "noSubscriptionDescription": "Geen subscription omschrijving",
                     "noSubscriptionFound": "Subscription niet gevonden",
+                    "adminStatus": "Admin status",
+                    "operationalStatus": "Operationele status",
                     "actionsContextMenu": {
                         "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren.",
                         "loadingActions": "Acties laden...",

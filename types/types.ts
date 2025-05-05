@@ -418,6 +418,7 @@ export type SurfConfig = {
         traceSampleRate: string;
     };
     jiraAppBaseUrl: string;
+    gnmiWebsocketUrl: string;
 };
 
 export enum ApiName {
@@ -426,6 +427,7 @@ export enum ApiName {
     GRAPHQL_NMS_PARSER = 'graphqlNmsParser',
     GRAPHQL_FEDERATION = 'graphqlFederation',
     NMS = 'nms',
+    GNMI = 'gnmi',
 }
 
 export enum CimCacheTags {
@@ -517,6 +519,7 @@ export type NmsNodeChassis = {
 
 export type NmsChassisPort = {
     subscriptionId: string | null;
+    status: NmsPortStatuses;
     speed: string | null;
     portId: number;
     patch: string | null;
@@ -537,10 +540,15 @@ export type NmsChassisPort = {
     };
 };
 
+export type NmsPortStatuses = {
+    adminStatus: NmsServiceStatus;
+    operationalStatus: NmsServiceStatus;
+};
+
 export type NmsPortTableColumns = {
     subscriptionId: string | null;
     port: string;
-    status: NmsServiceStatus;
+    status: NmsPortStatuses;
     description: string;
     patch: string;
     speed: string;
@@ -604,10 +612,11 @@ export enum NmsServiceStatus {
 
 export type NmsCustomerPortTableColumns = Pick<
     NmsPortTableColumns,
-    'port' | 'status' | 'subscriptionId' | 'description' | 'patch' | 'speed'
+    'port' | 'subscriptionId' | 'description' | 'patch' | 'speed'
 > & {
     chassis: string;
     customerDescription: string;
+    status: NmsServiceStatus;
     services: NmsPortService[];
 };
 

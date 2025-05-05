@@ -20,12 +20,13 @@ import {
     VlansForPortSubscriptionQueryVariables,
     useGetVlansForPortSubscriptionQuery,
 } from '@/rtk/endpoints/vlanRangesForPort';
-import { NmsPortTableColumns } from '@/types';
+import { NmsPortTableColumns, NmsServiceStatus } from '@/types';
 
 export type NmsPortTableExpandedRowColumns = Pick<
     NmsPortTableColumns,
-    'description' | 'status'
+    'description'
 > & {
+    status: NmsServiceStatus;
     vlanRange: string;
     subscriptionId?: string;
     inUseBy: NmsPortTableExpandedRowColumns[];
