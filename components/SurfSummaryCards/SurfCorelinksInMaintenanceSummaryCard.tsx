@@ -8,7 +8,10 @@ import {
     SortOrder,
     Subscription,
     SummaryCardStatus,
+    WfoQueryParams,
+    WfoSubscriptionListTab,
     WfoSummaryCard,
+    getUrlWithQueryParams,
     optionalArrayMapper,
     useGetSubscriptionSummaryListQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -42,6 +45,12 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
         return null;
     }
 
+    const queryParams = {
+        [WfoQueryParams.SORT_BY]: 'field-startDate_order-DESC',
+        [WfoQueryParams.QUERY_STRING]: 'maintenance_mode true',
+        [WfoQueryParams.ACTIVE_TAB]: WfoSubscriptionListTab.ACTIVE,
+    };
+
     return (
         <WfoSummaryCard
             headerTitle={t('headerTitle')}
@@ -54,7 +63,7 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
             )}
             button={{
                 name: t('buttonText'),
-                url: `${PATH_SUBSCRIPTIONS}?sortBy=field-startDate_order-DESC&queryString="maintenance_mode+true"&activeTab=ACTIVE`,
+                url: getUrlWithQueryParams(PATH_SUBSCRIPTIONS, queryParams),
             }}
             isLoading={isLoading}
             isFetching={isFetching}
