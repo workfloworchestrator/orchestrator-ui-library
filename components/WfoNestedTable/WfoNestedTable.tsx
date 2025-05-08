@@ -70,10 +70,10 @@ export const WfoNestedTable = <T extends object>({
             renderControl: (row) => {
                 if (canExpandPredicate(row)) {
                     const indexKey = row[uniqueRowId];
-                    const isExpanded =
-                        uniqueRowIdToExpandedRowMap.hasOwnProperty(
-                            indexKey?.toString() ?? '',
-                        );
+                    const isExpanded = Object.prototype.hasOwnProperty.call(
+                        uniqueRowIdToExpandedRowMap,
+                        indexKey?.toString() ?? '',
+                    );
 
                     return indexKey ? (
                         <EuiButtonIcon

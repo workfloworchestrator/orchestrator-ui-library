@@ -74,7 +74,8 @@ export const useNestedRows = <T extends object>({
                     return null;
                 }
 
-                const isExpanded = uniqueRowIdToExpandedRowMap.hasOwnProperty(
+                const isExpanded = Object.prototype.hasOwnProperty.call(
+                    uniqueRowIdToExpandedRowMap,
                     rowId.toString(),
                 );
 

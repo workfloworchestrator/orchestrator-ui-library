@@ -137,7 +137,7 @@ export const makeDescriptionListItem = (
     jsonValue: string,
 ): DescriptionListItem => {
     switch (attr) {
-        case 'circuits':
+        case 'circuits': {
             const ciruitNames = JSON.parse(jsonValue).map(
                 (circuit: IMSCircuit) =>
                     `"${circuit.ims_circuit_name || '???'}"`,
@@ -147,13 +147,15 @@ export const makeDescriptionListItem = (
                 title: 'circuits',
                 description: `[${ciruitNames.join(', ')}]`,
             };
-        case 'subscription_info':
+        }
+        case 'subscription_info': {
             const subscriptionDescription =
                 JSON.parse(jsonValue).description || '???';
             return {
                 title: 'description',
                 description: subscriptionDescription,
             };
+        }
         default:
             return { title: attr, description: jsonValue };
     }

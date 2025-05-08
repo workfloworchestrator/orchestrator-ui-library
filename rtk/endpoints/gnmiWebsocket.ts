@@ -79,6 +79,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                         console.error(
                             'Invalid GNMI port status message:',
                             event.data,
+                            e,
                         );
                     }
                 };

@@ -61,7 +61,7 @@ export const SurfErrorMonitoringProvider: FC<
 
     useEffect(() => {
         initializeSentry();
-    }, []);
+    });
 
     const wfoErrorMonitoring: WfoErrorMonitoring = {
         reportError: (error) =>
