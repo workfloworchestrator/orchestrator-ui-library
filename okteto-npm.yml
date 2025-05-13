@@ -21,7 +21,7 @@ deploy:
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NMS_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
-          echo "DEFAULT_GNMI_WEBSOCKET_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_GNMI_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/gnmi/ws/nodes" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_FEDERATION_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_NMS_PARSER_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
