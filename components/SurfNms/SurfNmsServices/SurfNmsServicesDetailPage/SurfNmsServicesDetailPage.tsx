@@ -45,10 +45,9 @@ export const SurfNmsServicesDetailPage = () => {
         withDefault(StringParam, ServiceDetailTab.PORTS),
     );
 
-    const { data, isLoading, isFetching, isError } =
-        useGetSubscriptionDetailQuery({
-            subscriptionId,
-        });
+    const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
+        subscriptionId,
+    });
 
     const { data: plannedWorkData, isLoading: isPlannedWorkLoading } =
         useGetPlannedWorkForServiceQuery({
@@ -122,7 +121,6 @@ export const SurfNmsServicesDetailPage = () => {
                     {activeTab === ServiceDetailTab.GENERAL && (
                         <SurfNmsServiceDetailGeneral
                             subscriptionDetail={subscriptionDetail}
-                            isFetching={isFetching}
                         />
                     )}
                     {activeTab === ServiceDetailTab.RELATED_SERVICES && (

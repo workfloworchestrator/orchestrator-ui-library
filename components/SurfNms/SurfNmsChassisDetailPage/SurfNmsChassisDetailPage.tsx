@@ -204,7 +204,6 @@ export const SurfNmsChassisDetailPage = () => {
             {activeTab === NmsChassisDetailTab.GENERAL &&
                 (chassisSubscription && imsNodeId ? (
                     <SurfNmsChassisGeneralPage
-                        isFetching={isChassisDetailFetching}
                         chassisSubscription={chassisSubscription}
                         chassisName={chassisName}
                         imsNodeId={imsNodeId}

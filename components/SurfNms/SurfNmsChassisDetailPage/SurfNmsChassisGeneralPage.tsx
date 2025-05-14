@@ -29,7 +29,6 @@ import { SurfConfigContext } from '@/contexts';
 import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
 
 interface SurfNmsChassisGeneralPageProps {
-    isFetching: boolean;
     chassisSubscription: SubscriptionDetail;
     chassisName: string;
     imsNodeId: string;
@@ -39,7 +38,6 @@ const GRAFANA_LINK_TITLE = 'Grafana';
 const IMS_LINK_TITLE = 'IMS';
 
 export const SurfNmsChassisGeneralPage = ({
-    isFetching,
     chassisSubscription,
     imsNodeId,
     chassisName,
@@ -77,12 +75,7 @@ export const SurfNmsChassisGeneralPage = ({
         },
         {
             key: tDetail('insync'),
-            value: (
-                <WfoInSyncField
-                    subscriptionDetail={chassisSubscription}
-                    isFetching={isFetching}
-                />
-            ),
+            value: <WfoInSyncField subscriptionDetail={chassisSubscription} />,
         },
         {
             key: t('chassisType'),

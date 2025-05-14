@@ -15,12 +15,11 @@ import { SurfNmsServiceDetailSection } from '../SurfNmsServiceDetailSection';
 
 export type SurfNmsServiceDetailGeneralProps = {
     subscriptionDetail: SubscriptionDetail;
-    isFetching: boolean;
 };
 
 export const SurfNmsServiceDetailGeneral: FC<
     SurfNmsServiceDetailGeneralProps
-> = ({ subscriptionDetail, isFetching }) => {
+> = ({ subscriptionDetail }) => {
     const { metadata, fixedInputs, product } = subscriptionDetail;
 
     const hasMetadata = Object.entries(metadata).length > 0;
@@ -32,7 +31,6 @@ export const SurfNmsServiceDetailGeneral: FC<
             node: (
                 <SurfNmsServiceDetailSection
                     subscriptionDetail={subscriptionDetail}
-                    isFetching={isFetching}
                 />
             ),
         },

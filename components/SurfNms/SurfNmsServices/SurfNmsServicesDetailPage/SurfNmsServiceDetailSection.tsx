@@ -17,12 +17,11 @@ import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 
 export type SurfNmsServiceDetailSectionProps = {
     subscriptionDetail: SubscriptionDetail;
-    isFetching: boolean;
 };
 
 export const SurfNmsServiceDetailSection: FC<
     SurfNmsServiceDetailSectionProps
-> = ({ subscriptionDetail, isFetching }) => {
+> = ({ subscriptionDetail }) => {
     const t = useTranslations('nms.services.general.detail');
 
     const {
@@ -86,12 +85,7 @@ export const SurfNmsServiceDetailSection: FC<
         },
         {
             key: t('insync'),
-            value: (
-                <WfoInSyncField
-                    subscriptionDetail={subscriptionDetail}
-                    isFetching={isFetching}
-                />
-            ),
+            value: <WfoInSyncField subscriptionDetail={subscriptionDetail} />,
         },
         {
             key: t('note'),
