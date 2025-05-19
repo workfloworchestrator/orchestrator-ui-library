@@ -7,6 +7,7 @@ import Head from 'next/head';
 import { QueryParamProvider } from 'use-query-params';
 
 import { EuiProvider, EuiThemeColorMode } from '@elastic/eui';
+import { EuiThemeAmsterdam } from '@elastic/eui';
 import {
     ColorModes,
     ConfirmationDialogContextWrapper,
@@ -114,6 +115,7 @@ function CustomApp({
                             <SessionProvider session={pageProps.session}>
                                 <SurfAuthWithPolicy>
                                     <EuiProvider
+                                        theme={EuiThemeAmsterdam}
                                         colorMode={themeMode}
                                         modify={defaultOrchestratorTheme}
                                     >
