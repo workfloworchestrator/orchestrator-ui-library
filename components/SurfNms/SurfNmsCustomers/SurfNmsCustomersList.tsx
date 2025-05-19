@@ -9,12 +9,10 @@ import {
     EuiSelectableOption,
     EuiText,
 } from '@elastic/eui';
-import {
-    useGetCustomersWithSubscriptionCountQuery,
-    useOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { useGetCustomersWithSubscriptionsQuery } from '@/rtk/endpoints/customers';
 
 interface SurfNmsCustomersListOption {
     shortcode?: string;
@@ -22,7 +20,7 @@ interface SurfNmsCustomersListOption {
 
 export const SurfNmsCustomersList = () => {
     const { theme } = useOrchestratorTheme();
-    const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
+    const { data, isLoading } = useGetCustomersWithSubscriptionsQuery();
     const router = useRouter();
 
     const handleClickCustomer = (shortcode: string) => {
