@@ -7,11 +7,9 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsPortSubscriptions } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscriptions';
 import { mapFlatStructureToNestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import {
-    NmsPortType,
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
 
@@ -199,15 +197,10 @@ export const SurfNmsServicesDetailPortsNew: FC<
         return <div>No data</div>;
     }
 
-    const nestedData = mapFlatStructureToNestedStructure<NmsPortType>([
-        {
-            id: 0,
-            parentId: null,
-            __typename: 'SERVICE',
-            description: data.description,
-        },
-        ...data.ports,
-    ]);
+    const nestedData = mapFlatStructureToNestedStructure<{
+        tags: string[];
+        data: object; // todo specify type
+    }>(data);
 
     // There is always 1 item in the array, that is the "service" and is the root of the tree
     // Todo: getting the first array item is a bit buggy
@@ -216,11 +209,11 @@ export const SurfNmsServicesDetailPortsNew: FC<
     //     NmsPortType
     // >;
 
-    const nmsService2 = nestedData.find((d) => d.__typename === 'SERVICE');
+    // const nmsService2 = nestedData.find((d) => d.__typename === 'SERVICE');
 
-    if (!nmsService2) {
-        return null;
-    }
+    // if (!nmsService2) {
+    //     return null;
+    // }
 
     return (
         <>
@@ -229,13 +222,15 @@ export const SurfNmsServicesDetailPortsNew: FC<
                 <>
                     <EuiSpacer size="xl" />
                     <div css={portGroupStyle}>
-                        <SurfNmsPortSubscriptions
-                            nestedStructureData={nmsService2.children}
-                        />
+                        {/*<SurfNmsPortSubscriptions*/}
+                        {/*    nestedStructureData={nmsService2.children}*/}
+                        {/*/>*/}
                     </div>
-                    <WfoJsonCodeBlock data={nmsService2} />
+                    <WfoJsonCodeBlock data={nestedData} />
                 </>
             )}
         </>
     );
+
+    // return <WfoJsonCodeBlock data={nestedData} />
 };

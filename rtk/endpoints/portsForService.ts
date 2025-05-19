@@ -44,38 +44,31 @@ fragment ServiceWithProductBlocks on SubscriptionInterface {
 
 export const portsForServicesQuery = `
 query MyQuery($subscriptionId: UUID!) {
-  servicePortsList(subscriptionId: $subscriptionId) {
-    ports {
-      ... on ParentType {
+  productBlocks(subscriptionId: $subscriptionId) {
+    data {
+      id
+      parent
+      tags
+      kv {
         __typename
-        id
-        description
-        parentId
-        subscriptionId
-      }
-      ... on PortType {
-        __typename
-        id
-        connector
-        fiberType
-        interface
-        nodeName
-        owner
-        parentId
-        patch
-        physicalPort
-        portMode
-        subscriptionId
-        title
-        vlanRange
+        ... on StrKeyValueType {
+          key
+          strValue:value
+        }
+        ... on IntKeyValueType {
+          key
+          intValue:value
+        }
+        ... on BoolKeyValueType {
+          key
+          boolValue:value
+        }
       }
     }
-    parentId
-    id
-    description
   }
 }
-`;
+
+`
 
 export type NmsPortType = NmsService | NmsPort | NmsPortSubscription;
 
@@ -134,21 +127,42 @@ export type NmsPortSubscription = {
 //     };
 
 // Return type from graphql
-export type ServicePortMetaData = FlatStructure<NmsPortType>;
-type PortsForServicesResult = {
-    servicePortsList: {
-        id: number;
-        parentId: number | null;
-        description: string;
-        ports: ServicePortMetaData[];
-    };
-};
+// export type ServicePortMetaData = FlatStructure<NmsPortType>;
+// type PortsForServicesResult = {
+//     servicePortsList: {
+//         id: number;
+//         parentId: number | null;
+//         description: string;
+//         ports: ServicePortMetaData[];
+//     };
+// };
+
+// Data from backend:
+type GqlStrKeyValueType = {__typename: 'StrKeyValueType'; strValue: string};
+type GqlIntKeyValueType = {__typename: 'IntKeyValueType'; intValue: number};
+type GqlBoolKeyValueType = {__typename: 'BoolKeyValueType'; boolValue: boolean};
+type GqlKeyValueType = {
+    key: string;
+} & (GqlStrKeyValueType | GqlIntKeyValueType | GqlBoolKeyValueType);
+
+export type PortsForServicesResult = {
+    productBlocks: {
+        data: FlatStructure<{
+            tags: string[];
+            type: string;
+            kv: GqlKeyValueType[];
+        }>[];
+    }
+}
 
 // Return type of the transformResponse()
-export type PortsForServicesResponse = Pick<
-    PortsForServicesResult['servicePortsList'],
-    'description' | 'ports' | 'id' | 'parentId'
->;
+export type PortsForServicesResponse = FlatStructure<{
+    tags: string[];
+    type: string;
+    data: {
+        [key: string]: string | number | boolean;
+    };
+}>[];
 
 export type NmsServiceDetailResponse = {
     subscription: NmsServiceDetail;
@@ -203,8 +217,68 @@ const portsForServicesApi = orchestratorApi.injectEndpoints({
                     baseQueryType: BaseQueryTypes.graphql,
                     apiName: ApiName.GRAPHQL_NMS_PARSER,
                 },
-                transformResponse: (response: PortsForServicesResult) =>
-                    response.servicePortsList,
+                transformResponse: (response: PortsForServicesResult) => {
+                    // map key values to assumed objects
+                    const resultProductBlocks = response.productBlocks.data.map(productBlockData => {
+                        const transformedKv = productBlockData.kv.map(kv => {
+                            switch (kv.__typename) {
+                                case 'StrKeyValueType':
+                                    return {
+                                        key: kv.key,
+                                        value: kv.strValue,
+                                    };
+                                case 'IntKeyValueType':
+                                    return {
+                                        key: kv.key,
+                                        value: kv.intValue,
+                                    };
+                                case 'BoolKeyValueType':
+                                    return {
+                                        key: kv.key,
+                                        value: kv.boolValue,
+                                    };
+                                default:
+                                    return {
+                                        key: 'noKey',
+                                        value: 'noValue',
+                                    };
+                            }
+                        })
+
+                        const { id, parent, tags} = productBlockData
+
+                        const wholeObject = {
+                            id,
+                            parent,
+                            tags,
+                            kv: transformedKv,
+                        }
+
+                        return wholeObject
+                    })
+
+                    // FlatStructure<{...}>[]
+                    const resultObj = resultProductBlocks.map(({ id, parent, tags, kv }) => {
+
+                        const toreturn: FlatStructure<{
+                            tags: string[]
+                            type: string
+                            data: {
+                                [p: string]: string | number | boolean
+                            }
+                        }> =  {
+                            id,
+                            parent,
+                            tags,
+                            type: tags[0],
+                            data: Object.fromEntries(kv.map(kv => [kv.key, kv.value]))
+                        }
+
+                        return toreturn
+                    })
+
+                    return resultObj;
+                },
                 // Todo: add cache tags
             }),
         };

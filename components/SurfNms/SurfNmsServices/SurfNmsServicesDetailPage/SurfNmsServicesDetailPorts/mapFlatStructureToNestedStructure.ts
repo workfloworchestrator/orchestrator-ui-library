@@ -1,6 +1,6 @@
 export type FlatStructure<T> = T & {
     id: number;
-    parentId: null | number;
+    parent: null | number;
 };
 
 export type NestedStructure<T, TChildren = T> = FlatStructure<T> & {
@@ -24,18 +24,18 @@ export const mapFlatStructureToNestedStructure = <T extends object>(
     dataWithChildren.forEach((item) => dataMap.set(item.id, item));
 
     dataWithChildren.forEach((item) => {
-        if (item.parentId === null) {
+        if (item.parent === null) {
             return;
         }
 
         const currentItem = dataMap.get(item.id);
-        const parentItem = dataMap.get(item.parentId);
+        const parentItem = dataMap.get(item.parent);
         if (currentItem && parentItem) {
             parentItem.children.push(currentItem);
         }
     });
 
     return Array.from(dataMap.values()).filter(
-        (item) => item.parentId === null,
+        (item) => item.parent === null,
     );
 };
