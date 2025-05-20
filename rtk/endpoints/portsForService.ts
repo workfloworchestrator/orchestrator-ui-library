@@ -10,6 +10,59 @@ import {
 import { FlatStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { ApiName, NmsServiceDetail } from '@/types';
 
+// Todo move to types
+export type SubscriptionProductBlock = {
+    type: 'SUBSCRIPTION';
+    data: {
+        [p: string]: string | number | boolean;
+    };
+};
+
+export type VcProductBlock = {
+    type: 'VC';
+    data: {
+        [p: string]: string | number | boolean;
+    };
+};
+
+export type SapProductBlock = {
+    type: 'SAP';
+    data: {
+        [p: string]: string | number | boolean;
+    };
+};
+
+export type PortProductBlock = {
+    type: 'PORT';
+    data: {
+        [p: string]: string | number | boolean;
+    };
+};
+
+export type ImsProductBlock = {
+    type: 'IMS';
+    data: {
+        [p: string]: string | number | boolean;
+    };
+};
+
+// This is some fallback, not sure what to do with it yet
+export type UnknownProductBlock = {
+    type: string;
+    data: {
+        [p: string]: string | number | boolean;
+    };
+};
+
+export type NmsProductBlock =
+    | SubscriptionProductBlock
+    | VcProductBlock
+    | SapProductBlock
+    | PortProductBlock
+    | ImsProductBlock
+    | UnknownProductBlock;
+// --- END ---
+
 export const serviceDetailQuery = `
     query ServiceDetail($subscriptionId: String!) {
         subscriptions(
@@ -67,8 +120,7 @@ query MyQuery($subscriptionId: UUID!) {
     }
   }
 }
-
-`
+`;
 
 export type NmsPortType = NmsService | NmsPort | NmsPortSubscription;
 
@@ -138,9 +190,12 @@ export type NmsPortSubscription = {
 // };
 
 // Data from backend:
-type GqlStrKeyValueType = {__typename: 'StrKeyValueType'; strValue: string};
-type GqlIntKeyValueType = {__typename: 'IntKeyValueType'; intValue: number};
-type GqlBoolKeyValueType = {__typename: 'BoolKeyValueType'; boolValue: boolean};
+type GqlStrKeyValueType = { __typename: 'StrKeyValueType'; strValue: string };
+type GqlIntKeyValueType = { __typename: 'IntKeyValueType'; intValue: number };
+type GqlBoolKeyValueType = {
+    __typename: 'BoolKeyValueType';
+    boolValue: boolean;
+};
 type GqlKeyValueType = {
     key: string;
 } & (GqlStrKeyValueType | GqlIntKeyValueType | GqlBoolKeyValueType);
@@ -152,8 +207,8 @@ export type PortsForServicesResult = {
             type: string;
             kv: GqlKeyValueType[];
         }>[];
-    }
-}
+    };
+};
 
 // Return type of the transformResponse()
 export type PortsForServicesResponse = FlatStructure<{
@@ -218,66 +273,65 @@ const portsForServicesApi = orchestratorApi.injectEndpoints({
                     apiName: ApiName.GRAPHQL_NMS_PARSER,
                 },
                 transformResponse: (response: PortsForServicesResult) => {
-                    // map key values to assumed objects
-                    const resultProductBlocks = response.productBlocks.data.map(productBlockData => {
-                        const transformedKv = productBlockData.kv.map(kv => {
-                            switch (kv.__typename) {
-                                case 'StrKeyValueType':
-                                    return {
-                                        key: kv.key,
-                                        value: kv.strValue,
-                                    };
-                                case 'IntKeyValueType':
-                                    return {
-                                        key: kv.key,
-                                        value: kv.intValue,
-                                    };
-                                case 'BoolKeyValueType':
-                                    return {
-                                        key: kv.key,
-                                        value: kv.boolValue,
-                                    };
-                                default:
-                                    return {
-                                        key: 'noKey',
-                                        value: 'noValue',
-                                    };
+                    const resultProductBlocks = response.productBlocks.data.map(
+                        (productBlockData) => {
+                            const transformedKv = productBlockData.kv.map(
+                                (kv) => {
+                                    switch (kv.__typename) {
+                                        case 'StrKeyValueType':
+                                            return {
+                                                key: kv.key,
+                                                value: kv.strValue,
+                                            };
+                                        case 'IntKeyValueType':
+                                            return {
+                                                key: kv.key,
+                                                value: kv.intValue,
+                                            };
+                                        case 'BoolKeyValueType':
+                                            return {
+                                                key: kv.key,
+                                                value: kv.boolValue,
+                                            };
+                                        default:
+                                            return {
+                                                key: 'noKey',
+                                                value: 'noValue',
+                                            };
+                                    }
+                                },
+                            );
+
+                            const { id, parent, tags } = productBlockData;
+                            return {
+                                id,
+                                parent,
+                                tags,
+                                kv: transformedKv,
+                            };
+                        },
+                    );
+
+                    return resultProductBlocks.map(
+                        (
+                            productBlocks,
+                        ): FlatStructure<
+                            NmsProductBlock & {
+                                tags: string[];
                             }
-                        })
-
-                        const { id, parent, tags} = productBlockData
-
-                        const wholeObject = {
-                            id,
-                            parent,
-                            tags,
-                            kv: transformedKv,
-                        }
-
-                        return wholeObject
-                    })
-
-                    // FlatStructure<{...}>[]
-                    const resultObj = resultProductBlocks.map(({ id, parent, tags, kv }) => {
-
-                        const toreturn: FlatStructure<{
-                            tags: string[]
-                            type: string
-                            data: {
-                                [p: string]: string | number | boolean
-                            }
-                        }> =  {
-                            id,
-                            parent,
-                            tags,
-                            type: tags[0],
-                            data: Object.fromEntries(kv.map(kv => [kv.key, kv.value]))
-                        }
-
-                        return toreturn
-                    })
-
-                    return resultObj;
+                        > => ({
+                            id: productBlocks.id,
+                            parent: productBlocks.parent,
+                            tags: productBlocks.tags,
+                            type: productBlocks.tags[0],
+                            data: Object.fromEntries(
+                                productBlocks.kv.map((kv) => [
+                                    kv.key,
+                                    kv.value,
+                                ]),
+                            ),
+                        }),
+                    );
                 },
                 // Todo: add cache tags
             }),

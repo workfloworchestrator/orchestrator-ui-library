@@ -10,6 +10,7 @@ import {
 import { mapFlatStructureToNestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import {
+    NmsProductBlock,
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
 
@@ -197,10 +198,11 @@ export const SurfNmsServicesDetailPortsNew: FC<
         return <div>No data</div>;
     }
 
-    const nestedData = mapFlatStructureToNestedStructure<{
-        tags: string[];
-        data: object; // todo specify type
-    }>(data);
+    const nestedData = mapFlatStructureToNestedStructure<
+        NmsProductBlock & {
+            tags: string[];
+        }
+    >(data);
 
     // There is always 1 item in the array, that is the "service" and is the root of the tree
     // Todo: getting the first array item is a bit buggy
