@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -11,7 +11,7 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
+import { useGetSurfConfig } from '@/contexts';
 import { IMSCircuit } from '@/types';
 
 interface WfoImpactedCustomersTableProps {
@@ -25,7 +25,7 @@ export const SurfImsCircuitsTable = ({
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactCustomerTable',
     );
     const { theme } = useOrchestratorTheme();
-    const { imsBaseUrl } = useContext(SurfConfigContext);
+    const { imsBaseUrl } = useGetSurfConfig();
     const imsLink = imsBaseUrl.concat('/form', '/circuit', '/');
 
     const imsCircuitsTableColumns: WfoTableColumnConfig<IMSCircuit> = {

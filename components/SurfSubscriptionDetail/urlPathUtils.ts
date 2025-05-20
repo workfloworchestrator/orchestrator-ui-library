@@ -23,6 +23,7 @@ export const getProductTypeFromString = (
 
 export const getGrafanaPath = (subscription: SubscriptionDetail) => {
     if (
+        subscription.product &&
         (subscription.product.productType === ProductType.PORT ||
             subscription.product.productType === ProductType.CORELINK ||
             subscription.product.productType === ProductType.LIGHTPATH ||

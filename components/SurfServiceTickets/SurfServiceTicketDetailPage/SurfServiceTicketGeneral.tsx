@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -30,7 +30,7 @@ import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBad
 import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
 import { SurfBackgroundJobLogs } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfBackgroundJobLogs';
 import { acceptImpactEnabledValues } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
-import { SurfConfigContext } from '@/contexts';
+import { useGetSurfConfig } from '@/contexts';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useAcceptImpactMutation } from '@/rtk/endpoints/ticketDetail';
 import {
@@ -53,7 +53,7 @@ export const SurfServiceTicketGeneral = ({
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
-    const { jiraAppBaseUrl } = useContext(SurfConfigContext);
+    const { jiraAppBaseUrl } = useGetSurfConfig();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
         useState(false);
     const customersToInform = serviceTicketDetail.customers_to_inform.length;

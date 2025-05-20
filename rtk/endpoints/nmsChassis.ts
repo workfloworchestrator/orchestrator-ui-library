@@ -54,7 +54,7 @@ interface NmsChassisResult<T = NmsChassisSubscription> {
 const chassisApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
         getChassis: builder.query<
-            NmsChassisResponse,
+            NmsChassisResponse | undefined,
             GraphqlQueryVariables<NmsChassisSubscription>
         >({
             query: (variables) => ({
@@ -63,13 +63,16 @@ const chassisApi = orchestratorApi.injectEndpoints({
             }),
             transformResponse: (
                 response: NmsChassisResult,
-            ): NmsChassisResponse => {
-                const subscriptions = response.subscriptions.page || [];
-                const pageInfo = response.subscriptions.pageInfo || {};
-                return {
-                    chassis: subscriptions,
-                    pageInfo,
-                };
+            ): NmsChassisResponse | undefined => {
+                const subscriptions = response?.subscriptions?.page;
+                const pageInfo = response?.subscriptions?.pageInfo;
+
+                return response
+                    ? {
+                          chassis: subscriptions,
+                          pageInfo,
+                      }
+                    : undefined;
             },
         }),
     }),

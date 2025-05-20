@@ -1,4 +1,4 @@
-import React, { FC, useContext, useState } from 'react';
+import React, { FC, useState } from 'react';
 
 import Link from 'next/link';
 
@@ -10,7 +10,7 @@ import {
     WfoJsonCodeBlock,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfConfigContext } from '@/contexts';
+import { useGetSurfConfig } from '@/contexts';
 
 import { ImsCircuitDetail } from './ImsCircuitDetail';
 import { ImsInternalPortDetail } from './ImsInternalPortDetail';
@@ -56,7 +56,7 @@ export interface ImsData {
 }
 
 export const SurfImsData: FC<ImsDataProps> = ({ data, imsResourceType }) => {
-    const { imsBaseUrl } = useContext(SurfConfigContext);
+    const { imsBaseUrl } = useGetSurfConfig();
 
     const [isExpanded, setIsExpanded] = useState(false);
 

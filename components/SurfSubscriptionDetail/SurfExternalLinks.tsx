@@ -1,4 +1,4 @@
-import React, { FC, useContext } from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -11,7 +11,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getGrafanaPath, getNetworkDashboardPath } from '@/components';
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
+import { useGetSurfConfig } from '@/contexts';
 
 export const getExternalLinksSectionConfig = (
     subscriptionDetail: SubscriptionDetail,
@@ -44,8 +44,7 @@ export const SurfExternalLinks: FC<WfoExternalLinksProps> = ({
     networkDashboardPath,
 }) => {
     const t = useTranslations('subscriptions.detail');
-    const { grafanaBaseUrl, networkDashboardBaseUrl } =
-        useContext(SurfConfigContext);
+    const { grafanaBaseUrl, networkDashboardBaseUrl } = useGetSurfConfig();
 
     const grafanaKeyValue: WfoKeyValueTableDataType | null = grafanaPath
         ? {

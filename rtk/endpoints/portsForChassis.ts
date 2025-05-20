@@ -63,10 +63,16 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
                 result: NmsChassisPortsApiResponse,
                 meta: WfoGraphqlErrorsMeta,
             ): NmsChassisPortsResponse => {
+                if (!result) {
+                    return {
+                        imsNodeId: '',
+                        ports: [],
+                    };
+                }
                 handleGraphqlMetaErrors(meta, !result.chassis);
                 return {
-                    imsNodeId: result.chassis.id.toString() ?? '',
-                    ports: result.chassis.ports ?? [],
+                    imsNodeId: result.chassis?.id.toString() ?? '',
+                    ports: result.chassis?.ports ?? [],
                 };
             },
             providesTags: getCacheTag(CacheTagType.subscriptions),

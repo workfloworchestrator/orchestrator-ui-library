@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useContext, useEffect } from 'react';
+import React, { FC, ReactNode, useEffect } from 'react';
 
 import {
     WfoErrorMonitoring,
@@ -7,8 +7,9 @@ import {
 import { captureException, captureMessage } from '@sentry/core';
 import * as Sentry from '@sentry/nextjs';
 
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
 import { parseStringToEnum } from '@/utils';
+
+import { useGetSurfConfig } from './useGetSurfConfig';
 
 export enum SentryEnvironment {
     development = 'development',
@@ -22,7 +23,7 @@ export type SurfErrorMonitoringProviderProps = {
 export const SurfErrorMonitoringProvider: FC<
     SurfErrorMonitoringProviderProps
 > = ({ children }) => {
-    const { sentry } = useContext(SurfConfigContext);
+    const { sentry } = useGetSurfConfig();
     const { environment, dsn, traceSampleRate } = sentry;
 
     const parsedSentryEnvironment = parseStringToEnum<SentryEnvironment>(

@@ -1,16 +1,16 @@
-import React, { FC, ReactNode, useContext, useEffect, useState } from 'react';
+import React, { FC, ReactNode, useEffect, useState } from 'react';
 
 import { join } from 'lodash';
 
 import { LoadedPolicy, loadPolicy } from '@open-policy-agent/opa-wasm';
 import {
-    OrchestratorConfigContext,
     WfoAuth,
     WfoLoading,
+    useGetOrchestratorConfig,
     useWfoSession,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfConfigContext } from '@/contexts/SurfConfigContext';
+import { useGetSurfConfig } from '@/contexts';
 
 export type WfoAuthWithPolicyProps = {
     children: ReactNode;
@@ -39,8 +39,8 @@ type Policy =
 export const SurfAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({
     children,
 }) => {
-    const { authActive } = useContext(OrchestratorConfigContext);
-    const { openPolicyAgent } = useContext(SurfConfigContext);
+    const { authActive } = useGetOrchestratorConfig();
+    const { openPolicyAgent } = useGetSurfConfig();
     const { status: sessionStatus, session } = useWfoSession({
         required: authActive,
     });

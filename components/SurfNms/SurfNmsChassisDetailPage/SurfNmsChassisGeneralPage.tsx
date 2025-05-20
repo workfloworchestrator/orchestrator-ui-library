@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -24,7 +24,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { ProductType, getGrafanaPath } from '@/components';
-import { SurfConfigContext } from '@/contexts';
+import { useGetSurfConfig } from '@/contexts';
 
 import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
 
@@ -46,7 +46,7 @@ export const SurfNmsChassisGeneralPage = ({
     const t = useTranslations('nms.chassis');
     const tDetail = useTranslations('nms.chassis.detail.general');
 
-    const { grafanaBaseUrl, imsBaseUrl } = useContext(SurfConfigContext);
+    const { grafanaBaseUrl, imsBaseUrl } = useGetSurfConfig();
 
     const imsLink = `${imsBaseUrl}/form/${ProductType.NODE.toLowerCase()}/${imsNodeId}`;
     const grafanaLink = `${grafanaBaseUrl}/${getGrafanaPath(

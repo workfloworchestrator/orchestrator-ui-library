@@ -3,9 +3,6 @@ import { BaseQueryTypes } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { GnmiChassisDetails } from '@/types';
 
-// Until we have a development environment that has gnmi data we will use the production endpoint
-const GNMI_ENDPOINT = 'https://api.automation.surf.net/gnmi/nodes';
-
 type GnmiChassisDetailsResults = {
     software_version: string;
     chassis_type: string;
@@ -16,11 +13,11 @@ const gnmiApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getGnmiChassisDetails: build.query<
             GnmiChassisDetails,
-            { target: string }
+            { target: string; gnmiBackendUrl: string }
         >({
-            query: ({ target }) => {
+            query: ({ target, gnmiBackendUrl }) => {
                 return {
-                    url: `${GNMI_ENDPOINT}/${target}/info`,
+                    url: `${gnmiBackendUrl}/${target}/info`,
                 };
             },
             extraOptions: {

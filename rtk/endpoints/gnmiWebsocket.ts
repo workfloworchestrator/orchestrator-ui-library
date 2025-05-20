@@ -1,12 +1,10 @@
-import { useContext } from 'react';
-
 import {
     getWebSocket,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_METRICS_PORT_STATUS } from '@/constants-surf';
-import { SurfConfigContext } from '@/contexts';
+import { useGetSurfConfig } from '@/contexts';
 import { NmsServiceStatus } from '@/types';
 
 export type GnmiPortStatusMessage = {
@@ -22,7 +20,7 @@ export const useStreamPortStatus = (
     portsAmount: number,
     chassisName: string,
 ) => {
-    const { gnmiWebsocketUrl } = useContext(SurfConfigContext);
+    const { gnmiWebsocketUrl } = useGetSurfConfig();
 
     return useStreamPortStatusQuery({
         interfaces,

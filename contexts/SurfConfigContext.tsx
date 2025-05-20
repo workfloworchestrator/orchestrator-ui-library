@@ -31,6 +31,7 @@ const emptySurfConfig: SurfConfig = {
     jiraAppBaseUrl: '',
     nmsApiBaseUrl: '',
     gnmiWebsocketUrl: '',
+    gnmiBackendUrl: '',
 };
 
 export const SurfConfigContext = createContext<SurfConfig>(emptySurfConfig);

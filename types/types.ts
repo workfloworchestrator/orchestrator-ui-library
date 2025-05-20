@@ -419,6 +419,7 @@ export type SurfConfig = {
     };
     jiraAppBaseUrl: string;
     gnmiWebsocketUrl: string;
+    gnmiBackendUrl: string;
 };
 
 export enum ApiName {
