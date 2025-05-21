@@ -19,7 +19,7 @@
         "@emotion/css": "^11.11.2",
         "@emotion/react": "^11.11.1",
         "@open-policy-agent/opa-wasm": "^1.2.0",
-        "@orchestrator-ui/orchestrator-ui-components": "^4.0.0",
+        "@orchestrator-ui/orchestrator-ui-components": "^5.0.0",
         "@reduxjs/toolkit": "^2.0.1",
         "@sentry/nextjs": "^8.37.1",
         "moment": "^2.29.4",

@@ -143,7 +143,7 @@ export const SurfNmsServicesDetailPage = () => {
                     {activeTab === ServiceDetailTab.WORKFLOWS && (
                         <WfoProcessesTimeline
                             subscriptionDetailProcesses={
-                                subscriptionDetail.processes.page
+                                subscriptionDetail.processes?.page || []
                             }
                         />
                     )}
