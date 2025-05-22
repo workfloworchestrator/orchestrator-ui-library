@@ -85,7 +85,7 @@ export const SurfLirPrefixesList = ({
         useGetWorkflowOptionsQuery();
     const ipPrefixProductId = workflowOptions?.startOptions.find(
         (workflowOption) =>
-            workflowOption.productType === IP_PREFIX_PRODUCT_TYPE,
+            workflowOption.productTag === IP_PREFIX_PRODUCT_TYPE,
     )?.productId;
     const [pageIndex, setPageIndex] = useState(0);
     const [pageSize, setPageSize] = useState(dataDisplayParams.pageSize);
