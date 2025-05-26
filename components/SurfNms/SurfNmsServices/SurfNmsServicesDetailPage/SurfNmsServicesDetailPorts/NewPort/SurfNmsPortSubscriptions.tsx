@@ -20,16 +20,15 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
     // assumes first child matching the path ["SAP", "SUBSCRIPTION"]
     const getFromNestedStructure = <T,>(
         nestedStructure: NestedStructure<T>,
-        path: ((
-            nestedStructure: NestedStructure<T>[],
-        ) => NestedStructure<T> | undefined)[],
+        typeProp: keyof NestedStructure<T>,
+        path: string[],
         getDataFunction: (nestedStructure: NestedStructure<T>) => object,
     ) => {
         // get children: nestedStructure.children
         const children = nestedStructure.children;
 
         // Array.find on "type" with first value of path[]
-        const foundNestedObject = path[0](children);
+        const foundNestedObject = children.find((c) => c[typeProp] === path[0]);
 
         if (!foundNestedObject) {
             return undefined;
@@ -44,6 +43,7 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
 
         return getFromNestedStructure<T>(
             foundNestedObject,
+            typeProp,
             nextPaths,
             getDataFunction,
         );
@@ -54,16 +54,8 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
             {nestedStructureData.map((d, index) => {
                 const result = getFromNestedStructure<NmsProductBlock>(
                     d,
-                    [
-                        (nestedStructure) =>
-                            nestedStructure.find(
-                                (a) => a.type === 'SUBSCRIPTION',
-                            ),
-                        (nestedStructure) =>
-                            nestedStructure.find((a) => a.type === 'PORT'),
-                        (nestedStructure) =>
-                            nestedStructure.find((a) => a.type === 'IMS'),
-                    ],
+                    'type',
+                    ['SUBSCRIPTION', 'PORT', 'IMS', 'NODE'],
                     (nestedStructure) => nestedStructure.data,
                 );
 
