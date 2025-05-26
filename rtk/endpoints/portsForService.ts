@@ -11,46 +11,62 @@ import { FlatStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServi
 import { ApiName, NmsServiceDetail } from '@/types';
 
 // Todo move to types
+export enum ProductBlockType {
+    SUBSCRIPTION = 'SUBSCRIPTION',
+    VC = 'VC',
+    SAP = 'SAP',
+    PORT = 'PORT',
+    IMS = 'IMS',
+}
 export type SubscriptionProductBlock = {
-    type: 'SUBSCRIPTION';
+    type: ProductBlockType.SUBSCRIPTION;
+    tags: string[];
     data: {
-        [p: string]: string | number | boolean;
+        [p: string]: string | number | boolean | null;
     };
 };
 
 export type VcProductBlock = {
-    type: 'VC';
+    type: ProductBlockType.VC;
+    tags: string[];
     data: {
-        [p: string]: string | number | boolean;
+        [p: string]: string | number | boolean | null;
     };
 };
 
 export type SapProductBlock = {
-    type: 'SAP';
+    type: ProductBlockType.SAP;
+    tags: string[];
     data: {
-        [p: string]: string | number | boolean;
+        portSubscriptionId: string;
+        title: string;
+        vlanrange: string | null;
+        [p: string]: string | number | boolean | null;
     };
 };
 
 export type PortProductBlock = {
-    type: 'PORT';
+    type: ProductBlockType.PORT;
+    tags: string[];
     data: {
-        [p: string]: string | number | boolean;
+        [p: string]: string | number | boolean | null;
     };
 };
 
 export type ImsProductBlock = {
-    type: 'IMS';
+    type: ProductBlockType.IMS;
+    tags: string[];
     data: {
-        [p: string]: string | number | boolean;
+        [p: string]: string | number | boolean | null;
     };
 };
 
 // This is some fallback, not sure what to do with it yet
 export type UnknownProductBlock = {
     type: string;
+    tags: string[];
     data: {
-        [p: string]: string | number | boolean;
+        [p: string]: string | number | boolean | null;
     };
 };
 
@@ -190,11 +206,17 @@ export type NmsPortSubscription = {
 // };
 
 // Data from backend:
-type GqlStrKeyValueType = { __typename: 'StrKeyValueType'; strValue: string };
-type GqlIntKeyValueType = { __typename: 'IntKeyValueType'; intValue: number };
+type GqlStrKeyValueType = {
+    __typename: 'StrKeyValueType';
+    strValue: string | null;
+};
+type GqlIntKeyValueType = {
+    __typename: 'IntKeyValueType';
+    intValue: number | null;
+};
 type GqlBoolKeyValueType = {
     __typename: 'BoolKeyValueType';
-    boolValue: boolean;
+    boolValue: boolean | null;
 };
 type GqlKeyValueType = {
     key: string;
@@ -215,7 +237,7 @@ export type PortsForServicesResponse = FlatStructure<{
     tags: string[];
     type: string;
     data: {
-        [key: string]: string | number | boolean;
+        [key: string]: string | number | boolean | null;
     };
 }>[];
 
@@ -313,13 +335,7 @@ const portsForServicesApi = orchestratorApi.injectEndpoints({
                     );
 
                     return resultProductBlocks.map(
-                        (
-                            productBlocks,
-                        ): FlatStructure<
-                            NmsProductBlock & {
-                                tags: string[];
-                            }
-                        > => ({
+                        (productBlocks): FlatStructure<NmsProductBlock> => ({
                             id: productBlocks.id,
                             parent: productBlocks.parent,
                             tags: productBlocks.tags,

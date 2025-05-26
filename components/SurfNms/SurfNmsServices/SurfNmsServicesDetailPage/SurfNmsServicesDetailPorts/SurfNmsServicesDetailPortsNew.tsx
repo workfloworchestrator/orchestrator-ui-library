@@ -7,174 +7,20 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { mapFlatStructureToNestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
+import { SurfNmsPortSubscriptions } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscriptions';
+import {
+    NestedStructure,
+    mapFlatStructureToNestedStructure,
+} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import {
     NmsProductBlock,
+    ProductBlockType,
+    SapProductBlock,
+    SubscriptionProductBlock,
+    VcProductBlock,
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
-
-// - ESI
-// - MSC
-// - PortSubscription
-// - Port
-///// --- Beginning of Mock ---
-// const mockResponseOld = `
-// {
-//     "data": {
-//      "servicePortsList": {
-//       "children": [
-//        {
-//         "connector": "LC/PC",
-//         "fiberType": "multi-mode",
-//         "interface": "10GBASE-SR",
-//         "nodeName": "LEDN005A-JNX-OKT-RG02-2A",
-//         "owner": "test",
-//         "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//         "physicalPort": "1/0/2",
-//         "portMode": "TAGGED",
-//         "title": "port title 1",
-//         "vlanRange": null
-//        },
-//        {
-//         "connector": "LC/PC",
-//         "fiberType": "multi-mode",
-//         "interface": "10GBASE-SR",
-//         "nodeName": "AH001B-JNX-OKT-RG02-0A",
-//         "owner": "test",
-//         "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//         "physicalPort": "1/0/3",
-//         "portMode": "TAGGED",
-//         "title": "port title 2",
-//         "vlanRange": null
-//        },
-//        {
-//         "connector": "LC/PC",
-//         "fiberType": "multi-mode",
-//         "interface": "10GBASE-SR",
-//         "nodeName": "AH001C-JNX-OKT-RG02-0A",
-//         "owner": "test",
-//         "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//         "physicalPort": "1/0/4",
-//         "portMode": "TAGGED",
-//         "title": "port title 3",
-//         "vlanRange": null
-//        },
-//        {
-//         "connector": "LC/PC",
-//         "fiberType": "multi-mode",
-//         "interface": "10GBASE-SR",
-//         "nodeName": "AH001D-JNX-OKT-RG02-0A",
-//         "owner": "test",
-//         "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//         "physicalPort": "1/0/5",
-//         "portMode": "TAGGED",
-//         "title": "port title 4",
-//         "vlanRange": null
-//        }
-//       ],
-//       "service": {
-//        "name": "KLM LP AH001A-LEDN005B 1 Gbit/s"
-//       }
-//      }
-//     },
-//     "extensions": {
-//     "messages": []
-//  }
-// }
-// `;
-
-// Todo: this mock is not applicable anymore
-// const mockResponse = `
-// {
-//   "data": {
-//     "servicePortsList": {
-//       "children": [
-//         {
-//           "id": 0,
-//           "parent": null,
-//           "type": "port-subscription",
-//           "owner": "test",
-//           "portMode": "TAGGED",
-//           "vlanRange": null
-//         },
-//         {
-//           "id": 1,
-//           "parent": 0,
-//           "type": "port",
-//           "connector": "LC/PC",
-//           "fiberType": "multi-mode",
-//           "interface": "10GBASE-SR",
-//           "nodeName": "LEDN005A-JNX-OKT-RG02-2A",
-//           "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//           "physicalPort": "1/0/2",
-//           "title": "port title 1"
-//         },
-//         {
-//           "id": 2,
-//           "parent": 0,
-//           "type": "port",
-//           "connector": "LC/PC",
-//           "fiberType": "multi-mode",
-//           "interface": "10GBASE-SR",
-//           "nodeName": "LEDN005A-JNX-OKT-RG02-2A",
-//           "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//           "physicalPort": "1/0/2",
-//           "title": "port title 1"
-//         },
-//         {
-//           "id": 3,
-//           "parent": 0,
-//           "type": "port",
-//           "connector": "LC/PC",
-//           "fiberType": "multi-mode",
-//           "interface": "10GBASE-SR",
-//           "nodeName": "LEDN005A-JNX-OKT-RG02-2A",
-//           "patch": "DDFODF_LEDN005B-JNX-OKT-RG02-2A_9873BFD8/39 ()",
-//           "physicalPort": "1/0/2",
-//           "title": "port title 1"
-//         }
-//       ],
-//       "service": {
-//         "name": "KLM LP AH001A-LEDN005B 1 Gbit/s"
-//       }
-//     }
-//   },
-//   "extensions": {
-//     "messages": []
-//   }
-// }
-// `;
-
-// const parsedMockResponse = JSON.parse(mockResponse).data
-//     .servicePortsList as PortsForServicesResponse;
-///// --- End of Mock ---
-
-// Todo: temporary disabled
-// const mapSapToPortSubscription = (
-//     sap: FlatStructure<NmsSp>,
-// ): NestedStructure<NmsPortSubscription, NmsPort> => ({
-//     parentId: sap.parentId,
-//     id: sap.id,
-//     type: 'port-subscription',
-//     owner: sap.owner,
-//     portMode: sap.portMode,
-//     vlanRange: sap.vlanRange,
-//     children: [
-//         {
-//             id: sap.id,
-//             parentId: sap.parentId,
-//             type: 'port',
-//             connector: sap.connector,
-//             fiberType: sap.fiberType,
-//             interface: sap.interface,
-//             nodeName: sap.nodeName,
-//             patch: sap.patch,
-//             physicalPort: sap.physicalPort,
-//             children: [],
-//         },
-//     ],
-// });
 
 export type SurfNmsChassisDetailPortsNewProps = {
     subscriptionId: string;
@@ -204,31 +50,47 @@ export const SurfNmsServicesDetailPortsNew: FC<
         }
     >(data);
 
-    // There is always 1 item in the array, that is the "service" and is the root of the tree
-    // Todo: getting the first array item is a bit buggy
-    // const nmsService = nestedData[0] as NestedStructure<
-    //     NmsService,
-    //     NmsPortType
-    // >;
+    console.log('parent', { data, nestedData });
 
-    // const nmsService2 = nestedData.find((d) => d.__typename === 'SERVICE');
+    // Todo: define a type alias to prevent complex types below
+    type TestType<T extends object> = NestedStructure<T, NmsProductBlock>;
 
-    // if (!nmsService2) {
-    //     return null;
-    // }
+    // By convention nestedData[0] is the root of the tree and there is only ONE
+    // const isRectangle = (shape: Shape): shape is Rectangle => shape.type === "RECTANGLE";
+    const subScr = nestedData.filter(
+        (d): d is TestType<SubscriptionProductBlock> =>
+            d.type === ProductBlockType.SUBSCRIPTION,
+    );
+    // Check size, else log error
+    if (subScr.length === 0 || subScr.length > 1) {
+        console.error(
+            `Unexpected data returned from backend. Expected 1 result, but received ${subScr.length} results.`,
+        );
+    }
+
+    const vc = subScr[0].children.filter(
+        (d): d is TestType<VcProductBlock> => d.type === ProductBlockType.VC,
+    );
+
+    // The Children are the ones that need to be rendered:
+    // [{ SAP }, { SAP }]
+
+    const saps = vc[0].children.filter(
+        (d): d is TestType<SapProductBlock> => d.type === ProductBlockType.SAP,
+    );
+
+    // Skip the VC and proceed to the SAP
 
     return (
         <>
             {isLoading && <WfoLoading />}
             {!isLoading && data && (
                 <>
+                    {/*<WfoJsonCodeBlock data={saps} />*/}
                     <EuiSpacer size="xl" />
-                    <div css={portGroupStyle}>
-                        {/*<SurfNmsPortSubscriptions*/}
-                        {/*    nestedStructureData={nmsService2.children}*/}
-                        {/*/>*/}
-                    </div>
-                    <WfoJsonCodeBlock data={nestedData} />
+                    {/*<div css={portGroupStyle}>*/}
+                    <SurfNmsPortSubscriptions nestedStructureData={saps} />
+                    {/*</div>*/}
                 </>
             )}
         </>

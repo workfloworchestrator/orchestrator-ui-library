@@ -1,103 +1,138 @@
 import React, { FC } from 'react';
 
-import { SurfNmsPortSubscription } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscription';
-import { SurfPortSubscriptionWrapper } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfPortSubscriptionWrapper';
+import { WfoJsonCodeBlock } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import {
-    FlatStructure,
-    NestedStructure,
-} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
-import {
-    NmsPort,
-    NmsPortSubscription,
-    NmsPortType,
+    NmsProductBlock,
+    SapProductBlock,
 } from '@/rtk/endpoints/portsForService';
 
-const mapSapToPortSubscription = (
-    sap: FlatStructure<NmsPort>,
-): NestedStructure<NmsPortSubscription, NmsPort> => ({
-    __typename: 'ParentType',
-    parentId: sap.parentId,
-    id: sap.id,
-    owner: sap.owner,
-    portMode: sap.portMode,
-    vlanRange: sap.vlanRange,
-    // might not be needed
-    subscriptionId: sap.subscriptionId,
-    description: sap.title,
-    children: [
-        {
-            __typename: 'PortType',
-            id: sap.id,
-            parentId: sap.parentId,
-            connector: sap.connector,
-            fiberType: sap.fiberType,
-            interface: sap.interface,
-            nodeName: sap.nodeName,
-            patch: sap.patch,
-            physicalPort: sap.physicalPort,
-            children: [],
-            /// might not be needed:
-            owner: sap.owner,
-            portMode: sap.portMode,
-            vlanRange: sap.vlanRange,
-            subscriptionId: '',
-            title: '',
-        },
-    ],
-});
-
 export type SurfNmsPortSubscriptionsProps = {
-    nestedStructureData: NestedStructure<NmsPortType, NmsPortType>[];
+    nestedStructureData: NestedStructure<SapProductBlock, NmsProductBlock>[];
 };
 
-// nestedStructureData: NestedStructure<NmsPortType, NmsPortType>[]
 export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
     nestedStructureData,
 }) => {
-    return nestedStructureData.map((child) => {
-        if (child.__typename === 'PortType') {
-            // at this level can assume it is a port with its portssubscriptions data
+    // T is the generic "NmsProductBlock"
+    // U is the specified expected data type "SapProductBlock"
+    // assumes first child matching the path ["SAP", "SUBSCRIPTION"]
+    const getFromNestedStructure = <T,>(
+        nestedStructure: NestedStructure<T>,
+        path: ((
+            nestedStructure: NestedStructure<T>[],
+        ) => NestedStructure<T> | undefined)[],
+        getDataFunction: (nestedStructure: NestedStructure<T>) => object,
+    ) => {
+        // get children: nestedStructure.children
+        const children = nestedStructure.children;
 
-            const converted = mapSapToPortSubscription(child);
-            return (
-                <SurfNmsPortSubscription
-                    key={child.id}
-                    portSubscriptionData={converted}
-                />
-            );
+        // Array.find on "type" with first value of path[]
+        const foundNestedObject = path[0](children);
+
+        if (!foundNestedObject) {
+            return undefined;
         }
 
-        if (child.__typename === 'ParentType') {
-            // all the children are of type parent -- this needs to be recursive
-            // Instead of
-            if (child.children.every((c) => c.__typename === 'ParentType')) {
-                return (
-                    <SurfPortSubscriptionWrapper
-                        key={child.id}
-                        title={child.description}
-                    >
-                        <SurfNmsPortSubscriptions
-                            nestedStructureData={child.children}
-                        />
-                    </SurfPortSubscriptionWrapper>
+        // if path length === 1 --> return getDataFunction(nestedStructure)
+        if (path.length === 1) {
+            return getDataFunction(foundNestedObject);
+        }
+
+        const [currentPath, ...nextPaths] = path;
+
+        return getFromNestedStructure<T>(
+            foundNestedObject,
+            nextPaths,
+            getDataFunction,
+        );
+    };
+
+    return (
+        <>
+            {nestedStructureData.map((d, index) => {
+                const result = getFromNestedStructure<NmsProductBlock>(
+                    d,
+                    [
+                        (nestedStructure) =>
+                            nestedStructure.find(
+                                (a) => a.type === 'SUBSCRIPTION',
+                            ),
+                        (nestedStructure) =>
+                            nestedStructure.find((a) => a.type === 'PORT'),
+                        (nestedStructure) =>
+                            nestedStructure.find((a) => a.type === 'IMS'),
+                    ],
+                    (nestedStructure) => nestedStructure.data,
                 );
-            }
 
-            // Todo: caution PortSubscriptions are gone after this
-            const children: NestedStructure<NmsPort>[] = child.children.filter(
-                (c): c is NestedStructure<NmsPort> =>
-                    c.__typename === 'PortType',
-            );
+                // Todo map above data to object shape below:
+                // const portSubscriptionData = {
+                //     // SAP.portSubscriptionId
+                //     // SAP.title
+                //     // SAP.vlanrange
+                //     // SAP.SUBSCRIPTION.CUSTOMER.abbreviation
+                //     // SAP.SUBSCRIPTION.PORT.portMode
+                // };
 
-            return (
-                <SurfNmsPortSubscription
-                    key={child.id}
-                    portSubscriptionData={{
-                        ...child,
-                        children,
-                    }}
-                />
-            );
-        }
-    });
+                return (
+                    <>
+                        <div>SurfNmsPortSubscriptions {index}</div>
+                        {/*<SurfNmsPortSubscription*/}
+                        {/*    portSubscriptionData={portSubscriptionData}*/}
+                        {/*/>*/}
+                        <WfoJsonCodeBlock data={result || {}} />
+                    </>
+                );
+            })}
+        </>
+    );
+
+    // return nestedStructureData.map((child) => {
+    //     if (child.__typename === 'PortType') {
+    //         // at this level can assume it is a port with its portssubscriptions data
+    //
+    //         const converted = mapSapToPortSubscription(child);
+    //         return (
+    //             <SurfNmsPortSubscription
+    //                 key={child.id}
+    //                 portSubscriptionData={converted}
+    //             />
+    //         );
+    //     }
+    //
+    //     if (child.__typename === 'ParentType') {
+    //         // all the children are of type parent -- this needs to be recursive
+    //         // Instead of
+    //         if (child.children.every((c) => c.__typename === 'ParentType')) {
+    //             return (
+    //                 <SurfPortSubscriptionWrapper
+    //                     key={child.id}
+    //                     title={child.description}
+    //                 >
+    //                     <SurfNmsPortSubscriptions
+    //                         nestedStructureData={child.children}
+    //                     />
+    //                 </SurfPortSubscriptionWrapper>
+    //             );
+    //         }
+    //
+    //         // Todo: caution PortSubscriptions are gone after this
+    //         const children: NestedStructure<NmsPort>[] = child.children.filter(
+    //             (c): c is NestedStructure<NmsPort> =>
+    //                 c.__typename === 'PortType',
+    //         );
+    //
+    //         return (
+    //             <SurfNmsPortSubscription
+    //                 key={child.id}
+    //                 portSubscriptionData={{
+    //                     ...child,
+    //                     children,
+    //                 }}
+    //             />
+    //         );
+    //     }
+    // });
 };
