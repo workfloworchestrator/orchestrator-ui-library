@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -23,42 +23,43 @@ import {
     SurfKeyValueProductBlockSection,
     SurfNmsServiceStatusBadge,
 } from '@/components';
-import { SurfNmsServicesPortTabs } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsServicesPortTabs';
-import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
-import { NmsPort, NmsPortSubscription } from '@/rtk/endpoints/portsForService';
 import { NmsServiceStatus } from '@/types';
 
 export type SurfNmsPortSubscriptionProps = {
-    portSubscriptionData: NestedStructure<NmsPortSubscription, NmsPort>;
+    portSubscriptionId: string;
+    title: string;
+    vlanrange: string | null;
+    abbreviation: string;
+    portMode: string;
+    children: ReactNode;
 };
 
 export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
-    portSubscriptionData,
+    portSubscriptionId,
+    title,
+    vlanrange,
+    abbreviation,
+    portMode,
+    children,
 }) => {
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
-    const {
-        id,
-        owner,
-        portMode,
-        vlanRange,
-        children,
-        subscriptionId,
-        description,
-    } = portSubscriptionData;
-
     const fieldValues: RenderableFieldValue[] = [
         {
             field: t('owner'),
-            value: <Link href={`${PATH_NMS_CUSTOMERS}/${owner}`}>{owner}</Link>,
+            value: (
+                <Link href={`${PATH_NMS_CUSTOMERS}/${abbreviation}`}>
+                    {abbreviation}
+                </Link>
+            ),
         },
         { field: t('mode'), value: portMode },
-        { field: t('vlanId'), value: vlanRange },
+        { field: t('vlanId'), value: vlanrange },
     ];
     return (
-        <EuiFlexItem key={id}>
+        <EuiFlexItem key={portSubscriptionId}>
             <EuiPanel paddingSize="none" color={'subdued'} hasShadow={false}>
                 <div
                     css={{
@@ -90,10 +91,10 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                             }}
                         >
                             <Link
-                                href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}
+                                href={`${PATH_SUBSCRIPTIONS}/${portSubscriptionId}`}
                             >
                                 <EuiText>
-                                    <h4>{description}</h4>
+                                    <h4>{title}</h4>
                                 </EuiText>
                             </Link>
                             <EuiFlexGroup alignItems="center" gutterSize="s">
@@ -107,7 +108,9 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                                 <EuiFlexItem
                                     css={{ paddingTop: theme.size.xxs }}
                                 >
-                                    <WfoFirstPartUUID UUID={subscriptionId} />
+                                    <WfoFirstPartUUID
+                                        UUID={portSubscriptionId}
+                                    />
                                 </EuiFlexItem>
                             </EuiFlexGroup>
                         </EuiFlexItem>
@@ -120,7 +123,8 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                 </div>
                 <EuiSpacer size="m" />
 
-                <SurfNmsServicesPortTabs ports={children} />
+                <div>Todo: tabs here</div>
+                {children}
             </EuiPanel>
         </EuiFlexItem>
     );

@@ -13,15 +13,27 @@ import { ApiName, NmsServiceDetail } from '@/types';
 // Todo move to types
 export enum ProductBlockType {
     SUBSCRIPTION = 'SUBSCRIPTION',
+    CUSTOMER = 'CUSTOMER',
+    PRODUCT = 'PRODUCT',
     VC = 'VC',
     SAP = 'SAP',
     PORT = 'PORT',
     IMS = 'IMS',
+    NODE = 'NODE',
 }
 export type SubscriptionProductBlock = {
     type: ProductBlockType.SUBSCRIPTION;
     tags: string[];
     data: {
+        [p: string]: string | number | boolean | null;
+    };
+};
+
+export type CustomerProductBlock = {
+    type: ProductBlockType.CUSTOMER;
+    tags: string[];
+    data: {
+        abbreviation: string;
         [p: string]: string | number | boolean | null;
     };
 };
@@ -49,6 +61,7 @@ export type PortProductBlock = {
     type: ProductBlockType.PORT;
     tags: string[];
     data: {
+        portMode: string;
         [p: string]: string | number | boolean | null;
     };
 };
@@ -57,6 +70,17 @@ export type ImsProductBlock = {
     type: ProductBlockType.IMS;
     tags: string[];
     data: {
+        fiberType: string;
+        [p: string]: string | number | boolean | null;
+    };
+};
+
+export type NodeProductBlock = {
+    type: ProductBlockType.NODE;
+    tags: string[];
+    data: {
+        id: number;
+        name: string;
         [p: string]: string | number | boolean | null;
     };
 };
@@ -76,6 +100,7 @@ export type NmsProductBlock =
     | SapProductBlock
     | PortProductBlock
     | ImsProductBlock
+    | NodeProductBlock
     | UnknownProductBlock;
 // --- END ---
 

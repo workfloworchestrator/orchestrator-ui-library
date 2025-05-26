@@ -88,9 +88,9 @@ export const SurfNmsServicesDetailPortsNew: FC<
                 <>
                     {/*<WfoJsonCodeBlock data={saps} />*/}
                     <EuiSpacer size="xl" />
-                    {/*<div css={portGroupStyle}>*/}
-                    <SurfNmsPortSubscriptions nestedStructureData={saps} />
-                    {/*</div>*/}
+                    <div css={portGroupStyle}>
+                        <SurfNmsPortSubscriptions nestedStructureData={saps} />
+                    </div>
                 </>
             )}
         </>
