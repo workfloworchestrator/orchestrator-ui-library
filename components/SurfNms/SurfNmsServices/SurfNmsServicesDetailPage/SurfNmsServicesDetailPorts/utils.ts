@@ -1,5 +1,6 @@
 import { ProductBlockInstance } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import {
     NmsServiceProductBlock,
     NmsServiceProductBlockInstance,
@@ -126,4 +127,30 @@ export const flattenESIs = (
             children: flattenedChildren,
         };
     });
+};
+
+export const getFromNestedStructure = <T>(
+    nestedStructure: NestedStructure<T> | undefined,
+    typeProp: keyof NestedStructure<T>,
+    path: string[],
+): NestedStructure<T> | undefined => {
+    if (!nestedStructure) {
+        return undefined;
+    }
+
+    const children = nestedStructure.children;
+
+    const foundNestedObject = children.find((c) => c[typeProp] === path[0]);
+
+    if (!foundNestedObject) {
+        return undefined;
+    }
+
+    if (path.length === 1) {
+        return foundNestedObject;
+    }
+
+    const nextPaths = path.slice(1);
+
+    return getFromNestedStructure<T>(foundNestedObject, typeProp, nextPaths);
 };
