@@ -70,7 +70,14 @@ export type ImsProductBlock = {
     type: ProductBlockType.IMS;
     tags: string[];
     data: {
+        id: number;
+        connectorType: string;
+        ifaceType: string;
         fiberType: string;
+        lineName: string;
+        patchposition: string;
+        port: string;
+        status: string;
         [p: string]: string | number | boolean | null;
     };
 };

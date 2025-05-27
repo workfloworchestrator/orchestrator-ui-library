@@ -1,12 +1,16 @@
 import React, { FC } from 'react';
 
-import { WfoJsonCodeBlock } from '@orchestrator-ui/orchestrator-ui-components';
-
 import { SurfNmsPortSubscription } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscription';
+import {
+    SurfNmsServicesPortTab,
+    SurfNmsServicesPortTabs,
+} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsServicesPortTabs';
 import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import {
     CustomerProductBlock,
+    ImsProductBlock,
     NmsProductBlock,
+    NodeProductBlock,
     PortProductBlock,
     ProductBlockType,
     SapProductBlock,
@@ -66,6 +70,42 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                     [ProductBlockType.SUBSCRIPTION, ProductBlockType.PORT],
                 ) as undefined | NestedStructure<PortProductBlock>;
 
+                if (!customerData || !portData) {
+                    return null;
+                }
+
+                const imsData = getFromNestedStructure<NmsProductBlock>(
+                    portData,
+                    'type',
+                    [ProductBlockType.IMS],
+                ) as undefined | NestedStructure<ImsProductBlock>;
+
+                if (!imsData) {
+                    return null;
+                }
+
+                const nodeData = getFromNestedStructure<NmsProductBlock>(
+                    imsData,
+                    'type',
+                    [ProductBlockType.NODE],
+                ) as undefined | NestedStructure<NodeProductBlock>;
+
+                if (!nodeData) {
+                    return null;
+                }
+
+                const ports: SurfNmsServicesPortTab[] = [
+                    {
+                        id: imsData.data.id,
+                        node: nodeData.data.name,
+                        interface: imsData.data.ifaceType,
+                        physicalPort: imsData.data.port,
+                        connector: imsData.data.connectorType,
+                        fiberType: imsData.data.fiberType,
+                        patch: imsData.data.patchposition,
+                    },
+                ];
+
                 return (
                     <SurfNmsPortSubscription
                         portSubscriptionId={d.data.portSubscriptionId}
@@ -74,7 +114,7 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                         title={d.data.title}
                         vlanrange={d.data.vlanrange}
                     >
-                        <WfoJsonCodeBlock data={portData ?? {}} />
+                        <SurfNmsServicesPortTabs ports={ports} />
                     </SurfNmsPortSubscription>
                 );
             })}

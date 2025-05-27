@@ -13,15 +13,23 @@ import {
     SurfKeyValueProductBlockSection,
     SurfNmsServiceStatusBadge,
 } from '@/components';
-import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
-import { NmsPort } from '@/rtk/endpoints/portsForService';
 import { NmsServiceStatus } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
 
+export type SurfNmsServicesPortTab = {
+    id: number;
+    node: string;
+    interface: string;
+    physicalPort: string;
+    connector: string;
+    fiberType: string;
+    patch: string;
+};
+
 export type SurfNmsServicesPortTabsProps = {
-    ports: NestedStructure<NmsPort>[];
+    ports: SurfNmsServicesPortTab[];
 };
 
 export const SurfNmsServicesPortTabs: FC<SurfNmsServicesPortTabsProps> = ({
@@ -56,8 +64,8 @@ export const SurfNmsServicesPortTabs: FC<SurfNmsServicesPortTabsProps> = ({
         {
             field: t('node'),
             value: (
-                <Link href={`${PATH_NMS_CHASSIS}/${selectedPort.nodeName}`}>
-                    <p>{selectedPort.nodeName}</p>
+                <Link href={`${PATH_NMS_CHASSIS}/${selectedPort.node}`}>
+                    <p>{selectedPort.node}</p>
                 </Link>
             ),
         },
