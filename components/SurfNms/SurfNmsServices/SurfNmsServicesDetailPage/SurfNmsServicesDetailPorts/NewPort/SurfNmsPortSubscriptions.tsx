@@ -26,8 +26,7 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
         nestedStructure: NestedStructure<T>,
         typeProp: keyof NestedStructure<T>,
         path: string[],
-        getDataFunction: (nestedStructure: NestedStructure<T>) => object,
-    ) => {
+    ): NestedStructure<T> | undefined => {
         // get children: nestedStructure.children
         const children = nestedStructure.children;
 
@@ -40,7 +39,7 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
 
         // if path length === 1 --> return getDataFunction(nestedStructure)
         if (path.length === 1) {
-            return getDataFunction(foundNestedObject);
+            return foundNestedObject;
         }
 
         const [currentPath, ...nextPaths] = path;
@@ -49,7 +48,6 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
             foundNestedObject,
             typeProp,
             nextPaths,
-            getDataFunction,
         );
     };
 
@@ -60,25 +58,23 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                     d,
                     'type',
                     [ProductBlockType.SUBSCRIPTION, ProductBlockType.CUSTOMER],
-                    (nestedStructure) => nestedStructure.data,
-                ) as undefined | CustomerProductBlock['data'];
+                ) as undefined | NestedStructure<CustomerProductBlock>;
 
                 const portData = getFromNestedStructure<NmsProductBlock>(
                     d,
                     'type',
                     [ProductBlockType.SUBSCRIPTION, ProductBlockType.PORT],
-                    (nestedStructure) => nestedStructure.data,
-                ) as undefined | PortProductBlock['data'];
+                ) as undefined | NestedStructure<PortProductBlock>;
 
                 return (
                     <SurfNmsPortSubscription
                         portSubscriptionId={d.data.portSubscriptionId}
-                        portMode={portData?.portMode || ''}
-                        abbreviation={customerData?.abbreviation || ''}
+                        portMode={portData?.data.portMode || ''}
+                        abbreviation={customerData?.data.abbreviation || ''}
                         title={d.data.title}
                         vlanrange={d.data.vlanrange}
                     >
-                        <WfoJsonCodeBlock data={{ todo: true }} />
+                        <WfoJsonCodeBlock data={portData ?? {}} />
                     </SurfNmsPortSubscription>
                 );
             })}

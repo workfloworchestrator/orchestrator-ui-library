@@ -122,8 +122,6 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                     />
                 </div>
                 <EuiSpacer size="m" />
-
-                <div>Todo: tabs here</div>
                 {children}
             </EuiPanel>
         </EuiFlexItem>
