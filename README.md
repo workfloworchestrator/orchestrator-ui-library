@@ -1,6 +1,6 @@
 # SURF Readme v2.
 
-# Updating library version in package-lock.json.
+## Updating library version in package-lock.json.
 
 Since the version of dependency `@orchestrator-ui/orchestrator-ui-components` is `*` for proper usage in our Turborepo, we still need to update package-lock.json to make the build command build the app with the latest library version.
 After publishing a new version to npm, the current repository need to be manually updated.
@@ -14,11 +14,11 @@ npm update @orchestrator-ui/jest-config
 npm update @orchestrator-ui/tsconfig
 ```
 
-# Releasing to Development
+## Releasing to Development
 
 Any commit on the `main` branch will trigger a deploy to Development, this includes merging pull requests
 
-# Releasing to Production
+## Releasing to Production
 
 A deploy to Production is triggered when a new tag is created.
 
@@ -41,3 +41,36 @@ npm version patch
 ```bash
 git push --follow-tags
 ```
+
+## Start development on the app
+
+Instructions to get started with development on orchestrator-ui.
+
+TODO:
+
+## Start development on the app and library
+
+Instructions to get started with development on orchestrator-ui and orchestrator-ui-library at the same time.
+
+- Clone the https://github.com/workfloworchestrator/orchestrator-ui-library repository somewhere on your machine
+- From it's README, follow the "install and run" steps until the submodules have been initialized and updated, then stop and continue here
+
+Now we'll setup the orchestrator-ui as an app within the library.
+Commands are to be executed from the orchestrator-ui-library repository root, unless specified otherwise.
+
+```sh
+cd apps/
+git clone git@git.ia.surfsara.nl:netdev/automation/projects/orchestrator-ui.git wfo-ui-surf
+cp wfo-ui-surf/.env.example wfo-ui-surf/.env
+cd ..
+nvm use v21
+npm install
+```
+
+- Read the instructions at the top of `apps/wfo-ui-surf/.env` to configure it for the right environment
+- Run `npm run dev:surf`
+- Navigate to http://localhost:3001 and wait for the initial compile to finish
+- If anything doesn't work, check console for `wfo-ui:dev: Warning: Missing required environment variables:` warnings.
+
+Now you can, for example, edit library components in `./packages/orchestrator-ui-components/src/components` and see the effect in your browser.
+If the changes don't show, double check that `./apps/wfo-ui-surf/package.json` has `"@orchestrator-ui/orchestrator-ui-components": "*"` (and not a specific version pin).
