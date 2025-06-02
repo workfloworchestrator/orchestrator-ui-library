@@ -23,7 +23,10 @@ import {
 } from '@/rtk/endpoints/portsForService';
 
 // Todo: define a type alias to prevent complex types below
-type TestType<T extends object> = NestedStructure<T, NmsProductBlock>;
+type NestedNmsProductBlock<T extends object> = NestedStructure<
+    T,
+    NmsProductBlock
+>;
 
 // Todo UTIL:
 const getSapsFromSubscription = (
@@ -31,14 +34,15 @@ const getSapsFromSubscription = (
         SubscriptionProductBlock | LrssProductBlock,
         NmsProductBlock
     >,
-): TestType<SapProductBlock>[] => {
+): NestedNmsProductBlock<SapProductBlock>[] => {
     const vc = sub.children.filter(
-        (d): d is TestType<VcProductBlock> => d.type === ProductBlockType.VC,
+        (d): d is NestedNmsProductBlock<VcProductBlock> =>
+            d.type === ProductBlockType.VC,
     );
 
     const saps = vc.flatMap((v) =>
         v.children.filter(
-            (d): d is TestType<SapProductBlock> =>
+            (d): d is NestedNmsProductBlock<SapProductBlock> =>
                 d.type === ProductBlockType.SAP,
         ),
     );
@@ -71,10 +75,12 @@ export const SurfNmsServicesDetailPortsNew: FC<
         }
     >(data);
 
+    // return <WfoJsonCodeBlock data={nestedData} />;
+
     // By convention nestedData[0] is the root of the tree and there is only ONE
     // const isRectangle = (shape: Shape): shape is Rectangle => shape.type === "RECTANGLE";
     const subScr = nestedData.filter(
-        (d): d is TestType<SubscriptionProductBlock> =>
+        (d): d is NestedNmsProductBlock<SubscriptionProductBlock> =>
             d.type === ProductBlockType.SUBSCRIPTION,
     );
     // Check size, else log error
@@ -87,7 +93,7 @@ export const SurfNmsServicesDetailPortsNew: FC<
     // Todo: the children are either SubscriptionProductBlock or LrssProductBlock
     // Therefore the name of this const is not correct
     const lrss = subScr[0].children.filter(
-        (d): d is TestType<LrssProductBlock> =>
+        (d): d is NestedNmsProductBlock<LrssProductBlock> =>
             d.type === ProductBlockType.LRSS,
     );
 
