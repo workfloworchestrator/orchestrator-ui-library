@@ -15,6 +15,7 @@ export enum ProductBlockType {
     SUBSCRIPTION = 'SUBSCRIPTION',
     CUSTOMER = 'CUSTOMER',
     PRODUCT = 'PRODUCT',
+    LRSS = 'LRSS',
     VC = 'VC',
     SAP = 'SAP',
     PORT = 'PORT',
@@ -34,6 +35,14 @@ export type CustomerProductBlock = {
     tags: string[];
     data: {
         abbreviation: string;
+        [p: string]: string | number | boolean | null;
+    };
+};
+
+export type LrssProductBlock = {
+    type: ProductBlockType.LRSS;
+    tags: string[];
+    data: {
         [p: string]: string | number | boolean | null;
     };
 };

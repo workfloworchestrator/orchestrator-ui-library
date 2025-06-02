@@ -2,7 +2,6 @@ import React, { FC } from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
-    WfoJsonCodeBlock,
     WfoLoading,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -14,6 +13,7 @@ import {
 } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import {
+    LrssProductBlock,
     NmsProductBlock,
     ProductBlockType,
     SapProductBlock,
@@ -36,9 +36,6 @@ export const SurfNmsServicesDetailPortsNew: FC<
     const { data, isLoading } = useGetPortsForServiceNewQuery({
         subscriptionId,
     });
-    // Todo: Mock call -- Remove before PR
-    // const data = parsedMockResponse;
-    // const isLoading = false;
 
     if (!data) {
         return <div>No data</div>;
@@ -49,8 +46,6 @@ export const SurfNmsServicesDetailPortsNew: FC<
             tags: string[];
         }
     >(data);
-
-    console.log('parent', { data, nestedData });
 
     // Todo: define a type alias to prevent complex types below
     type TestType<T extends object> = NestedStructure<T, NmsProductBlock>;
@@ -68,18 +63,39 @@ export const SurfNmsServicesDetailPortsNew: FC<
         );
     }
 
-    const vc = subScr[0].children.filter(
-        (d): d is TestType<VcProductBlock> => d.type === ProductBlockType.VC,
+    // Todo: the children are either SubscriptionProductBlock or LrssProductBlock
+    // Therefore the name of this const is not correct
+    const lrss = subScr[0].children.filter(
+        (d): d is TestType<LrssProductBlock> =>
+            d.type === ProductBlockType.LRSS,
     );
 
-    // The Children are the ones that need to be rendered:
-    // [{ SAP }, { SAP }]
+    // Todo UTIL:
+    const getSapsFromSubscription = (
+        sub: NestedStructure<
+            SubscriptionProductBlock | LrssProductBlock,
+            NmsProductBlock
+        >,
+    ): TestType<SapProductBlock>[] => {
+        const vc = sub.children.filter(
+            (d): d is TestType<VcProductBlock> =>
+                d.type === ProductBlockType.VC,
+        );
 
-    const saps = vc[0].children.filter(
-        (d): d is TestType<SapProductBlock> => d.type === ProductBlockType.SAP,
-    );
+        const saps = vc.flatMap((v) =>
+            v.children.filter(
+                (d): d is TestType<SapProductBlock> =>
+                    d.type === ProductBlockType.SAP,
+            ),
+        );
 
-    // Skip the VC and proceed to the SAP
+        return saps;
+    };
+
+    const saps =
+        lrss.length > 0
+            ? getSapsFromSubscription(lrss[0])
+            : getSapsFromSubscription(subScr[0]);
 
     return (
         <>
@@ -95,6 +111,4 @@ export const SurfNmsServicesDetailPortsNew: FC<
             )}
         </>
     );
-
-    // return <WfoJsonCodeBlock data={nestedData} />
 };
