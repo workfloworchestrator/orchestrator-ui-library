@@ -22,6 +22,30 @@ import {
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
 
+// Todo: define a type alias to prevent complex types below
+type TestType<T extends object> = NestedStructure<T, NmsProductBlock>;
+
+// Todo UTIL:
+const getSapsFromSubscription = (
+    sub: NestedStructure<
+        SubscriptionProductBlock | LrssProductBlock,
+        NmsProductBlock
+    >,
+): TestType<SapProductBlock>[] => {
+    const vc = sub.children.filter(
+        (d): d is TestType<VcProductBlock> => d.type === ProductBlockType.VC,
+    );
+
+    const saps = vc.flatMap((v) =>
+        v.children.filter(
+            (d): d is TestType<SapProductBlock> =>
+                d.type === ProductBlockType.SAP,
+        ),
+    );
+
+    return saps;
+};
+
 export type SurfNmsChassisDetailPortsNewProps = {
     subscriptionId: string;
 };
@@ -47,9 +71,6 @@ export const SurfNmsServicesDetailPortsNew: FC<
         }
     >(data);
 
-    // Todo: define a type alias to prevent complex types below
-    type TestType<T extends object> = NestedStructure<T, NmsProductBlock>;
-
     // By convention nestedData[0] is the root of the tree and there is only ONE
     // const isRectangle = (shape: Shape): shape is Rectangle => shape.type === "RECTANGLE";
     const subScr = nestedData.filter(
@@ -69,28 +90,6 @@ export const SurfNmsServicesDetailPortsNew: FC<
         (d): d is TestType<LrssProductBlock> =>
             d.type === ProductBlockType.LRSS,
     );
-
-    // Todo UTIL:
-    const getSapsFromSubscription = (
-        sub: NestedStructure<
-            SubscriptionProductBlock | LrssProductBlock,
-            NmsProductBlock
-        >,
-    ): TestType<SapProductBlock>[] => {
-        const vc = sub.children.filter(
-            (d): d is TestType<VcProductBlock> =>
-                d.type === ProductBlockType.VC,
-        );
-
-        const saps = vc.flatMap((v) =>
-            v.children.filter(
-                (d): d is TestType<SapProductBlock> =>
-                    d.type === ProductBlockType.SAP,
-            ),
-        );
-
-        return saps;
-    };
 
     const saps =
         lrss.length > 0
