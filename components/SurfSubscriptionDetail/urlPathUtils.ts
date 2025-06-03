@@ -40,7 +40,7 @@ export const getGrafanaPath = (subscription: SubscriptionDetail) => {
             );
             return `d/000000020/?&var-Hostname=${nodeName}.dcn.surf.net`;
         }
-        return `d/aejnug1xf2yv4c/var-SUBSCRIPTIONID=${subscription.subscriptionId}`;
+        return `d/aejnug1xf2yv4c/customer-traffic-per-subscription?orgId=1&from=now-24h&to=now&timezone=browser&var-SUBSCRIPTIONID=${subscription.subscriptionId}`;
     }
     return undefined;
 };
