@@ -71,7 +71,7 @@ export interface UserInputForm {
     hasNext?: boolean;
 }
 
-const pydanticWorkflows: string[] = ['modify_note'];
+const pydanticWorkflows: string[] = ['modify_note', 'create_node'];
 
 const getInitialProcessPayload = ({
     productId,

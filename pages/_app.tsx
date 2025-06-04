@@ -21,6 +21,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
+import { pydanticFormComponentMatcher } from '@/components/PydanticFormFields';
 import { SurfAuthWithPolicy } from '@/components/SurfAuthWithPolicy/SurfAuthWithPolicy';
 import { SurfPageTemplate } from '@/components/SurfPageTemplate/SurfPageTemplate';
 import {
@@ -110,6 +111,7 @@ function CustomApp({
                             orchestratorComponentOverride
                         }
                         customApis={customApis}
+                        componentMatcher={pydanticFormComponentMatcher}
                     >
                         <SurfErrorMonitoringProvider>
                             <SessionProvider session={pageProps.session}>

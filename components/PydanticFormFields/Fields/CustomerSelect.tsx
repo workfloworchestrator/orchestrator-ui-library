@@ -1,0 +1,37 @@
+import React from 'react';
+
+import { useTranslations } from 'next-intl';
+import type { PydanticFormControlledElement } from 'pydantic-forms';
+
+import { useGetCustomersQuery } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { Select } from './Select';
+
+export const CustomerSelect: PydanticFormControlledElement = ({
+    pydanticFormField,
+    onChange,
+    value,
+    disabled,
+}) => {
+    const t = useTranslations();
+    const { data: customerOptions, isLoading } = useGetCustomersQuery();
+
+    const options = customerOptions
+        ? customerOptions.map((customer) => ({
+              label: customer.fullname,
+              value: customer.customerId,
+          }))
+        : [];
+
+    return (
+        <Select
+            isLoading={isLoading}
+            options={options}
+            placeholder={t('customerSelect.placeholder')}
+            onChange={onChange}
+            id={pydanticFormField.id}
+            disabled={disabled}
+            value={value}
+        />
+    );
+};
