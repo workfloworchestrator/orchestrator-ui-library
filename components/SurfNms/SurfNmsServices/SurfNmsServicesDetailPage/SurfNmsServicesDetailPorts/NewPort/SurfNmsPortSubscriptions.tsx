@@ -85,7 +85,7 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
             return (
                 <SurfNmsPortSubscription
                     portSubscriptionId={sapProductBlock.data.portSubscriptionId}
-                    portMode={portData?.data.portMode || ''}
+                    portMode={mscData ? '' : portData?.data.portMode || ''}
                     abbreviation={customerData?.data.abbreviation || ''}
                     title={mscData?.data.title ?? portData.data.title}
                     vlanrange={sapProductBlock.data.vlanrange}
