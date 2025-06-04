@@ -16,6 +16,7 @@ export enum ProductBlockType {
     CUSTOMER = 'CUSTOMER',
     PRODUCT = 'PRODUCT',
     LRSS = 'LRSS',
+    MSC = 'MSC',
     VC = 'VC',
     SAP = 'SAP',
     PORT = 'PORT',
@@ -47,6 +48,15 @@ export type LrssProductBlock = {
     };
 };
 
+export type MscProductBlock = {
+    type: ProductBlockType.MSC;
+    tags: string[];
+    data: {
+        title: string;
+        [p: string]: string | number | boolean | null;
+    };
+};
+
 export type VcProductBlock = {
     type: ProductBlockType.VC;
     tags: string[];
@@ -70,6 +80,7 @@ export type PortProductBlock = {
     type: ProductBlockType.PORT;
     tags: string[];
     data: {
+        title: string;
         portMode: string;
         [p: string]: string | number | boolean | null;
     };
@@ -112,6 +123,9 @@ export type UnknownProductBlock = {
 
 export type NmsProductBlock =
     | SubscriptionProductBlock
+    | CustomerProductBlock
+    | LrssProductBlock
+    | MscProductBlock
     | VcProductBlock
     | SapProductBlock
     | PortProductBlock

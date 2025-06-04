@@ -10,6 +10,7 @@ import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsSer
 import {
     CustomerProductBlock,
     ImsProductBlock,
+    MscProductBlock,
     NmsProductBlock,
     NodeProductBlock,
     PortProductBlock,
@@ -25,17 +26,32 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
     nestedStructureData,
 }) => (
     <>
-        {nestedStructureData.map((d) => {
+        {nestedStructureData.map((sapProductBlock) => {
+            const mscData = getFromNestedStructure(sapProductBlock, 'type', [
+                ProductBlockType.SUBSCRIPTION,
+                ProductBlockType.MSC,
+            ]) as undefined | NestedStructure<MscProductBlock>;
+
             const customerData = getFromNestedStructure<NmsProductBlock>(
-                d,
+                sapProductBlock,
                 'type',
                 [ProductBlockType.SUBSCRIPTION, ProductBlockType.CUSTOMER],
             ) as undefined | NestedStructure<CustomerProductBlock>;
 
-            const portData = getFromNestedStructure<NmsProductBlock>(
-                d,
-                'type',
-                [ProductBlockType.SUBSCRIPTION, ProductBlockType.PORT],
+            const portData = (
+                mscData
+                    ? getFromNestedStructure<NmsProductBlock>(mscData, 'type', [
+                          ProductBlockType.SUBSCRIPTION,
+                          ProductBlockType.PORT,
+                      ])
+                    : getFromNestedStructure<NmsProductBlock>(
+                          sapProductBlock,
+                          'type',
+                          [
+                              ProductBlockType.SUBSCRIPTION,
+                              ProductBlockType.PORT,
+                          ],
+                      )
             ) as undefined | NestedStructure<PortProductBlock>;
 
             const imsData = getFromNestedStructure<NmsProductBlock>(
@@ -68,11 +84,11 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
 
             return (
                 <SurfNmsPortSubscription
-                    portSubscriptionId={d.data.portSubscriptionId}
+                    portSubscriptionId={sapProductBlock.data.portSubscriptionId}
                     portMode={portData?.data.portMode || ''}
                     abbreviation={customerData?.data.abbreviation || ''}
-                    title={d.data.title}
-                    vlanrange={d.data.vlanrange}
+                    title={mscData?.data.title ?? portData.data.title}
+                    vlanrange={sapProductBlock.data.vlanrange}
                 >
                     <SurfNmsServicesPortTabs ports={ports} />
                 </SurfNmsPortSubscription>

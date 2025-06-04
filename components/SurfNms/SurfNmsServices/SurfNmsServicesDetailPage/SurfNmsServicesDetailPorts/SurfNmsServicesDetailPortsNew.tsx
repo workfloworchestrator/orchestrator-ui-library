@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
+    WfoJsonCodeBlock,
     WfoLoading,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -75,24 +76,37 @@ export const SurfNmsServicesDetailPortsNew: FC<
         }
     >(data);
 
-    // return <WfoJsonCodeBlock data={nestedData} />;
+    // Todo: DEBUG code -- make a nested structure with tags only
+    // const dataTags = data.map((d) => {
+    //     const { id, parent, type } = d;
+    //
+    //     return {
+    //         id,
+    //         parent,
+    //         type,
+    //     };
+    // });
+    // const nestedDataTags = mapFlatStructureToNestedStructure<{ type: string }>(
+    //     dataTags,
+    // );
+    // console.log('Nested data', { nestedData, nestedDataTags });
 
     // By convention nestedData[0] is the root of the tree and there is only ONE
     // const isRectangle = (shape: Shape): shape is Rectangle => shape.type === "RECTANGLE";
-    const subScr = nestedData.filter(
+    const rootSubscription = nestedData.filter(
         (d): d is NestedNmsProductBlock<SubscriptionProductBlock> =>
             d.type === ProductBlockType.SUBSCRIPTION,
     );
     // Check size, else log error
-    if (subScr.length === 0 || subScr.length > 1) {
+    if (rootSubscription.length === 0 || rootSubscription.length > 1) {
         console.error(
-            `Unexpected data returned from backend. Expected 1 result, but received ${subScr.length} results.`,
+            `Unexpected data returned from backend. Expected 1 result, but received ${rootSubscription.length} results.`,
         );
     }
 
     // Todo: the children are either SubscriptionProductBlock or LrssProductBlock
     // Therefore the name of this const is not correct
-    const lrss = subScr[0].children.filter(
+    const lrss = rootSubscription[0].children.filter(
         (d): d is NestedNmsProductBlock<LrssProductBlock> =>
             d.type === ProductBlockType.LRSS,
     );
@@ -100,18 +114,19 @@ export const SurfNmsServicesDetailPortsNew: FC<
     const saps =
         lrss.length > 0
             ? getSapsFromSubscription(lrss[0])
-            : getSapsFromSubscription(subScr[0]);
+            : getSapsFromSubscription(rootSubscription[0]);
 
     return (
         <>
             {isLoading && <WfoLoading />}
             {!isLoading && data && (
                 <>
-                    {/*<WfoJsonCodeBlock data={saps} />*/}
                     <EuiSpacer size="xl" />
                     <div css={portGroupStyle}>
                         <SurfNmsPortSubscriptions nestedStructureData={saps} />
                     </div>
+                    {/*<WfoJsonCodeBlock data={nestedDataTags} />*/}
+                    <WfoJsonCodeBlock data={nestedData} />
                 </>
             )}
         </>
