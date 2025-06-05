@@ -19,22 +19,22 @@ describe('mapFlatStructureToNestedStructure', () => {
         const flatStructure: FlatStructure<TestObject>[] = [
             {
                 id: 0,
-                parentId: null,
+                parent: null,
                 name: 'item-0',
             },
             {
                 id: 1,
-                parentId: 0,
+                parent: 0,
                 name: 'item-1',
             },
             {
                 id: 2,
-                parentId: 1,
+                parent: 1,
                 name: 'item-2',
             },
             {
                 id: 3,
-                parentId: 1,
+                parent: 1,
                 name: 'item-3',
             },
         ];
@@ -68,22 +68,22 @@ describe('mapFlatStructureToNestedStructure', () => {
         const flatStructure: FlatStructure<TestObject>[] = [
             {
                 id: 0,
-                parentId: null,
+                parent: null,
                 name: 'item-0',
             },
             {
                 id: 1,
-                parentId: 0,
+                parent: 0,
                 name: 'item-1',
             },
             {
                 id: 2,
-                parentId: null,
+                parent: null,
                 name: 'item-2',
             },
             {
                 id: 3,
-                parentId: 2,
+                parent: 2,
                 name: 'item-3',
             },
         ];
@@ -119,17 +119,17 @@ describe('mapFlatStructureToNestedStructure', () => {
         const flatStructure: FlatStructure<TestObject>[] = [
             {
                 id: 0,
-                parentId: null,
+                parent: null,
                 name: 'item-0',
             },
             {
                 id: 1,
-                parentId: 0,
+                parent: 0,
                 name: 'item-1',
             },
             {
                 id: 2,
-                parentId: 999,
+                parent: 999,
                 name: 'item-2',
             },
         ];
