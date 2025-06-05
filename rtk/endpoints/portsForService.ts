@@ -53,6 +53,8 @@ export type AggspProductBlock = {
     type: ProductBlockType.AGGREGATED_SERVICE_PORT;
     tags: string[];
     data: {
+        title: string;
+        portMode: string;
         [p: string]: string | number | boolean | null;
     };
 };
@@ -62,6 +64,7 @@ export type MscProductBlock = {
     tags: string[];
     data: {
         title: string;
+        portMode: string;
         [p: string]: string | number | boolean | null;
     };
 };

@@ -8,6 +8,7 @@ import {
 } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsServicesPortTabs';
 import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import {
+    AggspProductBlock,
     CustomerProductBlock,
     ImsProductBlock,
     MscProductBlock,
@@ -76,12 +77,6 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
 }) => (
     <>
         {nestedStructureData.map((sapProductBlock) => {
-            // Todo this is only used to determine if is MSC, might be better to replace with enum
-            const mscData = getFromNestedStructure(sapProductBlock, 'type', [
-                ProductBlockType.SUBSCRIPTION,
-                ProductBlockType.MSC,
-            ]) as undefined | NestedStructure<MscProductBlock>;
-
             const subscriptionData:
                 | undefined
                 | NestedStructure<NmsProductBlock> = getFromNestedStructure(
@@ -93,9 +88,12 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                 (subscriptionChild) =>
                     subscriptionChild.type !== ProductBlockType.CUSTOMER &&
                     subscriptionChild.type !== ProductBlockType.PRODUCT,
-            );
-
-            const portData = getPortData(subscriptionChild)[0];
+            ) as
+                | undefined
+                | NestedStructure<
+                      PortProductBlock | MscProductBlock | AggspProductBlock,
+                      NmsProductBlock
+                  >;
 
             const customerData = getFromNestedStructure<NmsProductBlock>(
                 sapProductBlock,
@@ -103,24 +101,25 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                 [ProductBlockType.SUBSCRIPTION, ProductBlockType.CUSTOMER],
             ) as undefined | NestedStructure<CustomerProductBlock>;
 
-            const imsData = getFromNestedStructure<NmsProductBlock>(
-                portData,
-                'type',
-                [ProductBlockType.IMS],
-            ) as undefined | NestedStructure<ImsProductBlock>;
+            const portData = getPortData(subscriptionChild);
+            const ports: SurfNmsServicesPortTab[] = portData.map((port) => {
+                const imsData = getFromNestedStructure<NmsProductBlock>(
+                    port,
+                    'type',
+                    [ProductBlockType.IMS],
+                ) as undefined | NestedStructure<ImsProductBlock>;
 
-            const nodeData = getFromNestedStructure<NmsProductBlock>(
-                imsData,
-                'type',
-                [ProductBlockType.NODE],
-            ) as undefined | NestedStructure<NodeProductBlock>;
+                const nodeData = getFromNestedStructure<NmsProductBlock>(
+                    imsData,
+                    'type',
+                    [ProductBlockType.NODE],
+                ) as undefined | NestedStructure<NodeProductBlock>;
 
-            if (!customerData || !portData || !imsData || !nodeData) {
-                return null;
-            }
+                if (!port || !imsData || !nodeData) {
+                    return {} as SurfNmsServicesPortTab; // Todo: fix this cast
+                }
 
-            const ports: SurfNmsServicesPortTab[] = [
-                {
+                return {
                     id: imsData.data.id,
                     node: nodeData.data.name,
                     interface: imsData.data.ifaceType,
@@ -128,15 +127,15 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                     connector: imsData.data.connectorType,
                     fiberType: imsData.data.fiberType,
                     patch: imsData.data.patchposition,
-                },
-            ];
+                };
+            });
 
             return (
                 <SurfNmsPortSubscription
                     portSubscriptionId={sapProductBlock.data.portSubscriptionId}
-                    portMode={mscData ? '' : portData?.data.portMode || ''}
+                    portMode={subscriptionChild?.data.portMode || ''}
                     abbreviation={customerData?.data.abbreviation || ''}
-                    title={mscData?.data.title ?? portData.data.title}
+                    title={subscriptionChild?.data.title || ''}
                     vlanrange={sapProductBlock.data.vlanrange}
                 >
                     <SurfNmsServicesPortTabs ports={ports} />
