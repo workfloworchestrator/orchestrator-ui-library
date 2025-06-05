@@ -16,6 +16,7 @@ export enum ProductBlockType {
     CUSTOMER = 'CUSTOMER',
     PRODUCT = 'PRODUCT',
     LRSS = 'LRSS',
+    AGGREGATED_SERVICE_PORT = 'AGGREGATED_SERVICE_PORT',
     MSC = 'MSC',
     VC = 'VC',
     SAP = 'SAP',
@@ -42,6 +43,14 @@ export type CustomerProductBlock = {
 
 export type LrssProductBlock = {
     type: ProductBlockType.LRSS;
+    tags: string[];
+    data: {
+        [p: string]: string | number | boolean | null;
+    };
+};
+
+export type AggspProductBlock = {
+    type: ProductBlockType.AGGREGATED_SERVICE_PORT;
     tags: string[];
     data: {
         [p: string]: string | number | boolean | null;
@@ -114,7 +123,7 @@ export type NodeProductBlock = {
 
 // This is some fallback, not sure what to do with it yet
 export type UnknownProductBlock = {
-    type: string;
+    type: string; // Consider changing to ProductBlockType.UNKNOWN
     tags: string[];
     data: {
         [p: string]: string | number | boolean | null;
@@ -125,6 +134,7 @@ export type NmsProductBlock =
     | SubscriptionProductBlock
     | CustomerProductBlock
     | LrssProductBlock
+    | AggspProductBlock
     | MscProductBlock
     | VcProductBlock
     | SapProductBlock

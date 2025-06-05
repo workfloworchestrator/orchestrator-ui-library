@@ -16,7 +16,56 @@ import {
     PortProductBlock,
     ProductBlockType,
     SapProductBlock,
+    SubscriptionProductBlock,
 } from '@/rtk/endpoints/portsForService';
+
+const getPortsFromAggsp = (
+    aggsp: undefined | NestedStructure<NmsProductBlock>,
+) => {
+    const saps = aggsp?.children.filter(
+        (aggspChild) => aggspChild.type === ProductBlockType.SAP,
+    );
+
+    const ports =
+        saps?.flatMap((sap) => {
+            const port = getFromNestedStructure<NmsProductBlock>(sap, 'type', [
+                ProductBlockType.SUBSCRIPTION,
+                ProductBlockType.PORT,
+            ]) as undefined | NestedStructure<PortProductBlock>;
+            return getPortData(port);
+        }) ?? [];
+
+    return (ports ?? []) as Array<
+        undefined | NestedStructure<PortProductBlock>
+    >;
+};
+
+const getPortData = (
+    subscriptionChild:
+        | NestedStructure<NmsProductBlock, NmsProductBlock>
+        | undefined,
+): Array<undefined | NestedStructure<PortProductBlock>> => {
+    switch (subscriptionChild?.type) {
+        case ProductBlockType.MSC:
+            return [
+                getFromNestedStructure<NmsProductBlock>(
+                    subscriptionChild,
+                    'type',
+                    [ProductBlockType.SUBSCRIPTION, ProductBlockType.PORT],
+                ) as undefined | NestedStructure<PortProductBlock>,
+            ];
+        case ProductBlockType.AGGREGATED_SERVICE_PORT:
+            return getPortsFromAggsp(subscriptionChild);
+        case ProductBlockType.PORT:
+            return [
+                subscriptionChild as
+                    | undefined
+                    | NestedStructure<PortProductBlock>,
+            ];
+        default:
+            return [];
+    }
+};
 
 export type SurfNmsPortSubscriptionsProps = {
     nestedStructureData: NestedStructure<SapProductBlock, NmsProductBlock>[];
@@ -27,32 +76,32 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
 }) => (
     <>
         {nestedStructureData.map((sapProductBlock) => {
+            // Todo this is only used to determine if is MSC, might be better to replace with enum
             const mscData = getFromNestedStructure(sapProductBlock, 'type', [
                 ProductBlockType.SUBSCRIPTION,
                 ProductBlockType.MSC,
             ]) as undefined | NestedStructure<MscProductBlock>;
+
+            const subscriptionData:
+                | undefined
+                | NestedStructure<NmsProductBlock> = getFromNestedStructure(
+                sapProductBlock,
+                'type',
+                [ProductBlockType.SUBSCRIPTION],
+            ) as undefined | NestedStructure<SubscriptionProductBlock>;
+            const subscriptionChild = subscriptionData?.children.find(
+                (subscriptionChild) =>
+                    subscriptionChild.type !== ProductBlockType.CUSTOMER &&
+                    subscriptionChild.type !== ProductBlockType.PRODUCT,
+            );
+
+            const portData = getPortData(subscriptionChild)[0];
 
             const customerData = getFromNestedStructure<NmsProductBlock>(
                 sapProductBlock,
                 'type',
                 [ProductBlockType.SUBSCRIPTION, ProductBlockType.CUSTOMER],
             ) as undefined | NestedStructure<CustomerProductBlock>;
-
-            const portData = (
-                mscData
-                    ? getFromNestedStructure<NmsProductBlock>(mscData, 'type', [
-                          ProductBlockType.SUBSCRIPTION,
-                          ProductBlockType.PORT,
-                      ])
-                    : getFromNestedStructure<NmsProductBlock>(
-                          sapProductBlock,
-                          'type',
-                          [
-                              ProductBlockType.SUBSCRIPTION,
-                              ProductBlockType.PORT,
-                          ],
-                      )
-            ) as undefined | NestedStructure<PortProductBlock>;
 
             const imsData = getFromNestedStructure<NmsProductBlock>(
                 portData,

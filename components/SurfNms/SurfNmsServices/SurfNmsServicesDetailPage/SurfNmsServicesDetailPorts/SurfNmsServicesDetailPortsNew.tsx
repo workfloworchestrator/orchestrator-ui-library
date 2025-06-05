@@ -104,7 +104,7 @@ export const SurfNmsServicesDetailPortsNew: FC<
         );
     }
 
-    // Todo: the children are either SubscriptionProductBlock or LrssProductBlock
+    // Todo: the children are either VcProductBlock or LrssProductBlock
     // Therefore the name of this const is not correct
     const lrss = rootSubscription[0].children.filter(
         (d): d is NestedNmsProductBlock<LrssProductBlock> =>
