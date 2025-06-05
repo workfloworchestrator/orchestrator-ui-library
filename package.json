@@ -8,7 +8,7 @@
         "tsc": "tsc --noEmit",
         "build": "next build",
         "start": "next start",
-        "lint": "eslint",
+        "lint": "eslint . --ignore-pattern 'smoke-tests/playwright-report/'",
         "prettier": "prettier -c \"{**/*,*}.{ts,tsx,json,js,md}\"",
         "prettier-fix": "prettier --write \"{**/*,*}.{ts,tsx,json,js,md}\"",
         "postinstall": "husky"

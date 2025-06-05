@@ -22,6 +22,7 @@ const customJestConfig = {
     ],
     coverageReporters: ['cobertura'],
     coverageDirectory: 'coverage/tests-chrome/',
+    testPathIgnorePatterns: ['smoke-tests/'],
     reporters: [
         'default',
         [

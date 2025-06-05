@@ -7,3 +7,4 @@ dist/
 out/
 .gitlab-ci.yaml
 okteto.yml
+smoke-tests/

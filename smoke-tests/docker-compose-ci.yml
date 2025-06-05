@@ -1,0 +1,27 @@
+# Compose file to be used in the gitlab-ci pipeline
+version: '3'
+services:
+  orchestrator-ui:
+    image: ${DOCKER_IMAGE}
+    ports:
+      - "3000:3000"
+    env_file: ".env.playwright.local"
+    networks:
+      - smoke-tests-orch-ui-network
+  selenium-standalone-chrome:
+    image: selenium/standalone-chrome
+    ports:
+      - "4444:4444"
+      - "5900:5900"
+      - "7900:7900"
+    shm_size: "2g"
+    depends_on:
+      - orchestrator-ui
+    environment:
+      - SE_NODE_GRID_URL=http://localhost:4444
+      - VNC_NO_PASSWORD=1
+    networks:
+      - smoke-tests-orch-ui-network
+
+networks:
+  smoke-tests-orch-ui-network:

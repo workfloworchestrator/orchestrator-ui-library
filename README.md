@@ -1,5 +1,9 @@
 # SURF Readme v2.
 
+## Smoke tests
+
+See [smoke-tests](docs/smoke-tests.md) documentation.
+
 ## Updating library version in package-lock.json.
 
 Since the version of dependency `@orchestrator-ui/orchestrator-ui-components` is `*` for proper usage in our Turborepo, we still need to update package-lock.json to make the build command build the app with the latest library version.
