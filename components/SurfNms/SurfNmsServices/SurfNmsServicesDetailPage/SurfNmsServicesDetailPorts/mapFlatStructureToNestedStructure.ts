@@ -35,7 +35,5 @@ export const mapFlatStructureToNestedStructure = <T extends object>(
         }
     });
 
-    return Array.from(dataMap.values()).filter(
-        (item) => item.parent === null,
-    );
+    return Array.from(dataMap.values()).filter((item) => item.parent === null);
 };
