@@ -115,18 +115,14 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                     [ProductBlockType.NODE],
                 ) as undefined | NestedStructure<NodeProductBlock>;
 
-                if (!port || !imsData || !nodeData) {
-                    return {} as SurfNmsServicesPortTab; // Todo: fix this cast
-                }
-
                 return {
-                    id: imsData.data.id,
-                    node: nodeData.data.name,
-                    interface: imsData.data.ifaceType,
-                    physicalPort: imsData.data.port,
-                    connector: imsData.data.connectorType,
-                    fiberType: imsData.data.fiberType,
-                    patch: imsData.data.patchposition,
+                    id: imsData?.data.id ?? 0,
+                    node: nodeData?.data.name ?? '',
+                    interface: imsData?.data.ifaceType ?? '',
+                    physicalPort: imsData?.data.port ?? '',
+                    connector: imsData?.data.connectorType ?? '',
+                    fiberType: imsData?.data.fiberType ?? '',
+                    patch: imsData?.data.patchposition ?? '',
                 };
             });
 
