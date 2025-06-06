@@ -20,6 +20,8 @@ import {
     SubscriptionProductBlock,
 } from '@/rtk/endpoints/portsForService';
 
+// AGGSP represents multiple ports as children
+// By right these should be rendered as tabs in the UI
 const getPortsFromAggsp = (
     aggsp: undefined | NestedStructure<NmsProductBlock>,
 ) => {
@@ -41,27 +43,53 @@ const getPortsFromAggsp = (
     >;
 };
 
+// ProductBlock in this case can represent at this moment PORT, MSC, AGGSP
+// These blocks have 1 child which is a SUBSCRIPTION
+// This function tries to recursively get the port data
 const getPortData = (
-    subscriptionChild:
-        | NestedStructure<NmsProductBlock, NmsProductBlock>
-        | undefined,
+    productBlock: NestedStructure<NmsProductBlock, NmsProductBlock> | undefined,
 ): Array<undefined | NestedStructure<PortProductBlock>> => {
-    switch (subscriptionChild?.type) {
-        case ProductBlockType.MSC:
-            return [
-                getFromNestedStructure<NmsProductBlock>(
-                    subscriptionChild,
-                    'type',
-                    [ProductBlockType.SUBSCRIPTION, ProductBlockType.PORT],
-                ) as undefined | NestedStructure<PortProductBlock>,
-            ];
+    switch (productBlock?.type) {
+        case ProductBlockType.MSC: {
+            const portProductBlock = getFromNestedStructure<NmsProductBlock>(
+                productBlock,
+                'type',
+                [ProductBlockType.SUBSCRIPTION, ProductBlockType.PORT],
+            ) as undefined | NestedStructure<PortProductBlock>;
+            if (!portProductBlock) {
+                const productBlockSubscription =
+                    getFromNestedStructure<NmsProductBlock>(
+                        productBlock,
+                        'type',
+                        [ProductBlockType.SUBSCRIPTION],
+                    ) as
+                        | undefined
+                        | NestedStructure<
+                              SubscriptionProductBlock,
+                              NmsProductBlock
+                          >;
+                const productBlockSubscriptionChild =
+                    productBlockSubscription?.children.find(
+                        (pbs) =>
+                            pbs.type !== ProductBlockType.CUSTOMER &&
+                            pbs.type !== ProductBlockType.PRODUCT,
+                    ) as
+                        | undefined
+                        | NestedStructure<
+                              | PortProductBlock
+                              | MscProductBlock
+                              | AggspProductBlock,
+                              NmsProductBlock
+                          >;
+                return getPortData(productBlockSubscriptionChild);
+            }
+            return [portProductBlock];
+        }
         case ProductBlockType.AGGREGATED_SERVICE_PORT:
-            return getPortsFromAggsp(subscriptionChild);
+            return getPortsFromAggsp(productBlock);
         case ProductBlockType.PORT:
             return [
-                subscriptionChild as
-                    | undefined
-                    | NestedStructure<PortProductBlock>,
+                productBlock as undefined | NestedStructure<PortProductBlock>,
             ];
         default:
             return [];
@@ -84,6 +112,8 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
                 'type',
                 [ProductBlockType.SUBSCRIPTION],
             ) as undefined | NestedStructure<SubscriptionProductBlock>;
+
+            // Getting the child that represents the port, either PORT, MSC, AGGSP etc.
             const subscriptionChild = subscriptionData?.children.find(
                 (subscriptionChild) =>
                     subscriptionChild.type !== ProductBlockType.CUSTOMER &&
@@ -102,6 +132,7 @@ export const SurfNmsPortSubscriptions: FC<SurfNmsPortSubscriptionsProps> = ({
             ) as undefined | NestedStructure<CustomerProductBlock>;
 
             const portData = getPortData(subscriptionChild);
+
             const ports: SurfNmsServicesPortTab[] = portData.map((port) => {
                 const imsData = getFromNestedStructure<NmsProductBlock>(
                     port,
