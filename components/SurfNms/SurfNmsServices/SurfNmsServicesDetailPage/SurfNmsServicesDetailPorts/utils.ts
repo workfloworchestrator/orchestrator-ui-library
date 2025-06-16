@@ -140,7 +140,9 @@ export const getFromNestedStructure = <T>(
 
     const children = nestedStructure.children;
 
-    const foundNestedObject = children.find((c) => c[typeProp] === path[0]);
+    const foundNestedObject = children.find(
+        (child) => child[typeProp] === path[0],
+    );
 
     if (!foundNestedObject) {
         return undefined;
