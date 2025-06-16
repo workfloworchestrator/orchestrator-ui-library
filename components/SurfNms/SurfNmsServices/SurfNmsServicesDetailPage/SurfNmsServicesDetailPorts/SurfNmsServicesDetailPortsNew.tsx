@@ -2,54 +2,25 @@ import React, { FC } from 'react';
 
 import { EuiSpacer } from '@elastic/eui';
 import {
-    WfoJsonCodeBlock,
     WfoLoading,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsPortSubscriptions } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscriptions';
-import {
-    NestedStructure,
-    mapFlatStructureToNestedStructure,
-} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
-import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import {
     LrssProductBlock,
     NmsProductBlock,
     ProductBlockType,
-    SapProductBlock,
     SubscriptionProductBlock,
-    VcProductBlock,
     useGetPortsForServiceNewQuery,
 } from '@/rtk/endpoints/portsForService';
 
-// Todo: define a type alias to prevent complex types below
-type NestedNmsProductBlock<T extends object> = NestedStructure<
-    T,
-    NmsProductBlock
->;
-
-// Todo UTIL:
-const getSapsFromSubscription = (
-    sub: NestedStructure<
-        SubscriptionProductBlock | LrssProductBlock,
-        NmsProductBlock
-    >,
-): NestedNmsProductBlock<SapProductBlock>[] => {
-    const vc = sub.children.filter(
-        (d): d is NestedNmsProductBlock<VcProductBlock> =>
-            d.type === ProductBlockType.VC,
-    );
-
-    const saps = vc.flatMap((v) =>
-        v.children.filter(
-            (d): d is NestedNmsProductBlock<SapProductBlock> =>
-                d.type === ProductBlockType.SAP,
-        ),
-    );
-
-    return saps;
-};
+import { SurfNmsPortSubscriptions } from './NewPort/SurfNmsPortSubscriptions';
+import {
+    NestedNmsProductBlock,
+    getSapsFromSubscription,
+} from './getSapsFromSubscription';
+import { mapFlatStructureToNestedStructure } from './mapFlatStructureToNestedStructure';
+import { getSurfNmsServicesPortStyles } from './styles';
 
 export type SurfNmsChassisDetailPortsNewProps = {
     subscriptionId: string;
@@ -77,20 +48,18 @@ export const SurfNmsServicesDetailPortsNew: FC<
     >(data);
 
     // By convention nestedData[0] is the root of the tree and there is only ONE
-    // const isRectangle = (shape: Shape): shape is Rectangle => shape.type === "RECTANGLE";
     const rootSubscription = nestedData.filter(
         (d): d is NestedNmsProductBlock<SubscriptionProductBlock> =>
             d.type === ProductBlockType.SUBSCRIPTION,
     );
-    // Check size, else log error
     if (rootSubscription.length === 0 || rootSubscription.length > 1) {
         console.error(
             `Unexpected data returned from backend. Expected 1 result, but received ${rootSubscription.length} results.`,
         );
     }
 
-    // Todo: the children are either VcProductBlock or LrssProductBlock
-    // Therefore the name of this const is not correct
+    // As of now, children are either VcProductBlock or LrssProductBlock
+    // This might change in the future when adding support for more productBlockTypes
     const lrss = rootSubscription[0].children.filter(
         (d): d is NestedNmsProductBlock<LrssProductBlock> =>
             d.type === ProductBlockType.LRSS,
@@ -110,8 +79,6 @@ export const SurfNmsServicesDetailPortsNew: FC<
                     <div css={portGroupStyle}>
                         <SurfNmsPortSubscriptions nestedStructureData={saps} />
                     </div>
-                    {/*<WfoJsonCodeBlock data={nestedDataTags} />*/}
-                    <WfoJsonCodeBlock data={nestedData} />
                 </>
             )}
         </>
