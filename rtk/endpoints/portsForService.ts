@@ -11,6 +11,10 @@ import { FlatStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServi
 import { ApiName, NmsServiceDetail } from '@/types';
 
 // Todo move to types
+export type NmsProductBlockBaseData = {
+    [p: string]: string | number | boolean | null;
+};
+
 export enum ProductBlockType {
     SUBSCRIPTION = 'SUBSCRIPTION',
     CUSTOMER = 'CUSTOMER',
@@ -27,81 +31,70 @@ export enum ProductBlockType {
 export type SubscriptionProductBlock = {
     type: ProductBlockType.SUBSCRIPTION;
     tags: string[];
-    data: {
-        [p: string]: string | number | boolean | null;
-    };
+    data: NmsProductBlockBaseData;
 };
 
 export type CustomerProductBlock = {
     type: ProductBlockType.CUSTOMER;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         abbreviation: string;
-        [p: string]: string | number | boolean | null;
     };
 };
 
 export type LrssProductBlock = {
     type: ProductBlockType.LRSS;
     tags: string[];
-    data: {
-        [p: string]: string | number | boolean | null;
-    };
+    data: NmsProductBlockBaseData;
 };
 
 export type AggspProductBlock = {
     type: ProductBlockType.AGGREGATED_SERVICE_PORT;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         title: string;
         portMode: string;
-        [p: string]: string | number | boolean | null;
     };
 };
 
 export type MscProductBlock = {
     type: ProductBlockType.MSC;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         title: string;
         portMode: string;
-        [p: string]: string | number | boolean | null;
     };
 };
 
 export type VcProductBlock = {
     type: ProductBlockType.VC;
     tags: string[];
-    data: {
-        [p: string]: string | number | boolean | null;
-    };
+    data: NmsProductBlockBaseData;
 };
 
 export type SapProductBlock = {
     type: ProductBlockType.SAP;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         portSubscriptionId: string;
         title: string;
         vlanrange: string | null;
-        [p: string]: string | number | boolean | null;
     };
 };
 
 export type PortProductBlock = {
     type: ProductBlockType.PORT;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         title: string;
         portMode: string;
-        [p: string]: string | number | boolean | null;
     };
 };
 
 export type ImsProductBlock = {
     type: ProductBlockType.IMS;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         id: number;
         connectorType: string;
         ifaceType: string;
@@ -110,17 +103,15 @@ export type ImsProductBlock = {
         patchposition: string;
         port: string;
         status: string;
-        [p: string]: string | number | boolean | null;
     };
 };
 
 export type NodeProductBlock = {
     type: ProductBlockType.NODE;
     tags: string[];
-    data: {
+    data: NmsProductBlockBaseData & {
         id: number;
         name: string;
-        [p: string]: string | number | boolean | null;
     };
 };
 
@@ -128,9 +119,7 @@ export type NodeProductBlock = {
 export type UnknownProductBlock = {
     type: string; // Consider changing to ProductBlockType.UNKNOWN
     tags: string[];
-    data: {
-        [p: string]: string | number | boolean | null;
-    };
+    data: NmsProductBlockBaseData;
 };
 
 export type NmsProductBlock =
@@ -180,7 +169,7 @@ fragment ServiceWithProductBlocks on SubscriptionInterface {
 `;
 
 export const portsForServicesQuery = `
-query MyQuery($subscriptionId: UUID!) {
+query PortsForServicesQuery($subscriptionId: UUID!) {
   productBlocks(subscriptionId: $subscriptionId) {
     data {
       id
