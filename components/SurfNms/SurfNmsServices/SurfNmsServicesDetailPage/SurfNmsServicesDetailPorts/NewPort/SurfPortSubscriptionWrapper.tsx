@@ -3,7 +3,7 @@ import React, { FC, ReactNode } from 'react';
 import { EuiPanel, EuiSpacer, EuiText } from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
+import { getSurfNmsServicesPortStyles } from '../styles';
 
 export type SurfPortSubscriptionWrapperProps = {
     title: string;

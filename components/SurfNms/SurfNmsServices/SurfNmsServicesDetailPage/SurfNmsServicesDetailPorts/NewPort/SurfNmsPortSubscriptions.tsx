@@ -1,12 +1,6 @@
 import React, { FC } from 'react';
 
 import { getFromNestedStructure } from '@/components';
-import { SurfNmsPortSubscription } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsPortSubscription';
-import {
-    SurfNmsServicesPortTab,
-    SurfNmsServicesPortTabs,
-} from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/NewPort/SurfNmsServicesPortTabs';
-import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import {
     AggspProductBlock,
     CustomerProductBlock,
@@ -19,6 +13,13 @@ import {
     SapProductBlock,
     SubscriptionProductBlock,
 } from '@/rtk/endpoints/portsForService';
+
+import { NestedStructure } from '../mapFlatStructureToNestedStructure';
+import { SurfNmsPortSubscription } from './SurfNmsPortSubscription';
+import {
+    SurfNmsServicesPortTab,
+    SurfNmsServicesPortTabs,
+} from './SurfNmsServicesPortTabs';
 
 // AGGSP represents multiple ports as children
 // By right these should be rendered as tabs in the UI

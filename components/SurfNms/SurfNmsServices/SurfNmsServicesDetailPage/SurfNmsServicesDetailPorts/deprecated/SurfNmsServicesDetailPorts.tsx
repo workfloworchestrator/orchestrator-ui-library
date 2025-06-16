@@ -21,7 +21,6 @@ export type SurfNmsChassisDetailPortsProps = {
     subscriptionId: string;
 };
 
-// Todo: deprecated, replaced with SurfNmsServicesDetailPortsNew
 export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     subscriptionId,
 }) => {
@@ -44,17 +43,9 @@ export const SurfNmsServicesDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const saps = getSaps(nmsProductBlocks);
     const flattenedEsis = flattenESIs(esis);
     const serviceProductBlocks = [...flattenedEsis, ...saps].sort(
-        (portGroupA, portGroupB) => {
-            return portGroupB.children.length - portGroupA.children.length;
-        },
+        (portGroupA, portGroupB) =>
+            portGroupB.children.length - portGroupA.children.length,
     );
-
-    // example in NMS parser:
-    // http://localhost:3001/nms/services/4c1ca431-d617-4b18-a71c-9f1618147f4a
-    //
-    // Example with complex output:
-    // http://localhost:3001/nms/services/78ed72ce-26f0-401c-a402-dc32785e8e9c
-    // console.log({ esis, saps, flattenedEsis, serviceProductBlocks, data });
 
     return (
         <>

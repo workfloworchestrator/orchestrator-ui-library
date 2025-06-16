@@ -10,8 +10,9 @@ import {
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServicesPort } from '@/components';
-import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import { NmsServiceProductBlock, ProductBlockName } from '@/types';
+
+import { getSurfNmsServicesPortStyles } from '../styles';
 
 interface NmsServiceProductBlockProps {
     productBlock: NmsServiceProductBlock;
@@ -43,7 +44,6 @@ const EsiWrapper: FC<EsiWrapperProps> = ({ title, children }) => {
     );
 };
 
-// Todo: this component is replaced with: SurfNmsPortSubscription
 export const SurfNmsServicesPortGroup: FC<NmsServiceProductBlockProps> = ({
     productBlock,
 }) => {

@@ -25,7 +25,6 @@ interface SurfNmsNodeFieldLinkProps {
     node: NmsServiceProductBlock;
 }
 
-// Todo: Deprecated, replaced with ./NewPort/SurfNmsServicesPortTabs
 export const SurfNmsServicesPortTabs: FC<SurfNmsServicePortTabsProps> = ({
     productBlocks,
 }) => {

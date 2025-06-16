@@ -1,11 +1,12 @@
 import { ProductBlockInstance } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { NestedStructure } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/mapFlatStructureToNestedStructure';
 import {
     NmsServiceProductBlock,
     NmsServiceProductBlockInstance,
     ProductBlockName,
 } from '@/types';
+
+import { NestedStructure } from './mapFlatStructureToNestedStructure';
 
 const portTypes = [ProductBlockName.SP, ProductBlockName.IRB];
 

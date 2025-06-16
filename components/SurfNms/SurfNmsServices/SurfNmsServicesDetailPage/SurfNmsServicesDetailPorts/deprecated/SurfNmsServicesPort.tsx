@@ -27,15 +27,15 @@ import {
     getNmsFieldValue,
     isPort,
 } from '@/components';
-import { getSurfNmsServicesPortStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/SurfNmsServicesDetailPorts/styles';
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
+
+import { getSurfNmsServicesPortStyles } from '../styles';
 
 interface SurfNmsServicePortProps {
     productBlock: NmsServiceProductBlock;
 }
 
-// Todo: Deprecated, replaced with SurfNmsServicesPortSubscription
 export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
     productBlock,
 }) => {
