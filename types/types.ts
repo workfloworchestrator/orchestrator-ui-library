@@ -549,6 +549,7 @@ export type NmsPortStatuses = {
 export type NmsPortTableColumns = {
     subscriptionId: string | null;
     port: string;
+    alarmSeverity?: string;
     status: NmsPortStatuses;
     description: string;
     patch: string;
@@ -562,6 +563,7 @@ export enum NmsChassisDetailTab {
     GENERAL = 'general',
     SERVICES = 'services',
     CUSTOMERS = 'customers',
+    ALARMS = 'alarms',
 }
 
 export enum NmsServicesDetailTab {
@@ -773,4 +775,23 @@ export type RipeData = {
     attributes: {
         attribute: RipeKeyValue[];
     };
+};
+
+export enum AlarmServerity {
+    NOT_CLASSIFIED = 'not_classified',
+    INFORMATION = 'information',
+    WARNING = 'warning',
+    AVERAGE = 'average',
+    HIGH = 'high',
+    DISASTER = 'disaster',
+}
+
+export type ZabbixAlarmsColumns = {
+    statusColorField?: string;
+    alarmSeverity: AlarmServerity;
+    acknowledged: boolean;
+    openSince: string;
+    problemDescription: string;
+    note: string;
+    interface?: string;
 };

@@ -175,7 +175,8 @@
                     "ports": "Ports",
                     "general": "General",
                     "services": "Services",
-                    "customers": "Customers"
+                    "customers": "Customers",
+                    "alarms": "Alarms"
                 },
                 "general": {
                     "subscriptionId": "Subscription ID",
@@ -199,6 +200,7 @@
                 "ports": {
                     "vlanRange": "VLAN range",
                     "port": "Port",
+                    "alarm": "Alarm",
                     "status": "Status",
                     "subscriptionId": "Subscription ID",
                     "description": "Description",
@@ -232,6 +234,27 @@
                 },
                 "services": {
                     "serviceType": "Service type"
+                },
+                "alarms": {
+                    "alarm": "Alarm",
+                    "severity": "Severity",
+                    "status": "Status",
+                    "description": "Description",
+                    "acknowledged": "Acknowledged",
+                    "acknowledgeAlarm": "Acknowledge Alarm",
+                    "openSince": "Open since",
+                    "problemDescription": "Problem description",
+                    "note": "Note",
+                    "severityLevels": {
+                        "disaster": "Disaster",
+                        "high": "High",
+                        "average": "Average",
+                        "warning": "Warning",
+                        "information": "Information",
+                        "not_classified": "Not classified"
+                    },
+                    "yes": "Yes",
+                    "no": "No"
                 }
             }
         },

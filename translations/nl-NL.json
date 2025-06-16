@@ -174,7 +174,8 @@
                     "ports": "Poorten",
                     "general": "Algemeen",
                     "services": "Services",
-                    "customers": "Klanten"
+                    "customers": "Klanten",
+                    "alarms": "Alarmen"
                 },
                 "general": {
                     "subscriptionId": "Subscription ID",
@@ -198,6 +199,7 @@
                 "ports": {
                     "vlanRange": "VLAN range",
                     "port": "Poort",
+                    "alarm": "Alarm",
                     "status": "Status",
                     "subscriptionId": "Subscription ID",
                     "description": "Beschrijving",
@@ -231,6 +233,27 @@
                 },
                 "services": {
                     "serviceType": "Service type"
+                },
+                "alarms": {
+                    "alarm": "Alarm",
+                    "severity": "Niveau",
+                    "status": "Status",
+                    "description": "Beschrijving",
+                    "acknowledged": "Bevestigd",
+                    "acknowledgeAlarm": "Alarm bevestigen",
+                    "openSince": "Open sinds",
+                    "problemDescription": "Probleembeschrijving",
+                    "note": "Notitie",
+                    "severityLevels": {
+                        "disaster": "Ramp",
+                        "high": "Hoog",
+                        "average": "Gemiddeld",
+                        "warning": "Waarschuwing",
+                        "information": "Informatie",
+                        "not_classified": "Niet geclassificeerd"
+                    },
+                    "yes": "Ja",
+                    "no": "Nee"
                 }
             }
         },

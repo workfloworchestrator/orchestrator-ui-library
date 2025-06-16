@@ -18,11 +18,16 @@ import {
     WfoNestedTable,
     mapNmsPortsToNmsPortTableListItems,
 } from '@/components';
+import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfAlarmBadgeBell';
 import { SurfNmsPortStatusBadges } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/SurfNmsPortStatusBadges';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
 import { PORT_SPEED_VCG } from '@/constants-surf';
 import { useStreamPortStatus } from '@/rtk/endpoints/gnmiWebsocket';
-import { NmsChassisPort, NmsPortTableColumns } from '@/types';
+import {
+    NmsChassisPort,
+    NmsPortTableColumns,
+    ZabbixAlarmsColumns,
+} from '@/types';
 
 import { getInterfaces, portComparator } from '../utils';
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
@@ -30,12 +35,16 @@ import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable
 
 export type SurfNmsChassisDetailPortsProps = {
     ports: NmsChassisPort[];
+    alarms: ZabbixAlarmsColumns[];
+    alarmsIsLoading?: boolean;
     isFetching: boolean;
 };
 
 export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     ports,
     isFetching,
+    alarms,
+    alarmsIsLoading,
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
     const tCommon = useTranslations('common');
@@ -55,6 +64,23 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             width: '60px',
             isFilterable: false,
             isSortable: false,
+        },
+        alarmSeverity: {
+            columnType: ColumnType.DATA,
+            label: t('alarm'),
+            width: '60px',
+            renderData: (_, row) => {
+                const alarm = alarms.find(
+                    (alarm) => alarm.interface === row.port,
+                );
+                return (
+                    <SurfAlarmBadgeBell
+                        alarm={alarm}
+                        isLoading={alarmsIsLoading}
+                        hasExtraIcon
+                    />
+                );
+            },
         },
         status: {
             columnType: ColumnType.DATA,

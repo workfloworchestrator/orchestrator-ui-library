@@ -18,6 +18,11 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsTabCounter } from '@/components';
+import { SurfNmsChassisDetailAlarms } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfNmsChassisDetailAlarms';
+import {
+    mapZabbixAlarmsToColumns,
+    nonSevereLevels,
+} from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/utils';
 import { SurfNmsChassisDetailPorts } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailPorts';
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
@@ -32,6 +37,7 @@ import {
     ChassisDetailQueryVariables,
     useGetChassisDetailQuery,
 } from '@/rtk/endpoints/chassisDetail';
+import { useGetZabbixAlarmsQuery } from '@/rtk/endpoints/zabbixAlarms';
 import { NmsChassisDetailTab, RelatedSubscriptionForChassis } from '@/types';
 
 import { SurfNmsChassisCustomersPage } from './SurfNmsChassisCustomersPage';
@@ -123,7 +129,17 @@ export const SurfNmsChassisDetailPage = () => {
     const numberOfUniqueCustomers = new Set(customerIds).size;
 
     const servicesLength = services && services.length;
-    const portsLength = ports && ports.length;
+    const portsLength = ports?.length;
+
+    const { data: alarms, isLoading: alarmsIsLoading } =
+        useGetZabbixAlarmsQuery({
+            zabbix_filter: {
+                filter: {
+                    host: [`${chassisNameQuery}`],
+                },
+            },
+        });
+    const mappedAlarms = mapZabbixAlarmsToColumns(alarms ?? []);
 
     const chassisDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
         {
@@ -144,6 +160,19 @@ export const SurfNmsChassisDetailPage = () => {
             id: NmsChassisDetailTab.CUSTOMERS,
             translationKey: 'customers',
             append: <SurfNmsTabCounter count={numberOfUniqueCustomers} />,
+        },
+        {
+            id: NmsChassisDetailTab.ALARMS,
+            translationKey: 'alarms',
+            append: (
+                <SurfNmsTabCounter
+                    count={
+                        mappedAlarms.filter((a) =>
+                            nonSevereLevels.includes(a.alarmSeverity),
+                        ).length
+                    }
+                />
+            ),
         },
     ];
 
@@ -198,6 +227,8 @@ export const SurfNmsChassisDetailPage = () => {
                     <SurfNmsChassisDetailPorts
                         ports={ports}
                         isFetching={isPortsFetching}
+                        alarms={mappedAlarms}
+                        alarmsIsLoading={alarmsIsLoading}
                     />
                 ) : (
                     <TabLoading />
@@ -236,6 +267,12 @@ export const SurfNmsChassisDetailPage = () => {
                 ) : (
                     <TabLoading />
                 ))}
+            {activeTab === NmsChassisDetailTab.ALARMS && (
+                <SurfNmsChassisDetailAlarms
+                    alarms={mappedAlarms}
+                    alarmsIsLoading={alarmsIsLoading}
+                />
+            )}
         </>
     );
 };
