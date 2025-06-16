@@ -102,9 +102,8 @@ export type NodeProductBlock = {
     };
 };
 
-// This is some fallback, not sure what to do with it yet
 export type UnknownProductBlock = {
-    type: string; // Consider changing to ProductBlockType.UNKNOWN
+    type: string;
     tags: string[];
     data: NmsProductBlockBaseData;
 };
