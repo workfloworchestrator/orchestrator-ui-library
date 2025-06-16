@@ -76,21 +76,6 @@ export const SurfNmsServicesDetailPortsNew: FC<
         }
     >(data);
 
-    // Todo: DEBUG code -- make a nested structure with tags only
-    // const dataTags = data.map((d) => {
-    //     const { id, parent, type } = d;
-    //
-    //     return {
-    //         id,
-    //         parent,
-    //         type,
-    //     };
-    // });
-    // const nestedDataTags = mapFlatStructureToNestedStructure<{ type: string }>(
-    //     dataTags,
-    // );
-    // console.log('Nested data', { nestedData, nestedDataTags });
-
     // By convention nestedData[0] is the root of the tree and there is only ONE
     // const isRectangle = (shape: Shape): shape is Rectangle => shape.type === "RECTANGLE";
     const rootSubscription = nestedData.filter(
