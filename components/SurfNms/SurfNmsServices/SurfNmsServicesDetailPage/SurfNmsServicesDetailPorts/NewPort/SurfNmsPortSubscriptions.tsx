@@ -12,7 +12,7 @@ import {
     ProductBlockType,
     SapProductBlock,
     SubscriptionProductBlock,
-} from '@/rtk/endpoints/portsForService';
+} from '@/types';
 
 import { NestedStructure } from '../mapFlatStructureToNestedStructure';
 import { SurfNmsPortSubscription } from './SurfNmsPortSubscription';

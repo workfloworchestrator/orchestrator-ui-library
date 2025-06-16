@@ -6,13 +6,13 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { useGetPortsForServiceNewQuery } from '@/rtk/endpoints/portsForService';
 import {
     LrssProductBlock,
     NmsProductBlock,
     ProductBlockType,
     SubscriptionProductBlock,
-    useGetPortsForServiceNewQuery,
-} from '@/rtk/endpoints/portsForService';
+} from '@/types';
 
 import { SurfNmsPortSubscriptions } from './NewPort/SurfNmsPortSubscriptions';
 import {

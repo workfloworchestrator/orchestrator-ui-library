@@ -5,7 +5,7 @@ import {
     SapProductBlock,
     SubscriptionProductBlock,
     VcProductBlock,
-} from '@/rtk/endpoints/portsForService';
+} from '@/types';
 
 import { NestedStructure } from './mapFlatStructureToNestedStructure';
 
