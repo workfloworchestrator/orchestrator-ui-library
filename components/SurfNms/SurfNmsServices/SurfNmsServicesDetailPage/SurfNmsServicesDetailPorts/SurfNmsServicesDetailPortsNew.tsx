@@ -75,10 +75,31 @@ export const SurfNmsServicesDetailPortsNew: FC<
             {isLoading && <WfoLoading />}
             {!isLoading && data && (
                 <>
-                    <EuiSpacer size="xl" />
-                    <div css={portGroupStyle}>
-                        <SurfNmsPortSubscriptions nestedStructureData={saps} />
-                    </div>
+                    {saps.length === 0 && (
+                        <>
+                            <EuiSpacer size="xl" />
+                            <div css={portGroupStyle}>
+                                <SurfNmsPortSubscriptions
+                                    nestedStructureData={saps[0]}
+                                />
+                            </div>
+                        </>
+                    )}
+
+                    {saps.length > 0 &&
+                        saps.map((sap) => {
+                            return (
+                                <>
+                                    <EuiSpacer size="xl" />
+
+                                    <div css={portGroupStyle}>
+                                        <SurfNmsPortSubscriptions
+                                            nestedStructureData={sap}
+                                        />
+                                    </div>
+                                </>
+                            );
+                        })}
                 </>
             )}
         </>

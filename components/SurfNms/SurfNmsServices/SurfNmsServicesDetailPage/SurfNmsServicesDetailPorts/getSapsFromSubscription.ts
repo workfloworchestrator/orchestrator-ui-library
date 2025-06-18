@@ -19,13 +19,13 @@ export const getSapsFromSubscription = (
         SubscriptionProductBlock | LrssProductBlock,
         NmsProductBlock
     >,
-): NestedNmsProductBlock<SapProductBlock>[] => {
+): NestedNmsProductBlock<SapProductBlock>[][] => {
     const vc = sub.children.filter(
         (d): d is NestedNmsProductBlock<VcProductBlock> =>
             d.type === ProductBlockType.VC,
     );
 
-    return vc.flatMap((v) =>
+    return vc.map((v) =>
         v.children.filter(
             (d): d is NestedNmsProductBlock<SapProductBlock> =>
                 d.type === ProductBlockType.SAP,
