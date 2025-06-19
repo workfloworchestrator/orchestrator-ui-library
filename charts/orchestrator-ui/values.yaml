@@ -56,6 +56,7 @@ env:
   FEDERATION_GRAPHQL_PATH: "/endpoint/graphql"
   CIM_GRAPHQL_PATH: "/cim/graphql"
   CIM_API_PATH: "/cim"
+  NMS_API_PATH: "/nms/endpoint/private/graphql"
   USE_THEME_TOGGLE: "true"
   SHOW_WORKFLOW_INFORMATION_LINK: "true"
   WORKFLOW_INFORMATION_LINK_URL: "https://confluence.ia.surf.nl/display/SURFNOC/"

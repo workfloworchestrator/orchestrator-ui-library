@@ -91,7 +91,7 @@ deploy:
         --set env.CIM_API_HOST="${CIM_API_HOST:-$DEFAULT_CIM_API_HOST}"
         --set env.CIM_API_PATH="${CIM_API_PATH:-/cim}"
         --set env.NMS_API_HOST="${NMS_API_HOST:-$DEFAULT_NMS_API_HOST}"
-        --set env.NMS_API_PATH="${NMS_API_PATH:-/nms}"
+        --set env.NMS_API_PATH="${NMS_API_PATH:-/nms-api/endpoint/private/graphql}"
         --set env.IMS_BASE_URL="${IMS_BASE_URL:-$DEFAULT_BACKEND_URL}"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-true}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
