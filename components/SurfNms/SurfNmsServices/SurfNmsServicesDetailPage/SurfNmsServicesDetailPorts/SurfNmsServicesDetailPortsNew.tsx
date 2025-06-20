@@ -14,6 +14,7 @@ import {
     SubscriptionProductBlock,
 } from '@/types';
 
+import { SurfNmsPortGroup } from './NewPort/SurfNmsPortGroup';
 import { SurfNmsPortSubscriptions } from './NewPort/SurfNmsPortSubscriptions';
 import {
     NestedNmsProductBlock,
@@ -72,36 +73,49 @@ export const SurfNmsServicesDetailPortsNew: FC<
 
     return (
         <>
-            {isLoading && <WfoLoading />}
-            {!isLoading && data && (
-                <>
-                    {saps.length === 0 && (
-                        <>
-                            <EuiSpacer size="xl" />
+            <EuiSpacer size="m" />
+            {/* Todo: fix magic values and move to styles file */}
+            <div
+                css={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 10,
+                }}
+            >
+                {isLoading && <WfoLoading />}
+                {!isLoading && data && (
+                    <>
+                        {saps.length === 1 && (
                             <div css={portGroupStyle}>
                                 <SurfNmsPortSubscriptions
                                     nestedStructureData={saps[0]}
                                 />
                             </div>
-                        </>
-                    )}
+                        )}
 
-                    {saps.length > 0 &&
-                        saps.map((sap) => {
-                            return (
-                                <>
-                                    <EuiSpacer size="xl" />
-
-                                    <div css={portGroupStyle}>
-                                        <SurfNmsPortSubscriptions
-                                            nestedStructureData={sap}
-                                        />
-                                    </div>
-                                </>
-                            );
-                        })}
-                </>
-            )}
+                        {saps.length > 1 && (
+                            <>
+                                {saps.map((sap, index) => (
+                                    <SurfNmsPortGroup title={`VC ${index + 1}`}>
+                                        {/* Todo: fix magic values and move to styles file */}
+                                        <div
+                                            css={{
+                                                display: 'flex',
+                                                flexWrap: 'wrap',
+                                                gap: 10,
+                                            }}
+                                        >
+                                            <SurfNmsPortSubscriptions
+                                                nestedStructureData={sap}
+                                            />
+                                        </div>
+                                    </SurfNmsPortGroup>
+                                ))}
+                            </>
+                        )}
+                    </>
+                )}
+            </div>
         </>
     );
 };

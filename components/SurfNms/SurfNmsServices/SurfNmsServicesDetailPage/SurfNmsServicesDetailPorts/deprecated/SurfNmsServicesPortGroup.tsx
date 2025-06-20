@@ -62,7 +62,7 @@ export const SurfNmsServicesPortGroup: FC<NmsServiceProductBlockProps> = ({
     );
 
     return (
-        <div css={{ gridColumnStart: `span ${children.length}` }}>
+        <div>
             {productBlockName === ProductBlockName.ESI ? (
                 <EsiWrapper productBlockName={productBlockName} title={title}>
                     {servicesPorts}

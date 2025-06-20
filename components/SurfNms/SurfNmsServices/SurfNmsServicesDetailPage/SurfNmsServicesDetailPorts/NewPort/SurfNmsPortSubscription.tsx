@@ -59,7 +59,11 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
         { field: t('vlanId'), value: vlanrange },
     ];
     return (
-        <EuiFlexItem key={portSubscriptionId}>
+        // Todo: fix magic values
+        <EuiFlexItem
+            css={{ maxWidth: '500px', minWidth: '500px' }}
+            key={portSubscriptionId}
+        >
             <EuiPanel paddingSize="none" color={'subdued'} hasShadow={false}>
                 <div
                     css={{

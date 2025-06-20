@@ -62,7 +62,6 @@ export const getSurfNmsServicesPortStyles = ({
         display: 'flex',
         flexDirection: 'column',
         height: theme.base * 20,
-        overflow: 'scroll',
     });
 
     const portGeneralInfoStyles = css({
