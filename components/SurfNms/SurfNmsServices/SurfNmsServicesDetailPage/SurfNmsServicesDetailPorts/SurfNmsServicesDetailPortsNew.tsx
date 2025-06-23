@@ -83,13 +83,18 @@ export const SurfNmsServicesDetailPortsNew: FC<
                 <WfoLoading />
             ) : (
                 <div css={portGroupStyle}>
+                    {/* When there is only one SAP-Group, it will be rendered directly without a group name.
+                        For example: a Light Path will just show 2 ports.
+                    */}
                     {sapGroups.length === 1 && (
                         <SurfNmsPortSubscriptions
                             nestedStructureData={sapGroups[0]}
                         />
                     )}
 
-                    {/* Multiple SAPs will be placed in a container with a title */}
+                    {/* When there are multiple SAP-Groups, they will each be placed in a container with a title.
+                        For example: a Redundant Light Path will show 2 groups with 2 ports each.
+                    */}
                     {sapGroups.length > 1 &&
                         sapGroups.map((sapGroup, index) => (
                             <SurfNmsPortGroup
