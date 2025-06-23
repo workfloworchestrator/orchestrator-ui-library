@@ -17,6 +17,15 @@ import {
 import { ProductType } from '@/components';
 import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
 
+export enum ProductTag {
+    LP = 'LP',
+    LR = 'LR',
+    L2VPN = 'L2VPN',
+    L3VPN = 'L3VPN',
+    IPS = 'IPS',
+    IPBGP = 'IPBGP',
+}
+
 // Incomplete list, only the workflows that need to be hardcoded in the UI
 export enum OrchestratorWorkflow {
     MODIFY_CORE_LINK_MAINTENANCE = 'modify_core_link_maintenance',

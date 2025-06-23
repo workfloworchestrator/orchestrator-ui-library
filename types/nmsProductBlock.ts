@@ -1,3 +1,5 @@
+import { ProductTag } from '@/types/types';
+
 export type NmsProductBlockBaseData = {
     [key: string]: string | number | boolean | null;
 };
@@ -26,6 +28,15 @@ export type CustomerProductBlock = {
     tags: string[];
     data: NmsProductBlockBaseData & {
         abbreviation: string;
+    };
+};
+
+export type ProductProductBlock = {
+    type: ProductBlockType.PRODUCT;
+    tags: string[];
+    data: NmsProductBlockBaseData & {
+        tag: ProductTag | string;
+        type: string;
     };
 };
 
@@ -111,6 +122,7 @@ export type UnknownProductBlock = {
 export type NmsProductBlock =
     | SubscriptionProductBlock
     | CustomerProductBlock
+    | ProductProductBlock
     | LrssProductBlock
     | AggspProductBlock
     | MscProductBlock

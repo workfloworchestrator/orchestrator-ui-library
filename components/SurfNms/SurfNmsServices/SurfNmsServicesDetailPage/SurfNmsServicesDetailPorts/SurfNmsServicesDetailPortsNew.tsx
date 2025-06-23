@@ -11,17 +11,28 @@ import {
     LrssProductBlock,
     NmsProductBlock,
     ProductBlockType,
+    ProductTag,
     SubscriptionProductBlock,
 } from '@/types';
 
 import { SurfNmsPortGroup } from './NewPort/SurfNmsPortGroup';
 import { SurfNmsPortSubscriptions } from './NewPort/SurfNmsPortSubscriptions';
+import { getProductFromSubscription } from './getProductFromSubscription';
 import {
     NestedNmsProductBlock,
     getSapGroupsFromSubscription,
 } from './getSapGroupsFromSubscription';
 import { mapFlatStructureToNestedStructure } from './mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from './styles';
+
+export const supportedProductTags: string[] = [
+    ProductTag.LP,
+    ProductTag.LR,
+    ProductTag.L2VPN,
+    ProductTag.L3VPN,
+    ProductTag.IPS,
+    ProductTag.IPBGP,
+];
 
 export type SurfNmsChassisDetailPortsNewProps = {
     subscriptionId: string;
@@ -57,6 +68,15 @@ export const SurfNmsServicesDetailPortsNew: FC<
         console.error(
             `Unexpected data returned from backend. Expected 1 result, but received ${rootSubscription.length} results.`,
         );
+    }
+
+    const product = getProductFromSubscription(rootSubscription[0]);
+    const tag = product?.data.tag;
+    const isSupportedProduct = tag && supportedProductTags.includes(tag);
+
+    // Todo: translations
+    if (!isSupportedProduct) {
+        return <div>This product is not supported</div>;
     }
 
     // As of now, children are either VcProductBlock or LrssProductBlock
