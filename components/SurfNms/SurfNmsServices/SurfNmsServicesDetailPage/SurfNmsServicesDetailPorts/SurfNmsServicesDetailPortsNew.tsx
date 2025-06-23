@@ -82,13 +82,11 @@ export const SurfNmsServicesDetailPortsNew: FC<
             {isLoading ? (
                 <WfoLoading />
             ) : (
-                <div css={portContentStyle}>
+                <div css={portGroupStyle}>
                     {saps.length === 1 && (
-                        <div css={portGroupStyle}>
-                            <SurfNmsPortSubscriptions
-                                nestedStructureData={saps[0]}
-                            />
-                        </div>
+                        <SurfNmsPortSubscriptions
+                            nestedStructureData={saps[0]}
+                        />
                     )}
 
                     {/* Multiple SAPs will be placed in a container with a title */}

@@ -18,7 +18,11 @@ export const SurfNmsPortGroup: FC<SurfNmsPortGroupProps> = ({
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
 
     return (
-        <EuiPanel paddingSize="none" css={esiWrapperStyles}>
+        <EuiPanel
+            paddingSize="none"
+            {/* todo: fix this */}
+            css={[esiWrapperStyles, { gridColumnStart: `span ${2}` }]}
+        >
             <EuiPanel
                 css={esiWrapperTitleStyles}
                 paddingSize="s"

@@ -51,17 +51,13 @@ export const getSurfNmsServicesPortStyles = ({
         alignItems: 'center',
     });
 
-    const esiWrapperStyles = css([
-        {
-            width: 'fit-content',
-            flexGrow: 0,
-        },
+    const esiWrapperStyles = css(
         isDarkThemeActive && {
             boxShadow: `${toSecondaryColor(
                 theme.colors.primary,
             )} 0px 0px 0px 2px`,
         },
-    ]);
+    );
 
     const nonWrapperStyles = css({
         paddingTop: theme.base * 3.5,
