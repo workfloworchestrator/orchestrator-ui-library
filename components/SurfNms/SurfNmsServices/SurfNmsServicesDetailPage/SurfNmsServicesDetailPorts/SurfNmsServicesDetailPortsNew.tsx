@@ -3,6 +3,7 @@ import React, { FC } from 'react';
 import { EuiSpacer } from '@elastic/eui';
 import {
     WfoLoading,
+    useOrchestratorTheme,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -30,7 +31,7 @@ export type SurfNmsChassisDetailPortsNewProps = {
 export const SurfNmsServicesDetailPortsNew: FC<
     SurfNmsChassisDetailPortsNewProps
 > = ({ subscriptionId }) => {
-    const { portGroupStyle } = useWithOrchestratorTheme(
+    const { portGroupStyle, portContentStyle } = useWithOrchestratorTheme(
         getSurfNmsServicesPortStyles,
     );
 
@@ -74,48 +75,29 @@ export const SurfNmsServicesDetailPortsNew: FC<
     return (
         <>
             <EuiSpacer size="m" />
-            {/* Todo: fix magic values and move to styles file */}
-            <div
-                css={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: 10,
-                }}
-            >
-                {isLoading && <WfoLoading />}
-                {!isLoading && data && (
-                    <>
-                        {saps.length === 1 && (
-                            <div css={portGroupStyle}>
-                                <SurfNmsPortSubscriptions
-                                    nestedStructureData={saps[0]}
-                                />
-                            </div>
-                        )}
+            {isLoading && <WfoLoading />}
+            {!isLoading && data && (
+                <div css={portContentStyle}>
+                    {saps.length === 1 && (
+                        <div css={portGroupStyle}>
+                            <SurfNmsPortSubscriptions
+                                nestedStructureData={saps[0]}
+                            />
+                        </div>
+                    )}
 
-                        {saps.length > 1 && (
-                            <>
-                                {saps.map((sap, index) => (
-                                    <SurfNmsPortGroup title={`VC ${index + 1}`}>
-                                        {/* Todo: fix magic values and move to styles file */}
-                                        <div
-                                            css={{
-                                                display: 'flex',
-                                                flexWrap: 'wrap',
-                                                gap: 10,
-                                            }}
-                                        >
-                                            <SurfNmsPortSubscriptions
-                                                nestedStructureData={sap}
-                                            />
-                                        </div>
-                                    </SurfNmsPortGroup>
-                                ))}
-                            </>
-                        )}
-                    </>
-                )}
-            </div>
+                    {saps.length > 1 &&
+                        saps.map((sap, index) => (
+                            <SurfNmsPortGroup title={`VC ${index + 1}`}>
+                                <div css={portContentStyle}>
+                                    <SurfNmsPortSubscriptions
+                                        nestedStructureData={sap}
+                                    />
+                                </div>
+                            </SurfNmsPortGroup>
+                        ))}
+                </div>
+            )}
         </>
     );
 };

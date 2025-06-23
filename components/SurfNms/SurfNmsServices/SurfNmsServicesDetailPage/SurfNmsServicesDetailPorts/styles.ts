@@ -30,6 +30,16 @@ export const getSurfNmsServicesPortStyles = ({
         },
     });
 
+    const portGroupContentStyle = css({
+        padding: theme.size.s,
+    });
+
+    const portContentStyle = css({
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: theme.size.m,
+    });
+
     const esiWrapperTitleStyles = css({
         height: theme.base * 3,
         borderBottomLeftRadius: 0,
@@ -41,13 +51,17 @@ export const getSurfNmsServicesPortStyles = ({
         alignItems: 'center',
     });
 
-    const esiWrapperStyles =
-        isDarkThemeActive &&
-        css({
+    const esiWrapperStyles = css([
+        {
+            width: 'fit-content',
+            flexGrow: 0,
+        },
+        isDarkThemeActive && {
             boxShadow: `${toSecondaryColor(
                 theme.colors.primary,
             )} 0px 0px 0px 2px`,
-        });
+        },
+    ]);
 
     const nonWrapperStyles = css({
         paddingTop: theme.base * 3.5,
@@ -78,6 +92,8 @@ export const getSurfNmsServicesPortStyles = ({
         euiTabStyle,
         euiPanelStyle,
         portGroupStyle,
+        portGroupContentStyle,
+        portContentStyle,
         esiWrapperStyles,
         esiWrapperTitleStyles,
         nonWrapperStyles,

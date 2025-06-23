@@ -46,6 +46,8 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
+    const portContainerWidth = `${theme.base * 30}px`;
+
     const fieldValues: RenderableFieldValue[] = [
         {
             field: t('owner'),
@@ -59,9 +61,11 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
         { field: t('vlanId'), value: vlanrange },
     ];
     return (
-        // Todo: fix magic values
         <EuiFlexItem
-            css={{ maxWidth: '500px', minWidth: '500px' }}
+            css={{
+                maxWidth: portContainerWidth,
+                minWidth: portContainerWidth,
+            }}
             key={portSubscriptionId}
         >
             <EuiPanel paddingSize="none" color={'subdued'} hasShadow={false}>

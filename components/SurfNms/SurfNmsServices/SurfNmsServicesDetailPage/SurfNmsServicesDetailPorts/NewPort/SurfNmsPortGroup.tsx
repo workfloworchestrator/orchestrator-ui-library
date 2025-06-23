@@ -14,15 +14,11 @@ export const SurfNmsPortGroup: FC<SurfNmsPortGroupProps> = ({
     title,
     children,
 }) => {
-    const { esiWrapperTitleStyles, esiWrapperStyles } =
+    const { esiWrapperTitleStyles, esiWrapperStyles, portGroupContentStyle } =
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
 
-    // Todo: fix magic values
     return (
-        <EuiPanel
-            paddingSize="none"
-            css={[esiWrapperStyles, { width: 'fit-content', flexGrow: 0 }]}
-        >
+        <EuiPanel paddingSize="none" css={esiWrapperStyles}>
             <EuiPanel
                 css={esiWrapperTitleStyles}
                 paddingSize="s"
@@ -32,9 +28,9 @@ export const SurfNmsPortGroup: FC<SurfNmsPortGroupProps> = ({
                     <h4>{title}</h4>
                 </EuiText>
             </EuiPanel>
-            <EuiSpacer size={'s'} />
+            <EuiSpacer size="s" />
 
-            <div css={{ padding: '10px' }}>{children}</div>
+            <div css={portGroupContentStyle}>{children}</div>
         </EuiPanel>
     );
 };
