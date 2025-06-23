@@ -18,8 +18,8 @@ import { SurfNmsPortGroup } from './NewPort/SurfNmsPortGroup';
 import { SurfNmsPortSubscriptions } from './NewPort/SurfNmsPortSubscriptions';
 import {
     NestedNmsProductBlock,
-    getSapsFromSubscription,
-} from './getSapsFromSubscription';
+    getSapGroupsFromSubscription,
+} from './getSapGroupsFromSubscription';
 import { mapFlatStructureToNestedStructure } from './mapFlatStructureToNestedStructure';
 import { getSurfNmsServicesPortStyles } from './styles';
 
@@ -66,10 +66,10 @@ export const SurfNmsServicesDetailPortsNew: FC<
             d.type === ProductBlockType.LRSS,
     );
 
-    const saps =
+    const sapGroups =
         lrss.length > 0
-            ? getSapsFromSubscription(lrss[0])
-            : getSapsFromSubscription(rootSubscription[0]);
+            ? getSapGroupsFromSubscription(lrss[0])
+            : getSapGroupsFromSubscription(rootSubscription[0]);
 
     if (!data) {
         return null;
@@ -83,19 +83,24 @@ export const SurfNmsServicesDetailPortsNew: FC<
                 <WfoLoading />
             ) : (
                 <div css={portGroupStyle}>
-                    {saps.length === 1 && (
+                    {sapGroups.length === 1 && (
                         <SurfNmsPortSubscriptions
-                            nestedStructureData={saps[0]}
+                            nestedStructureData={sapGroups[0]}
                         />
                     )}
 
                     {/* Multiple SAPs will be placed in a container with a title */}
-                    {saps.length > 1 &&
-                        saps.map((sap, index) => (
-                            <SurfNmsPortGroup title={`VC ${index + 1}`}>
+                    {sapGroups.length > 1 &&
+                        sapGroups.map((sapGroup, index) => (
+                            <SurfNmsPortGroup
+                                css={{
+                                    gridColumnStart: `span ${sapGroup.length}`,
+                                }}
+                                title={`VC ${index + 1}`}
+                            >
                                 <div css={portContentStyle}>
                                     <SurfNmsPortSubscriptions
-                                        nestedStructureData={sap}
+                                        nestedStructureData={sapGroup}
                                     />
                                 </div>
                             </SurfNmsPortGroup>

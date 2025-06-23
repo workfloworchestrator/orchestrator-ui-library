@@ -14,7 +14,7 @@ export type NestedNmsProductBlock<T extends object> = NestedStructure<
     NmsProductBlock
 >;
 
-export const getSapsFromSubscription = (
+export const getSapGroupsFromSubscription = (
     sub: NestedStructure<
         SubscriptionProductBlock | LrssProductBlock,
         NmsProductBlock

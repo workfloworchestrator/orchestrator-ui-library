@@ -8,11 +8,13 @@ import { getSurfNmsServicesPortStyles } from '../styles';
 export type SurfNmsPortGroupProps = {
     title?: string;
     children: React.ReactNode;
+    className?: string;
 };
 
 export const SurfNmsPortGroup: FC<SurfNmsPortGroupProps> = ({
     title,
     children,
+    className,
 }) => {
     const { esiWrapperTitleStyles, esiWrapperStyles, portGroupContentStyle } =
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
@@ -20,8 +22,8 @@ export const SurfNmsPortGroup: FC<SurfNmsPortGroupProps> = ({
     return (
         <EuiPanel
             paddingSize="none"
-            {/* todo: fix this */}
-            css={[esiWrapperStyles, { gridColumnStart: `span ${2}` }]}
+            css={esiWrapperStyles}
+            className={className}
         >
             <EuiPanel
                 css={esiWrapperTitleStyles}
