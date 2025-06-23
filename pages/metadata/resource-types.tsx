@@ -8,7 +8,7 @@ import {
 
 export const ResourceTypesPage = () => (
     <WfoPolicyRenderPageFallback resource={PolicyResource.NAVIGATION_METADATA}>
-        <WfoResourceTypesPage />;
+        <WfoResourceTypesPage />
     </WfoPolicyRenderPageFallback>
 );
 

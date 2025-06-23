@@ -1,7 +1,6 @@
 import React, { FC } from 'react';
 
-import Link from 'next/link';
-
+import { EuiLink } from '@elastic/eui';
 import {
     WfoKeyValueTable,
     WfoKeyValueTableDataType,
@@ -21,9 +20,9 @@ export const SurfRipeKeyValueTable: FC<SurfRipeKeyValueTableProps> = ({
             return {
                 key: ripeKeyValue.name,
                 value: (
-                    <Link href={ripeKeyValue.link.href}>
+                    <EuiLink href={ripeKeyValue.link.href} target="_blank">
                         {ripeKeyValue.value}
-                    </Link>
+                    </EuiLink>
                 ),
             };
         }

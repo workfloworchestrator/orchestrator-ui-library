@@ -47,7 +47,7 @@ export const SurfCorelinksInMaintenanceSummaryCard = () => {
 
     const queryParams = {
         [WfoQueryParams.SORT_BY]: 'field-startDate_order-DESC',
-        [WfoQueryParams.QUERY_STRING]: 'maintenance_mode true',
+        [WfoQueryParams.QUERY_STRING]: '"maintenance_mode true"',
         [WfoQueryParams.ACTIVE_TAB]: WfoSubscriptionListTab.ACTIVE,
     };
 

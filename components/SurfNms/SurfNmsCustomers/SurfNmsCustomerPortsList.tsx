@@ -47,7 +47,7 @@ export const SurfNmsCustomerPortsList = ({
             port: {
                 columnType: ColumnType.DATA,
                 label: t('port'),
-                width: '55px',
+                width: '65px',
             },
             chassis: {
                 columnType: ColumnType.DATA,
@@ -90,7 +90,7 @@ export const SurfNmsCustomerPortsList = ({
             speed: {
                 columnType: ColumnType.DATA,
                 label: t('speed'),
-                width: '100px',
+                width: '150px',
             },
             patch: {
                 columnType: ColumnType.DATA,
