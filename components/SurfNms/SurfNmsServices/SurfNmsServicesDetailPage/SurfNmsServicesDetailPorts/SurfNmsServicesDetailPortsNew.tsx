@@ -3,7 +3,6 @@ import React, { FC } from 'react';
 import { EuiSpacer } from '@elastic/eui';
 import {
     WfoLoading,
-    useOrchestratorTheme,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -72,11 +71,17 @@ export const SurfNmsServicesDetailPortsNew: FC<
             ? getSapsFromSubscription(lrss[0])
             : getSapsFromSubscription(rootSubscription[0]);
 
+    if (!data) {
+        return null;
+    }
+
     return (
         <>
             <EuiSpacer size="m" />
-            {isLoading && <WfoLoading />}
-            {!isLoading && data && (
+
+            {isLoading ? (
+                <WfoLoading />
+            ) : (
                 <div css={portContentStyle}>
                     {saps.length === 1 && (
                         <div css={portGroupStyle}>
@@ -86,6 +91,7 @@ export const SurfNmsServicesDetailPortsNew: FC<
                         </div>
                     )}
 
+                    {/* Multiple SAPs will be placed in a container with a title */}
                     {saps.length > 1 &&
                         saps.map((sap, index) => (
                             <SurfNmsPortGroup title={`VC ${index + 1}`}>
