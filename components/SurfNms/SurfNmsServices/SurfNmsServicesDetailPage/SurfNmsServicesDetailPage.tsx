@@ -31,7 +31,16 @@ import {
 import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/styles';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
-import { NmsServiceStatus } from '@/types';
+import { NmsServiceStatus, ProductTag } from '@/types';
+
+export const supportedProductTags: string[] = [
+    ProductTag.LP,
+    ProductTag.LR,
+    ProductTag.L2VPN,
+    ProductTag.L3VPN,
+    ProductTag.IPS,
+    ProductTag.IPBGP,
+];
 
 export const SurfNmsServicesDetailPage = () => {
     const router = useRouter();
@@ -41,14 +50,22 @@ export const SurfNmsServicesDetailPage = () => {
         getSurfNmsServiceDetailsPageStyles,
     );
 
-    const [activeTab, setActiveTab] = useQueryParam(
-        'activeTab',
-        withDefault(StringParam, ServiceDetailTab.PORTS),
-    );
-
     const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
         subscriptionId,
     });
+    const shouldShowPortTab =
+        data?.subscription.product.tag &&
+        supportedProductTags.includes(data.subscription.product.tag);
+
+    const [activeTab, setActiveTab] = useQueryParam(
+        'activeTab',
+        withDefault(
+            StringParam,
+            shouldShowPortTab
+                ? ServiceDetailTab.PORTS
+                : ServiceDetailTab.SERVICE_CONFIGURATION,
+        ),
+    );
 
     const { data: plannedWorkData, isLoading: isPlannedWorkLoading } =
         useGetPlannedWorkForServiceQuery({
@@ -75,6 +92,10 @@ export const SurfNmsServicesDetailPage = () => {
     if (!subscriptionDetail) {
         return <h1>Unknown subscriptionId: {subscriptionId}</h1>;
     }
+
+    const hiddenTabs = shouldShowPortTab
+        ? []
+        : [ServiceDetailTab.PORTS_BETA, ServiceDetailTab.PORTS];
 
     return (
         <>
@@ -106,6 +127,7 @@ export const SurfNmsServicesDetailPage = () => {
                     <SurfNmsServiceDetailTabs
                         plannedWorkCount={plannedWorkCount}
                         activeTab={activeTab}
+                        hiddenTabs={hiddenTabs}
                         onChangeTab={onSelectedTabChanged}
                     />
                     {activeTab === ServiceDetailTab.SERVICE_CONFIGURATION && (

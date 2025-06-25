@@ -30,12 +30,14 @@ export enum ServiceDetailTab {
 interface NmsServiceDetailTabsProps {
     plannedWorkCount: number;
     activeTab: string;
+    hiddenTabs: ServiceDetailTab[];
     onChangeTab: (id: ServiceDetailTab) => void;
 }
 
 export const SurfNmsServiceDetailTabs: FC<NmsServiceDetailTabsProps> = ({
     plannedWorkCount,
     activeTab,
+    hiddenTabs,
     onChangeTab,
 }) => {
     const { theme } = useOrchestratorTheme();
@@ -149,17 +151,18 @@ export const SurfNmsServiceDetailTabs: FC<NmsServiceDetailTabsProps> = ({
         },
     ];
 
+    const filteredTabs = tabs.filter((tab) => !hiddenTabs.includes(tab.id));
+
     const selectedTab =
-        tabs.find(({ id }) => id === activeTab)?.id || ServiceDetailTab.PORTS;
+        filteredTabs.find(({ id }) => id === activeTab)?.id ||
+        filteredTabs[0].id;
 
     return (
         <WfoFilterTabs
-            tabs={tabs}
+            tabs={filteredTabs}
             selectedTab={selectedTab}
             translationNamespace="nms.services.tabs"
-            onChangeTab={(activeTab: ServiceDetailTab) =>
-                onChangeTab(activeTab)
-            }
+            onChangeTab={onChangeTab}
         />
     );
 };
