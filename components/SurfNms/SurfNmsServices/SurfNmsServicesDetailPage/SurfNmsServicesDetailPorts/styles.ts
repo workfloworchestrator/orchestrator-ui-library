@@ -13,7 +13,7 @@ export const getSurfNmsServicesPortStyles = ({
     const euiPanelStyle = css({
         borderRadius: `0 0 ${theme.size.s} ${theme.size.s}`,
         borderTop: 'none',
-        overflowY: 'scroll',
+        overflowY: 'auto',
         paddingTop: theme.size.s,
     });
 
@@ -71,7 +71,7 @@ export const getSurfNmsServicesPortStyles = ({
     const tabContainerStyle = css({
         display: 'flex',
         flexDirection: 'column',
-        height: theme.base * 20,
+        height: theme.base * 22,
     });
 
     const portGeneralInfoStyles = css({

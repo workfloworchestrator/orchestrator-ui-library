@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 
 import {
+    KEY_CELL_CLASS_NAME,
     RenderableFieldValue,
     WfoProductBlockKeyValueRow,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -16,6 +17,11 @@ export const SurfKeyValueProductBlockSection: FC<
         <>
             {fieldValues.map((fieldValue) => (
                 <WfoProductBlockKeyValueRow
+                    css={{
+                        [`.${KEY_CELL_CLASS_NAME}`]: {
+                            width: '40%',
+                        },
+                    }}
                     key={fieldValue.field}
                     fieldValue={fieldValue}
                     allFieldValues={fieldValues}

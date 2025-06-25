@@ -60,7 +60,14 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
     ];
     return (
         <EuiFlexItem key={portSubscriptionId}>
-            <EuiPanel paddingSize="none" color={'subdued'} hasShadow={false}>
+            <EuiPanel
+                paddingSize="none"
+                color="subdued"
+                hasShadow={false}
+                css={{
+                    border: `solid 1px ${theme.colors.lightShade}`,
+                }}
+            >
                 <div
                     css={{
                         paddingInline: theme.size.l,
