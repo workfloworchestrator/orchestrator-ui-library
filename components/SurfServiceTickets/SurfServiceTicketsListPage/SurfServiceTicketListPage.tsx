@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import { EuiButton, EuiSpacer } from '@elastic/eui';
+import { EuiButton, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import {
     SortOrder,
     StoredTableConfig,
@@ -28,7 +28,11 @@ import {
     DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
-import { ServiceTicketListColumns, WfoServiceTicketListTab } from '@/types';
+import {
+    ServiceTicketListColumns,
+    ServiceTicketType,
+    WfoServiceTicketListTab,
+} from '@/types';
 
 import { defaultServiceTicketsListTabs } from './tabConfig';
 
@@ -73,9 +77,11 @@ export const SurfServiceTicketListPage = () => {
             },
         });
 
-    const navigateToNewServiceTicketPage = () => {
+    const navigateToNewServiceTicketPage = (
+        cimTicketType: ServiceTicketType,
+    ) => {
         router.push(
-            `${PATH_SERVICE_TICKETS}${CIM_CREATE_SERVICE_TICKET_ENDPOINT}`,
+            `${PATH_SERVICE_TICKETS}${CIM_CREATE_SERVICE_TICKET_ENDPOINT}?cimTicketType=${cimTicketType}`,
         );
     };
 
@@ -95,18 +101,58 @@ export const SurfServiceTicketListPage = () => {
         return null;
     }
 
-    return (
-        <>
-            <WfoContentHeader title={t('serviceTicketPageTitle')}>
+    const NewServiceTicketButtons = () => {
+        return (
+            <EuiFlexGroup gutterSize="s">
                 <EuiButton
                     fill
                     iconType={() => (
                         <WfoPlusCircleFill color={'currentColor'} />
                     )}
-                    onClick={navigateToNewServiceTicketPage}
+                    onClick={() =>
+                        navigateToNewServiceTicketPage(
+                            ServiceTicketType.PLANNED_WORK,
+                        )
+                    }
                 >
-                    {t('newServiceTicket')}
+                    {t('newPlannedWorkTicket')}
                 </EuiButton>
+                <EuiButton
+                    fill
+                    color="warning"
+                    iconType={() => (
+                        <WfoPlusCircleFill color={'currentColor'} />
+                    )}
+                    onClick={() =>
+                        navigateToNewServiceTicketPage(
+                            ServiceTicketType.INCIDENT,
+                        )
+                    }
+                >
+                    {t('newIncidentTicket')}
+                </EuiButton>
+                <EuiButton
+                    fill
+                    color="danger"
+                    iconType={() => (
+                        <WfoPlusCircleFill color={'currentColor'} />
+                    )}
+                    onClick={() =>
+                        navigateToNewServiceTicketPage(
+                            ServiceTicketType.MAJOR_DISRUPTION,
+                        )
+                    }
+                >
+                    {t('newMajorDisruptionTicket')}
+                </EuiButton>
+            </EuiFlexGroup>
+        );
+    };
+
+    return (
+        <>
+            <WfoContentHeader title={t('serviceTicketPageTitle')}>
+                <NewServiceTicketButtons />
             </WfoContentHeader>
 
             <WfoFilterTabs
