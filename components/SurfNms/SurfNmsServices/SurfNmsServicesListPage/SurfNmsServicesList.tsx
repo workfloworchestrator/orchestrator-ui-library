@@ -9,10 +9,7 @@ import {
     DataDisplayParams,
     GraphqlQueryVariables,
     Pagination,
-    Subscription,
-    SubscriptionListResponse,
     TableColumnKeys,
-    UseQuery,
     WfoAdvancedTable,
     WfoAdvancedTableColumnConfig,
     WfoDataSorting,
@@ -52,6 +49,37 @@ export const SurfNmsServicesList = ({
     localStorageKey,
 }: WfoNmsChassisListProps) => {
     const t = useTranslations('nms.services');
+    const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
+    const processListQueryVars: GraphqlQueryVariables<NmsServiceListItem> = {
+        first: pageSize,
+        after: pageIndex * pageSize,
+        sortBy: graphQlNmsServicesSortMapper(sortBy),
+        query: queryString || undefined,
+        filterBy: [
+            {
+                field: 'status',
+                value: FILTER_NON_TERMINATED_VALUE,
+            },
+        ],
+    };
+
+    const { data, isFetching, endpointName } =
+        useGetServicesQuery(processListQueryVars);
+    const { subscriptions, pageInfo } = data || {};
+
+    const pagination: Pagination = {
+        pageSize: pageSize,
+        pageIndex: pageIndex,
+        pageSizeOptions: DEFAULT_PAGE_SIZES,
+        totalItemCount: pageInfo?.totalItems ? pageInfo.totalItems : 0,
+        onChangePage: getPageIndexChangeHandler(setDataDisplayParam),
+        onChangeItemsPerPage: getPageSizeChangeHandler(setDataDisplayParam),
+    };
+
+    const dataSorting: WfoDataSorting<NmsServiceListItem> = {
+        field: sortBy.field,
+        sortOrder: sortBy.order,
+    };
 
     const defaultTableColumns: WfoAdvancedTableColumnConfig<NmsServiceListItem> =
         {
@@ -105,49 +133,14 @@ export const SurfNmsServicesList = ({
                 renderData: (value, row) => (
                     <WfoSubscriptionNoteEdit
                         subscriptionId={row.subscriptionId}
+                        endpointName={endpointName}
                         onlyShowOnHover={true}
-                        useQuery={
-                            useGetServicesQuery as unknown as UseQuery<
-                                SubscriptionListResponse,
-                                Subscription
-                            >
-                        }
+                        note={value}
                         queryVariables={processListQueryVars}
                     />
                 ),
             },
         };
-    const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
-
-    const processListQueryVars: GraphqlQueryVariables<NmsServiceListItem> = {
-        first: pageSize,
-        after: pageIndex * pageSize,
-        sortBy: graphQlNmsServicesSortMapper(sortBy),
-        query: queryString || undefined,
-        filterBy: [
-            {
-                field: 'status',
-                value: FILTER_NON_TERMINATED_VALUE,
-            },
-        ],
-    };
-
-    const { data, isFetching } = useGetServicesQuery(processListQueryVars);
-    const { subscriptions, pageInfo } = data || {};
-
-    const pagination: Pagination = {
-        pageSize: pageSize,
-        pageIndex: pageIndex,
-        pageSizeOptions: DEFAULT_PAGE_SIZES,
-        totalItemCount: pageInfo?.totalItems ? pageInfo.totalItems : 0,
-        onChangePage: getPageIndexChangeHandler(setDataDisplayParam),
-        onChangeItemsPerPage: getPageSizeChangeHandler(setDataDisplayParam),
-    };
-
-    const dataSorting: WfoDataSorting<NmsServiceListItem> = {
-        field: sortBy.field,
-        sortOrder: sortBy.order,
-    };
 
     return (
         <WfoAdvancedTable<NmsServiceListItem>

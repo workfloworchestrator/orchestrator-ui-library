@@ -8,9 +8,6 @@ import { EuiButtonEmpty, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     StringifyObject,
-    Subscription,
-    SubscriptionListResponse,
-    UseQuery,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoSubscriptionNoteEdit,
@@ -22,21 +19,24 @@ import {
 
 import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
-import {
-    RelatedSubscriptionsForChassisVariables,
-    useGetRelatedSubscriptionsForChassisQuery,
-} from '@/rtk';
+import { RelatedSubscriptionsForChassisVariables } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
 export type SurfNmsChassisCustomersPageProps = {
     customersServices: RelatedSubscriptionForChassis[];
     isFetching: boolean;
     servicesGraphqlQueryVariables: RelatedSubscriptionsForChassisVariables;
+    endpointName: string | undefined;
 };
 
 export const SurfNmsChassisCustomersPage: FC<
     SurfNmsChassisCustomersPageProps
-> = ({ customersServices, isFetching, servicesGraphqlQueryVariables }) => {
+> = ({
+    customersServices,
+    isFetching,
+    servicesGraphqlQueryVariables,
+    endpointName,
+}) => {
     const t = useTranslations('nms.chassis.detail');
     const tCommon = useTranslations('common');
     const router = useRouter();
@@ -90,13 +90,9 @@ export const SurfNmsChassisCustomersPage: FC<
                 <WfoSubscriptionNoteEdit
                     queryVariables={servicesGraphqlQueryVariables}
                     subscriptionId={row.subscriptionId}
+                    note={value}
                     onlyShowOnHover={true}
-                    useQuery={
-                        useGetRelatedSubscriptionsForChassisQuery as UseQuery<
-                            SubscriptionListResponse,
-                            Subscription
-                        >
-                    }
+                    endpointName={endpointName}
                 />
             ),
         },

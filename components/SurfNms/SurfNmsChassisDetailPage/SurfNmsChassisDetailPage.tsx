@@ -91,13 +91,16 @@ export const SurfNmsChassisDetailPage = () => {
                 },
             ],
         };
-    const { data: servicesData, isFetching: isServicesFetching } =
-        useGetRelatedSubscriptionsForChassisQuery(
-            servicesGraphqlQueryVariables,
-            {
-                skip: !chassisId,
-            },
-        );
+    const {
+        data: servicesData,
+        isFetching: isServicesFetching,
+        endpointName: servicesEndpoint,
+    } = useGetRelatedSubscriptionsForChassisQuery(
+        servicesGraphqlQueryVariables,
+        {
+            skip: !chassisId,
+        },
+    );
     const services: RelatedSubscriptionForChassis[] | undefined =
         servicesData?.subscriptions;
 
@@ -131,14 +134,17 @@ export const SurfNmsChassisDetailPage = () => {
     const servicesLength = services && services.length;
     const portsLength = ports?.length;
 
-    const { data: alarms, isLoading: alarmsIsLoading } =
-        useGetZabbixAlarmsQuery({
-            zabbix_filter: {
-                filter: {
-                    host: [`${chassisNameQuery}`],
-                },
+    const {
+        data: alarms,
+        isLoading: alarmsIsLoading,
+        endpointName: customersEndpoint,
+    } = useGetZabbixAlarmsQuery({
+        zabbix_filter: {
+            filter: {
+                host: [`${chassisNameQuery}`],
             },
-        });
+        },
+    });
     const mappedAlarms = mapZabbixAlarmsToColumns(alarms ?? []);
 
     const chassisDetailPageTabs: WfoFilterTab<NmsChassisDetailTab, string>[] = [
@@ -251,6 +257,7 @@ export const SurfNmsChassisDetailPage = () => {
                         servicesGraphqlQueryVariables={
                             servicesGraphqlQueryVariables
                         }
+                        endpointName={servicesEndpoint}
                     />
                 ) : (
                     <TabLoading />
@@ -263,6 +270,7 @@ export const SurfNmsChassisDetailPage = () => {
                         servicesGraphqlQueryVariables={
                             customerServicesGraphqlQueryVariables
                         }
+                        endpointName={customersEndpoint}
                     />
                 ) : (
                     <TabLoading />

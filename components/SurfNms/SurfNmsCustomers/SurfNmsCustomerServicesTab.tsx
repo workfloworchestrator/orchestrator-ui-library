@@ -10,8 +10,6 @@ import {
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     StringifyObject,
     Subscription,
-    SubscriptionListResponse,
-    UseQuery,
     WfoFirstPartUUID,
     WfoGroupedTable,
     WfoLoading,
@@ -64,7 +62,7 @@ export const SurfNmsCustomerServicesTab: FC<
         ],
     };
 
-    const { data, isLoading, isFetching } =
+    const { data, isLoading, isFetching, endpointName } =
         useGetSubscriptionsForCustomerQuery(queryVars);
     const customerId = data?.customerId;
 
@@ -124,12 +122,8 @@ export const SurfNmsCustomerServicesTab: FC<
                 <WfoSubscriptionNoteEdit
                     subscriptionId={row.subscriptionId}
                     onlyShowOnHover={true}
-                    useQuery={
-                        useGetSubscriptionsForCustomerQuery as UseQuery<
-                            SubscriptionListResponse,
-                            Subscription
-                        >
-                    }
+                    endpointName={endpointName}
+                    note={value}
                     queryVariables={queryVars}
                 />
             ),
