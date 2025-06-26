@@ -29,7 +29,8 @@ export const SurfNmsChassisDetailAlarms: FC<
     SurfNmsChassisDetailAlarmsProps
 > = ({ alarms, alarmsIsLoading }) => {
     const { theme } = useOrchestratorTheme();
-    const { zabbixAlarmColorMappings } = getAlarmStyles(theme);
+    const { zabbixAlarmColorMappings, alarmTableStyles } =
+        getAlarmStyles(theme);
     const t = useTranslations('nms.chassis.detail.alarms');
 
     const AcknowledgeAlarmButton = () => {
@@ -111,10 +112,12 @@ export const SurfNmsChassisDetailAlarms: FC<
     };
 
     return (
-        <WfoTable
-            data={alarms}
-            isLoading={alarmsIsLoading}
-            columnConfig={tableColumns}
-        />
+        <div css={alarmTableStyles}>
+            <WfoTable
+                data={alarms}
+                isLoading={alarmsIsLoading}
+                columnConfig={tableColumns}
+            />
+        </div>
     );
 };

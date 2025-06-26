@@ -70,8 +70,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             label: t('alarm'),
             width: '60px',
             renderData: (_, row) => {
-                const alarm = alarms.find(
-                    (alarm) => alarm.interface === row.port,
+                const alarm = alarms.find((alarm) =>
+                    alarm.interface?.includes(row.port),
                 );
                 return (
                     <SurfAlarmBadgeBell

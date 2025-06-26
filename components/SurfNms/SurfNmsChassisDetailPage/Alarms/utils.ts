@@ -1,5 +1,3 @@
-import { parseDateToLocaleDateTimeString } from '@orchestrator-ui/orchestrator-ui-components';
-
 import { ZabbixAlarm } from '@/rtk/endpoints/zabbixAlarms';
 import { AlarmServerity, ZabbixAlarmsColumns } from '@/types';
 
@@ -26,9 +24,7 @@ export const mapZabbixAlarmsToColumns = (
         alarmSeverity:
             severityMap[alarm.severity] || AlarmServerity.NOT_CLASSIFIED,
         acknowledged: alarm.acknowledged === '1',
-        openSince: parseDateToLocaleDateTimeString(
-            new Date(Number(alarm.clock) * 1000),
-        ),
+        openSince: new Date(Number(alarm.clock) * 1000).toString(),
         problemDescription: alarm.name || '',
         note: alarm.opdata || '',
         interface: alarm.tags.find((tag) => tag.tag === 'interface')?.value,

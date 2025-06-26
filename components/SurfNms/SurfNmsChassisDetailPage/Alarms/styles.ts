@@ -23,6 +23,10 @@ export const getAlarmStyles = (theme: EuiThemeComputed) => {
         width: `${theme.base}`,
     };
 
+    const alarmTableStyles = {
+        paddingTop: theme.base * 3 - 4,
+    };
+
     const zabbixAlarmColorMappings: ColorMappings<AlarmServerity> = {
         [theme.colors.danger]: [AlarmServerity.DISASTER],
         [majorSeverityColor]: [AlarmServerity.HIGH],
@@ -34,5 +38,6 @@ export const getAlarmStyles = (theme: EuiThemeComputed) => {
         zabbixAlarmColorMappings,
         extraIconStyles,
         alarmIcon,
+        alarmTableStyles,
     };
 };

@@ -173,10 +173,11 @@ export const SurfNmsChassisDetailPage = () => {
             append: (
                 <SurfNmsTabCounter
                     count={
-                        mappedAlarms.filter((a) =>
-                            nonSevereLevels.includes(a.alarmSeverity),
+                        mappedAlarms.filter(
+                            (a) => !nonSevereLevels.includes(a.alarmSeverity),
                         ).length
                     }
+                    isLoading={alarmsIsLoading}
                 />
             ),
         },

@@ -1,5 +1,3 @@
-import { parseDateToLocaleDateTimeString } from '@orchestrator-ui/orchestrator-ui-components';
-
 import {
     mapZabbixAlarmsToColumns,
     severityMap,
@@ -27,7 +25,7 @@ export const mockZabbixAlarms: ZabbixAlarm[] = [
         opdata: '',
         suppressed: '0',
         urls: [''],
-        tags: [{ tag: 'interface', value: '1/0/1' }],
+        tags: [{ tag: 'interface', value: 'xe-1/0/1' }],
     },
     {
         severity: '4',
@@ -48,7 +46,7 @@ export const mockZabbixAlarms: ZabbixAlarm[] = [
         opdata: '',
         suppressed: '0',
         urls: [''],
-        tags: [{ tag: 'interface', value: '1/0/2' }],
+        tags: [{ tag: 'interface', value: 'et-1/0/2' }],
     },
     {
         severity: '3',
@@ -238,9 +236,9 @@ describe('mapZabbixAlarmsToColumns', () => {
             expect(mappedAlarm.acknowledged).toBe(source.acknowledged === '1');
 
             // Date conversion check
-            const expectedIso = parseDateToLocaleDateTimeString(
-                new Date(Number(source.clock) * 1000),
-            );
+            const expectedIso = new Date(
+                Number(source.clock) * 1000,
+            ).toString();
             expect(mappedAlarm.openSince).toBe(expectedIso);
 
             // Description and note

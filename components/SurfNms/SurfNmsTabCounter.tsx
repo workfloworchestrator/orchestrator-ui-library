@@ -3,11 +3,17 @@ import React from 'react';
 import { EuiLoadingSpinner } from '@elastic/eui';
 import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const SurfNmsTabCounter = ({ count }: { count?: number }) => {
+export const SurfNmsTabCounter = ({
+    count,
+    isLoading,
+}: {
+    count?: number;
+    isLoading?: boolean;
+}) => {
     const { theme } = useOrchestratorTheme();
     return (
         <>
-            {count ? (
+            {count !== undefined && !isLoading ? (
                 `(${count})`
             ) : (
                 <EuiLoadingSpinner
