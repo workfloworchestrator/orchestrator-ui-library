@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 
-import { capitalize } from 'lodash';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
@@ -14,11 +13,7 @@ import {
 import { CreateServiceTicketForm } from '@/components/SurfForms/CreateServiceTicketForm';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useCreateTicketMutation } from '@/rtk';
-import {
-    CreateServiceTicketPayload,
-    ServiceTicketType,
-    ServiceTicketUserInput,
-} from '@/types';
+import { CreateServiceTicketPayload, ServiceTicketUserInput } from '@/types';
 
 export const SurfServiceTicketCreatePage = () => {
     const t = useTranslations('cim.serviceTickets');
@@ -26,9 +21,6 @@ export const SurfServiceTicketCreatePage = () => {
     const { showToastMessage } = useShowToastMessage();
     const [createTicket] = useCreateTicketMutation();
     const router = useRouter();
-    const { cimTicketType } = router.query as {
-        cimTicketType: ServiceTicketType;
-    };
 
     const handleCreateTicket = useCallback(
         async (userInputs: ServiceTicketUserInput) => {
@@ -62,9 +54,7 @@ export const SurfServiceTicketCreatePage = () => {
 
     return (
         <>
-            <WfoContentHeader
-                title={`${t('newServiceTicket')} - ${capitalize(cimTicketType)}`}
-            />
+            <WfoContentHeader title={t('newServiceTicket')} />
 
             <EuiPanel>
                 <CreateServiceTicketForm
