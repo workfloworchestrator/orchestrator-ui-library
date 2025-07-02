@@ -12,7 +12,9 @@
  * limitations under the License.
  *
  */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+
+import { useRouter } from 'next/router';
 
 import {
     FormNotCompleteResponse,
@@ -23,6 +25,7 @@ import {
 import { Form } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useCimFormMutation } from '@/rtk/endpoints/forms';
+import { ServiceTicketType } from '@/types';
 
 interface IProps {
     /* eslint-disable  @typescript-eslint/no-explicit-any */
@@ -33,20 +36,33 @@ interface IProps {
 
 export function CreateServiceTicketForm(props: IProps) {
     const { formKey, handleCreateTicket, handleCancel } = props;
+    const router = useRouter();
     const [form, setForm] = useState<Form>({});
     const { stepUserInput, hasNext } = form;
+    const { cimTicketType } = router.query as {
+        cimTicketType: ServiceTicketType;
+    };
+
+    const getInitialStepInput = useMemo(
+        () => ({ cim_ticket_type: cimTicketType }),
+        [cimTicketType],
+    );
 
     const [cimForm] = useCimFormMutation();
 
     const stepSubmit = useCallback(
         (userInputs: object[]) => {
-            return cimForm({ formKey, userInputs })
+            const userInputsWithTicketType = [
+                getInitialStepInput,
+                ...userInputs,
+            ];
+            return cimForm({ formKey, userInputs: userInputsWithTicketType })
                 .unwrap()
                 .then((form) => {
                     handleCreateTicket(form);
                 });
         },
-        [formKey, handleCreateTicket, cimForm],
+        [getInitialStepInput, cimForm, formKey, handleCreateTicket],
     );
 
     const setFormCallback = (data: FormNotCompleteResponse) =>
