@@ -25,7 +25,7 @@ export const SurfServiceTicketDropdownButton = ({
         processState === ServiceTicketProcessState.OPEN_RELATED ||
         processState === ServiceTicketProcessState.NEW;
 
-    const isDisabled = hasNoInformCustomers || isImpactNotAccepted;
+    const isDisabled = isImpactNotAccepted || hasNoInformCustomers;
     const getToolTipContent = () => {
         if (hasNoInformCustomers && isImpactNotAccepted) {
             return `${t('buttons.noAcceptedImpact')} ${t('buttons.and')} ${t(

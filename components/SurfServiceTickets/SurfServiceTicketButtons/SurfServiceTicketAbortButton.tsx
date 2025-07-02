@@ -9,47 +9,38 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { abortEnabledValues } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
-import {
-    useAbortTicketMutation,
-    useCloseTicketWithoutInformMutation,
-} from '@/rtk/endpoints/ticketDetail';
+import { useAbortTicketMutation } from '@/rtk/endpoints/ticketDetail';
 import { ServiceTicketProcessState, ServiceTicketWithDetails } from '@/types';
 
 interface WfoServiceTicketAbortButtonProps {
     processState: ServiceTicketProcessState;
     serviceTicket: ServiceTicketWithDetails;
-    hasNoInformCustomers: boolean;
 }
 
 export const SurfServiceTicketAbortButton = ({
     processState,
     serviceTicket,
-    hasNoInformCustomers,
 }: WfoServiceTicketAbortButtonProps) => {
     const t = useTranslations('cim.serviceTickets.detail');
     const [abortTicket] = useAbortTicketMutation();
-    const [closeTicketWithoutInform] = useCloseTicketWithoutInformMutation();
     const { showConfirmDialog } = useContext(ConfirmationDialogContext);
 
-    const isCloseWithoutInform =
-        abortEnabledValues.includes(processState) && hasNoInformCustomers;
+    const isAbortEnabled = abortEnabledValues.includes(processState);
 
     const abortServiceTicket = () => {
         abortTicket({ serviceTicketId: serviceTicket._id });
     };
-    const closeServiceTicketWithoutInform = () => {
-        closeTicketWithoutInform({ serviceTicket: serviceTicket });
-    };
 
-    const handleSubmit = () =>
-        showConfirmDialog({
-            question: isCloseWithoutInform
-                ? t('closeTicketWithoutSendingQuestion')
-                : t('abortServiceTicketQuestion'),
-            onConfirm: isCloseWithoutInform
-                ? closeServiceTicketWithoutInform
-                : abortServiceTicket,
+    const handleSubmit = () => {
+        if (!isAbortEnabled) {
+            return;
+        }
+
+        return showConfirmDialog({
+            question: t('abortServiceTicketQuestion'),
+            onConfirm: abortServiceTicket,
         });
+    };
 
     return (
         <>
@@ -59,9 +50,7 @@ export const SurfServiceTicketAbortButton = ({
                 color="danger"
                 isDisabled={!abortEnabledValues.includes(processState)}
             >
-                {isCloseWithoutInform
-                    ? t('buttons.closeWithoutSending')
-                    : t('buttons.abort')}
+                {t('buttons.abort')}
             </EuiButton>
         </>
     );

@@ -78,7 +78,9 @@ export const SurfServiceTicketControls = ({
                 console.error(err);
             });
 
-    const hasNoInformCustomers = customersToInform.length === 0;
+    const hasNoInformCustomers =
+        customersToInform.length === 0 &&
+        serviceTicketDetail.impacted_objects.length <= 0;
     const showRestartOpenRelateButton =
         processState === ServiceTicketProcessState.NEW &&
         backgroundLogs.length > 0;
@@ -94,7 +96,6 @@ export const SurfServiceTicketControls = ({
                     <SurfServiceTicketAbortButton
                         serviceTicket={serviceTicketDetail}
                         processState={processState}
-                        hasNoInformCustomers={hasNoInformCustomers}
                     />
                     <SurfServiceTicketDropdownButton
                         hasNoInformCustomers={hasNoInformCustomers}

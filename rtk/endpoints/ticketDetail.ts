@@ -251,7 +251,6 @@ export const {
     useGetTicketDetailQuery,
     useOverrideImpactMutation,
     useAbortTicketMutation,
-    useCloseTicketWithoutInformMutation,
     useAcceptImpactMutation,
     useRestartOpenRelateMutation,
     useRestartInformMutation,

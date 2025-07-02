@@ -42,7 +42,6 @@
             },
             "detail": {
                 "abortServiceTicketQuestion": "Het afbreken van het ticket is onomkeerbaar. Weet je het zeker?",
-                "closeTicketWithoutSendingQuestion": "Todo- Are you sure you want to close the service ticket without sending emails?",
                 "tabs": {
                     "general": "Algemeen",
                     "notificationLog": "Notificatie log",
@@ -66,6 +65,7 @@
                         "defaultSendingLevel": "Default notificatie level",
                         "defaultSendingLevelModalTitle": "Default notificatie level of CIM",
                         "defaultSendingLevelModalText": "Het Default Notificatie Level (DNL) van CIM definieert de minimale impactniveaus waarvoor CIM e-mails naar klanten moet sturen. Geïmpacteerde subscriptions met een lagere impact dan de DNL worden niet opgenomen in de e-mail notificatie naar de klant. Als de klant echter het Minimale Impact Notificatie Level (MINL) van het subscription heeft ingesteld op een lagere impact dan DNL, wordt de subscription wel opgenomen in de e-mail.",
+                        "infoOnTicketWithNoCustomers": "Volg alstublieft de gebruikelijke procedure om dit serviceticket te verwerken. Dit serviceticket zal zichtbaar zijn voor klanten in het Netwerkdashboard voor de getroffen abonnementen, ook al wordt er geen e-mail naar klanten verzonden.",
                         "impactOnSubscriptions": "Impact op subscriptions",
                         "acceptImpact": "Acccepteer impact",
                         "customersToInform": "Klanten om te informeren",

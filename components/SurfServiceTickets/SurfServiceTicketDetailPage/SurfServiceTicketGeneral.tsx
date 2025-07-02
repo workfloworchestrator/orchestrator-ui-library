@@ -239,6 +239,42 @@ export const SurfServiceTicketGeneral = ({
                         </EuiText>
                     </WfoInformationModal>
                 )}
+
+                {!serviceTicketDetail.transition_action &&
+                serviceTicketDetail.impacted_objects.length > 0 &&
+                customersToInform <= 0 ? (
+                    <>
+                        <EuiSpacer size={'m'} />
+
+                        <EuiFlexGroup
+                            justifyContent={'spaceBetween'}
+                            alignItems={'center'}
+                        >
+                            <EuiFlexItem grow={7}>
+                                <EuiFlexGroup gutterSize={'s'}>
+                                    <EuiFlexItem
+                                        grow={false}
+                                        style={{ paddingRight: theme.size.xxl }}
+                                    >
+                                        <EuiText
+                                            grow={false}
+                                            css={{
+                                                fontWeight:
+                                                    theme.font.weight.semiBold,
+                                                color: theme.colors.dangerText,
+                                            }}
+                                        >
+                                            {t('infoOnTicketWithNoCustomers')}
+                                        </EuiText>
+                                    </EuiFlexItem>
+                                </EuiFlexGroup>
+                            </EuiFlexItem>
+                        </EuiFlexGroup>
+                    </>
+                ) : (
+                    <></>
+                )}
+
                 <EuiSpacer size={'xxl'} />
                 {serviceTicketDetail.type !==
                     ServiceTicketType.MAJOR_DISRUPTION && (
@@ -278,7 +314,9 @@ export const SurfServiceTicketGeneral = ({
                                     isDisabled={
                                         !acceptImpactEnabledValues.includes(
                                             serviceTicketDetail.process_state,
-                                        )
+                                        ) ||
+                                        serviceTicketDetail.impacted_objects
+                                            .length <= 0
                                     }
                                     isLoading={isLoading}
                                 >
