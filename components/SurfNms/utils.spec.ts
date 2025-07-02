@@ -1,4 +1,4 @@
-import { portComparator } from '@/components/SurfNms/utils';
+import { portComparator } from '@/utils';
 
 describe('utils()', () => {
     describe('portComparator()', () => {

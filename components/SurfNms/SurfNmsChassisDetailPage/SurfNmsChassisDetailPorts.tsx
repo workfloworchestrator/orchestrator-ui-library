@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -6,7 +6,9 @@ import { useRouter } from 'next/router';
 import { EuiButtonEmpty, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
+    SortOrder,
     StringifyObject,
+    WfoDataSorting,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
     getCsvFileNameWithDate,
@@ -28,8 +30,9 @@ import {
     NmsPortTableColumns,
     ZabbixAlarmsColumns,
 } from '@/types';
+import { sortPortListItems } from '@/utils';
 
-import { getInterfaces, portComparator } from '../utils';
+import { getInterfaces } from '../utils';
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
@@ -57,13 +60,20 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const statusesLoading =
         portStatuses.length < portsCount * 2 || statusesFetching;
 
+    const [dataSorting, setDataSorting] = useState<
+        WfoDataSorting<NmsPortTableColumns>
+    >({
+        field: 'port',
+        sortOrder: SortOrder.ASC,
+    });
+
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
         port: {
             columnType: ColumnType.DATA,
             label: t('port'),
             width: '60px',
             isFilterable: false,
-            isSortable: false,
+            isSortable: true,
         },
         alarmSeverity: {
             columnType: ColumnType.DATA,
@@ -150,8 +160,9 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     };
 
     const mappedData = mapNmsPortsToNmsPortTableListItems(ports);
-    const sortedData = mappedData.toSorted((left, right) =>
-        portComparator(left.port, right.port),
+    const sortedData = sortPortListItems(
+        mappedData ? [...mappedData] : [],
+        dataSorting,
     );
 
     const portsWithStatuses = mergePortsWithStatus(sortedData, portStatuses);
@@ -210,6 +221,10 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 canExpandPredicate={(row) => !!row.subscriptionId}
                 isLoading={isFetching}
                 uniqueRowId="port"
+                dataSorting={[dataSorting]}
+                onUpdateDataSorting={(currentSort) => {
+                    setDataSorting(currentSort);
+                }}
             >
                 {(row) =>
                     row.subscriptionId && (

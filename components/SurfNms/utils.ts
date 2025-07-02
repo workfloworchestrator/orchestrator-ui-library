@@ -6,12 +6,6 @@ export const getChassisNameFromSubscriptionDescription = (
     return subscriptionDescription.split(' ', 3)[1];
 };
 
-export const portComparator = (leftPort: string, rightPort: string) =>
-    leftPort.localeCompare(rightPort, undefined, {
-        numeric: true,
-        sensitivity: 'base',
-    });
-
 export const getInterfaces = (ports: NmsChassisPort[]) =>
     ports?.map((port) => {
         if (port.speed === '100G') {

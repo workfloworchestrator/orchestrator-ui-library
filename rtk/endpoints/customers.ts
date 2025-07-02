@@ -2,8 +2,8 @@ import {
     Customer,
     CustomersResult,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { orchestratorApi } from '@orchestrator-ui/orchestrator-ui-components';
 
 const customersWithSubscriptionsQuery = `query Customers {
   customers(first: ${NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS}, after: 0, filterBy: [{field: "hasSubscriptions", value: "active"}]) {

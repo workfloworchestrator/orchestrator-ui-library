@@ -3,7 +3,11 @@ import {
     WfoDataSorting,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { LIR_PREFIX_FIELD_PARENT, LIR_PREFIX_FIELD_PREFIX } from '@/components';
+import {
+    LIR_PREFIX_FIELD_PARENT,
+    LIR_PREFIX_FIELD_PREFIX,
+    PORT_FIELD,
+} from '@/components';
 import {
     SUBSCRIPTION_IMPACT_FIELD_IMS_CALCULATED_IMPACT,
     SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE,
@@ -11,6 +15,8 @@ import {
 import {
     ImpactTableColumns,
     IpPrefixSubscriptionListItem,
+    NmsCustomerPortTableColumns,
+    NmsPortTableColumns,
     SortableColumn,
 } from '@/types';
 
@@ -30,6 +36,23 @@ const defaultComparator = <T>(a: T, b: T, dataSorting: WfoDataSorting<T>) => {
         return dataSorting.sortOrder === SortOrder.ASC ? 1 : -1;
     }
     return dataSorting.sortOrder === SortOrder.ASC ? -1 : 1;
+};
+
+export const portComparator = (
+    leftPort: string,
+    rightPort: string,
+    sortOrder?: SortOrder,
+) => {
+    if (sortOrder === SortOrder.DESC) {
+        return rightPort.localeCompare(leftPort, undefined, {
+            numeric: true,
+            sensitivity: 'base',
+        });
+    }
+    return leftPort.localeCompare(rightPort, undefined, {
+        numeric: true,
+        sensitivity: 'base',
+    });
 };
 
 const SortableColumnNumberComparator = <T, K>(
@@ -98,6 +121,22 @@ export const sortImpactTableColumns = (
                 );
             default:
                 return defaultComparator(left, right, dataSorting);
+        }
+    });
+};
+
+type PortTableColumns = NmsCustomerPortTableColumns | NmsPortTableColumns;
+
+export const sortPortListItems = <T extends PortTableColumns>(
+    data: T[],
+    dataSorting: WfoDataSorting<T>,
+): T[] => {
+    return [...data].sort((a, b) => {
+        switch (dataSorting.field) {
+            case PORT_FIELD:
+                return portComparator(a.port, b.port, dataSorting.sortOrder);
+            default:
+                return defaultComparator(a, b, dataSorting);
         }
     });
 };

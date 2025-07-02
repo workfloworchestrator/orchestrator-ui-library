@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -7,6 +7,8 @@ import { EuiSpacer } from '@elastic/eui';
 import {
     ColumnType,
     CustomerWithSubscriptionCount,
+    SortOrder,
+    WfoDataSorting,
     WfoError,
     WfoFirstPartUUID,
     WfoTableColumnConfig,
@@ -24,10 +26,13 @@ import {
     useGetPortsForCustomerQuery,
 } from '@/rtk/endpoints/portsForCustomer';
 import { NmsCustomerPortTableColumns } from '@/types';
+import { sortPortListItems } from '@/utils';
 
 export type WfoNmsCustomerPortsListProps = {
     currentCustomer?: CustomerWithSubscriptionCount;
 };
+
+export const PORT_FIELD: keyof NmsCustomerPortTableColumns = 'port';
 
 export const SurfNmsCustomerPortsList = ({
     currentCustomer,
@@ -36,6 +41,12 @@ export const SurfNmsCustomerPortsList = ({
     const graphqlQueryVariables: NmsCustomerDetailPortsQueryVariables = {
         customerId: currentCustomer?.customerId ?? '',
     };
+    const [dataSorting, setDataSorting] = useState<
+        WfoDataSorting<NmsCustomerPortTableColumns>
+    >({
+        field: 'chassis',
+        sortOrder: SortOrder.ASC,
+    });
 
     const { data, isLoading, error } = useGetPortsForCustomerQuery(
         graphqlQueryVariables,
@@ -48,11 +59,13 @@ export const SurfNmsCustomerPortsList = ({
                 columnType: ColumnType.DATA,
                 label: t('port'),
                 width: '65px',
+                isSortable: true,
             },
             chassis: {
                 columnType: ColumnType.DATA,
                 label: t('chassis'),
                 width: '165px',
+                isSortable: true,
             },
             status: {
                 columnType: ColumnType.DATA,
@@ -103,6 +116,11 @@ export const SurfNmsCustomerPortsList = ({
         ? mapSubscriptionsToNmsCustomerPortTableColumns(data)
         : [];
 
+    const sortedData = sortPortListItems(
+        mappedData ? [...mappedData] : [],
+        dataSorting,
+    );
+
     if ((error && !data) || !currentCustomer?.customerId) {
         return <WfoError />;
     }
@@ -111,10 +129,14 @@ export const SurfNmsCustomerPortsList = ({
         <>
             <EuiSpacer />
             <WfoNestedTable
-                data={mappedData}
+                data={sortedData}
                 columnConfig={defaultTableColumns}
                 isLoading={isLoading}
                 uniqueRowId="subscriptionId"
+                dataSorting={[dataSorting]}
+                onUpdateDataSorting={(currentSort) => {
+                    setDataSorting(currentSort);
+                }}
                 canExpandPredicate={({ services }) => services.length > 0}
             >
                 {({ services }) => (
