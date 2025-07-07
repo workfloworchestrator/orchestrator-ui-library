@@ -9,6 +9,13 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { Select } from './Select';
+import { getUniformsProps } from './helper';
+
+interface ImsNodeProps {
+    locationCode: string;
+    status: string;
+    unsubscribedOnly: boolean;
+}
 
 export const ImsNodeIdSelect: PydanticFormControlledElement = ({
     pydanticFormField,
@@ -19,12 +26,11 @@ export const ImsNodeIdSelect: PydanticFormControlledElement = ({
     const t = useTranslations('pydanticForms');
     // The current backend passes extra information in the uniforms property
     // TODO: Handle this differently so have to reference uniforms anymore
-    const fieldSchema = pydanticFormField.schema;
+    const uniformProps = getUniformsProps<ImsNodeProps>(pydanticFormField);
 
-    const locationCode: string = fieldSchema?.uniforms?.locationCode as string;
-    const status: string = (fieldSchema?.uniforms?.status as string) || 'PL';
-    const unsubscribedOnly: boolean =
-        (fieldSchema?.uniforms?.unsubscribedOnly as boolean) || true;
+    const locationCode = uniformProps?.locationCode || '';
+    const status = uniformProps?.status || 'PL';
+    const unsubscribedOnly = uniformProps?.unsubscribedOnly || true;
 
     const { data, isLoading, error } = useImsNodesQuery(
         {

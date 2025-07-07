@@ -71,7 +71,47 @@ export interface UserInputForm {
     hasNext?: boolean;
 }
 
-const pydanticWorkflows: string[] = ['modify_note', 'create_node'];
+const pydanticWorkflows: string[] = [
+    'modify_note',
+    'create_node',
+    'terminate_sn8_ip_bgp',
+    'terminate_sn8_ip_static',
+    'terminate_sn8_msc',
+    'terminate_sn8_service_port',
+    'terminate_node',
+    'create_sn8_service_port',
+    'modify_sn8_ip_static',
+    'terminate_core_link',
+    'create_core_link',
+    'create_fw',
+    'create_ip_lir_prefix',
+    'terminate_core_link',
+    'terminate_fw',
+    'terminate_ip_lir_prefix',
+    'terminate_ip_peer',
+    'terminate_ip_peer_group',
+    'terminate_ip_peer_port',
+    'terminate_ip_sub_prefix',
+    'terminate_node',
+    'terminate_nsi_light_path',
+    'terminate_nsistp',
+    'terminate_optical_service',
+    'terminate_qci_kms_link',
+    'terminate_qci_kms_node',
+    'terminate_qci_qkd_service',
+    'terminate_qci_qkm',
+    'terminate_qci_qkm_link',
+    'terminate_sn8_aggregated_service_port',
+    'terminate_sn8_ip_bgp',
+    'terminate_sn8_ip_static',
+    'terminate_sn8_irb_service_port',
+    'terminate_sn8_l2vpn',
+    'terminate_sn8_l3vpn',
+    'terminate_sn8_light_path',
+    'terminate_sn8_msc',
+    'terminate_sn8_service_port',
+    'terminate_surf_wireless',
+];
 
 const getInitialProcessPayload = ({
     productId,

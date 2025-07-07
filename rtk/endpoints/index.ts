@@ -6,3 +6,4 @@ export * from './subscriptionsForCustomer';
 export * from './subscriptionMaintenanceMode';
 export * from './tickets';
 export * from './gnmi';
+export * from './surfSubscriptionDropdownOptions';

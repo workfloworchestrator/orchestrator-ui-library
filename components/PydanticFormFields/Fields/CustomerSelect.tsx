@@ -27,7 +27,11 @@ export const CustomerSelect: PydanticFormControlledElement = ({
         <Select
             isLoading={isLoading}
             options={options}
-            placeholder={t('customerSelect.placeholder')}
+            placeholder={
+                isLoading
+                    ? t('widgets.customer.loading')
+                    : t('widgets.customer.placeholder')
+            }
             onChange={onChange}
             id={pydanticFormField.id}
             disabled={disabled}

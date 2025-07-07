@@ -1,3 +1,4 @@
+import { css } from '@emotion/react';
 import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getCommonFormFieldStyles } from './commonStyles';
@@ -49,5 +50,36 @@ export const getSelectFieldStyles = (wfoTheme: WfoTheme) => {
         }),
     };
 
-    return { reactSelectInnerComponentStyles, formRowStyle };
+    const containerStyle = css({
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+    });
+
+    const reactSelectStyle = css({
+        width: '100%',
+    });
+    const refreshButtonStyle = css({
+        marginRight: theme.base / 2,
+        cursor: 'pointer',
+    });
+    return {
+        reactSelectInnerComponentStyles,
+        formRowStyle,
+        refreshButtonStyle,
+        containerStyle,
+        reactSelectStyle,
+    };
+};
+
+export const getSurfObjectFieldStyles = () => {
+    const surfObjectFieldStyles = css({
+        width: '100%',
+        '& > div': {
+            width: '100%',
+        },
+    });
+    return {
+        surfObjectFieldStyles,
+    };
 };

@@ -1,0 +1,201 @@
+import React, { useCallback, useEffect, useState } from 'react';
+
+import { useTranslations } from 'next-intl';
+import type { PydanticFormControlledElement } from 'pydantic-forms';
+
+import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
+import { css } from '@emotion/react';
+import {
+    useFreePortsByNodeSubscriptionIdAndSpeedQuery,
+    useGetNodeSubscriptionOptionsQuery,
+} from '@orchestrator-ui/orchestrator-ui-components';
+import type { NodeSubscriptionOption } from '@orchestrator-ui/orchestrator-ui-components';
+
+import type { Option } from '@/types';
+
+import { Select } from './Select';
+import { getUniformsProps } from './helper';
+
+export interface ImsPort {
+    id: number;
+    line_name: string;
+    node: string;
+    port: string;
+    iface_type: string;
+    patchposition: string;
+    status: string;
+}
+interface ImsPortIdProps {
+    nodeSubscriptionId?: string;
+    interfaceSpeed: number | string;
+    imsPortMode?: 'patched' | 'unpatched' | 'all';
+    nodeStatuses?: ('active' | 'provisioning')[];
+}
+
+const imsPortIdFieldStyling = css`
+    section.node-port {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        div.node-select {
+            width: 50%;
+        }
+        div.port-select {
+            width: 50%;
+            padding-left: 5px;
+        }
+    }
+`;
+
+export const ImsPortIdSelect: PydanticFormControlledElement = ({
+    pydanticFormField,
+    onChange,
+    disabled,
+    value,
+}) => {
+    const t = useTranslations('pydanticForms');
+    const uniformProps = getUniformsProps<ImsPortIdProps>(pydanticFormField);
+    const {
+        nodeSubscriptionId = '',
+        interfaceSpeed,
+        imsPortMode = 'all',
+        nodeStatuses = ['active'],
+    } = uniformProps;
+
+    function nodeToOptionCorelink(nodeOption: NodeSubscriptionOption): Option {
+        return {
+            value: nodeOption.subscriptionId,
+            label: `${nodeOption.subscriptionId.substring(0, 8)} ${
+                nodeOption.description.trim() || '<No description>'
+            }`,
+        };
+    }
+
+    const [nodeId, setNodeId] = useState<string>(nodeSubscriptionId);
+    const [ports, setPorts] = useState<ImsPort[]>([]);
+
+    const {
+        data: freePorts,
+        error: freePortsError,
+        isFetching: loading,
+    } = useFreePortsByNodeSubscriptionIdAndSpeedQuery(
+        {
+            nodeSubscriptionId: nodeId,
+            interfaceSpeed: interfaceSpeed as number,
+            mode: imsPortMode,
+        },
+        {
+            skip: !nodeId,
+            refetchOnMountOrArgChange: true,
+        },
+    );
+
+    const { data: nodeSubscriptionOptions } =
+        useGetNodeSubscriptionOptionsQuery({
+            statuses: nodeStatuses?.join('|') ?? 'active',
+        });
+
+    useEffect(() => {
+        setPorts(freePorts ?? []);
+    }, [freePorts, freePortsError]);
+
+    const onChangeNodes = useCallback(
+        (nodeId: string | undefined) => {
+            if (nodeId === undefined) {
+                setNodeId('');
+                return;
+            }
+            // Clears the value when another selection is made
+            onChange(undefined);
+            setNodeId(nodeId);
+            setPorts([]);
+        },
+        [onChange],
+    );
+
+    const nodeOptions: Option[] =
+        nodeSubscriptionOptions?.map(nodeToOptionCorelink) || [];
+
+    nodeOptions.sort((x, y) => x.label.localeCompare(y.label));
+    const nodeValue = nodeOptions.find(
+        (option) => option.value === nodeId?.toString(),
+    );
+
+    const portOptions: Option<number>[] = ports
+        .map((aPort) => ({
+            value: aPort.id,
+            label: `${aPort.port} (${aPort.status}) (${aPort.iface_type})`,
+        }))
+        .sort((x, y) => x.label.localeCompare(y.label));
+
+    const nodesPlaceholder = loading
+        ? t('widgets.nodePort.loadingNodes')
+        : t('widgets.nodePort.selectNode');
+
+    const portPlaceholder = loading
+        ? t('widgets.nodePort.loadingPorts')
+        : nodeId
+          ? portOptions.length > 0
+              ? t('widgets.nodePort.selectPort')
+              : t('widgets.nodePort.noPorts')
+          : t('widgets.nodePort.selectNodeFirst');
+
+    return (
+        <EuiFlexItem css={imsPortIdFieldStyling}>
+            <section>
+                {(!nodeValue && nodeSubscriptionId && (
+                    <EuiText>
+                        This Node subscription is missing. Please check the
+                        nodes status: {nodeSubscriptionId}
+                    </EuiText>
+                )) || (
+                    <section className="node-port">
+                        <div className="node-select">
+                            <EuiFormRow
+                                label="Node"
+                                id={`${pydanticFormField.id}-node-selector-row`}
+                                fullWidth
+                            >
+                                <Select
+                                    options={nodeOptions}
+                                    id={`${pydanticFormField.id}-node-selector-select`}
+                                    onChange={(nodeId) => {
+                                        onChangeNodes(nodeId);
+                                    }}
+                                    value={nodeId || ''}
+                                    disabled={disabled}
+                                    isLoading={loading}
+                                    placeholder={nodesPlaceholder}
+                                />
+                            </EuiFormRow>
+                        </div>
+                        <div className="port-select">
+                            <EuiFormRow
+                                label="Port"
+                                id={pydanticFormField.id}
+                                fullWidth
+                            >
+                                <Select<number | undefined>
+                                    options={portOptions}
+                                    id={`${pydanticFormField.id}-port-selector`}
+                                    onChange={(portId) => {
+                                        onChange(portId);
+                                    }}
+                                    value={value}
+                                    disabled={
+                                        disabled ||
+                                        !nodeId ||
+                                        portOptions.length === 0
+                                    }
+                                    isLoading={loading}
+                                    placeholder={portPlaceholder}
+                                />
+                            </EuiFormRow>
+                        </div>
+                    </section>
+                )}
+            </section>
+        </EuiFlexItem>
+    );
+};

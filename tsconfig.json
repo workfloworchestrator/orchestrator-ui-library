@@ -12,7 +12,12 @@
         ],
         "strictNullChecks": true,
         "jsx": "preserve",
-        "sourceMap": true
+        "sourceMap": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "declaration": false,
+        "declarationMap": false, // disables source maps for types
+        "diagnostics": false
     },
     "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
     "exclude": ["node_modules", "smoke-tests"]

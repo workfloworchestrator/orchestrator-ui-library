@@ -398,5 +398,12 @@
         "chassis": "Chassis",
         "services": "Services",
         "customers": "Klanten"
+    },
+    "pydanticForms": {
+        "contactPersonField": {
+            "selectPlaceholder": "Zoek en voeg contactpersoon toe...",
+            "add": "Voeg",
+            "customOptionText": "als een nieuwe contactpersoon toe"
+        }
     }
 }

@@ -399,5 +399,12 @@
         "chassis": "Chassis",
         "services": "Services",
         "customers": "Customers"
+    },
+    "pydanticForms": {
+        "contactPersonField": {
+            "selectPlaceholder": "Search and add contact person...",
+            "add": "Add",
+            "customOptionText": "as a new contact person"
+        }
     }
 }
