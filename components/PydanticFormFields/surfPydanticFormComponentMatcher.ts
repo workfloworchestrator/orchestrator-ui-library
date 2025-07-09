@@ -25,134 +25,133 @@ enum SurfFieldFormats {
     SUBSCRIPTION_SUMMARY = 'subscription',
 }
 
-export const surfPydanticFormComponentMatcher: ComponentMatcherExtender = (
-    wfoMatchers,
-) => {
-    const customerSelectMatcher: PydanticComponentMatcher = {
-        id: 'customer',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: CustomerSelect,
-        },
-        matcher: ({ type, format }) => {
-            return (
-                type === PydanticFormFieldType.STRING &&
-                (format as string) === SurfFieldFormats.CUSTOMER_ID
-            );
-        },
-    };
+export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
+    (wfoMatchers): PydanticComponentMatcher[] => {
+        const customerSelectMatcher: PydanticComponentMatcher = {
+            id: 'customer',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: CustomerSelect,
+            },
+            matcher: ({ type, format }) => {
+                return (
+                    type === PydanticFormFieldType.STRING &&
+                    (format as string) === SurfFieldFormats.CUSTOMER_ID
+                );
+            },
+        };
 
-    const locationSelectMatcher: PydanticComponentMatcher = {
-        id: 'location',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: LocationSelect,
-        },
-        matcher: ({ type, format }) => {
-            return (
-                type === PydanticFormFieldType.STRING &&
-                (format as string) === SurfFieldFormats.LOCATION_CODE
-            );
-        },
-    };
+        const locationSelectMatcher: PydanticComponentMatcher = {
+            id: 'location',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: LocationSelect,
+            },
+            matcher: ({ type, format }) => {
+                return (
+                    type === PydanticFormFieldType.STRING &&
+                    (format as string) === SurfFieldFormats.LOCATION_CODE
+                );
+            },
+        };
 
-    const imsNodeSelectMatcher: PydanticComponentMatcher = {
-        id: 'imsNode',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: ImsNodeIdSelect,
-        },
-        matcher: ({ type, format }) => {
-            return (
-                type === PydanticFormFieldType.INTEGER &&
-                (format as string) === SurfFieldFormats.IMS_NODE_ID
-            );
-        },
-    };
+        const imsNodeSelectMatcher: PydanticComponentMatcher = {
+            id: 'imsNode',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: ImsNodeIdSelect,
+            },
+            matcher: ({ type, format }) => {
+                return (
+                    type === PydanticFormFieldType.INTEGER &&
+                    (format as string) === SurfFieldFormats.IMS_NODE_ID
+                );
+            },
+        };
 
-    const contactNameField: PydanticComponentMatcher = {
-        id: 'contactNameField',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: SurfContactPersonField,
-        },
-        matcher: ({ id, type }) => {
-            return (
-                type === PydanticFormFieldType.OBJECT &&
-                id === 'contact_persons'
-            );
-        },
-    };
+        const contactNameField: PydanticComponentMatcher = {
+            id: 'contactNameField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfContactPersonField,
+            },
+            matcher: ({ id, type }) => {
+                return (
+                    type === PydanticFormFieldType.OBJECT &&
+                    id === 'contact_persons'
+                );
+            },
+        };
 
-    const imsPortIdSelectMatcher: PydanticComponentMatcher = {
-        id: 'imsPortId',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: ImsPortIdSelect,
-        },
-        matcher: (field) => {
-            const format = field.format as string;
-            return (
-                field.type === PydanticFormFieldType.INTEGER &&
-                format === SurfFieldFormats.IMS_PORT_ID
-            );
-        },
-    };
+        const imsPortIdSelectMatcher: PydanticComponentMatcher = {
+            id: 'imsPortId',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: ImsPortIdSelect,
+            },
+            matcher: (field) => {
+                const format = field.format as string;
+                return (
+                    field.type === PydanticFormFieldType.INTEGER &&
+                    format === SurfFieldFormats.IMS_PORT_ID
+                );
+            },
+        };
 
-    const subscriptionIdSelectMatcher: PydanticComponentMatcher = {
-        id: 'subscriptionId',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: SubscriptionIdSelect,
-        },
-        matcher: (field) => {
-            const format = field.format as string;
-            return (
-                field.type === PydanticFormFieldType.STRING &&
-                format === SurfFieldFormats.SUBSCRIPTION_ID
-            );
-        },
-    };
+        const subscriptionIdSelectMatcher: PydanticComponentMatcher = {
+            id: 'subscriptionId',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SubscriptionIdSelect,
+            },
+            matcher: (field) => {
+                const format = field.format as string;
+                return (
+                    field.type === PydanticFormFieldType.STRING &&
+                    format === SurfFieldFormats.SUBSCRIPTION_ID
+                );
+            },
+        };
 
-    const vlanFieldMatcher: PydanticComponentMatcher = {
-        id: 'vlan',
-        ElementMatch: {
-            isControlledElement: true,
-            Element: Vlan,
-        },
-        matcher: (field) => {
-            const format = field.format as string;
-            return (
-                field.type === PydanticFormFieldType.STRING &&
-                format === SurfFieldFormats.VLAN
-            );
-        },
-    };
+        const vlanFieldMatcher: PydanticComponentMatcher = {
+            id: 'vlan',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: Vlan,
+            },
+            matcher: (field) => {
+                const format = field.format as string;
+                return (
+                    field.type === PydanticFormFieldType.STRING &&
+                    format === SurfFieldFormats.VLAN
+                );
+            },
+        };
 
-    const subscriptionSummaryMatcher: PydanticComponentMatcher = {
-        id: 'subscriptionSummary',
-        ElementMatch: {
-            isControlledElement: false,
-            Element: SubscriptionSummary,
-        },
-        matcher: (field) => {
-            const format = field.format as string;
-            return (
-                field.type === PydanticFormFieldType.STRING &&
-                format === SurfFieldFormats.SUBSCRIPTION_SUMMARY
-            );
-        },
-    };
+        const subscriptionSummaryMatcher: PydanticComponentMatcher = {
+            id: 'subscriptionSummary',
+            ElementMatch: {
+                isControlledElement: false,
+                Element: SubscriptionSummary,
+            },
+            matcher: (field) => {
+                const format = field.format as string;
+                return (
+                    field.type === PydanticFormFieldType.STRING &&
+                    format === SurfFieldFormats.SUBSCRIPTION_SUMMARY
+                );
+            },
+        };
 
-    return [
-        customerSelectMatcher,
-        locationSelectMatcher,
-        imsNodeSelectMatcher,
-        contactNameField,
-        subscriptionSummaryMatcher,
-        imsPortIdSelectMatcher,
-        subscriptionIdSelectMatcher,
-        vlanFieldMatcher,
-        ...wfoMatchers,
-    ];
-};
+        return [
+            customerSelectMatcher,
+            locationSelectMatcher,
+            imsNodeSelectMatcher,
+            contactNameField,
+            subscriptionSummaryMatcher,
+            imsPortIdSelectMatcher,
+            subscriptionIdSelectMatcher,
+            vlanFieldMatcher,
+            ...wfoMatchers,
+        ];
+    };
