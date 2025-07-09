@@ -46,6 +46,9 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                 { interfaces, portsAmount, chassisName, gnmiWebsocketUrl },
                 { updateCachedData, cacheDataLoaded, cacheEntryRemoved },
             ) {
+                if (!gnmiWebsocketUrl || gnmiWebsocketUrl === 'DISABLED') {
+                    return;
+                }
                 let buffer: GnmiPortStatusMessage[] = [];
                 const maxMessages = portsAmount * 2;
                 await cacheDataLoaded;

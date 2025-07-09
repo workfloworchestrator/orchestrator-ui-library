@@ -24,6 +24,7 @@ import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPag
 import { SurfNmsPortStatusBadges } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/SurfNmsPortStatusBadges';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
 import { PORT_SPEED_VCG } from '@/constants-surf';
+import { useGetSurfConfig } from '@/contexts';
 import { useStreamPortStatus } from '@/rtk/endpoints/gnmiWebsocket';
 import {
     NmsChassisPort,
@@ -60,6 +61,8 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const statusesLoading =
         portStatuses.length < portsCount * 2 || statusesFetching;
 
+    const { gnmiWebsocketUrl } = useGetSurfConfig();
+
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<NmsPortTableColumns>
     >({
@@ -92,20 +95,23 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 );
             },
         },
-        status: {
-            columnType: ColumnType.DATA,
-            label: t('status'),
-            width: '150px',
-            isFilterable: false,
-            isSortable: false,
-            renderData: ({ adminStatus, operationalStatus }) => (
-                <SurfNmsPortStatusBadges
-                    adminStatus={adminStatus}
-                    operationalStatus={operationalStatus}
-                    statusesLoading={statusesLoading}
-                />
-            ),
-        },
+        ...(gnmiWebsocketUrl &&
+            gnmiWebsocketUrl !== 'DISABLED' && {
+                status: {
+                    columnType: ColumnType.DATA,
+                    label: t('status'),
+                    width: '150px',
+                    isFilterable: false,
+                    isSortable: false,
+                    renderData: ({ adminStatus, operationalStatus }) => (
+                        <SurfNmsPortStatusBadges
+                            adminStatus={adminStatus}
+                            operationalStatus={operationalStatus}
+                            statusesLoading={statusesLoading}
+                        />
+                    ),
+                },
+            }),
         subscriptionId: {
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
