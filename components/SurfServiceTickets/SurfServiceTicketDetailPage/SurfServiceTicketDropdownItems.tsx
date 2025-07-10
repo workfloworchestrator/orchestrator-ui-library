@@ -59,7 +59,9 @@ export const ServiceTicketDropdownItems = ({
         },
         {
             title: t('buttons.sendRfoReportEmail'),
-            isEnabled: processState === ServiceTicketProcessState.CLOSED,
+            isEnabled:
+                processState === ServiceTicketProcessState.CLOSED &&
+                ticketType === ServiceTicketType.MAJOR_DISRUPTION,
             path: EmailType.SEND_RFO_REPORT,
         },
     ];
