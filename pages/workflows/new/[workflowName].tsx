@@ -73,10 +73,10 @@ export interface UserInputForm {
 
 const pydanticWorkflows: string[] = [
     'modify_note',
-    'create_node',
+    // 'create_node',
     // 'create_sn8_service_port',
     // 'modify_sn8_ip_static',
-    'create_core_link',
+    // 'create_core_link',
     // 'create_fw',
     // 'create_ip_lir_prefix',
     'terminate_core_link',

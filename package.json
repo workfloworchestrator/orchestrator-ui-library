@@ -1,6 +1,6 @@
 {
     "name": "wfo-ui-surf",
-    "version": "4.4.2",
+    "version": "4.4.3",
     "private": true,
     "scripts": {
         "dev": "next dev -p 3001 -H localhost",
