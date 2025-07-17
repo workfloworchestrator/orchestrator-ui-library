@@ -7,7 +7,7 @@ import { useGetCustomersQuery } from '@orchestrator-ui/orchestrator-ui-component
 
 import { Select } from './Select';
 
-export const CustomerSelect: PydanticFormControlledElement = ({
+export const SurfCustomerSelect: PydanticFormControlledElement = ({
     pydanticFormField,
     onChange,
     value,
@@ -25,6 +25,7 @@ export const CustomerSelect: PydanticFormControlledElement = ({
 
     return (
         <Select
+            data-testid={pydanticFormField.id}
             isLoading={isLoading}
             options={options}
             placeholder={

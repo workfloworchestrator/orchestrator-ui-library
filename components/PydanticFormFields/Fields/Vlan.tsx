@@ -107,6 +107,7 @@ export const Vlan: PydanticFormControlledElement = ({
     return (
         <>
             <EuiFieldText
+                data-testid={pydanticFormField.id}
                 isLoading={isFetching}
                 fullWidth
                 disabled={!subscriptionId || disabled || !portIsTagged}

@@ -17,7 +17,7 @@ interface ImsNodeProps {
     unsubscribedOnly: boolean;
 }
 
-export const ImsNodeIdSelect: PydanticFormControlledElement = ({
+export const SurfImsNodeIdSelect: PydanticFormControlledElement = ({
     pydanticFormField,
     onChange,
     value,
@@ -59,6 +59,7 @@ export const ImsNodeIdSelect: PydanticFormControlledElement = ({
     }
     return (
         <Select<number>
+            data-testid={pydanticFormField.id}
             isLoading={isLoading}
             options={options}
             placeholder={placeholder}

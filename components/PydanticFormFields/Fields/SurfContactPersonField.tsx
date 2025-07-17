@@ -105,7 +105,11 @@ export const SurfContactPersonField = ({
     );
     const { wfoObjectFieldStyles } = getWfoObjectFieldStyles();
     return (
-        <EuiFlexGroup className="object-group" css={wfoObjectFieldStyles}>
+        <EuiFlexGroup
+            data-testid={pydanticFormField.id}
+            className="object-group"
+            css={wfoObjectFieldStyles}
+        >
             <div className="select-contact" css={{ width: '100%' }}>
                 <EuiText size="xs">
                     <b>{contactPersonFields[0].schema.title}</b>

@@ -5,13 +5,13 @@ import type {
 import { PydanticFormFieldType } from 'pydantic-forms';
 
 import {
-    CustomerSelect,
-    ImsNodeIdSelect,
-    ImsPortIdSelect,
-    LocationSelect,
-    SubscriptionIdSelect,
-    SubscriptionSummary,
     SurfContactPersonField,
+    SurfCustomerSelect,
+    SurfImsNodeIdSelect,
+    SurfImsPortIdSelect,
+    SurfLocationSelect,
+    SurfSubscriptionIdSelect,
+    SurfSubscriptionSummary,
     Vlan,
 } from './Fields';
 
@@ -31,7 +31,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'customer',
             ElementMatch: {
                 isControlledElement: true,
-                Element: CustomerSelect,
+                Element: SurfCustomerSelect,
             },
             matcher: ({ type, format }) => {
                 return (
@@ -45,7 +45,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'location',
             ElementMatch: {
                 isControlledElement: true,
-                Element: LocationSelect,
+                Element: SurfLocationSelect,
             },
             matcher: ({ type, format }) => {
                 return (
@@ -59,7 +59,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'imsNode',
             ElementMatch: {
                 isControlledElement: true,
-                Element: ImsNodeIdSelect,
+                Element: SurfImsNodeIdSelect,
             },
             matcher: ({ type, format }) => {
                 return (
@@ -87,7 +87,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'imsPortId',
             ElementMatch: {
                 isControlledElement: true,
-                Element: ImsPortIdSelect,
+                Element: SurfImsPortIdSelect,
             },
             matcher: (field) => {
                 const format = field.format as string;
@@ -102,7 +102,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'subscriptionId',
             ElementMatch: {
                 isControlledElement: true,
-                Element: SubscriptionIdSelect,
+                Element: SurfSubscriptionIdSelect,
             },
             matcher: (field) => {
                 const format = field.format as string;
@@ -132,7 +132,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'subscriptionSummary',
             ElementMatch: {
                 isControlledElement: false,
-                Element: SubscriptionSummary,
+                Element: SurfSubscriptionSummary,
             },
             matcher: (field) => {
                 const format = field.format as string;

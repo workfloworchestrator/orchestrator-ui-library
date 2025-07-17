@@ -48,7 +48,7 @@ const imsPortIdFieldStyling = css`
     }
 `;
 
-export const ImsPortIdSelect: PydanticFormControlledElement = ({
+export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     pydanticFormField,
     onChange,
     disabled,
@@ -142,7 +142,10 @@ export const ImsPortIdSelect: PydanticFormControlledElement = ({
           : t('widgets.nodePort.selectNodeFirst');
 
     return (
-        <EuiFlexItem css={imsPortIdFieldStyling}>
+        <EuiFlexItem
+            css={imsPortIdFieldStyling}
+            data-testid={pydanticFormField.id}
+        >
             <section>
                 {(!nodeValue && nodeSubscriptionId && (
                     <EuiText>

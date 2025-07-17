@@ -7,7 +7,7 @@ import { useLocationCodesQuery } from '@orchestrator-ui/orchestrator-ui-componen
 
 import { Select } from './Select';
 
-export const LocationSelect: PydanticFormControlledElement = ({
+export const SurfLocationSelect: PydanticFormControlledElement = ({
     pydanticFormField,
     onChange,
     value,
@@ -27,6 +27,7 @@ export const LocationSelect: PydanticFormControlledElement = ({
 
     return (
         <Select
+            data-testid={pydanticFormField.id}
             isLoading={isLoading}
             options={options}
             placeholder={t('placeholder')}

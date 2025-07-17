@@ -44,7 +44,7 @@ const toPortModes = (visiblePortMode: string): string[] => {
     return [visiblePortMode];
 };
 
-export const SubscriptionIdSelect: PydanticFormControlledElement = ({
+export const SurfSubscriptionIdSelect: PydanticFormControlledElement = ({
     pydanticFormField,
     disabled,
     value,
@@ -120,6 +120,7 @@ export const SubscriptionIdSelect: PydanticFormControlledElement = ({
 
     return (
         <Select
+            data-testid={pydanticFormField.id}
             isLoading={isFetching}
             options={options}
             placeholder={
