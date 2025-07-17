@@ -18,7 +18,7 @@ interface VlanProps {
     nsiVlansOnly: boolean;
 }
 
-export const Vlan: PydanticFormControlledElement = ({
+export const SurfVlan: PydanticFormControlledElement = ({
     pydanticFormField,
     disabled,
     value,

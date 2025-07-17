@@ -26,11 +26,11 @@ export const SurfImsNodeIdSelect: PydanticFormControlledElement = ({
     const t = useTranslations('pydanticForms');
     // The current backend passes extra information in the uniforms property
     // TODO: Handle this differently so have to reference uniforms anymore
-    const uniformProps = getUniformsProps<ImsNodeProps>(pydanticFormField);
-
-    const locationCode = uniformProps?.locationCode || '';
-    const status = uniformProps?.status || 'PL';
-    const unsubscribedOnly = uniformProps?.unsubscribedOnly || true;
+    const {
+        locationCode = '',
+        status = 'PL',
+        unsubscribedOnly = true,
+    } = getUniformsProps<ImsNodeProps>(pydanticFormField);
 
     const { data, isLoading, error } = useImsNodesQuery(
         {

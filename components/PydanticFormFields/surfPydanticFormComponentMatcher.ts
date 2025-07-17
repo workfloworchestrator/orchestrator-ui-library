@@ -10,9 +10,10 @@ import {
     SurfImsNodeIdSelect,
     SurfImsPortIdSelect,
     SurfLocationSelect,
+    SurfOptGroup,
     SurfSubscriptionIdSelect,
     SurfSubscriptionSummary,
-    Vlan,
+    SurfVlan,
 } from './Fields';
 
 enum SurfFieldFormats {
@@ -23,6 +24,7 @@ enum SurfFieldFormats {
     VLAN = 'vlan',
     SUBSCRIPTION_ID = 'subscriptionId',
     SUBSCRIPTION_SUMMARY = 'subscription',
+    OPT_GROUP = 'optGroup',
 }
 
 export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
@@ -117,7 +119,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             id: 'vlan',
             ElementMatch: {
                 isControlledElement: true,
-                Element: Vlan,
+                Element: SurfVlan,
             },
             matcher: (field) => {
                 const format = field.format as string;
@@ -143,7 +145,25 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
+        const optGroupMatcher: PydanticComponentMatcher = {
+            id: 'optGroup',
+            ElementMatch: {
+                isControlledElement: false,
+                Element: SurfOptGroup,
+            },
+            matcher: (field) => {
+                const format = field.format as string;
+                const type = field.type as PydanticFormFieldType;
+
+                return (
+                    type === PydanticFormFieldType.OBJECT &&
+                    format === SurfFieldFormats.OPT_GROUP
+                );
+            },
+        };
+
         return [
+            optGroupMatcher,
             customerSelectMatcher,
             locationSelectMatcher,
             imsNodeSelectMatcher,

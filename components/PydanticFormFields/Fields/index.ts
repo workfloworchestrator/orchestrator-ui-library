@@ -3,6 +3,7 @@ export * from './SurfLocationSelect';
 export * from './SurfImsNodeIdSelect';
 export * from './SurfContactPersonField';
 export * from './SurfImsPortIdSelect';
-export * from './Vlan';
+export * from './SurfVlan';
 export * from './SurfSubscriptionIdSelect';
 export * from './SurfSubscriptionSummary';
+export * from './SurfOptGroup';

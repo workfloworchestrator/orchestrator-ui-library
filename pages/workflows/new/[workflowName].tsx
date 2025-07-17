@@ -105,6 +105,7 @@ const pydanticWorkflows: string[] = [
     'terminate_sn8_msc',
     'terminate_sn8_service_port',
     'terminate_surf_wireless',
+    'create_sn8_ip_bgp',
 ];
 
 const getInitialProcessPayload = ({
