@@ -1,5 +1,6 @@
 import React from 'react';
-import ReactSelect from 'react-select';
+import ReactSelect, { components } from 'react-select';
+import type { GroupBase, InputProps } from 'react-select';
 
 import { EuiButtonIcon } from '@elastic/eui';
 import {
@@ -50,6 +51,15 @@ export const Select = <ValueType,>({
         return <WfoError />;
     }
 
+    // Way to add data-testid based on https://react-select.com/components
+    const Input = ({
+        ...props
+    }: InputProps<Option<ValueType>, false, GroupBase<Option<ValueType>>>) => {
+        return (
+            <components.Input {...props} data-testid={`${id}.search-input`} />
+        );
+    };
+
     return (
         <div css={containerStyle}>
             {refetch && (
@@ -64,6 +74,7 @@ export const Select = <ValueType,>({
                     onClick={() => {
                         refetch();
                     }}
+                    data-testid={`${id}-refresh-button`}
                 />
             )}
             <ReactSelect<Option<ValueType>, false>
@@ -82,6 +93,9 @@ export const Select = <ValueType,>({
                 isClearable={false}
                 placeholder={placeholder}
                 isDisabled={disabled}
+                components={{
+                    Input,
+                }}
             />
         </div>
     );

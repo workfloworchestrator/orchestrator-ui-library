@@ -25,7 +25,6 @@ export const SurfCustomerSelect: PydanticFormControlledElement = ({
 
     return (
         <Select
-            data-testid={pydanticFormField.id}
             isLoading={isLoading}
             options={options}
             placeholder={

@@ -27,7 +27,6 @@ export const SurfLocationSelect: PydanticFormControlledElement = ({
 
     return (
         <Select
-            data-testid={pydanticFormField.id}
             isLoading={isLoading}
             options={options}
             placeholder={t('placeholder')}

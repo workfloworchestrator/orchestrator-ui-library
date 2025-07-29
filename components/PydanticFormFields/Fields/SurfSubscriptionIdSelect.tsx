@@ -120,7 +120,6 @@ export const SurfSubscriptionIdSelect: PydanticFormControlledElement = ({
 
     return (
         <Select
-            data-testid={pydanticFormField.id}
             isLoading={isFetching}
             options={options}
             placeholder={

@@ -59,7 +59,6 @@ export const SurfImsNodeIdSelect: PydanticFormControlledElement = ({
     }
     return (
         <Select<number>
-            data-testid={pydanticFormField.id}
             isLoading={isLoading}
             options={options}
             placeholder={placeholder}

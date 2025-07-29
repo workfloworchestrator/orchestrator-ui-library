@@ -73,12 +73,16 @@ export interface UserInputForm {
 
 const pydanticWorkflows: string[] = [
     'modify_note',
-    // 'create_node',
-    // 'create_sn8_service_port',
-    // 'modify_sn8_ip_static',
-    // 'create_core_link',
-    // 'create_fw',
-    // 'create_ip_lir_prefix',
+    'create_node',
+    'create_sn8_service_port',
+    'modify_sn8_ip_static',
+    'create_core_link',
+    'create_sn8_ip_bgp',
+    'modify_sn8_ip_bgp',
+    'create_sn8_l2vpn',
+    'create_sn8_l3vpn',
+    'create_ip_lir_prefix',
+    'create_fw',
     'terminate_core_link',
     'terminate_fw',
     'terminate_ip_lir_prefix',
@@ -105,7 +109,6 @@ const pydanticWorkflows: string[] = [
     'terminate_sn8_msc',
     'terminate_sn8_service_port',
     'terminate_surf_wireless',
-    'create_sn8_ip_bgp',
 ];
 
 const getInitialProcessPayload = ({

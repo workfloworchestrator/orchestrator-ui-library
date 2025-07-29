@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
-import { getFormFieldValue, usePydanticFormContext } from 'pydantic-forms';
+import { getFormFieldIdWithPath, usePydanticFormContext } from 'pydantic-forms';
 
 import { EuiFieldText, EuiText } from '@elastic/eui';
 
@@ -26,18 +26,17 @@ export const SurfVlan: PydanticFormControlledElement = ({
 }) => {
     const t = useTranslations();
     const { rhf } = usePydanticFormContext();
-    const formValues = rhf.getValues();
     const uniformProps = getUniformsProps<VlanProps>(pydanticFormField);
 
     const subscriptionFieldName =
         uniformProps?.subscriptionFieldName || 'subscription_id';
-    const nsiVlansOnly = uniformProps?.nsiVlansOnly || false;
-
-    const subscriptionId = getFormFieldValue(
-        formValues,
-        pydanticFormField,
+    const subscriptionFieldId = getFormFieldIdWithPath(
+        pydanticFormField.id,
         subscriptionFieldName,
     );
+    const subscriptionId = rhf.watch(subscriptionFieldId) || '';
+
+    const nsiVlansOnly = uniformProps?.nsiVlansOnly || false;
 
     const [isFetchingTaggedPort, portIsTagged] =
         useIsTaggedPort(subscriptionId);

@@ -123,6 +123,7 @@ export const SurfContactPersonField = ({
                     onChange={handleContactNameChange}
                     onCreateOption={handleCreateOption}
                     customOptionText={`${t('add')} {searchValue} ${t('customOptionText')}`}
+                    data-testid={`${pydanticFormField.id}-contact-person-select`}
                     isClearable
                 />
             </div>
@@ -134,6 +135,7 @@ export const SurfContactPersonField = ({
                     fullWidth
                     value={email}
                     onChange={handleEmailChange}
+                    data-testid={`${pydanticFormField.id}-email`}
                 />
             </div>
             <div css={{ width: '100%' }}>
@@ -144,6 +146,7 @@ export const SurfContactPersonField = ({
                     fullWidth
                     value={phone}
                     onChange={handlePhoneChange}
+                    data-testid={`${pydanticFormField.id}-phone`}
                 />
             </div>
         </EuiFlexGroup>
