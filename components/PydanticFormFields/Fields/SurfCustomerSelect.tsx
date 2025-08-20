@@ -3,9 +3,10 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
 
-import { useGetCustomersQuery } from '@orchestrator-ui/orchestrator-ui-components';
-
-import { Select } from './Select';
+import {
+    WfoReactSelect,
+    useGetCustomersQuery,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 export const SurfCustomerSelect: PydanticFormControlledElement = ({
     pydanticFormField,
@@ -24,7 +25,7 @@ export const SurfCustomerSelect: PydanticFormControlledElement = ({
         : [];
 
     return (
-        <Select
+        <WfoReactSelect
             isLoading={isLoading}
             options={options}
             placeholder={

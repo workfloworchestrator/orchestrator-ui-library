@@ -804,8 +804,3 @@ export type ZabbixAlarmsColumns = {
     note: string;
     interface?: string;
 };
-
-export interface Option<ValueType = string> {
-    value: ValueType;
-    label: string;
-}

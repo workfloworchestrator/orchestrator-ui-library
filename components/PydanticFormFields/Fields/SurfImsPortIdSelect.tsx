@@ -6,14 +6,15 @@ import type { PydanticFormControlledElement } from 'pydantic-forms';
 import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
 import { css } from '@emotion/react';
 import {
+    WfoReactSelect,
     useFreePortsByNodeSubscriptionIdAndSpeedQuery,
     useGetNodeSubscriptionOptionsQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import type { NodeSubscriptionOption } from '@orchestrator-ui/orchestrator-ui-components';
+import type {
+    NodeSubscriptionOption,
+    Option,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
-import type { Option } from '@/types';
-
-import { Select } from './Select';
 import { getUniformsProps } from './helper';
 
 export interface ImsPort {
@@ -63,16 +64,19 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
         nodeStatuses = ['active'],
     } = uniformProps;
 
-    function nodeToOptionCorelink(nodeOption: NodeSubscriptionOption): Option {
+    const nodeToOptionCorelink = (
+        nodeOption: NodeSubscriptionOption,
+    ): Option => {
         return {
             value: nodeOption.subscriptionId,
             label: `${nodeOption.subscriptionId.substring(0, 8)} ${
                 nodeOption.description.trim() || '<No description>'
             }`,
         };
-    }
+    };
 
     const [nodeId, setNodeId] = useState<string>(nodeSubscriptionId);
+    const [portId, setPortId] = useState<number | undefined>(value);
     const [ports, setPorts] = useState<ImsPort[]>([]);
 
     const {
@@ -101,17 +105,24 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     }, [freePorts, freePortsError]);
 
     const onChangeNodes = useCallback(
-        (nodeId: string | undefined) => {
-            if (nodeId === undefined) {
+        (selectedNodeId: string | undefined) => {
+            const reset = () => {
+                setPortId(undefined);
+                setPorts([]);
+            };
+
+            if (selectedNodeId === undefined) {
                 setNodeId('');
+                reset();
                 return;
             }
             // Clears the value when another selection is made
-            onChange(undefined);
-            setNodeId(nodeId);
-            setPorts([]);
+            if (!nodeId || nodeId !== selectedNodeId) {
+                reset();
+                setNodeId(selectedNodeId);
+            }
         },
-        [onChange],
+        [nodeId],
     );
 
     const nodeOptions: Option[] =
@@ -141,6 +152,14 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
               : t('widgets.nodePort.noPorts')
           : t('widgets.nodePort.selectNodeFirst');
 
+    const onChangePortId = useCallback(
+        (portId: number | undefined) => {
+            setPortId(portId);
+            onChange(portId);
+        },
+        [onChange],
+    );
+
     return (
         <EuiFlexItem
             css={imsPortIdFieldStyling}
@@ -160,12 +179,10 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                                 id={`${pydanticFormField.id}-node-selector-row`}
                                 fullWidth
                             >
-                                <Select
+                                <WfoReactSelect<string>
                                     options={nodeOptions}
                                     id={`${pydanticFormField.id}-node-selector-select`}
-                                    onChange={(nodeId) => {
-                                        onChangeNodes(nodeId);
-                                    }}
+                                    onChange={onChangeNodes}
                                     value={nodeId || ''}
                                     disabled={disabled}
                                     isLoading={loading}
@@ -179,13 +196,11 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                                 id={pydanticFormField.id}
                                 fullWidth
                             >
-                                <Select<number | undefined>
+                                <WfoReactSelect<number | undefined>
                                     options={portOptions}
                                     id={`${pydanticFormField.id}-port-selector`}
-                                    onChange={(portId) => {
-                                        onChange(portId);
-                                    }}
-                                    value={value}
+                                    onChange={onChangePortId}
+                                    value={portId}
                                     disabled={
                                         disabled ||
                                         !nodeId ||

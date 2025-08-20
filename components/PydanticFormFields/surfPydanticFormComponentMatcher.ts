@@ -71,8 +71,8 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
-        const contactNameField: PydanticComponentMatcher = {
-            id: 'contactNameField',
+        const contactPersonField: PydanticComponentMatcher = {
+            id: 'SurfContactPersonField',
             ElementMatch: {
                 isControlledElement: true,
                 Element: SurfContactPersonField,
@@ -167,7 +167,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             customerSelectMatcher,
             locationSelectMatcher,
             imsNodeSelectMatcher,
-            contactNameField,
+            contactPersonField,
             subscriptionSummaryMatcher,
             imsPortIdSelectMatcher,
             subscriptionIdSelectMatcher,

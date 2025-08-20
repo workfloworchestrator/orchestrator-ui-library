@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
     PydanticFormControlledElementProps,
-    getFormFieldValue,
     usePydanticFormContext,
 } from 'pydantic-forms';
 import { useTranslations } from 'use-intl';
@@ -20,31 +19,26 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { getWfoObjectFieldStyles } from '@orchestrator-ui/orchestrator-ui-components';
 
-type SchemaWithCustomerId = {
-    customerId: string;
-};
-
 export const SurfContactPersonField = ({
     pydanticFormField,
     onChange,
-    value,
 }: PydanticFormControlledElementProps) => {
+    const [contactPerson, setContactPerson] = useState<ContactPerson>({
+        name: '',
+        email: '',
+        phone: '',
+    });
     const t = useTranslations('pydanticForms.contactPersonField');
-    const { pydanticFormSchema, rhf } = usePydanticFormContext();
-    const formValues = rhf.getValues();
+    const { rhf } = usePydanticFormContext();
+    const customerId = rhf.watch('customer_id') || '';
 
-    const schema = pydanticFormSchema?.properties.contact_persons.schema; //TODO
-    const { customerId: customerIdFromSchema } =
-        schema as unknown as SchemaWithCustomerId; //TODO
-
-    const customerIdFromValues = getFormFieldValue(
-        formValues,
-        pydanticFormField,
-        'customer_id',
-    );
-
-    const customerId =
-        customerIdFromValues || customerIdFromSchema || undefined;
+    const handleChange = (contactInfo: Partial<ContactPerson>) => {
+        setContactPerson((previousPerson) => {
+            const newPerson = { ...previousPerson, ...contactInfo };
+            onChange(newPerson);
+            return newPerson;
+        });
+    };
 
     const { data } = useContactPersonsQuery(
         { customerIdValue: customerId },
@@ -61,18 +55,16 @@ export const SurfContactPersonField = ({
             },
         })) ?? [];
 
-    const { name = '', email = '', phone = '' } = value || {};
-
     const selectedOption: EuiComboBoxOptionOption<ContactPerson> | undefined =
-        options.find((opt) => opt.label === name) ??
-        (name ? { label: name } : undefined);
+        options.find((opt) => opt.label === contactPerson.name) ??
+        (contactPerson.name ? { label: contactPerson.name } : undefined);
 
     const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        onChange({ name, email, phone: e.target.value });
+        handleChange({ phone: e.target.value });
     };
 
     const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        onChange({ name, email: e.target.value, phone });
+        handleChange({ email: e.target.value });
     };
 
     const handleContactNameChange = (
@@ -81,12 +73,7 @@ export const SurfContactPersonField = ({
         const selected = selectedOptions[0];
 
         if (selected?.value) {
-            const person = selected.value;
-            onChange({
-                name: person.name,
-                email: person.email,
-                phone: person.phone,
-            });
+            handleChange(selected.value);
         } else if (selected) {
             onChange({ name: selected.label, email: '', phone: '' });
         } else {
@@ -97,7 +84,9 @@ export const SurfContactPersonField = ({
     const handleCreateOption = (searchValue: string) => {
         const trimmed = searchValue.trim();
         if (!trimmed) return;
-        onChange({ name: trimmed, email: email, phone: phone });
+        handleChange({
+            name: trimmed,
+        });
     };
 
     const contactPersonFields = Object.values(
@@ -133,7 +122,7 @@ export const SurfContactPersonField = ({
                 </EuiText>
                 <EuiFieldText
                     fullWidth
-                    value={email}
+                    value={contactPerson.email}
                     onChange={handleEmailChange}
                     data-testid={`${pydanticFormField.id}-email`}
                 />
@@ -144,7 +133,7 @@ export const SurfContactPersonField = ({
                 </EuiText>
                 <EuiFieldText
                     fullWidth
-                    value={phone}
+                    value={contactPerson.phone}
                     onChange={handlePhoneChange}
                     data-testid={`${pydanticFormField.id}-phone`}
                 />

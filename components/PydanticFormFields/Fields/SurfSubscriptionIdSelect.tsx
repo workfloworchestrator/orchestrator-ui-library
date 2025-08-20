@@ -4,10 +4,11 @@ import type { PydanticFormControlledElement } from 'pydantic-forms';
 import { getFormFieldValue, usePydanticFormContext } from 'pydantic-forms';
 import { useTranslations } from 'use-intl';
 
-import { useGetSurfSubscriptionDropdownOptionsQuery } from '@/rtk';
-import type { Option } from '@/types';
+import type { Option } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoReactSelect } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { Select } from './Select';
+import { useGetSurfSubscriptionDropdownOptionsQuery } from '@/rtk';
+
 import { getUniformsProps } from './helper';
 
 type SurfSubscriptionDropdownOptionsFilterParams = {
@@ -119,7 +120,7 @@ export const SurfSubscriptionIdSelect: PydanticFormControlledElement = ({
     const isDisabled = disabled || isFetching;
 
     return (
-        <Select
+        <WfoReactSelect
             isLoading={isFetching}
             options={options}
             placeholder={

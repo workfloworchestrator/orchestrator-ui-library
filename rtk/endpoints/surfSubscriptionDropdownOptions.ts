@@ -1,10 +1,8 @@
-// import { SUBSCRIPTION_DROPDOWN_OPTIONS_ENDPOINT } from '@/configuration';
 import {
     BaseQueryTypes,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
-
-import type { Option } from '@/types';
+import type { Option } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const SUBSCRIPTION_DROPDOWN_OPTIONS_ENDPOINT =
     'surf/subscriptions/dropdown-options';

@@ -3,9 +3,10 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
 
-import { useLocationCodesQuery } from '@orchestrator-ui/orchestrator-ui-components';
-
-import { Select } from './Select';
+import {
+    WfoReactSelect,
+    useLocationCodesQuery,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 export const SurfLocationSelect: PydanticFormControlledElement = ({
     pydanticFormField,
@@ -26,7 +27,7 @@ export const SurfLocationSelect: PydanticFormControlledElement = ({
         : [];
 
     return (
-        <Select
+        <WfoReactSelect
             isLoading={isLoading}
             options={options}
             placeholder={t('placeholder')}

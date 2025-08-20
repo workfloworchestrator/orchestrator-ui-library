@@ -5,10 +5,10 @@ import type { PydanticFormControlledElement } from 'pydantic-forms';
 
 import {
     WfoError,
+    WfoReactSelect,
     useImsNodesQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { Select } from './Select';
 import { getUniformsProps } from './helper';
 
 interface ImsNodeProps {
@@ -58,7 +58,7 @@ export const SurfImsNodeIdSelect: PydanticFormControlledElement = ({
         return <WfoError />;
     }
     return (
-        <Select<number>
+        <WfoReactSelect<number>
             isLoading={isLoading}
             options={options}
             placeholder={placeholder}
