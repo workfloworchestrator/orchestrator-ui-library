@@ -7,3 +7,6 @@ export * from './SurfVlan';
 export * from './SurfSubscriptionIdSelect';
 export * from './SurfSubscriptionSummary';
 export * from './SurfOptGroup';
+export * from './SurfDropdownField';
+export * from './SurfTimestampField';
+export * from './SurfFileUploadField';

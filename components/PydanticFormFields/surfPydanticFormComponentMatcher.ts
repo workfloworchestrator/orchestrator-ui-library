@@ -7,12 +7,16 @@ import { PydanticFormFieldType } from 'pydantic-forms';
 import {
     SurfContactPersonField,
     SurfCustomerSelect,
+    SurfDropdownField,
+    SurfFileUploadField,
     SurfImsNodeIdSelect,
     SurfImsPortIdSelect,
     SurfLocationSelect,
     SurfOptGroup,
+    SurfRfoLabel,
     SurfSubscriptionIdSelect,
     SurfSubscriptionSummary,
+    SurfTimestampField,
     SurfVlan,
 } from './Fields';
 
@@ -24,6 +28,7 @@ enum SurfFieldFormats {
     VLAN = 'vlan',
     SUBSCRIPTION_ID = 'subscriptionId',
     SUBSCRIPTION_SUMMARY = 'subscription',
+    FILE = 'file',
     OPT_GROUP = 'optGroup',
 }
 
@@ -162,6 +167,78 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
+        const buttonTypesMatcher: PydanticComponentMatcher = {
+            id: 'buttonTypes',
+            ElementMatch: {
+                isControlledElement: false,
+                Element: () => null,
+            },
+            matcher: ({ type, title }) => {
+                return (
+                    [
+                        PydanticFormFieldType.STRING,
+                        PydanticFormFieldType.OBJECT,
+                    ].includes(type) &&
+                    ['ButtonConfig', 'Buttons', 'ButtonColor'].includes(title)
+                );
+            },
+        };
+
+        const timestampField: PydanticComponentMatcher = {
+            id: 'timestampField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfTimestampField,
+            },
+            matcher: ({ type, format }) => {
+                return (
+                    type === PydanticFormFieldType.NUMBER &&
+                    format === 'timestamp'
+                );
+            },
+        };
+
+        const dropdownFieldMatcher: PydanticComponentMatcher = {
+            id: 'dropdownField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfDropdownField,
+            },
+            matcher: ({ type, schema }) => {
+                const hasEnum = Array.isArray(schema.enum);
+                const hasNestedEnum = Array.isArray(schema.anyOf?.[0]?.enum);
+                return (
+                    type === PydanticFormFieldType.STRING &&
+                    (hasEnum || hasNestedEnum)
+                );
+            },
+        };
+
+        const rfoFieldMatcher: PydanticComponentMatcher = {
+            id: 'rfoField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfFileUploadField,
+            },
+            matcher: ({ format }) => {
+                return format === 'file';
+            },
+        };
+
+        const rfoLabel: PydanticComponentMatcher = {
+            id: 'rfoLabel',
+            ElementMatch: {
+                isControlledElement: false,
+                Element: SurfRfoLabel,
+            },
+            matcher: ({ type, title }) => {
+                return (
+                    type === PydanticFormFieldType.STRING &&
+                    title === 'Upload Rfo Report Label'
+                );
+            },
+        };
+
         return [
             optGroupMatcher,
             customerSelectMatcher,
@@ -172,6 +249,11 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             imsPortIdSelectMatcher,
             subscriptionIdSelectMatcher,
             vlanFieldMatcher,
+            buttonTypesMatcher,
+            timestampField,
+            dropdownFieldMatcher,
+            rfoFieldMatcher,
+            rfoLabel,
             ...wfoMatchers,
         ];
     };

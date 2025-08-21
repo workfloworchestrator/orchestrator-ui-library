@@ -11,7 +11,7 @@ import {
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { CreateServiceTicketForm } from '@/components/SurfForms/CreateServiceTicketForm';
+import { CreateServiceTicketPydanticForm } from '@/components/SurfForms/CreateServiceTicketPydanticForm';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useCreateTicketMutation } from '@/rtk';
 import {
@@ -67,7 +67,7 @@ export const SurfServiceTicketCreatePage = () => {
             />
 
             <EuiPanel>
-                <CreateServiceTicketForm
+                <CreateServiceTicketPydanticForm
                     formKey="create_ticket_form"
                     handleCreateTicket={handleCreateTicket}
                     handleCancel={handleCancel}

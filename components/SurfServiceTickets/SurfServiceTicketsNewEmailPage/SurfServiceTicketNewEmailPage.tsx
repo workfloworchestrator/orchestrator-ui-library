@@ -30,18 +30,28 @@ export const SurfServiceTicketNewEmailPage = () => {
     const [sendEmail] = useSendEmailMutation();
 
     const handleSubmit = useCallback(
-        async (userInputs: EmailServiceTicketPayload) => {
+        async (userInputs: object) => {
+            const {
+                title_en,
+                title_nl,
+                description_nl,
+                description_en,
+                mail_subject,
+                end_date,
+                start_date,
+            } = userInputs as EmailServiceTicketPayload;
+
             const payload = {
                 cim_ticket_id: serviceTicketId,
-                title_nl: userInputs.title_nl,
-                description_nl: userInputs.description_nl,
-                title_en: userInputs.title_en,
-                description_en: userInputs.description_en,
-                mail_subject: userInputs.mail_subject,
-                ...(userInputs.start_date && {
-                    start_date: userInputs.start_date,
+                title_nl,
+                description_nl,
+                title_en,
+                description_en,
+                mail_subject,
+                ...(start_date && {
+                    start_date: start_date,
                 }),
-                ...(userInputs.end_date && { end_date: userInputs.end_date }),
+                ...(end_date && { end_date: end_date }),
             };
             sendEmail({ payload: payload, emailType: newEmailType })
                 .unwrap()

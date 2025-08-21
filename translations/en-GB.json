@@ -405,6 +405,13 @@
             "selectPlaceholder": "Search and add contact person...",
             "add": "Add",
             "customOptionText": "as a new contact person"
+        },
+        "dropdownField": {
+            "searchPlaceholder": "Search and select value...",
+            "noOptionsText": "No options available"
+        },
+        "rfoUploadField": {
+            "rfoUploadLabel": "Upload RFO"
         }
     }
 }

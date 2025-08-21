@@ -404,6 +404,13 @@
             "selectPlaceholder": "Zoek en voeg contactpersoon toe...",
             "add": "Voeg",
             "customOptionText": "als een nieuwe contactpersoon toe"
+        },
+        "dropdownField": {
+            "searchPlaceholder": "Search and select value...",
+            "noOptionsText": "No options available"
+        },
+        "rfoUploadField": {
+            "rfoUploadLabel": "Upload RFO"
         }
     }
 }

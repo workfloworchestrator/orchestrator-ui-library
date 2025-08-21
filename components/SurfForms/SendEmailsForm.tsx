@@ -22,18 +22,17 @@ import {
     FormNotCompleteResponse,
     HttpStatus,
     ToastTypes,
-    UserInputFormWizard,
     handlePromiseErrorWithCallback,
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SendEmailsPydanticForm } from '@/components/SurfForms/SendEmailsPydanticForm';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useCimFormMutation } from '@/rtk/endpoints/forms';
-import { EmailServiceTicketPayload } from '@/types';
 
 interface IProps {
     formKey: string;
-    handleSubmit: (userInputs: EmailServiceTicketPayload) => void;
+    handleSubmit: (userInputs: object) => void;
     handleCancel?: () => void;
     ticketId?: string;
 }
@@ -46,14 +45,14 @@ export function SendEmailsForm({
 }: IProps) {
     const t = useTranslations('cim.serviceTickets.toasts');
     const [form, setForm] = useState<Form>({});
-    const { stepUserInput, hasNext } = form;
+    const { stepUserInput } = form;
     const [cimForm] = useCimFormMutation();
 
     const { showToastMessage } = useShowToastMessage();
 
     const router = useRouter();
 
-    const stepSubmit = useCallback(
+    const initialSubmit = useCallback(
         (userInputs: object[]) => {
             userInputs = [{ ticket_id: ticketId }, ...userInputs];
             return cimForm({ formKey, userInputs })
@@ -89,7 +88,7 @@ export function SendEmailsForm({
                 });
         },
         //eslint-disable-next-line react-hooks/exhaustive-deps
-        [ticketId, cimForm, formKey, handleSubmit, router],
+        [],
     );
 
     const setFormCallback = (json: FormNotCompleteResponse) => {
@@ -102,22 +101,21 @@ export function SendEmailsForm({
     useEffect(() => {
         if (!stepUserInput) {
             handlePromiseErrorWithCallback<FormNotCompleteResponse>(
-                stepSubmit([]),
+                initialSubmit([]),
                 HttpStatus.FormNotComplete,
                 setFormCallback,
             );
         }
-    }, [formKey, stepUserInput, stepSubmit]);
+    }, [initialSubmit, stepUserInput]);
 
     return (
         <div>
             {stepUserInput && (
-                <UserInputFormWizard
-                    stepUserInput={stepUserInput}
-                    stepSubmit={stepSubmit}
-                    cancel={handleCancel}
-                    hasNext={hasNext ?? false}
-                    isTask={false}
+                <SendEmailsPydanticForm
+                    formKey={formKey}
+                    ticketId={ticketId}
+                    handleCancel={handleCancel}
+                    handleSuccess={handleSubmit}
                 />
             )}
         </div>
