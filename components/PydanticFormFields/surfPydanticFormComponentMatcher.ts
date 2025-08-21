@@ -11,6 +11,8 @@ import {
     SurfFileUploadField,
     SurfImsNodeIdSelect,
     SurfImsPortIdSelect,
+    SurfIpNetworkField,
+    SurfIpPrefixField,
     SurfLocationSelect,
     SurfOptGroup,
     SurfRfoLabel,
@@ -30,6 +32,7 @@ enum SurfFieldFormats {
     SUBSCRIPTION_SUMMARY = 'subscription',
     FILE = 'file',
     OPT_GROUP = 'optGroup',
+    IPVANYNETWORK = 'ipvanynetwork',
 }
 
 export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
@@ -239,6 +242,31 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
+        const ipPrefixMatcher: PydanticComponentMatcher = {
+            id: 'ipPrefix',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfIpPrefixField,
+            },
+            matcher: (field) => {
+                return (
+                    field.type === PydanticFormFieldType.STRING &&
+                    field.title === 'IP Prefix'
+                );
+            },
+        };
+
+        const ipNetworkField: PydanticComponentMatcher = {
+            id: 'ip_lir_prefix',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfIpNetworkField,
+            },
+            matcher: (field) => {
+                return (field.format as string) === 'ipvanynetwork';
+            },
+        };
+
         return [
             optGroupMatcher,
             customerSelectMatcher,
@@ -254,6 +282,8 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             dropdownFieldMatcher,
             rfoFieldMatcher,
             rfoLabel,
+            ipNetworkField,
+            ipPrefixMatcher,
             ...wfoMatchers,
         ];
     };
