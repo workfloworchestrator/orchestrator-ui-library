@@ -25,7 +25,7 @@ export const SurfVlan: PydanticFormControlledElement = ({
     onChange,
 }) => {
     const t = useTranslations();
-    const { rhf } = usePydanticFormContext();
+    const { reactHookForm } = usePydanticFormContext();
     const uniformProps = getUniformsProps<VlanProps>(pydanticFormField);
 
     const subscriptionFieldName =
@@ -34,7 +34,7 @@ export const SurfVlan: PydanticFormControlledElement = ({
         pydanticFormField.id,
         subscriptionFieldName,
     );
-    const subscriptionId = rhf.watch(subscriptionFieldId) || '';
+    const subscriptionId = reactHookForm.watch(subscriptionFieldId) || '';
 
     const nsiVlansOnly = uniformProps?.nsiVlansOnly || false;
 

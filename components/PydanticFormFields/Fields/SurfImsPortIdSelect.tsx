@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
+import { usePydanticFormContext } from 'pydantic-forms';
 
 import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
 import { css } from '@emotion/react';
@@ -56,6 +57,9 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     value,
 }) => {
     const t = useTranslations('pydanticForms');
+    const { fieldDataStorage } = usePydanticFormContext();
+
+    const fieldId = pydanticFormField.id;
     const uniformProps = getUniformsProps<ImsPortIdProps>(pydanticFormField);
     const {
         nodeSubscriptionId = '',
@@ -82,7 +86,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     const {
         data: freePorts,
         error: freePortsError,
-        isFetching: loading,
+        isFetching,
     } = useFreePortsByNodeSubscriptionIdAndSpeedQuery(
         {
             nodeSubscriptionId: nodeId,
@@ -104,31 +108,62 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
         setPorts(freePorts ?? []);
     }, [freePorts, freePortsError]);
 
-    const onChangeNodes = useCallback(
+    useEffect(() => {
+        if (fieldDataStorage.has(fieldId, value)) {
+            const storedNodeId = fieldDataStorage.get(
+                fieldId,
+                value.toString(),
+            ) as string;
+
+            setPortId(value);
+            setNodeId(storedNodeId);
+        }
+    }, [fieldDataStorage, fieldId, value]);
+
+    const onChangeNode = useCallback(
         (selectedNodeId: string | undefined) => {
             const reset = () => {
                 setPortId(undefined);
+                onChange(undefined);
                 setPorts([]);
+                fieldDataStorage.delete(fieldId);
             };
 
             if (selectedNodeId === undefined) {
-                setNodeId('');
-                reset();
+                setNodeId(() => {
+                    reset();
+                    return '';
+                });
+
                 return;
             }
             // Clears the value when another selection is made
             if (!nodeId || nodeId !== selectedNodeId) {
-                reset();
-                setNodeId(selectedNodeId);
+                setNodeId(() => {
+                    reset();
+                    return selectedNodeId;
+                });
             }
         },
-        [nodeId],
+        [fieldDataStorage, fieldId, nodeId, onChange],
+    );
+
+    const onChangePortId = useCallback(
+        (portId: number | undefined) => {
+            if (portId) {
+                fieldDataStorage.set(fieldId, portId.toString(), nodeId);
+            }
+
+            setPortId(portId);
+            onChange(portId);
+        },
+        [fieldDataStorage, fieldId, nodeId, onChange],
     );
 
     const nodeOptions: Option[] =
         nodeSubscriptionOptions?.map(nodeToOptionCorelink) || [];
-
     nodeOptions.sort((x, y) => x.label.localeCompare(y.label));
+
     const nodeValue = nodeOptions.find(
         (option) => option.value === nodeId?.toString(),
     );
@@ -140,25 +175,17 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
         }))
         .sort((x, y) => x.label.localeCompare(y.label));
 
-    const nodesPlaceholder = loading
+    const nodesPlaceholder = isFetching
         ? t('widgets.nodePort.loadingNodes')
         : t('widgets.nodePort.selectNode');
 
-    const portPlaceholder = loading
+    const portPlaceholder = isFetching
         ? t('widgets.nodePort.loadingPorts')
         : nodeId
           ? portOptions.length > 0
               ? t('widgets.nodePort.selectPort')
               : t('widgets.nodePort.noPorts')
           : t('widgets.nodePort.selectNodeFirst');
-
-    const onChangePortId = useCallback(
-        (portId: number | undefined) => {
-            setPortId(portId);
-            onChange(portId);
-        },
-        [onChange],
-    );
 
     return (
         <EuiFlexItem
@@ -182,10 +209,10 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                                 <WfoReactSelect<string>
                                     options={nodeOptions}
                                     id={`${pydanticFormField.id}-node-selector-select`}
-                                    onChange={onChangeNodes}
+                                    onChange={onChangeNode}
                                     value={nodeId || ''}
                                     disabled={disabled}
-                                    isLoading={loading}
+                                    isLoading={isFetching}
                                     placeholder={nodesPlaceholder}
                                 />
                             </EuiFormRow>
@@ -206,7 +233,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                                         !nodeId ||
                                         portOptions.length === 0
                                     }
-                                    isLoading={loading}
+                                    isLoading={isFetching}
                                     placeholder={portPlaceholder}
                                 />
                             </EuiFormRow>

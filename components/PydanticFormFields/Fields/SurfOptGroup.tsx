@@ -12,8 +12,8 @@ import { EuiDescribedFormGroup } from '@elastic/eui';
 
 export const SurfOptGroup: PydanticFormElement = ({ pydanticFormField }) => {
     const t = useTranslations('pydanticForms.backendTranslations');
-    const { config, rhf } = usePydanticFormContext();
-    const currentOptGroup = rhf.watch(pydanticFormField.id);
+    const { config, reactHookForm } = usePydanticFormContext();
+    const currentOptGroup = reactHookForm.watch(pydanticFormField.id);
 
     const components = getPydanticFormComponents(
         pydanticFormField.properties || {},

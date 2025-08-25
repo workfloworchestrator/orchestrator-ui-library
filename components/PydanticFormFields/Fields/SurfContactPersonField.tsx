@@ -22,15 +22,17 @@ import { getWfoObjectFieldStyles } from '@orchestrator-ui/orchestrator-ui-compon
 export const SurfContactPersonField = ({
     pydanticFormField,
     onChange,
+    value,
 }: PydanticFormControlledElementProps) => {
     const [contactPerson, setContactPerson] = useState<ContactPerson>({
         name: '',
         email: '',
         phone: '',
+        ...value,
     });
     const t = useTranslations('pydanticForms.contactPersonField');
-    const { rhf } = usePydanticFormContext();
-    const customerId = rhf.watch('customer_id') || '';
+    const { reactHookForm } = usePydanticFormContext();
+    const customerId = reactHookForm.watch('customer_id') || '';
 
     const handleChange = (contactInfo: Partial<ContactPerson>) => {
         setContactPerson((previousPerson) => {
@@ -92,6 +94,7 @@ export const SurfContactPersonField = ({
     const contactPersonFields = Object.values(
         pydanticFormField?.properties ?? {},
     );
+
     const { wfoObjectFieldStyles } = getWfoObjectFieldStyles();
     return (
         <EuiFlexGroup

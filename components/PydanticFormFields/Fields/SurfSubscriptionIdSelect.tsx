@@ -52,8 +52,8 @@ export const SurfSubscriptionIdSelect: PydanticFormControlledElement = ({
     onChange,
 }) => {
     const t = useTranslations();
-    const { rhf } = usePydanticFormContext();
-    const formValues = rhf.getValues();
+    const { reactHookForm } = usePydanticFormContext();
+    const formValues = reactHookForm.getValues();
 
     const {
         statuses,
