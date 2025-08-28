@@ -1,3 +1,5 @@
+import { debounce } from 'lodash';
+
 import {
     getWebSocket,
     orchestratorApi,
@@ -6,6 +8,9 @@ import {
 import { PATH_METRICS_PORT_STATUS } from '@/constants-surf';
 import { useGetSurfConfig } from '@/contexts';
 import { NmsServiceStatus } from '@/types';
+
+const PING_INTERVAL_MS = 30000;
+const NO_PONG_RECEIVED_TIMEOUT_MS = 35000;
 
 export type GnmiPortStatusMessage = {
     datetime: string;
@@ -67,8 +72,45 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                     buffer = [];
                 };
 
+                const cleanUp = () => {
+                    clearInterval(interval);
+                    clearInterval(pingInterval);
+                };
+
+                const sendPing = () => {
+                    if (socket.readyState === WebSocket.OPEN) {
+                        socket.send('__ping__');
+                    }
+                };
+
+                const pingInterval = setInterval(() => {
+                    sendPing();
+                }, PING_INTERVAL_MS);
+
+                socket.onopen = () => {
+                    sendPing();
+                };
+
+                const getDebounce = (delay: number) => {
+                    return debounce(() => {
+                        socket.close();
+                        // note: websocket.close doesn't trigger the onClose handler when closing
+                        // internet connection so we call the cleanup event from here to be sure it's called
+                        cleanUp();
+                    }, delay);
+                };
+
+                const debounceClosingConnection = getDebounce(
+                    NO_PONG_RECEIVED_TIMEOUT_MS,
+                );
+
                 socket.onmessage = (event) => {
                     try {
+                        if (event.data === '__pong__') {
+                            debounceClosingConnection();
+                            return; // Ignore pong messages
+                        }
+
                         const message: GnmiPortStatusMessage = JSON.parse(
                             event.data,
                         );
@@ -100,7 +142,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
 
                 // Cleanup when subscription/cache entry is removed
                 await cacheEntryRemoved;
-                clearInterval(interval);
+                cleanUp();
                 socket.close();
             },
         }),
