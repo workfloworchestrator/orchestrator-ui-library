@@ -51,6 +51,7 @@ const ipamApi = orchestratorApi.injectEndpoints({
             },
         }),
     }),
+    overrideExisting: true,
 });
 
 export const { usePrefixFiltersQuery, useIpBlocksQuery, useFreeSubnetsQuery } =

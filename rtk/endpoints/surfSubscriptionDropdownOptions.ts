@@ -55,6 +55,7 @@ const surfSubscriptionDropdownOptionsApi = orchestratorApi.injectEndpoints({
             },
         }),
     }),
+    overrideExisting: true,
 });
 
 export const {

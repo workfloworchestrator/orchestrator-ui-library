@@ -122,7 +122,7 @@ export function SendEmailsPydanticForm({
 
     return (
         <PydanticForm
-            id={formKey}
+            formKey={formKey}
             onCancel={onCancel}
             onSuccess={onSuccess}
             config={{
@@ -131,7 +131,6 @@ export function SendEmailsPydanticForm({
                 headerRenderer: Header,
                 componentMatcherExtender: wfoComponentMatcherExtender,
                 rowRenderer: Row,
-                skipSuccessNotice: true,
                 labelProvider: pydanticLabelProvider,
                 customTranslations: customTranslations,
             }}

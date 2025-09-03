@@ -113,7 +113,7 @@ export function CreateServiceTicketPydanticForm({
 
     return (
         <PydanticForm
-            id={formKey}
+            formKey={formKey}
             onCancel={onCancel}
             onSuccess={onSuccess}
             config={{
@@ -122,7 +122,6 @@ export function CreateServiceTicketPydanticForm({
                 headerRenderer: Header,
                 componentMatcherExtender: wfoComponentMatcherExtender,
                 rowRenderer: Row,
-                skipSuccessNotice: true,
                 labelProvider: pydanticLabelProvider,
                 customTranslations: customTranslations,
             }}
