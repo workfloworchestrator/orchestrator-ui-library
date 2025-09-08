@@ -132,7 +132,8 @@
                         "recipientsLabel": "Ontvanger(s)",
                         "recipient": "ontvanger",
                         "recipients": "ontvangers",
-                        "majorDisruptionNotification": "Bij servicetickets voor grote storingen wordt alleen de laatst verzonden e-mail in de database opgeslagen. Alle voorgaande e-mails worden verwijderd. De inhoud van deze e-mail is te lezen in de laatste e-mail."
+                        "majorDisruptionNotification": "Bij servicetickets voor grote storingen wordt alleen de laatst verzonden e-mail in de database opgeslagen. Alle voorgaande e-mails worden verwijderd. De inhoud van deze e-mail is te lezen in de laatste e-mail.",
+                        "reasonForOutageUpdate": "Reden voor Storing update"
                     }
                 },
                 "buttons": {

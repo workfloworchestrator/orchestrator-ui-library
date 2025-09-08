@@ -21,6 +21,7 @@ export const mapLogEntryToStep = ({
     entry_time,
     log_id,
     emails,
+    isSendRfoReport,
 }: EmailLog): EmailStep => ({
     name: name,
     status: log_type as ServiceTicketLogType,
@@ -28,4 +29,5 @@ export const mapLogEntryToStep = ({
     executed: new Date(entry_time).toISOString(),
     stepId: log_id,
     emails: emails,
+    isSendRfoReport: isSendRfoReport,
 });

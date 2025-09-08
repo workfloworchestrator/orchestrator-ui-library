@@ -36,6 +36,7 @@ export const getStyles = ({ theme }: WfoTheme) => {
     const stepListContentBoldTextStyle = css({
         fontSize: theme.size.base,
         fontWeight: theme.font.weight.bold,
+        display: 'flex',
     });
 
     const stepListContentAnchorStyle = css({
@@ -92,6 +93,15 @@ export const getStyles = ({ theme }: WfoTheme) => {
         backgroundColor: theme.colors.lightestShade,
     });
 
+    const steplListRfoLabelStyle = css({
+        fontWeight: theme.font.weight.bold,
+        color: theme.colors.textPrimary,
+    });
+
+    const stepListStepNameStyle = css({
+        marginRight: theme.size.xs,
+    });
+
     return {
         sendEmailButtonStyle,
         stepDurationStyle,
@@ -106,6 +116,8 @@ export const getStyles = ({ theme }: WfoTheme) => {
         stepSpacerStyle,
         recipientButtonStyle,
         deletedEmailStyle,
+        steplListRfoLabelStyle,
+        stepListStepNameStyle,
         getStepHeaderStyle,
         getStepToggleExpandStyle,
     };

@@ -59,6 +59,7 @@ export enum ServiceTicketTransitionValue {
     CLOSING = 'closing',
     CLEANING = 'cleaning',
     CLOSING_WITHOUT_INFORMING = 'closing_without_informing',
+    SEND_RFO_REPORT = 'send_rfo_report',
 }
 
 export type ServiceTicketTransition = ServiceTicketTransitionValue | null;
@@ -253,6 +254,7 @@ export interface Email {
     bcc: ImpactedCustomerContact[];
     language: string;
     subject: string;
+    attachments: string[];
 }
 
 export type EmailLogInDB = {
@@ -265,6 +267,7 @@ export type EmailLogInDB = {
 export type EmailLog = {
     name: string;
     sentBy: string;
+    isSendRfoReport?: boolean;
 } & EmailLogInDB;
 
 export interface ServiceTicketWithDetails extends ServiceTicketDefinition {
@@ -336,6 +339,7 @@ export interface EmailStep {
     stepId: string;
     executed: string;
     emails: Email[];
+    isSendRfoReport?: boolean;
 }
 
 export type EmailListItem = {

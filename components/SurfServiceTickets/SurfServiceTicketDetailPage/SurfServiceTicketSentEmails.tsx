@@ -14,6 +14,7 @@ import {
     EmailStep,
     ServiceTicketLogType,
     ServiceTicketProcessState,
+    ServiceTicketTransitionValue,
     ServiceTicketType,
     ServiceTicketWithDetails,
 } from '@/types';
@@ -40,6 +41,10 @@ export const SurfServiceTicketSentEmails = ({
                 serviceTicketDetail.logs.find(
                     (log) => log.log_id === sentEmail.log_id,
                 )?.logged_by || '';
+            const isSendRfoReport =
+                serviceTicketDetail.logs.find(
+                    (log) => log.log_id === sentEmail.log_id,
+                )?.transition === ServiceTicketTransitionValue.SEND_RFO_REPORT;
 
             const allUpdateEmails = array.filter(
                 (email) => email.log_type === ServiceTicketLogType.UPDATE,
@@ -54,6 +59,7 @@ export const SurfServiceTicketSentEmails = ({
                     allUpdateEmails,
                     slicedUpdateEmails.length,
                 ),
+                isSendRfoReport: isSendRfoReport,
             };
         });
 

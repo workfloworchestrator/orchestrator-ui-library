@@ -42,6 +42,8 @@ export const SurfEmailStep = React.forwardRef(
             stepDurationStyle,
             stepRowStyle,
             deletedEmailStyle,
+            steplListRfoLabelStyle,
+            stepListStepNameStyle,
             getStepToggleExpandStyle,
         } = useWithOrchestratorTheme(getStyles);
 
@@ -83,7 +85,17 @@ export const SurfEmailStep = React.forwardRef(
 
                         <EuiFlexItem grow={0}>
                             <EuiText css={stepListContentBoldTextStyle}>
-                                {step.name}
+                                {step.name && (
+                                    <span css={stepListStepNameStyle}>
+                                        {step.name}
+                                    </span>
+                                )}
+                                {step.isSendRfoReport && (
+                                    <span css={steplListRfoLabelStyle}>
+                                        {step.name && '- '}
+                                        {t('reasonForOutageUpdate')}
+                                    </span>
+                                )}
                             </EuiText>
                             <EuiText color={'subdued'}>{sentOn}</EuiText>
                         </EuiFlexItem>
