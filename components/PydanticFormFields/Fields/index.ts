@@ -13,3 +13,4 @@ export * from './SurfTimestampField';
 export * from './SurfFileUploadField';
 export * from './SurfIpPrefixField';
 export * from './SurfIpNetworkField';
+export * from './SurfAcceptField';

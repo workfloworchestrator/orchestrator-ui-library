@@ -411,6 +411,9 @@
         },
         "rfoUploadField": {
             "rfoUploadLabel": "Upload RFO"
+        },
+        "acceptField": {
+            "accept": "Ik ga akkoord"
         }
     }
 }

@@ -54,7 +54,6 @@ export function CreateServiceTicketPydanticForm({
         () => ({ cim_ticket_type: cimTicketType }),
         [cimTicketType],
     );
-
     const getCimFormProvider = useCallback(
         (): PydanticFormApiProvider =>
             async ({ requestBody = [], formKey }) => {

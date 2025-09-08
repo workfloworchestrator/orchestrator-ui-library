@@ -1,10 +1,11 @@
-import type {
+import {
     ComponentMatcherExtender,
     PydanticComponentMatcher,
+    PydanticFormFieldType,
 } from 'pydantic-forms';
-import { PydanticFormFieldType } from 'pydantic-forms';
 
 import {
+    SurfAcceptField,
     SurfContactPersonField,
     SurfCustomerSelect,
     SurfDropdownField,
@@ -33,6 +34,7 @@ enum SurfFieldFormats {
     FILE = 'file',
     OPT_GROUP = 'optGroup',
     IPVANYNETWORK = 'ipvanynetwork',
+    ACCEPT = 'accept',
 }
 
 export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
@@ -201,17 +203,29 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
+        const acceptField: PydanticComponentMatcher = {
+            id: 'acceptField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfAcceptField,
+            },
+            matcher: ({ format }) => {
+                return (format as string) === SurfFieldFormats.ACCEPT;
+            },
+        };
+
         const dropdownFieldMatcher: PydanticComponentMatcher = {
             id: 'dropdownField',
             ElementMatch: {
                 isControlledElement: true,
                 Element: SurfDropdownField,
             },
-            matcher: ({ type, schema }) => {
+            matcher: ({ type, schema, format }) => {
                 const hasEnum = Array.isArray(schema.enum);
                 const hasNestedEnum = Array.isArray(schema.anyOf?.[0]?.enum);
                 return (
                     type === PydanticFormFieldType.STRING &&
+                    (format as string) !== SurfFieldFormats.ACCEPT &&
                     (hasEnum || hasNestedEnum)
                 );
             },
@@ -284,6 +298,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             rfoLabel,
             ipNetworkField,
             ipPrefixMatcher,
+            acceptField,
             ...wfoMatchers,
         ];
     };
