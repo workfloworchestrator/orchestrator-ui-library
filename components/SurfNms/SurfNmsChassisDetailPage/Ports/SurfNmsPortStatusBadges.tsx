@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -18,7 +18,23 @@ export const SurfNmsPortStatusBadges: FC<PortStatusBadgesProps> = ({
     operationalStatus,
     statusesLoading,
 }) => {
+    const [latestAdmin, setLatestAdmin] = useState<NmsServiceStatus>(
+        NmsServiceStatus.NOT_AVAILABLE,
+    );
+    const [latestOper, setLatestOper] = useState<NmsServiceStatus>(
+        NmsServiceStatus.NOT_AVAILABLE,
+    );
+
     const t = useTranslations('nms.chassis.detail.ports');
+
+    useEffect(() => {
+        if (adminStatus !== NmsServiceStatus.NOT_AVAILABLE) {
+            setLatestAdmin(adminStatus);
+        }
+        if (operationalStatus !== NmsServiceStatus.NOT_AVAILABLE) {
+            setLatestOper(operationalStatus);
+        }
+    }, [adminStatus, operationalStatus]);
 
     const renderBadge = (status: NmsServiceStatus, label: string) =>
         statusesLoading && status === NmsServiceStatus.NOT_AVAILABLE ? (
@@ -31,8 +47,8 @@ export const SurfNmsPortStatusBadges: FC<PortStatusBadgesProps> = ({
 
     return (
         <EuiFlexGroup gutterSize="xs">
-            {renderBadge(adminStatus, 'adminStatus')}
-            {renderBadge(operationalStatus, 'operationalStatus')}
+            {renderBadge(latestAdmin, 'adminStatus')}
+            {renderBadge(latestOper, 'operationalStatus')}
         </EuiFlexGroup>
     );
 };
