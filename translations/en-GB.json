@@ -416,6 +416,10 @@
         },
         "acceptField": {
             "accept": "I accept"
+        },
+        "splitPrefix": {
+            "loadingPrefixes": "Loading prefixes...",
+            "selectPrefix": "Select prefix..."
         }
     }
 }

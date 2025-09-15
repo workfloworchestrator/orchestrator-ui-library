@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 
-import { useRouter } from 'next/router';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
 
 import { EuiFormRow } from '@elastic/eui';
@@ -11,19 +10,49 @@ import {
 
 import { SurfSplitPrefix } from '@/components/PydanticFormFields';
 
-export function getUsedPrefixMin(
-    netmask: string,
-    prefixMin: number | undefined,
-    name: string,
-) {
-    const netMaskInt = parseInt(netmask, 10);
-    return (
-        prefixMin ??
-        (netMaskInt < 32 && name === 'ip_sub_prefix'
-            ? netMaskInt + 1
-            : netMaskInt)
-    );
+export enum IpVersion {
+    'IPv4',
+    'IPv6',
 }
+
+const IP_SUB_PREFIX_FORM_NAME = 'ip_sub_prefix';
+
+export function getUsedPrefixMin(
+    netmask: number,
+    prefixMin: number | string | string[] | undefined,
+    name: string,
+    defaultPrefixLen?: string,
+) {
+    const defaultNetMaskInt = defaultPrefixLen
+        ? parseInt(defaultPrefixLen, 10)
+        : undefined;
+    const prefixMinInt = prefixMin
+        ? parseInt(prefixMin.toString(), 10)
+        : undefined;
+    const numberToAdd =
+        defaultNetMaskInt && defaultNetMaskInt === netmask ? 1 : 0;
+
+    if (prefixMinInt !== undefined && prefixMin !== null) {
+        if (name === IP_SUB_PREFIX_FORM_NAME) {
+            return prefixMinInt + numberToAdd;
+        } else {
+            return prefixMinInt;
+        }
+    }
+
+    if (netmask < 32 && name === IP_SUB_PREFIX_FORM_NAME) {
+        return netmask + numberToAdd;
+    }
+
+    return netmask;
+}
+
+export const getMinOptionPrefixLength = (netmask: string, formName: string) => {
+    const netMaskInt = parseInt(netmask, 10);
+    return netMaskInt < 32 && formName === IP_SUB_PREFIX_FORM_NAME
+        ? netMaskInt + 1
+        : netMaskInt;
+};
 
 export const SurfIpNetworkField: PydanticFormControlledElement = ({
     name,
@@ -33,40 +62,31 @@ export const SurfIpNetworkField: PydanticFormControlledElement = ({
     pydanticFormField,
 }) => {
     const { formRowStyle } = useWithOrchestratorTheme(getCommonFormFieldStyles);
-    const [selectedPrefix, setSelectedPrefix] = useState<string | undefined>();
+    const [selectedDesiredPrefix, setSelectedDesiredPrefix] = useState<
+        string | undefined
+    >();
+    const defaultValue = pydanticFormField?.default as string | undefined;
 
     useEffect(() => {
-        setSelectedPrefix(value);
+        setSelectedDesiredPrefix(value);
     }, [value]);
-
-    const usePrefix = selectedPrefix;
-    const [subnet, netmask] = usePrefix?.split('/') ?? ['', ''];
-    const router = useRouter();
-    const { prefixlen } = router.query;
-
-    const prefixMin = parseInt(prefixlen as string, 10);
-
     const { id } = pydanticFormField;
-
-    const usedPrefixMin = getUsedPrefixMin(netmask, prefixMin, name);
 
     return (
         <EuiFormRow css={formRowStyle} id={id} fullWidth>
             <section className="ipblock-selector">
                 <div id={id}>
-                    {usePrefix && (
+                    {selectedDesiredPrefix && (
                         <SurfSplitPrefix
                             id={id}
-                            name={name}
-                            subnet={subnet}
-                            prefixlen={parseInt(netmask, 10)}
-                            prefixMin={usedPrefixMin}
+                            formName={name}
                             onChange={(prefix: string) => {
                                 if (!disabled) {
                                     onChange(prefix);
                                 }
                             }}
-                            selectedSubnet={usePrefix}
+                            selectedDesiredPrefix={selectedDesiredPrefix}
+                            defaultValue={defaultValue}
                         />
                     )}
                 </div>

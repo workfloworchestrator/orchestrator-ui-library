@@ -415,6 +415,10 @@
         },
         "acceptField": {
             "accept": "Ik ga akkoord"
+        },
+        "splitPrefix": {
+            "loadingPrefixes": "Prefixes laden...",
+            "selectPrefix": "Selecteer een prefix..."
         }
     }
 }

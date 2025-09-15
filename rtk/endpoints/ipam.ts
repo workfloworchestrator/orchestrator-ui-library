@@ -37,7 +37,7 @@ const ipamApi = orchestratorApi.injectEndpoints({
         }),
         freeSubnets: build.query<
             string[],
-            { subnet: string; netmask: number; prefixLen: number }
+            { subnet: string; netmask: number; prefixLen: number | undefined }
         >({
             query: ({ subnet, netmask, prefixLen }) => ({
                 url: `${IPAM_FREE_SUBNETS_ENDPOINT}/${subnet}/${netmask}/${prefixLen}`,

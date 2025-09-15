@@ -74,6 +74,7 @@ export interface UserInputForm {
 const pydanticWorkflows: string[] = [
     'create_core_link',
     'create_ip_lir_prefix',
+    'create_ip_sub_prefix',
     'create_node',
     'create_sn8_aggregated_service_port',
     'create_sn8_ip_static',
@@ -135,7 +136,6 @@ const pydanticWorkflows: string[] = [
     // 'create_ip_peer',
     'create_ip_peer_group',
     'create_ip_peer_port',
-    // 'create_ip_sub_prefix',
     'create_nsi_light_path',
     'create_nsistp',
     'create_optical_service',

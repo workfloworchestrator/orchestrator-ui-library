@@ -1,42 +1,84 @@
 import React, { FC, useEffect, useState } from 'react';
 import ReactSelect, { SingleValue } from 'react-select';
 
-import { range } from 'lodash';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 import { EuiFlexItem, EuiSpacer, EuiTitle } from '@elastic/eui';
 import { splitPrefixStyling } from '@orchestrator-ui/orchestrator-ui-components';
 import { Option } from '@orchestrator-ui/orchestrator-ui-components';
 
+import {
+    getMinOptionPrefixLength,
+    getUsedPrefixMin,
+} from '@/components/PydanticFormFields';
+import {
+    detectIpVersion,
+    findSelectedLength,
+    getMaximalSelectablePrefixLength,
+    getMinimalSelectablePrefixLength,
+    getPrefixLengths,
+    toLengthOptions,
+} from '@/components/PydanticFormFields/Fields/helper';
 import { useFreeSubnetsQuery } from '@/rtk/endpoints/ipam';
 
 interface SurfSplitPrefixProps {
     id: string;
-    name: string;
-    subnet: string;
-    prefixlen: number;
-    prefixMin: number;
+    formName: string;
     onChange: (value: string) => void;
-    selectedSubnet?: string;
+    selectedDesiredPrefix?: string;
+    defaultValue?: string;
 }
 
 export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
     id,
-    name,
-    subnet,
-    prefixlen,
-    prefixMin,
+    formName,
     onChange,
-    selectedSubnet,
+    selectedDesiredPrefix,
+    defaultValue,
 }) => {
+    const router = useRouter();
+    const t = useTranslations('pydanticForms.splitPrefix');
+    const { prefixlen: prefixLenFromQueryString } = router.query;
+    const [subnet, prefixLenFromSplit] = selectedDesiredPrefix?.split('/') ?? [
+        '',
+        '',
+    ];
+    const [defaultSubnet, defaultPrefixLenFromSplit] = defaultValue?.split(
+        '/',
+    ) ?? ['', ''];
+    const formattedprefixLenFromSplit = parseInt(prefixLenFromSplit, 10);
+    const prefixMin = getUsedPrefixMin(
+        formattedprefixLenFromSplit,
+        formattedprefixLenFromSplit ?? prefixLenFromQueryString,
+        formName,
+        defaultPrefixLenFromSplit,
+    );
+    const defaultPrefixMin = getMinOptionPrefixLength(
+        defaultPrefixLenFromSplit,
+        formName,
+    );
+    const defaultFormattedprefixLenFromSplit = parseInt(
+        defaultPrefixLenFromSplit,
+        10,
+    );
+
     const [subnets, setSubnets] = useState<string[]>([]);
-    const [desiredPrefixlen, setDesiredPrefixlen] = useState<number>(prefixMin);
-    const { data, isFetching } = useFreeSubnetsQuery({
-        subnet,
-        netmask: prefixlen,
-        prefixLen: desiredPrefixlen,
-    });
+    const [desiredPrefixlen, setDesiredPrefixlen] = useState<number>();
+    const { data, isFetching } = useFreeSubnetsQuery(
+        {
+            subnet: defaultSubnet,
+            netmask: defaultFormattedprefixLenFromSplit,
+            prefixLen: desiredPrefixlen,
+        },
+        { skip: !desiredPrefixlen },
+    );
 
     useEffect(() => {
+        if (!desiredPrefixlen) {
+            setDesiredPrefixlen(prefixMin);
+            return;
+        }
         if (isFetching) {
             setSubnets([]);
         }
@@ -48,13 +90,11 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
             setSubnets(filteredSubnets);
             setDesiredPrefixlen(desiredPrefixlen);
         }
-    }, [data, desiredPrefixlen, isFetching]);
+    }, [data, desiredPrefixlen, isFetching, prefixMin]);
 
     const changePrefixLength = (e: SingleValue<Option<number>>) => {
         const desiredPrefixlen = e?.value;
-        if (desiredPrefixlen) {
-            setDesiredPrefixlen(desiredPrefixlen);
-        }
+        setDesiredPrefixlen(desiredPrefixlen);
     };
 
     const selectSubnet = (e: SingleValue<Option>) => {
@@ -63,32 +103,29 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
 
     // IPv4 subnet size should be between /32 and /12
     // IPv6 subnet size should be between /128 and /32
-    const version = subnet.indexOf(':') === -1 ? 4 : 6;
-    const minPrefixLength = version === 4 ? 12 : 32;
-    const minimalSelectablePrefixLength =
-        minPrefixLength > prefixMin ? minPrefixLength : prefixMin;
-    const maximalSelectablePrefixLength =
-        version === 4 ? 32 : minimalSelectablePrefixLength + 12;
-
-    const prefixlengths = range(
-        maximalSelectablePrefixLength - minimalSelectablePrefixLength + 1,
-    ).map((x) => minimalSelectablePrefixLength + x);
-
-    const length_options: Option<number>[] = prefixlengths.map((pl) => ({
-        value: pl,
-        label: pl.toString(),
-    }));
-    const length_value = length_options.find(
-        (option) => option.value === desiredPrefixlen,
+    const ipVersion = detectIpVersion(subnet);
+    const minimalSelectablePrefixLength = getMinimalSelectablePrefixLength(
+        ipVersion,
+        defaultPrefixMin,
     );
+    const maximalSelectablePrefixLength = getMaximalSelectablePrefixLength(
+        ipVersion,
+        minimalSelectablePrefixLength,
+    );
+    const prefixLengths = getPrefixLengths(
+        minimalSelectablePrefixLength,
+        maximalSelectablePrefixLength,
+    );
+    const lengthOptions = toLengthOptions(prefixLengths);
+    const selectedLength = findSelectedLength(lengthOptions, desiredPrefixlen);
 
-    const prefix_options = subnets.map((sn) => ({
+    const desiredPrefixOptions = subnets.map((sn) => ({
         label: sn,
         value: sn,
     }));
 
-    const prefix_value = prefix_options.find(
-        (option) => option.value === selectedSubnet,
+    const selectedDesiredPrefixOption = desiredPrefixOptions.find(
+        (option) => option.value === selectedDesiredPrefix,
     );
 
     return (
@@ -96,17 +133,17 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
             <section>
                 <EuiTitle size="xs">
                     <h3>
-                        Selected prefix: {subnet}/{prefixlen}
+                        Selected prefix: {subnet}/{formattedprefixLenFromSplit}
                     </h3>
                 </EuiTitle>
                 <EuiSpacer size="s" />
                 <div>Desired netmask of the new subnet:</div>
                 <ReactSelect
                     id={`${id}.desired-netmask`}
-                    name={`${name}.desired-netmask`}
+                    name={`${formName}.desired-netmask`}
                     onChange={changePrefixLength}
-                    options={length_options}
-                    value={length_value}
+                    options={lengthOptions}
+                    value={selectedLength}
                 />
                 <div>
                     <div>Desired prefix:</div>
@@ -114,10 +151,15 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
                         isDisabled={isFetching}
                         isLoading={isFetching}
                         id={`${id}.desired-prefix`}
-                        name={`${name}.desired-prefix`}
-                        options={prefix_options}
+                        name={`${formName}.desired-prefix`}
+                        options={desiredPrefixOptions}
                         onChange={selectSubnet}
-                        value={prefix_value}
+                        value={selectedDesiredPrefixOption}
+                        placeholder={
+                            isFetching
+                                ? t('loadingPrefixes')
+                                : t('selectPrefix')
+                        }
                     />
                 </div>
             </section>
