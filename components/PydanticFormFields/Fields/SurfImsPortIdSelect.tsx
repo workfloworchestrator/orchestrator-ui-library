@@ -6,14 +6,14 @@ import { useGetFieldDataStorage } from 'pydantic-forms';
 
 import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
 import { css } from '@emotion/react';
+import type {
+    NodeSubscriptionOption,
+    Option,
+} from '@orchestrator-ui/orchestrator-ui-components';
 import {
     WfoReactSelect,
     useFreePortsByNodeSubscriptionIdAndSpeedQuery,
     useGetNodeSubscriptionOptionsQuery,
-} from '@orchestrator-ui/orchestrator-ui-components';
-import type {
-    NodeSubscriptionOption,
-    Option,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getUniformsProps } from './helper';
@@ -32,6 +32,7 @@ interface ImsPortIdProps {
     interfaceSpeed: number | string;
     imsPortMode?: 'patched' | 'unpatched' | 'all';
     nodeStatuses?: ('active' | 'provisioning')[];
+    nodeDisabled?: boolean;
 }
 
 const imsPortIdFieldStyling = css`
@@ -66,6 +67,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
         interfaceSpeed,
         imsPortMode = 'all',
         nodeStatuses = ['active'],
+        nodeDisabled = false,
     } = uniformProps;
 
     const nodeToOptionCorelink = (
@@ -210,7 +212,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                                     id={`${pydanticFormField.id}-node-selector-select`}
                                     onChange={onChangeNode}
                                     value={nodeId || ''}
-                                    disabled={disabled}
+                                    disabled={disabled || nodeDisabled}
                                     isLoading={isFetching}
                                     placeholder={nodesPlaceholder}
                                 />

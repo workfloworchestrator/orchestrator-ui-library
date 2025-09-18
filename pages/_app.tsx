@@ -6,8 +6,11 @@ import App, { AppContext, AppInitialProps, AppProps } from 'next/app';
 import Head from 'next/head';
 import { QueryParamProvider } from 'use-query-params';
 
-import { EuiProvider, EuiThemeColorMode } from '@elastic/eui';
-import { EuiThemeAmsterdam } from '@elastic/eui';
+import {
+    EuiProvider,
+    EuiThemeAmsterdam,
+    EuiThemeColorMode,
+} from '@elastic/eui';
 import {
     ColorModes,
     ConfirmationDialogContextWrapper,
