@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
-import { usePydanticFormContext } from 'pydantic-forms';
+import { useGetFieldDataStorage } from 'pydantic-forms';
 
 import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
 import { css } from '@emotion/react';
@@ -57,7 +57,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     value,
 }) => {
     const t = useTranslations('pydanticForms');
-    const { fieldDataStorage } = usePydanticFormContext();
+    const fieldDataStorage = useGetFieldDataStorage();
 
     const fieldId = pydanticFormField.id;
     const uniformProps = getUniformsProps<ImsPortIdProps>(pydanticFormField);
@@ -109,12 +109,11 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     }, [freePorts, freePortsError]);
 
     useEffect(() => {
-        if (fieldDataStorage.has(fieldId, value)) {
+        if (fieldDataStorage?.has(fieldId, value)) {
             const storedNodeId = fieldDataStorage.get(
                 fieldId,
                 value.toString(),
             ) as string;
-
             setPortId(value);
             setNodeId(storedNodeId);
         }
@@ -126,7 +125,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                 setPortId(undefined);
                 onChange(undefined);
                 setPorts([]);
-                fieldDataStorage.delete(fieldId);
+                fieldDataStorage?.delete(fieldId);
             };
 
             if (selectedNodeId === undefined) {
@@ -151,7 +150,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     const onChangePortId = useCallback(
         (portId: number | undefined) => {
             if (portId) {
-                fieldDataStorage.set(fieldId, portId.toString(), nodeId);
+                fieldDataStorage?.set(fieldId, portId.toString(), nodeId);
             }
 
             setPortId(portId);

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import type { PydanticFormControlledElement } from 'pydantic-forms';
-import { getFormFieldValue, usePydanticFormContext } from 'pydantic-forms';
+import { getFormFieldValue, useGetForm } from 'pydantic-forms';
 import { useTranslations } from 'use-intl';
 
 import type { Option } from '@orchestrator-ui/orchestrator-ui-components';
@@ -52,7 +52,7 @@ export const SurfSubscriptionIdSelect: PydanticFormControlledElement = ({
     onChange,
 }) => {
     const t = useTranslations();
-    const { reactHookForm } = usePydanticFormContext();
+    const reactHookForm = useGetForm();
     const formValues = reactHookForm.getValues();
 
     const {

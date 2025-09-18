@@ -4,7 +4,8 @@ import { useTranslations } from 'next-intl';
 import {
     RenderFields,
     getPydanticFormComponents,
-    usePydanticFormContext,
+    useGetConfig,
+    useGetForm,
 } from 'pydantic-forms';
 import type { PydanticFormElement } from 'pydantic-forms';
 
@@ -12,7 +13,9 @@ import { EuiDescribedFormGroup } from '@elastic/eui';
 
 export const SurfOptGroup: PydanticFormElement = ({ pydanticFormField }) => {
     const t = useTranslations('pydanticForms.backendTranslations');
-    const { config, reactHookForm } = usePydanticFormContext();
+    const reactHookForm = useGetForm();
+    const config = useGetConfig();
+
     const currentOptGroup = reactHookForm.watch(pydanticFormField.id);
 
     const components = getPydanticFormComponents(

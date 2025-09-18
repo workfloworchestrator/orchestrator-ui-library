@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 
-import {
-    PydanticFormControlledElementProps,
-    usePydanticFormContext,
-} from 'pydantic-forms';
+import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
 import { useTranslations } from 'use-intl';
 
 import {
@@ -31,7 +28,7 @@ export const SurfContactPersonField = ({
         ...value,
     });
     const t = useTranslations('pydanticForms.contactPersonField');
-    const { reactHookForm } = usePydanticFormContext();
+    const reactHookForm = useGetForm();
     const customerId = reactHookForm.watch('customer_id') || '';
 
     const handleChange = (contactInfo: Partial<ContactPerson>) => {

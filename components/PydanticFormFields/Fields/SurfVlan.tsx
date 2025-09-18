@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
-import { getFormFieldIdWithPath, usePydanticFormContext } from 'pydantic-forms';
+import { getFormFieldIdWithPath, useGetForm } from 'pydantic-forms';
 
 import { EuiFieldText, EuiText } from '@elastic/eui';
 
@@ -25,7 +25,7 @@ export const SurfVlan: PydanticFormControlledElement = ({
     onChange,
 }) => {
     const t = useTranslations();
-    const { reactHookForm } = usePydanticFormContext();
+    const reactHookForm = useGetForm();
     const uniformProps = getUniformsProps<VlanProps>(pydanticFormField);
 
     const subscriptionFieldName =
