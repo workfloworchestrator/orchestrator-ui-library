@@ -78,6 +78,8 @@ const pydanticWorkflows: string[] = [
     'create_ip_peer_group',
     'create_ip_peer_port',
     'create_ip_sub_prefix',
+    'create_ip_peer_group',
+    'create_ip_peer_port',
     'create_node',
     'create_nsi_light_path',
     'create_nsistp',
