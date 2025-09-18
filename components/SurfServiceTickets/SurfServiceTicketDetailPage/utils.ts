@@ -65,16 +65,6 @@ export const getMinlIfCustomerHasMinl = (
     return minimalImpactLevel ?? defaultSendingLevel;
 };
 
-export const getImsCalculatedImpact = (object: ImpactedObject) => {
-    const { ims_circuits } = object;
-
-    return ims_circuits.reduce((highest, current) => {
-        const highestIndex = getImpactLevelPriority(highest);
-        const currentIndex = getImpactLevelPriority(current.impact);
-        return currentIndex > highestIndex ? current.impact : highest;
-    }, ims_circuits[0].impact);
-};
-
 // Calculate the data for a single row for the impact table.
 export const getImpactTableExpandedRowData = (
     impactedObject: ImpactedObject,
@@ -97,7 +87,7 @@ export const getImpactTableExpandedRowData = (
         (object) => {
             const acceptedImpact =
                 impactedObject.impact_override ??
-                getImsCalculatedImpact(impactedObject);
+                impactedObject.impact_aggregate;
             const customerMinl = object.customer.customer_minl;
 
             const sendingLevel = getMinlIfCustomerHasMinl(

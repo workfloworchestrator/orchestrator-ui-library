@@ -196,6 +196,7 @@ export interface ImpactedObject {
     owner_customer_description?: string;
     owner_customer_contacts: ImpactedCustomerContact[];
     related_customers: ImpactedRelatedCustomer[];
+    impact_aggregate: Impact;
 }
 
 export type SortableColumn<T, V> = {

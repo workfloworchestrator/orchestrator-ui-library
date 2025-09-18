@@ -27,7 +27,7 @@ import { sortImpactTableColumns } from '@/utils/listPageUtils';
 
 import { SurfImpactOverrideModal } from './SurfImpactOverrideModal';
 import { SurfImpactTableExpandedRow } from './SurfImpactTableExpandedRow';
-import { getImpactLevelPriority, getImsCalculatedImpact } from './utils';
+import { getImpactLevelPriority } from './utils';
 
 export const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
     'subscriptionDescription';
@@ -161,7 +161,7 @@ export const SurfImpactTable = ({
             .filter((object) => object.subscription_id !== null)
             .map((object, index) => {
                 const informedCustomers = informCustomersWithIndex[index];
-                const imsCalculatedImpact = getImsCalculatedImpact(object);
+                const imsCalculatedImpact = object.impact_aggregate;
                 return {
                     subscriptionId: object.subscription_id,
                     subscriptionDescription: object.subscription_description,
