@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { JSONSchema6 } from 'json-schema';
 import { useTranslations } from 'next-intl';
@@ -39,10 +39,37 @@ import {
     StepStatus,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-interface StartProcessPageProps {
+interface StartTaskPageProps {
     isTask: boolean;
     processName: string;
 }
+
+export interface UserInputForm {
+    stepUserInput?: JSONSchema6;
+    hasNext?: boolean;
+}
+
+type PreselectedInput = {
+    prefix?: string;
+    prefixlen?: string;
+};
+
+type StartCreateWorkflowPayload = {
+    product: string;
+} & PreselectedInput;
+
+type StartModifyWorkflowPayload = {
+    subscription_id: string;
+};
+
+export type StartWorkflowPayload =
+    | StartCreateWorkflowPayload
+    | StartModifyWorkflowPayload;
+
+type StartProcessPageQuery = {
+    productId?: string;
+    subscriptionId?: string;
+} & PreselectedInput;
 
 export interface UserInputForm {
     stepUserInput?: JSONSchema6;
@@ -58,12 +85,29 @@ const pydanticWorkflows = [
     'task_validate_product_type',
 ];
 
-const SurfStartTaskPage = ({ isTask, processName }: StartProcessPageProps) => {
+const getInitialProcessPayload = ({
+    productId,
+    subscriptionId,
+}: StartProcessPageQuery): StartWorkflowPayload | undefined => {
+    if (subscriptionId) {
+        return {
+            subscription_id: subscriptionId,
+        };
+    } else if (productId) {
+        return {
+            product: productId,
+        };
+    }
+    return undefined;
+};
+
+const SurfStartTaskPage = ({ isTask, processName }: StartTaskPageProps) => {
     const t = useTranslations('processes.steps');
     const router = useRouter();
     const [hasError, setHasError] = useState<boolean>(false);
     const { theme } = useOrchestratorTheme();
     const [form, setForm] = useState<UserInputForm>({});
+    const { productId, subscriptionId } = router.query as StartProcessPageQuery;
 
     const { data: workflowMetadata, isError: isErrorWorkflowDescription } =
         useGetDescriptionForWorkflowNameQuery({
@@ -92,11 +136,22 @@ const SurfStartTaskPage = ({ isTask, processName }: StartProcessPageProps) => {
         }
     }
 
+    const startProcessPayload = useMemo(
+        () =>
+            getInitialProcessPayload({
+                productId,
+                subscriptionId,
+            }),
+        [productId, subscriptionId],
+    );
+
     const submit = useCallback(
         (processInput: object[]) => {
             const startProcessPromise = startProcess({
                 workflowName: processName,
-                userInputs: [...processInput],
+                userInputs: startProcessPayload
+                    ? [startProcessPayload, ...processInput]
+                    : [...processInput],
             })
                 .unwrap()
                 .then(
@@ -138,7 +193,7 @@ const SurfStartTaskPage = ({ isTask, processName }: StartProcessPageProps) => {
                 },
             );
         },
-        [startProcess, processName, isTask, router],
+        [startProcess, processName, startProcessPayload, isTask, router],
     );
 
     useEffect(() => {
