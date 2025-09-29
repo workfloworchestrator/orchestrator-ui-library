@@ -221,8 +221,8 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 Element: SurfDropdownField,
             },
             matcher: ({ type, schema, format }) => {
-                const hasEnum = Array.isArray(schema.enum);
-                const hasNestedEnum = Array.isArray(schema.anyOf?.[0]?.enum);
+                const hasEnum = Array.isArray(schema?.enum);
+                const hasNestedEnum = Array.isArray(schema?.anyOf?.[0]?.enum);
                 return (
                     type === PydanticFormFieldType.STRING &&
                     (format as string) !== SurfFieldFormats.ACCEPT &&

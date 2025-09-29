@@ -82,7 +82,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     };
 
     const [nodeId, setNodeId] = useState<string>(nodeSubscriptionId);
-    const [portId, setPortId] = useState<number | undefined>(value);
+    const [portId, setPortId] = useState<number | undefined | null>(value);
     const [ports, setPorts] = useState<ImsPort[]>([]);
 
     const {
@@ -122,7 +122,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     }, [fieldDataStorage, fieldId, value]);
 
     const onChangeNode = useCallback(
-        (selectedNodeId: string | undefined) => {
+        (selectedNodeId: string | undefined | null) => {
             const reset = () => {
                 setPortId(undefined);
                 onChange(undefined);
@@ -130,7 +130,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                 fieldDataStorage?.delete(fieldId);
             };
 
-            if (selectedNodeId === undefined) {
+            if (selectedNodeId === undefined || selectedNodeId === null) {
                 setNodeId(() => {
                     reset();
                     return '';
@@ -150,7 +150,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
     );
 
     const onChangePortId = useCallback(
-        (portId: number | undefined) => {
+        (portId: number | undefined | null) => {
             if (portId) {
                 fieldDataStorage?.set(fieldId, portId.toString(), nodeId);
             }
@@ -224,7 +224,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
                                 id={pydanticFormField.id}
                                 fullWidth
                             >
-                                <WfoReactSelect<number | undefined>
+                                <WfoReactSelect<number | undefined | null>
                                     options={portOptions}
                                     id={`${pydanticFormField.id}-port-selector`}
                                     onChange={onChangePortId}

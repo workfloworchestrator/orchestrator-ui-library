@@ -75,15 +75,17 @@ const pydanticWorkflows: string[] = [
     'create_core_link',
     'create_fw',
     'create_ip_lir_prefix',
+    'create_ip_peer',
     'create_ip_peer_group',
+    'create_ip_peer_group',
+    'create_ip_peer_port',
     'create_ip_peer_port',
     'create_ip_sub_prefix',
-    'create_ip_peer_group',
-    'create_ip_peer_port',
     'create_node',
     'create_nsi_light_path',
     'create_nsistp',
     'create_optical_service',
+    'create_qci_kms_link',
     'create_qci_kms_node',
     'create_qci_qkd_service',
     'create_qci_qkm',
@@ -97,16 +99,18 @@ const pydanticWorkflows: string[] = [
     'create_sn8_light_path',
     'create_sn8_msc',
     'create_sn8_service_port',
-    'create_surf_wireless', // Doesnt remember location in 2nd step
+    'create_surf_wireless',
     'migrate_service_port_to_aggsp',
     'modify_core_link_add_link',
     'modify_core_link_isis_metric',
     'modify_core_link_maintenance',
     'modify_core_link_modify_link',
     'modify_core_link_remove_link',
+    'modify_fw',
     'modify_fw_az',
     'modify_fw_speed',
     'modify_ip_lir_prefix',
+    'modify_ip_peer',
     'modify_ip_peer_group',
     'modify_ip_peer_port',
     'modify_ip_sub_prefix',
@@ -117,6 +121,7 @@ const pydanticWorkflows: string[] = [
     'modify_nsistp',
     'modify_optical_service',
     'modify_sn8_aggregated_service_port',
+    'modify_sn8_aggregated_service_port_move',
     'modify_sn8_ip_bgp',
     'modify_sn8_ip_bgp_change_port',
     'modify_sn8_ip_static',
@@ -159,11 +164,6 @@ const pydanticWorkflows: string[] = [
     'terminate_sn8_msc',
     'terminate_sn8_service_port',
     'terminate_surf_wireless',
-    // 'create_ip_peer', Object object
-    // 'create_qci_kms_link', 500 error
-    // 'modify_fw', Label problems see 8-9 ticket
-    // 'modify_ip_peer', Object object
-    //'modify_sn8_aggregated_service_port_move', See move core link issue in 3-9 ticker
 ];
 
 const getInitialProcessPayload = ({
