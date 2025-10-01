@@ -61,7 +61,12 @@ export function CreateServiceTicketPydanticForm({
 
                 return cimForm({ formKey, userInputs: requestBody })
                     .unwrap()
-                    .then((data) => data || {})
+                    .then((data) => {
+                        return {
+                            ...data,
+                            status: HttpStatus.Ok,
+                        };
+                    })
                     .catch((error) => {
                         if (error.status === HttpStatus.BadGateway) {
                             showToastMessage(

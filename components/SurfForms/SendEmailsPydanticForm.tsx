@@ -55,7 +55,10 @@ export function SendEmailsPydanticForm({
                 return cimForm({ formKey, userInputs: requestBody })
                     .unwrap()
                     .then((data) => {
-                        return data || {};
+                        return {
+                            ...data,
+                            status: HttpStatus.Ok,
+                        };
                     })
                     .catch((error) => {
                         if (
