@@ -1,16 +1,16 @@
-import { GnmiPortStatusMessage } from '@/rtk/endpoints/gnmiWebsocket';
+import { GnmiMetricMessage } from '@/rtk/endpoints/gnmiWebsocket';
 import { NmsPortTableColumns, NmsServiceStatus } from '@/types';
 
 export function mergePortsWithStatus(
     ports: NmsPortTableColumns[],
-    portStatuses: GnmiPortStatusMessage[],
+    portStatuses: GnmiMetricMessage[],
 ): NmsPortTableColumns[] {
     return ports.map((port) => {
         const filtered = portStatuses.filter((portStatus) =>
             portStatus.interface.includes(port.port),
         );
 
-        const getByType = (type: string): GnmiPortStatusMessage | undefined => {
+        const getByType = (type: string): GnmiMetricMessage | undefined => {
             return filtered.find((portStatus) => portStatus.type === type);
         };
 

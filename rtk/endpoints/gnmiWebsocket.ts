@@ -5,14 +5,17 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { PATH_METRICS_PORT_STATUS } from '@/constants-surf';
+import {
+    PATH_METRICS_PORT_STATUS,
+    PATH_METRICS_TRAFFIC,
+} from '@/constants-surf';
 import { useGetSurfConfig } from '@/contexts';
 import { NmsServiceStatus } from '@/types';
 
 const PING_INTERVAL_MS = 30000;
 const NO_PONG_RECEIVED_TIMEOUT_MS = 35000;
 
-export type GnmiPortStatusMessage = {
+export type GnmiMetricMessage = {
     datetime: string;
     timestamp: number;
     interface: string;
@@ -26,39 +29,63 @@ export const useStreamPortStatus = (
     chassisName: string,
 ) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
-
-    return useStreamPortStatusQuery({
+    const pathMetricType = PATH_METRICS_PORT_STATUS;
+    return useStreamMetricsQuery({
         interfaces,
         portsAmount,
         chassisName,
         gnmiWebsocketUrl,
+        pathMetricType,
+    });
+};
+
+export const useStreamTraffic = (
+    interfaces: string[],
+    portsAmount: number,
+    chassisName: string,
+) => {
+    const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const pathMetricType = PATH_METRICS_TRAFFIC;
+    return useStreamMetricsQuery({
+        interfaces,
+        portsAmount,
+        chassisName,
+        gnmiWebsocketUrl,
+        pathMetricType,
     });
 };
 
 export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
-        streamPortStatus: build.query<
-            GnmiPortStatusMessage[],
+        streamMetrics: build.query<
+            GnmiMetricMessage[],
             {
                 interfaces: string[];
                 portsAmount: number;
                 chassisName: string;
                 gnmiWebsocketUrl: string;
+                pathMetricType: string;
             }
         >({
             queryFn: () => ({ data: [] }),
             async onCacheEntryAdded(
-                { interfaces, portsAmount, chassisName, gnmiWebsocketUrl },
+                {
+                    interfaces,
+                    portsAmount,
+                    chassisName,
+                    gnmiWebsocketUrl,
+                    pathMetricType,
+                },
                 { updateCachedData, cacheDataLoaded, cacheEntryRemoved },
             ) {
                 if (!gnmiWebsocketUrl || gnmiWebsocketUrl === 'DISABLED') {
                     return;
                 }
-                let buffer: GnmiPortStatusMessage[] = [];
+                let buffer: GnmiMetricMessage[] = [];
                 const maxMessages = portsAmount * 2;
                 await cacheDataLoaded;
                 const interfaceParam = encodeURIComponent(interfaces.join(','));
-                const wsUrl = `${gnmiWebsocketUrl}/${chassisName}${PATH_METRICS_PORT_STATUS}?interface=${interfaceParam}`;
+                const wsUrl = `${gnmiWebsocketUrl}/${chassisName}/metrics/${pathMetricType}?interface=${interfaceParam}`;
                 const socket = await getWebSocket(wsUrl);
 
                 const flushBufferToCache = () => {
@@ -111,7 +138,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                             return; // Ignore pong messages
                         }
 
-                        const message: GnmiPortStatusMessage = JSON.parse(
+                        const message: GnmiMetricMessage = JSON.parse(
                             event.data,
                         );
                         buffer.push(message);
@@ -149,4 +176,4 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
     }),
 });
 
-export const { useStreamPortStatusQuery } = gnmiWebsocketApi;
+export const { useStreamMetricsQuery } = gnmiWebsocketApi;

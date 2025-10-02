@@ -115,7 +115,10 @@ export const SurfNmsServicesDetailPage = () => {
                                     }
                                     size="m"
                                 />
-                                <SurfRealTimeSpeed />
+                                <SurfRealTimeSpeed
+                                    shouldShowPortTab={shouldShowPortTab}
+                                    subscriptionDetail={subscriptionDetail}
+                                />
                             </div>
                         }
                     >
