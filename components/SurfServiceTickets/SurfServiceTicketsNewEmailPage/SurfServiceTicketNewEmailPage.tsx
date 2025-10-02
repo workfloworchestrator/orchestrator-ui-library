@@ -13,7 +13,7 @@ import {
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SendEmailsForm } from '@/components/SurfForms/SendEmailsForm';
+import { SendMailUniform } from '@/components/SurfForms/SendMailUniform';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useSendEmailMutation } from '@/rtk/endpoints/ticketDetail';
 import { EmailServiceTicketPayload, EmailType } from '@/types';
@@ -94,7 +94,7 @@ export const SurfServiceTicketNewEmailPage = () => {
                 <WfoContentHeader
                     title={`Send new ${snakeToHuman(newEmailType)} e-mail`}
                 />
-                <SendEmailsForm
+                <SendMailUniform
                     ticketId={serviceTicketId}
                     formKey={`${newEmailType}_ticket_form`}
                     handleSubmit={handleSubmit}
