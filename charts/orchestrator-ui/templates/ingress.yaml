@@ -43,4 +43,11 @@ spec:
               name: {{ .Release.Name }}
               port:
                 name: http
+        - path: /api/copilotkit
+          pathType: ImplementationSpecific
+          backend:
+            service:
+              name: {{ .Release.Name }}
+              port:
+                name: http
 {{- end}}
