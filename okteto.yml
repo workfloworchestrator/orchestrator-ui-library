@@ -122,4 +122,5 @@ deploy:
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set-string env.TRACING_ENABLED="${TRACING_ENABLED:-$DEFAULT_TRACING_ENABLED}"
         --set env.CIM_GRAPHQL_PATH="/cim/graphql"
+        --set env.AGENT_URL="https://orchestrator.dev.automation.surf.net/agent"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui

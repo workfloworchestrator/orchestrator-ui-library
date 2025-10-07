@@ -62,6 +62,7 @@ env:
   WORKFLOW_INFORMATION_LINK_URL: "https://confluence.ia.surf.nl/display/SURFNOC/"
   NMS_PARSER_GRAPHQL_PATH: "/nms/endpoint/private/graphql"
   RIPE_PROXY_PATH: "/ripe"
+  AGENT_URL: "https://orchestrator.dev.automation.surf.net/agent"
 
 opa:
   enabled: false

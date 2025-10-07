@@ -36,6 +36,9 @@ import {
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
 
+const PATH_SEARCH = '/search';
+const PATH_AGENT = '/agent';
+
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_NMS, PolicyResourceSurf.NMS],
@@ -204,6 +207,32 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     translationString="settings"
                     isSelected={router.pathname === PATH_SETTINGS}
                     isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: 'Search',
+            id: 'ai-search',
+            isSelected: router.pathname === PATH_SEARCH,
+            href: PATH_SEARCH,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SEARCH}
+                    translationString="Search"
+                    isSelected={router.pathname === PATH_SEARCH}
+                />
+            ),
+        },
+        {
+            name: 'Agent',
+            id: 'agent',
+            isSelected: router.pathname === PATH_AGENT,
+            href: PATH_AGENT,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_AGENT}
+                    translationString="Agent"
+                    isSelected={router.pathname === PATH_AGENT}
                 />
             ),
         },

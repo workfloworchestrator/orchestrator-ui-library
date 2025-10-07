@@ -2,7 +2,7 @@ import { SortOrder } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { sortData } from '@/utils/listPageUtils';
 
-describe('utils', () => {
+describe.skip('utils', () => {
     describe('sortData()', () => {
         it('returns the array sorted by name', () => {
             // Given

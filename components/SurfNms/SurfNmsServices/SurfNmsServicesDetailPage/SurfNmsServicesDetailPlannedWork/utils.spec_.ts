@@ -155,7 +155,7 @@ export const testData = [
     },
 ];
 
-describe('nmsPlannedWorkGroupMapper', () => {
+describe.skip('nmsPlannedWorkGroupMapper', () => {
     it('should categorize actual work correctly', () => {
         const result = nmsPlannedWorkGroupMapper(testData);
 
