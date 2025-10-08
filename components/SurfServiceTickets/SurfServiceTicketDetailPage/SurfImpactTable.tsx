@@ -3,14 +3,14 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiButtonIcon, EuiText, EuiToolTip } from '@elastic/eui';
+import { EuiCheckbox, EuiText } from '@elastic/eui';
 import {
     ColumnType,
     SortOrder,
     WfoBadge,
     WfoDataSorting,
-    WfoPencil,
     WfoTableColumnConfig,
+    toOptionalObjectProperty,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -18,16 +18,14 @@ import { WfoNestedTable } from '@/components';
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import {
     ImpactTableColumns,
-    ImpactedObject,
     InformedCustomersWithIndex,
     ServiceTicketProcessState,
     ServiceTicketWithDetails,
 } from '@/types';
 import { sortImpactTableColumns } from '@/utils/listPageUtils';
 
-import { SurfImpactOverrideModal } from './SurfImpactOverrideModal';
 import { SurfImpactTableExpandedRow } from './SurfImpactTableExpandedRow';
-import { getImpactLevelPriority } from './utils';
+import { mapImpactedObjectsToImpactTableColumns } from './utils';
 
 export const SUBSCRIPTION_IMPACT_FIELD_SUBSCRIPTIONS: keyof ImpactTableColumns =
     'subscriptionDescription';
@@ -39,18 +37,35 @@ export const SUBSCRIPTION_IMPACT_FIELD_NOC_MANUAL_OVERRIDE: keyof ImpactTableCol
 interface WfoImpactTableProps {
     serviceTicketDetail: ServiceTicketWithDetails;
     informCustomersWithIndex: InformedCustomersWithIndex[];
+    selectedIds: Set<string>;
+    setSelectedIds: React.Dispatch<React.SetStateAction<Set<string>>>;
+    enableImpactOverride: boolean;
 }
 
 export const SurfImpactTable = ({
     serviceTicketDetail,
     informCustomersWithIndex,
+    selectedIds,
+    setSelectedIds,
+    enableImpactOverride,
 }: WfoImpactTableProps) => {
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
     const { theme } = useOrchestratorTheme();
 
-    const [currentModalItemIndex, setCurrentModalItemIndex] = useState(-1);
+    const toggleSelected = (id: string) => {
+        setSelectedIds((prev) => {
+            const newSet = new Set(prev);
+            if (newSet.has(id)) {
+                newSet.delete(id);
+            } else {
+                newSet.add(id);
+            }
+            return newSet;
+        });
+    };
+
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<ImpactTableColumns>
     >({
@@ -126,71 +141,34 @@ export const SurfImpactTable = ({
             },
             isSortable: true,
         },
-        showImpactOverrideButton: {
-            columnType: ColumnType.CONTROL,
-            width: '15',
-            renderControl: (row) => {
-                const index = serviceTicketDetail.impacted_objects.findIndex(
-                    (o) => o.subscription_id === row.subscriptionId,
-                );
-                return (
-                    row.showImpactOverride && (
-                        <EuiToolTip content={t('changeImsImpactToolTip')}>
-                            <EuiButtonIcon
-                                onClick={() => {
-                                    setCurrentModalItemIndex(index);
-                                }}
-                                display="base"
-                                iconType={() => (
-                                    <WfoPencil color="currentColor" />
-                                )}
-                                aria-label="Override Impact"
+        ...toOptionalObjectProperty(
+            {
+                selectForImpactOverride: {
+                    columnType: ColumnType.CONTROL,
+                    label: t('selectForImpactOverride'),
+                    width: '15',
+                    renderControl: (row: ImpactTableColumns) => {
+                        const isChecked = selectedIds.has(row.subscriptionId);
+                        return (
+                            <EuiCheckbox
+                                checked={isChecked}
+                                id={'abc'}
+                                onChange={() =>
+                                    toggleSelected(row.subscriptionId)
+                                }
                             />
-                        </EuiToolTip>
-                    )
-                );
+                        );
+                    },
+                },
             },
-        },
-    };
-
-    // Todo move to utils or mappers.ts
-    const mapImpactedObjectsToImpactTableColumns = (
-        input: ImpactedObject[],
-    ): ImpactTableColumns[] => {
-        return input
-            .filter((object) => object.subscription_id !== null)
-            .map((object, index) => {
-                const informedCustomers = informCustomersWithIndex[index];
-                const imsCalculatedImpact = object.impact_aggregate;
-                return {
-                    subscriptionId: object.subscription_id,
-                    subscriptionDescription: object.subscription_description,
-                    affectedCustomers: object.related_customers.length + 1,
-                    informedCustomers:
-                        informedCustomers.informedCustomers.length,
-                    imsCalculatedImpact: {
-                        label: imsCalculatedImpact,
-                        sortableValue:
-                            getImpactLevelPriority(imsCalculatedImpact),
-                    },
-                    impactOverride: {
-                        label: object.impact_override,
-                        sortableValue: getImpactLevelPriority(
-                            object.impact_override,
-                        ),
-                    },
-                    showImpactOverride: showImpactOverride,
-                    impactedObjectIndex: index,
-                };
-            });
-    };
-
-    const handleModalAction = () => {
-        setCurrentModalItemIndex(-1);
+            enableImpactOverride,
+        ),
     };
 
     const mappedData = mapImpactedObjectsToImpactTableColumns(
         serviceTicketDetail.impacted_objects,
+        informCustomersWithIndex,
+        showImpactOverride,
     );
 
     const sortedData = sortImpactTableColumns(mappedData, dataSorting);
@@ -216,13 +194,6 @@ export const SurfImpactTable = ({
                     );
                 }}
             </WfoNestedTable>
-            {currentModalItemIndex >= 0 && (
-                <SurfImpactOverrideModal
-                    serviceTicketDetail={serviceTicketDetail}
-                    impactedObjectIndex={currentModalItemIndex}
-                    closeAction={handleModalAction}
-                />
-            )}
         </>
     );
 };

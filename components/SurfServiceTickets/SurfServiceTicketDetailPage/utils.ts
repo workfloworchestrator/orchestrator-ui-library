@@ -7,11 +7,13 @@ import {
     IMSCircuit,
     Impact,
     ImpactNotificationLevel,
+    ImpactTableColumns,
     ImpactTableExpandedRowColumns,
     ImpactTableExpandedRowData,
     ImpactedCustomer,
     ImpactedCustomerRelation,
     ImpactedObject,
+    InformedCustomersWithIndex,
     ServiceTicketProcessState,
     ServiceTicketWithDetails,
 } from '@/types';
@@ -204,4 +206,35 @@ export const getUniqueCustomersFromEmails = (emails: Email[]) => {
         }
     });
     return uniqueCustomersArray;
+};
+
+export const mapImpactedObjectsToImpactTableColumns = (
+    input: ImpactedObject[],
+    informCustomersWithIndex: InformedCustomersWithIndex[],
+    showImpactOverride: boolean,
+): ImpactTableColumns[] => {
+    return input
+        .filter((object) => object.subscription_id !== null)
+        .map((object, index) => {
+            const informedCustomers = informCustomersWithIndex[index];
+            const imsCalculatedImpact = object.impact_aggregate;
+            return {
+                subscriptionId: object.subscription_id,
+                subscriptionDescription: object.subscription_description,
+                affectedCustomers: object.related_customers.length + 1,
+                informedCustomers: informedCustomers.informedCustomers.length,
+                imsCalculatedImpact: {
+                    label: imsCalculatedImpact,
+                    sortableValue: getImpactLevelPriority(imsCalculatedImpact),
+                },
+                impactOverride: {
+                    label: object.impact_override,
+                    sortableValue: getImpactLevelPriority(
+                        object.impact_override,
+                    ),
+                },
+                showImpactOverride: showImpactOverride,
+                impactedObjectIndex: index,
+            };
+        });
 };

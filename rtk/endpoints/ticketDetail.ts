@@ -8,6 +8,7 @@ import {
 import {
     CIM_ABORT_TICKET_ENDPOINT,
     CIM_ACCEPT_IMPACT_ENDPOINT,
+    CIM_BULK_OVERRIDE_ENDPOINT,
     CIM_CLOSE_WITHOUT_INFORM_ENDPOINT,
     CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT,
     CIM_RESTART_INFORM_ENDPOINT,
@@ -143,6 +144,45 @@ const ticketDetailApi = orchestratorApi
                     },
                 ],
             }),
+            bulkOverrideImpact: build.mutation<
+                ServiceTicketWithDetails,
+                {
+                    serviceTicketId: string;
+                    subscriptionIds: Set<string>;
+                    impactOverride: string;
+                }
+            >({
+                query: ({
+                    serviceTicketId,
+                    subscriptionIds,
+                    impactOverride,
+                }) => ({
+                    url: `${CIM_PATCH_IMPACT_OVERRIDE_ENDPOINT}/${serviceTicketId}${CIM_BULK_OVERRIDE_ENDPOINT}`,
+                    method: 'PATCH',
+                    body: JSON.stringify({
+                        subscription_ids: Array.from(subscriptionIds),
+                        impact_override: impactOverride,
+                    }),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                }),
+                extraOptions: {
+                    apiName: ApiName.CIM,
+                    baseQueryType: BaseQueryTypes.fetch,
+                },
+                transformResponse: (
+                    response: ServiceTicketWithDetails,
+                ): ServiceTicketWithDetails => {
+                    return response;
+                },
+                invalidatesTags: (result, error, { serviceTicketId }) => [
+                    {
+                        type: CimCacheTags.serviceTickets,
+                        id: serviceTicketId,
+                    },
+                ],
+            }),
             abortTicket: build.mutation<
                 ServiceTicketWithDetails,
                 { serviceTicketId: string }
@@ -250,6 +290,7 @@ const ticketDetailApi = orchestratorApi
 export const {
     useGetTicketDetailQuery,
     useOverrideImpactMutation,
+    useBulkOverrideImpactMutation,
     useAbortTicketMutation,
     useAcceptImpactMutation,
     useRestartOpenRelateMutation,

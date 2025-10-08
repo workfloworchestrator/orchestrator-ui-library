@@ -187,7 +187,7 @@ export interface ImpactedRelatedCustomer {
 
 export interface ImpactedObject {
     impact_override: Impact;
-    subscription_id: string | null;
+    subscription_id: string;
     product_type: string;
     logged_by: string;
     ims_circuits: IMSCircuit[];
@@ -207,7 +207,7 @@ export type SortableColumn<T, V> = {
 export type ImpactColumn = SortableColumn<Impact, number>;
 
 export type ImpactTableColumns = {
-    subscriptionId: string | null;
+    subscriptionId: string;
     subscriptionDescription: string;
     impactOverride: ImpactColumn;
     affectedCustomers: number; //think about 0 or null

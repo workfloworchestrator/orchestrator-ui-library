@@ -71,6 +71,9 @@
                         "infoOnTicketWithNoCustomers": "Please follow the normal procedure to the process this service ticket. This service ticket will be visible by customers in the Networkdashboard for the affected subscriptions even though no email is sent to customers.",
                         "impactOnSubscriptions": "Impact on subscriptions",
                         "acceptImpact": "Accept impact",
+                        "selectAll": "Select all",
+                        "deselectAll": "Deselect all",
+                        "overrideImpacts": "Override impacts",
                         "customersToInform": "Customers to inform",
                         "success": "Success",
                         "error": "Error",
@@ -90,7 +93,12 @@
                             "changeImsImpactToolTip": "Change the IMS calculated impact",
                             "collapse": "Collapse",
                             "expand": "Expand",
-                            "expanded": "Expanded"
+                            "expanded": "Expanded",
+                            "selectForImpactOverride": "Select for impact override",
+                            "successfulImpactOverride": "Impact override successful",
+                            "errorImpactOverride": "Error while overriding impact",
+                            "success": "Success",
+                            "error": "Error"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Customers",

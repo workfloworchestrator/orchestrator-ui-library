@@ -13,7 +13,10 @@ import {
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
-import { toOptionalArrayEntry } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    WfoPencilCompact,
+    toOptionalArrayEntry,
+} from '@orchestrator-ui/orchestrator-ui-components';
 import {
     SubscriptionKeyValueBlock,
     ToastTypes,
@@ -29,6 +32,7 @@ import {
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
 import { SurfBackgroundJobLogs } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfBackgroundJobLogs';
+import { SurfImpactOverrideModal } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfImpactOverrideModal';
 import { acceptImpactEnabledValues } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
 import { useGetSurfConfig } from '@/contexts';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
@@ -63,6 +67,27 @@ export const SurfServiceTicketGeneral = ({
         : ImpactNotificationLevel.NEVER;
     const [acceptImpact, { isLoading }] = useAcceptImpactMutation();
     const { showToastMessage } = useShowToastMessage();
+    const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+    const [overrideModalIsOpen, setOverrideModalIsOpen] = useState(false);
+
+    const enableImpactButtons =
+        !acceptImpactEnabledValues.includes(
+            serviceTicketDetail.process_state,
+        ) || serviceTicketDetail.impacted_objects.length <= 0;
+
+    const isAllSelected =
+        selectedIds.size === serviceTicketDetail.impacted_objects.length;
+
+    const selectAll = () => {
+        const allIds = serviceTicketDetail.impacted_objects.map(
+            (impactedObject) => impactedObject.subscription_id,
+        );
+        if (isAllSelected) {
+            setSelectedIds(new Set<string>());
+        } else {
+            setSelectedIds(new Set(allIds));
+        }
+    };
 
     const handleAcceptImpact = () => {
         acceptImpact({ serviceTicketId: serviceTicketDetail._id })
@@ -307,17 +332,48 @@ export const SurfServiceTicketGeneral = ({
                                 </EuiFlexGroup>
                             </EuiFlexItem>
                             <EuiFlexItem grow={1}>
+                                <EuiFlexGroup gutterSize={'s'}>
+                                    <EuiButton
+                                        size={'s'}
+                                        onClick={selectAll}
+                                        iconType={
+                                            isAllSelected ? 'cross' : 'grid'
+                                        }
+                                        isDisabled={enableImpactButtons}
+                                        isLoading={isLoading}
+                                    >
+                                        {isAllSelected
+                                            ? t('deselectAll')
+                                            : t('selectAll')}
+                                    </EuiButton>
+                                    <EuiButton
+                                        size={'s'}
+                                        fill
+                                        onClick={() => {
+                                            setOverrideModalIsOpen(true);
+                                        }}
+                                        iconType={() => (
+                                            <WfoPencilCompact
+                                                width={16}
+                                                color={'currentColor'}
+                                            />
+                                        )}
+                                        isDisabled={
+                                            enableImpactButtons ||
+                                            selectedIds.size === 0
+                                        }
+                                        isLoading={isLoading}
+                                    >
+                                        {t('overrideImpacts')}
+                                    </EuiButton>
+                                </EuiFlexGroup>
+                            </EuiFlexItem>
+                            <EuiFlexItem grow={1}>
                                 <EuiButton
                                     onClick={handleAcceptImpact}
                                     fill
                                     iconType={'check'}
-                                    isDisabled={
-                                        !acceptImpactEnabledValues.includes(
-                                            serviceTicketDetail.process_state,
-                                        ) ||
-                                        serviceTicketDetail.impacted_objects
-                                            .length <= 0
-                                    }
+                                    isDisabled={enableImpactButtons}
                                     isLoading={isLoading}
                                 >
                                     {t('acceptImpact')}
@@ -328,7 +384,20 @@ export const SurfServiceTicketGeneral = ({
                         <SurfImpactTable
                             serviceTicketDetail={serviceTicketDetail}
                             informCustomersWithIndex={informCustomersWithIndex}
+                            setSelectedIds={setSelectedIds}
+                            selectedIds={selectedIds}
+                            enableImpactOverride={!enableImpactButtons}
                         />
+                        {overrideModalIsOpen && (
+                            <SurfImpactOverrideModal
+                                serviceTicketDetail={serviceTicketDetail}
+                                selectedIds={selectedIds}
+                                setSelectedIds={setSelectedIds}
+                                closeAction={() =>
+                                    setOverrideModalIsOpen(false)
+                                }
+                            />
+                        )}
                     </>
                 )}
             </>

@@ -71,6 +71,9 @@
                         "infoOnTicketWithNoCustomers": "Volg alstublieft de gebruikelijke procedure om dit serviceticket te verwerken. Dit serviceticket zal zichtbaar zijn voor klanten in het Netwerkdashboard voor de getroffen abonnementen, ook al wordt er geen e-mail naar klanten verzonden.",
                         "impactOnSubscriptions": "Impact op subscriptions",
                         "acceptImpact": "Acccepteer impact",
+                        "selectAll": "Selecteer alles",
+                        "deselectAll": "Alles deselecteren",
+                        "overrideImpacts": "Impacts aanpassen",
                         "customersToInform": "Klanten om te informeren",
                         "success": "Succes",
                         "error": "Error",
@@ -90,7 +93,8 @@
                             "changeImsImpactToolTip": "Wijzig de berekende IMS impact",
                             "collapse": "Inklappen",
                             "expand": "Uitklappen",
-                            "expanded": "Uitgeklapt"
+                            "expanded": "Uitgeklapt",
+                            "selectForImpactOverride": "Selecteer voor impact aanpassing"
                         },
                         "subscriptionImpactCustomerTable": {
                             "customers": "Klanten",

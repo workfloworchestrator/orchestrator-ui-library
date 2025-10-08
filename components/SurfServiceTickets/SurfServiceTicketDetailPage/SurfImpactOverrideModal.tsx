@@ -1,48 +1,81 @@
-import React, { useEffect, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
 import { EuiRadioGroup } from '@elastic/eui';
 import {
+    ToastTypes,
     WfoSubmitModal,
     useOrchestratorTheme,
+    useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { useOverrideImpactMutation } from '@/rtk/endpoints/ticketDetail';
+import { useBulkOverrideImpactMutation } from '@/rtk/endpoints/ticketDetail';
 import { Impact, ServiceTicketWithDetails } from '@/types';
 
-export const SurfImpactOverrideModal = ({
-    serviceTicketDetail,
-    impactedObjectIndex,
-    closeAction,
-}: {
+interface SurfImpactOverrideModalProps {
     serviceTicketDetail: ServiceTicketWithDetails;
-    impactedObjectIndex: number;
+    selectedIds: Set<string>;
+    setSelectedIds: React.Dispatch<React.SetStateAction<Set<string>>>;
     closeAction: () => void;
+}
+
+export const SurfImpactOverrideModal: FC<SurfImpactOverrideModalProps> = ({
+    serviceTicketDetail,
+    selectedIds,
+    setSelectedIds,
+    closeAction,
 }) => {
     const t = useTranslations(
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactTable',
     );
-    const impactedObject =
-        serviceTicketDetail.impacted_objects[impactedObjectIndex];
+    const { showToastMessage } = useShowToastMessage();
     const { theme } = useOrchestratorTheme();
 
-    const [overrideImpact, { isSuccess, isLoading }] =
-        useOverrideImpactMutation();
+    const [bulkOverrideImpact, { isSuccess, isLoading }] =
+        useBulkOverrideImpactMutation();
 
-    const initialValue = impactedObject.impact_override;
-    const [value, setValue] = useState<Impact>(initialValue);
+    const initialValue =
+        selectedIds.size <= 1
+            ? serviceTicketDetail.impacted_objects.find(
+                  (impactedObject) =>
+                      impactedObject.subscription_id ===
+                      selectedIds.values().next().value,
+              )
+            : undefined;
+    const initialImpactValue =
+        initialValue?.impact_override || initialValue?.impact_aggregate;
+    const [value, setValue] = useState(initialImpactValue);
 
     const onChange = (newValue: string) => {
         setValue(newValue as Impact);
     };
 
     const handleSubmit = () => {
-        overrideImpact({
-            impactOverride: value,
-            serviceTicket: serviceTicketDetail,
-            impactedObjectIndex: impactedObjectIndex,
-        });
+        if (value) {
+            bulkOverrideImpact({
+                impactOverride: value,
+                serviceTicketId: serviceTicketDetail._id,
+                subscriptionIds: selectedIds,
+            })
+                .unwrap()
+                .then(() => {
+                    showToastMessage(
+                        ToastTypes.SUCCESS,
+                        t('successfulImpactOverride'),
+                        t('success'),
+                    );
+                })
+                .catch((err) => {
+                    showToastMessage(
+                        ToastTypes.ERROR,
+                        t('errorImpactOverride'),
+                        t('error'),
+                    );
+                    console.error(err);
+                });
+        }
+        setSelectedIds(new Set<string>());
     };
 
     const options = Object.values(Impact)
