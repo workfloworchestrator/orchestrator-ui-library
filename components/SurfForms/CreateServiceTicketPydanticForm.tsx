@@ -1,7 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo } from 'react';
 
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { PydanticForm } from 'pydantic-forms';
+import { PydanticForm, PydanticFormSuccessResponse } from 'pydantic-forms';
 import { PydanticFormApiProvider } from 'pydantic-forms';
 
 import {
@@ -15,24 +16,20 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
+import { useCreateTicketMutation } from '@/rtk';
 import { useCimFormMutation } from '@/rtk/endpoints/forms';
-import { ServiceTicketType, ServiceTicketUserInput } from '@/types';
+import {
+    CreateServiceTicketPayload,
+    ServiceTicketType,
+    ServiceTicketUserInput,
+} from '@/types';
 
 type CreateServiceTicketFormProps = {
     formKey: string;
-    handleCreateTicket: (userInputs: ServiceTicketUserInput) => Promise<void>;
-    handleCancel?: () => void;
-};
-
-type OnSuccessCallbackWithResponse = {
-    response: object;
-    [key: string]: unknown;
 };
 
 export function CreateServiceTicketPydanticForm({
     formKey,
-    handleCreateTicket,
-    handleCancel,
 }: CreateServiceTicketFormProps) {
     const [cimForm] = useCimFormMutation();
     const { showToastMessage } = useShowToastMessage();
@@ -44,11 +41,13 @@ export function CreateServiceTicketPydanticForm({
         customTranslations,
     } = useWfoPydanticFormConfig();
 
-    const [isSuccess, setIsSuccess] = useState(false);
-
     const { cimTicketType } = router.query as {
         cimTicketType: ServiceTicketType;
     };
+
+    const [createTicket] = useCreateTicketMutation();
+    const t = useTranslations('cim.serviceTickets');
+    const translate = useCallback((text: string) => t(text), [t]);
 
     const getInitialInput = useMemo(
         () => ({ cim_ticket_type: cimTicketType }),
@@ -63,7 +62,7 @@ export function CreateServiceTicketPydanticForm({
                     .unwrap()
                     .then((data) => {
                         return {
-                            ...data,
+                            data,
                             status: HttpStatus.Ok,
                         };
                     })
@@ -92,33 +91,45 @@ export function CreateServiceTicketPydanticForm({
         [cimForm, getInitialInput, router, showToastMessage],
     );
 
-    const onCancel = () => {
-        if (handleCancel) {
-            handleCancel();
-        } else {
-            router.push(PATH_SERVICE_TICKETS);
-        }
-    };
-
     const onSuccess = useCallback(
-        (_: object, onSuccessCallback: object) => {
-            if (!isSuccess) {
-                setIsSuccess(true);
-                const cimOnSuccessCallback =
-                    onSuccessCallback as OnSuccessCallbackWithResponse;
-                handleCreateTicket(
-                    cimOnSuccessCallback.response as ServiceTicketUserInput,
-                );
-            }
+        (_: object, onSuccessCallback: PydanticFormSuccessResponse) => {
+            const onSuccessData =
+                onSuccessCallback.data as ServiceTicketUserInput;
+
+            const ticket: CreateServiceTicketPayload = {
+                ims_pw_id: onSuccessData.ims_ticket.name ?? null,
+                jira_ticket_id: onSuccessData.jira_ticket.ticket_id,
+                title_nl: onSuccessData.jira_ticket.summary,
+                type: onSuccessData.ticket_type,
+            };
+            createTicket(ticket)
+                .unwrap()
+                .then(() => {
+                    showToastMessage(
+                        ToastTypes.SUCCESS,
+                        translate('toasts.successfullyCreated'),
+                        translate('toasts.success'),
+                    );
+                    router.replace(PATH_SERVICE_TICKETS);
+                })
+                .catch(() => {
+                    showToastMessage(
+                        ToastTypes.ERROR,
+                        translate('toasts.failedToCreate'),
+                        translate('toasts.error'),
+                    );
+                });
             router.replace(PATH_SERVICE_TICKETS);
         },
-        [handleCreateTicket, isSuccess, router],
+        [createTicket, router, showToastMessage, translate],
     );
+
+    const handleCancel = () => router.replace(PATH_SERVICE_TICKETS);
 
     return (
         <PydanticForm
             formKey={formKey}
-            onCancel={onCancel}
+            onCancel={handleCancel}
             onSuccess={onSuccess}
             config={{
                 apiProvider: getCimFormProvider(),
