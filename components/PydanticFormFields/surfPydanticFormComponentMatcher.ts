@@ -37,6 +37,8 @@ enum SurfFieldFormats {
     ACCEPT = 'accept',
 }
 
+const CUSTOMER_FIELD_TITLE = 'Customer';
+
 export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
     (wfoMatchers): PydanticComponentMatcher[] => {
         const customerSelectMatcher: PydanticComponentMatcher = {
@@ -45,10 +47,10 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfCustomerSelect,
             },
-            matcher: ({ type, format }) => {
+            matcher: ({ type, title }) => {
                 return (
                     type === PydanticFormFieldType.STRING &&
-                    (format as string) === SurfFieldFormats.CUSTOMER_ID
+                    title === CUSTOMER_FIELD_TITLE
                 );
             },
         };
@@ -277,7 +279,9 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 Element: SurfIpNetworkField,
             },
             matcher: (field) => {
-                return (field.format as string) === 'ipvanynetwork';
+                return (
+                    (field.format as string) === SurfFieldFormats.IPVANYNETWORK
+                );
             },
         };
 
