@@ -218,7 +218,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
             renderItem: () => (
                 <WfoMenuItemLink
                     path={PATH_AGENT}
-                    translationString="LLM Agent"
+                    translationString="LLM Agent (Beta)"
                     isSelected={router.pathname === PATH_AGENT}
                 />
             ),
@@ -262,7 +262,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
             renderItem: () => (
                 <WfoMenuItemLink
                     path={PATH_SEARCH}
-                    translationString="Search"
+                    translationString="Search (Beta)"
                     isSelected={router.pathname === PATH_SEARCH}
                 />
             ),
