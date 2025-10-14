@@ -37,7 +37,7 @@ import {
 } from '@/constants-surf';
 
 const PATH_SEARCH = '/search';
-const PATH_AGENT = '/agent';
+const PATH_AGENT = '/llm-agent';
 
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
@@ -211,27 +211,14 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
             ),
         },
         {
-            name: 'Search',
-            id: 'ai-search',
-            isSelected: router.pathname === PATH_SEARCH,
-            href: PATH_SEARCH,
-            renderItem: () => (
-                <WfoMenuItemLink
-                    path={PATH_SEARCH}
-                    translationString="Search"
-                    isSelected={router.pathname === PATH_SEARCH}
-                />
-            ),
-        },
-        {
-            name: 'Agent',
+            name: 'LLM Agent',
             id: 'agent',
             isSelected: router.pathname === PATH_AGENT,
             href: PATH_AGENT,
             renderItem: () => (
                 <WfoMenuItemLink
                     path={PATH_AGENT}
-                    translationString="Agent"
+                    translationString="LLM Agent"
                     isSelected={router.pathname === PATH_AGENT}
                 />
             ),
@@ -264,6 +251,19 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_LIR_PREFIXES}
                     translationString="lirPrefixes"
                     isSelected={router.pathname === PATH_LIR_PREFIXES}
+                />
+            ),
+        },
+        {
+            name: 'Search',
+            id: 'ai-search',
+            isSelected: router.pathname === PATH_SEARCH,
+            href: PATH_SEARCH,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SEARCH}
+                    translationString="Search"
+                    isSelected={router.pathname === PATH_SEARCH}
                 />
             ),
         },
