@@ -5,7 +5,7 @@ import { join } from 'lodash';
 import { LoadedPolicy, loadPolicy } from '@open-policy-agent/opa-wasm';
 import {
     WfoAuth,
-    WfoLoading,
+    WfoLogoSpinner,
     useGetOrchestratorConfig,
     useWfoSession,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -117,7 +117,7 @@ export const SurfAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({
         policy.policyLoadingStatus === PolicyLoadingStatus.LOADING ||
         sessionStatus === 'loading'
     ) {
-        return <WfoLoading />;
+        return <WfoLogoSpinner />;
     }
 
     return authActive ? (
