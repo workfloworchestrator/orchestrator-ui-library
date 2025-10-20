@@ -37,7 +37,7 @@ import {
 } from '@/constants-surf';
 
 const PATH_SEARCH = '/search';
-const PATH_AGENT = '/agent';
+const PATH_AGENT = '/llm-agent';
 
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
