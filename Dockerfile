@@ -59,7 +59,7 @@ CMD ["node", "server.js"]
 # NOTE this step only works in the Gitlab pipeline
 # It does not work in Okteto because the pre-built npm
 # artifacts are not available.
-FROM node:18-alpine
+FROM node:22-alpine
 ENV NEXT_TELEMETRY_DISABLED 1
 
 COPY ./.next/standalone /app
