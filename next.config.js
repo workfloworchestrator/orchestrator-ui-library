@@ -18,15 +18,13 @@ if (process.env.TRACING_ENABLED === '1') {
             process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`,
         org: process.env.SENTRY_ORGANIZATION,
         project: process.env.SENTRY_PROJECT,
-        sentryUrl: process.env.SENTRY_URL,
         silent: !process.env.CI,
         reactComponentAnnotation: {
             enabled: true,
         },
         tunnelRoute: '/monitoring',
-        hideSourceMaps: true,
         disableLogger: true,
-        authToken: process.env.SENTRY_AUTH_TOKEN,
+        widenClientFileUpload: true,
         ignore: [],
         dryRun: false,
     });
