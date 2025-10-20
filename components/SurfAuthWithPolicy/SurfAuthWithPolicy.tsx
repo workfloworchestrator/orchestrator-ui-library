@@ -44,6 +44,7 @@ export const SurfAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({
     const { status: sessionStatus, session } = useWfoSession({
         required: authActive,
     });
+
     const [policy, setPolicy] = useState<Policy>({
         loadedPolicy: null,
         policyLoadingStatus: PolicyLoadingStatus.LOADING,
