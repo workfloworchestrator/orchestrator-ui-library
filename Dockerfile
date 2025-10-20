@@ -1,4 +1,4 @@
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 ENV NEXT_TELEMETRY_DISABLED 1
 ARG RANDOM_STRING_FORCE_REBUILD
 
@@ -43,7 +43,7 @@ RUN npm run build
 ####################################
 ### IMAGE FOR OKTETO - BASED ON LATEST PUBLISHED VERSION ON NPM
 
-FROM node:18-alpine AS full-app-build
+FROM node:22-alpine AS full-app-build
 ENV NEXT_TELEMETRY_DISABLED 1
 
 COPY --from=npm-build-stage /app/.next/standalone /app
