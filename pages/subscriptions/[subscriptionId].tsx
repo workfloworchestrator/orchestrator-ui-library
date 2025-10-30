@@ -11,7 +11,6 @@ import {
     getExternalLinksSectionConfig,
     imsRenderFunction,
     ipamRenderFunction,
-    ripeDataRenderFunction,
 } from '@/components';
 
 // Page
@@ -60,7 +59,7 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
             ),
 
             // RIPE
-            writeToRipeDb: ripeDataRenderFunction,
+            // writeToRipeDb: ripeDataRenderFunction, DISABLED BECAUSE OF RATE LIMIT ISSUE
         },
         generalSectionConfigurationOverride: (
             defaultSections,
