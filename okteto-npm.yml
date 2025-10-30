@@ -116,5 +116,5 @@ deploy:
         --set-string env.TRACING_ENABLED="${TRACING_ENABLED:-$DEFAULT_TRACING_ENABLED}"
         --set env.CIM_GRAPHQL_PATH="/cim/graphql"
         --set env.AGENT_URL="https://orchestrator.dev.automation.surf.net/agent"
-        --set-string env.ACTIVATE_PYDANTIC_FORMS="${ACTIVATE_PYDANTIC_FORMS:-false}"
+        --set-string env.ACTIVATE_PYDANTIC_FORMS="${ACTIVATE_PYDANTIC_FORMS:-true}"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui
