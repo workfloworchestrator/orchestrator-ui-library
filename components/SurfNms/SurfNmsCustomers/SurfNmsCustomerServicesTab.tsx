@@ -118,6 +118,7 @@ export const SurfNmsCustomerServicesTab: FC<
         note: {
             columnType: ColumnType.DATA,
             label: t('note'),
+            width: '270px',
             renderData: (value, row) => (
                 <WfoSubscriptionNoteEdit
                     subscriptionId={row.subscriptionId}
