@@ -28,10 +28,12 @@ import { EmailServiceTicketPayload, EmailType } from '@/types';
 
 type SendEmailsPydanticFormProps = {
     formKey: string;
+    formId: string;
 };
 
 export function SendEmailsPydanticForm({
     formKey,
+    formId,
 }: SendEmailsPydanticFormProps) {
     const [cimForm] = useCimFormMutation();
     const { showToastMessage } = useShowToastMessage();
@@ -174,6 +176,7 @@ export function SendEmailsPydanticForm({
     return (
         <PydanticForm
             formKey={formKey}
+            formId={formId}
             onCancel={handleCancel}
             onSuccess={onSuccess}
             config={{

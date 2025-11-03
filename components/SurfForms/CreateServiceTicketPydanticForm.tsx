@@ -26,10 +26,12 @@ import {
 
 type CreateServiceTicketFormProps = {
     formKey: string;
+    formId: string;
 };
 
 export function CreateServiceTicketPydanticForm({
     formKey,
+    formId,
 }: CreateServiceTicketFormProps) {
     const [cimForm] = useCimFormMutation();
     const { showToastMessage } = useShowToastMessage();
@@ -129,6 +131,7 @@ export function CreateServiceTicketPydanticForm({
     return (
         <PydanticForm
             formKey={formKey}
+            formId={formId}
             onCancel={handleCancel}
             onSuccess={onSuccess}
             config={{

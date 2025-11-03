@@ -25,6 +25,7 @@ export const SurfServiceTicketNewEmailPage = () => {
                 />
                 <SendEmailsPydanticForm
                     formKey={`${newEmailType}_ticket_form`}
+                    formId={newEmailType}
                 />
             </EuiFlexItem>
         </EuiFlexGroup>
