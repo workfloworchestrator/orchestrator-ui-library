@@ -29,7 +29,7 @@ include:
     file: gitlab-jobs/deploy-merge-deployment-request.yml
 
 build app:
-  image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:22.17
+  image: git.ia.surfsara.nl:443/netdev/automation/dependency_proxy/containers/node:22.20
   script:
     - echo "Build application ($APP_NAME:$APP_VERSION)"
     - apt update && apt -y install jq
