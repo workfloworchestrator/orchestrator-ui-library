@@ -42,6 +42,9 @@ export const supportedProductTags: string[] = [
     ProductTag.IPBGP,
 ];
 
+// These product tags show NMS data from the newer ports backend
+const betaPortTags: string[] = [ProductTag.LP, ProductTag.LR];
+
 export const SurfNmsServicesDetailPage = () => {
     const router = useRouter();
     const subscriptionId = router.query.subscriptionId as string;
@@ -53,9 +56,14 @@ export const SurfNmsServicesDetailPage = () => {
     const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
         subscriptionId,
     });
+
     const shouldShowPortTab =
         data?.subscription.product.tag &&
         supportedProductTags.includes(data.subscription.product.tag);
+
+    const isBetaPortTag =
+        data?.subscription.product.tag &&
+        betaPortTags.includes(data.subscription.product.tag);
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',
@@ -71,7 +79,9 @@ export const SurfNmsServicesDetailPage = () => {
         useGetPlannedWorkForServiceQuery({
             subscriptionIds: [subscriptionId],
         });
+
     const groupedPlannedWork = nmsPlannedWorkGroupMapper(plannedWorkData ?? []);
+
     const plannedWorkCount =
         groupedPlannedWork.actualWork.length +
         groupedPlannedWork.upcomingWork.length;
@@ -79,6 +89,7 @@ export const SurfNmsServicesDetailPage = () => {
     const onSelectedTabChanged = (tab: ServiceDetailTab) => {
         setActiveTab(tab);
     };
+
     const subscriptionDetail = data?.subscription;
 
     if (isError) {
@@ -93,9 +104,7 @@ export const SurfNmsServicesDetailPage = () => {
         return <h1>Unknown subscriptionId: {subscriptionId}</h1>;
     }
 
-    const hiddenTabs = shouldShowPortTab
-        ? []
-        : [ServiceDetailTab.PORTS_BETA, ServiceDetailTab.PORTS];
+    const hiddenTabs = shouldShowPortTab ? [] : [ServiceDetailTab.PORTS];
 
     return (
         <>
@@ -133,6 +142,7 @@ export const SurfNmsServicesDetailPage = () => {
                         hiddenTabs={hiddenTabs}
                         onChangeTab={onSelectedTabChanged}
                     />
+
                     {activeTab === ServiceDetailTab.SERVICE_CONFIGURATION && (
                         <TreeProvider>
                             <WfoSubscriptionDetailTree
@@ -161,16 +171,16 @@ export const SurfNmsServicesDetailPage = () => {
                             isLoading={isPlannedWorkLoading}
                         />
                     )}
-                    {activeTab === ServiceDetailTab.PORTS && (
-                        <SurfNmsServicesDetailPorts
-                            subscriptionId={subscriptionId}
-                        />
-                    )}
-                    {activeTab === ServiceDetailTab.PORTS_BETA && (
-                        <SurfNmsServicesDetailPortsNew
-                            subscriptionId={subscriptionId}
-                        />
-                    )}
+                    {activeTab === ServiceDetailTab.PORTS &&
+                        (isBetaPortTag ? (
+                            <SurfNmsServicesDetailPortsNew
+                                subscriptionId={subscriptionId}
+                            />
+                        ) : (
+                            <SurfNmsServicesDetailPorts
+                                subscriptionId={subscriptionId}
+                            />
+                        ))}
                     {activeTab === ServiceDetailTab.WORKFLOWS && (
                         <WfoProcessesTimeline
                             subscriptionDetailProcesses={
