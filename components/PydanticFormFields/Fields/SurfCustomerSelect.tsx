@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { useTranslations } from 'next-intl';
-import type { PydanticFormControlledElement } from 'pydantic-forms';
+import { PydanticFormControlledElement, useGetForm } from 'pydantic-forms';
 
 import {
     WfoReactSelect,
@@ -15,6 +15,9 @@ export const SurfCustomerSelect: PydanticFormControlledElement = ({
     disabled,
 }) => {
     const t = useTranslations();
+    const reactHookForm = useGetForm();
+    const initialCustomerId = reactHookForm.getValues('customer_id');
+
     const { data: customerOptions, isLoading } = useGetCustomersQuery();
 
     const options = customerOptions
@@ -22,7 +25,9 @@ export const SurfCustomerSelect: PydanticFormControlledElement = ({
               label: customer.fullname,
               value: customer.customerId,
           }))
-        : [];
+        : initialCustomerId
+          ? [{ label: 'Loading', value: initialCustomerId }]
+          : [];
 
     return (
         <WfoReactSelect

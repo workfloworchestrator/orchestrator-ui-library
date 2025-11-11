@@ -60,3 +60,5 @@ export const findSelectedLength = (
 ) => {
     return lengthOptions.find((option) => option.value === desiredPrefixlen);
 };
+
+export const CUSTOMER_ID_FIELD = 'customer_id';

@@ -1,7 +1,6 @@
 export * from './SurfCustomerSelect';
 export * from './SurfLocationSelect';
 export * from './SurfImsNodeIdSelect';
-export * from './SurfContactPersonField';
 export * from './SurfImsPortIdSelect';
 export * from './SurfVlan';
 export * from './SurfSubscriptionIdSelect';
@@ -14,3 +13,4 @@ export * from './SurfFileUploadField';
 export * from './SurfIpPrefixField';
 export * from './SurfIpNetworkField';
 export * from './SurfAcceptField';
+export * from './SurfContactEmailPhoneField';

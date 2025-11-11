@@ -4,9 +4,11 @@ import {
     PydanticFormFieldType,
 } from 'pydantic-forms';
 
+import { SurfContactEmailPhoneField } from '@/components/PydanticFormFields/Fields/SurfContactEmailPhoneField';
+import { SurfContactNameField } from '@/components/PydanticFormFields/Fields/SurfContactNameField';
+
 import {
     SurfAcceptField,
-    SurfContactPersonField,
     SurfCustomerSelect,
     SurfDropdownField,
     SurfFileUploadField,
@@ -83,16 +85,43 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
-        const contactPersonField: PydanticComponentMatcher = {
-            id: 'SurfContactPersonField',
+        const contactPersonNameField: PydanticComponentMatcher = {
+            id: 'SurfContactNameField',
             ElementMatch: {
                 isControlledElement: true,
-                Element: SurfContactPersonField,
+                Element: SurfContactNameField,
             },
-            matcher: ({ id, type }) => {
+            matcher: ({ format, type }) => {
                 return (
-                    type === PydanticFormFieldType.OBJECT &&
-                    id === 'contact_persons'
+                    type === PydanticFormFieldType.STRING &&
+                    (format as string) === 'contactPersonName'
+                );
+            },
+        };
+
+        const contactPersonEmailField: PydanticComponentMatcher = {
+            id: 'SurfContactEmailField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfContactEmailPhoneField,
+            },
+            matcher: ({ format, type }) => {
+                return (
+                    type === PydanticFormFieldType.STRING &&
+                    (format as string) === 'email'
+                );
+            },
+        };
+
+        const contactPersonPhoneField: PydanticComponentMatcher = {
+            id: 'SurfContactPhoneField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfContactEmailPhoneField,
+            },
+            matcher: ({ title, type }) => {
+                return (
+                    type === PydanticFormFieldType.STRING && title === 'Phone'
                 );
             },
         };
@@ -290,7 +319,9 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             customerSelectMatcher,
             locationSelectMatcher,
             imsNodeSelectMatcher,
-            contactPersonField,
+            contactPersonNameField,
+            contactPersonEmailField,
+            contactPersonPhoneField,
             subscriptionSummaryMatcher,
             imsPortIdSelectMatcher,
             subscriptionIdSelectMatcher,
