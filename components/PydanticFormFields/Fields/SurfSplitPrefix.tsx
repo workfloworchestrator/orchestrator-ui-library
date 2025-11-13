@@ -5,8 +5,10 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import { EuiFlexItem, EuiSpacer, EuiTitle } from '@elastic/eui';
-import { splitPrefixStyling } from '@orchestrator-ui/orchestrator-ui-components';
-import { Option } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    Option,
+    splitPrefixStyling,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     getMinOptionPrefixLength,
@@ -20,7 +22,7 @@ import {
     getPrefixLengths,
     toLengthOptions,
 } from '@/components/PydanticFormFields/Fields/helper';
-import { useFreeSubnetsQuery } from '@/rtk/endpoints/ipam';
+import { useSubnetsQuery } from '@/rtk/endpoints/ipam';
 
 interface SurfSplitPrefixProps {
     id: string;
@@ -65,7 +67,7 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
 
     const [subnets, setSubnets] = useState<string[]>([]);
     const [desiredPrefixlen, setDesiredPrefixlen] = useState<number>();
-    const { data, isFetching } = useFreeSubnetsQuery(
+    const { data, isFetching } = useSubnetsQuery(
         {
             subnet: defaultSubnet,
             netmask: defaultFormattedprefixLenFromSplit,
@@ -83,7 +85,7 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
             setSubnets([]);
         }
         if (data) {
-            const filteredSubnets = data.filter(
+            const filteredSubnets = data.subnets.filter(
                 (x: string) =>
                     parseInt(x.split('/')[1], 10) === desiredPrefixlen,
             );

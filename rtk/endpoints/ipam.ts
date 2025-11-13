@@ -9,6 +9,12 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { IPAM_SUBNETS_ENDPOINT } from '@/constants-surf';
+
+interface SubnetsResponse {
+    subnets: string[];
+}
+
 const ipamApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         prefixFilters: build.query<IpPrefix[], void>({
@@ -50,9 +56,28 @@ const ipamApi = orchestratorApi.injectEndpoints({
                 baseQueryType: BaseQueryTypes.fetch,
             },
         }),
+        subnets: build.query<
+            SubnetsResponse,
+            { subnet: string; netmask: number; prefixLen: number | undefined }
+        >({
+            query: ({ subnet, netmask, prefixLen }) => ({
+                url: `${IPAM_SUBNETS_ENDPOINT}/${subnet}/${netmask}/${prefixLen}`,
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            }),
+            extraOptions: {
+                baseQueryType: BaseQueryTypes.fetch,
+            },
+        }),
     }),
     overrideExisting: true,
 });
 
-export const { usePrefixFiltersQuery, useIpBlocksQuery, useFreeSubnetsQuery } =
-    ipamApi;
+export const {
+    usePrefixFiltersQuery,
+    useIpBlocksQuery,
+    useFreeSubnetsQuery,
+    useSubnetsQuery,
+} = ipamApi;
