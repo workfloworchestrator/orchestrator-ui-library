@@ -9,10 +9,10 @@ import {
 } from '@elastic/eui';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServicesPort } from '@/components';
 import { NmsServiceProductBlock, ProductBlockName } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
+import { SurfNmsServicesPort } from './SurfNmsServicesPort';
 
 interface NmsServiceProductBlockProps {
     productBlock: NmsServiceProductBlock;
@@ -25,12 +25,12 @@ interface EsiWrapperProps {
 }
 
 const EsiWrapper: FC<EsiWrapperProps> = ({ title, children }) => {
-    const { esiWrapperTitleStyles, esiWrapperStyles } =
+    const { containerWrapperTitleStyles, containerWrapperStyles } =
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
     return (
-        <EuiPanel paddingSize="none" css={esiWrapperStyles}>
+        <EuiPanel paddingSize="none" css={containerWrapperStyles}>
             <EuiPanel
-                css={esiWrapperTitleStyles}
+                css={containerWrapperTitleStyles}
                 paddingSize="s"
                 hasShadow={false}
             >
@@ -47,12 +47,13 @@ const EsiWrapper: FC<EsiWrapperProps> = ({ title, children }) => {
 export const SurfNmsServicesPortGroup: FC<NmsServiceProductBlockProps> = ({
     productBlock,
 }) => {
-    const { servicePortGroupStyle, nonWrapperStyles } =
-        useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
+    const { containerGroupStyle, nonWrapperStyles } = useWithOrchestratorTheme(
+        getSurfNmsServicesPortStyles,
+    );
     const { title, productBlockName, children } = productBlock;
 
     const servicesPorts = (
-        <EuiFlexGroup gutterSize="s" css={servicePortGroupStyle}>
+        <EuiFlexGroup gutterSize="s" css={containerGroupStyle}>
             {children.map((child: NmsServiceProductBlock) => (
                 <EuiFlexItem key={child.id}>
                     <SurfNmsServicesPort key={child.id} productBlock={child} />

@@ -7,15 +7,15 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
-    SurfNmsServicesPortGroup,
     flattenESIs,
     getEsis,
     getSaps,
     mapProductBlockInstanceValuesToNmsProductBlocks,
 } from '@/components';
-import { useGetPortsForServiceQuery } from '@/rtk/endpoints/portsForService';
+import { useGetPortsForServiceQuery } from '@/rtk/endpoints/nmsServiceProductBlocks';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
+import { SurfNmsServicesPortGroup } from './SurfNmsServicesPortGroup';
 
 export type SurfNmsChassisDetailPortsProps = {
     subscriptionId: string;

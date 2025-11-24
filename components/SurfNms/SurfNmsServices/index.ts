@@ -1,2 +1,2 @@
-export * from './SurfNmsServicesDetailPage';
+export * from './SurfNmsServiceDetailPage';
 export * from './SurfNmsServicesListPage';

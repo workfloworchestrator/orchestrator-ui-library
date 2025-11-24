@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from 'react';
+import React from 'react';
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -26,23 +26,28 @@ import {
 import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { NmsServiceStatus } from '@/types';
 
-export type SurfNmsPortSubscriptionProps = {
+import { NmsNestedPortComponentType } from '../types';
+import { SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
+import { NmsPortDetail } from './SurfNmsPortDetailTabs';
+
+export interface SurfNmsPortDetailPortCardProps {
     portSubscriptionId: string;
     title: string;
-    vlanrange: string | null;
+    vlanRange: string | null;
     abbreviation: string;
     portMode: string;
-    children: ReactNode;
-};
+    type: NmsNestedPortComponentType.PORT_CARD;
+    ports: NmsPortDetail[];
+}
 
-export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
+export const SurfNmsPortDetailPortCard = ({
     portSubscriptionId,
     title,
-    vlanrange,
+    vlanRange,
     abbreviation,
     portMode,
-    children,
-}) => {
+    ports,
+}: SurfNmsPortDetailPortCardProps) => {
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
@@ -56,14 +61,22 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
             ),
         },
         { field: t('mode'), value: portMode },
-        { field: t('vlanId'), value: vlanrange },
+        { field: t('vlanId'), value: vlanRange },
     ];
+
     return (
-        <EuiFlexItem key={portSubscriptionId}>
+        <EuiFlexItem
+            key={portSubscriptionId}
+            css={{
+                width: '530px',
+            }}
+            grow={false}
+        >
             <EuiPanel
                 paddingSize="none"
                 color="subdued"
                 hasShadow={false}
+                grow={false}
                 css={{
                     border: `solid 1px ${theme.colors.lightShade}`,
                 }}
@@ -129,7 +142,7 @@ export const SurfNmsPortSubscription: FC<SurfNmsPortSubscriptionProps> = ({
                     />
                 </div>
                 <EuiSpacer size="m" />
-                {children}
+                <SurfNmsServicePortTabs ports={ports} />
             </EuiPanel>
         </EuiFlexItem>
     );

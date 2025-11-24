@@ -23,7 +23,6 @@ import {
 import {
     SurfKeyValueProductBlockSection,
     SurfNmsServiceStatusBadge,
-    SurfNmsServicesPortTabs,
     getNmsFieldValue,
     isPort,
 } from '@/components';
@@ -31,6 +30,7 @@ import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
 import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
+import { SurfNmsServicesPortTabs } from './SurfNmsServicesPortTabs';
 
 interface SurfNmsServicePortProps {
     productBlock: NmsServiceProductBlock;

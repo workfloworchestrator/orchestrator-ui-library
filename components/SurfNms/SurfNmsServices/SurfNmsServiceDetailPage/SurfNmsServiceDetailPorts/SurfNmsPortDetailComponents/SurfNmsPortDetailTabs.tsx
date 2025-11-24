@@ -4,10 +4,8 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import { EuiPanel, EuiSpacer, EuiTab, EuiTabs } from '@elastic/eui';
-import {
-    RenderableFieldValue,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import type { RenderableFieldValue } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     SurfKeyValueProductBlockSection,
@@ -18,21 +16,21 @@ import { NmsServiceStatus } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
 
-export type SurfNmsServicesPortTab = {
+export type NmsPortDetail = {
     id: number;
-    node: string;
-    interface: string;
-    physicalPort: string;
-    connector: string;
-    fiberType: string;
-    patch: string;
+    node?: string;
+    interface?: string;
+    physicalPort?: string;
+    connector?: string;
+    fiberType?: string;
+    patch?: string;
 };
 
-export type SurfNmsServicesPortTabsProps = {
-    ports: SurfNmsServicesPortTab[];
-};
+interface SurfNmsPortDetailTabsProps {
+    ports: NmsPortDetail[];
+}
 
-export const SurfNmsServicesPortTabs: FC<SurfNmsServicesPortTabsProps> = ({
+export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
     ports,
 }) => {
     const t = useTranslations('nms.services.ports');

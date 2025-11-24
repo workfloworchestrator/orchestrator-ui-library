@@ -24,6 +24,7 @@ export enum ProductTag {
     L3VPN = 'L3VPN',
     IPS = 'IPS',
     IPBGP = 'IPBGP',
+    NSILP = 'NSILP',
 }
 
 // Incomplete list, only the workflows that need to be hardcoded in the UI

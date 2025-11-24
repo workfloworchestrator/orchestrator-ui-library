@@ -20,15 +20,15 @@ import {
 import {
     ServiceDetailTab,
     SurfNmsServiceDetailGeneral,
+    SurfNmsServiceDetailPorts,
     SurfNmsServiceDetailTabs,
     SurfNmsServiceStatusBadge,
     SurfNmsServicesDetailPlannedWork,
-    SurfNmsServicesDetailPorts,
-    SurfNmsServicesDetailPortsNew,
+    SurfNmsServicesDetailPortsDEPRECATED,
     SurfRealTimeSpeed,
     nmsPlannedWorkGroupMapper,
 } from '@/components';
-import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServicesDetailPage/styles';
+import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/styles';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
 import { NmsServiceStatus, ProductTag } from '@/types';
@@ -40,12 +40,18 @@ export const supportedProductTags: string[] = [
     ProductTag.L3VPN,
     ProductTag.IPS,
     ProductTag.IPBGP,
+    ProductTag.NSILP,
 ];
 
 // These product tags show NMS data from the newer ports backend
-const betaPortTags: string[] = [ProductTag.LP, ProductTag.LR];
+const betaPortTags: string[] = [
+    ProductTag.LP,
+    ProductTag.LR,
+    ProductTag.L2VPN,
+    ProductTag.NSILP,
+];
 
-export const SurfNmsServicesDetailPage = () => {
+export const SurfNmsServiceDetailPage = () => {
     const router = useRouter();
     const subscriptionId = router.query.subscriptionId as string;
 
@@ -173,11 +179,11 @@ export const SurfNmsServicesDetailPage = () => {
                     )}
                     {activeTab === ServiceDetailTab.PORTS &&
                         (isBetaPortTag ? (
-                            <SurfNmsServicesDetailPortsNew
+                            <SurfNmsServiceDetailPorts
                                 subscriptionId={subscriptionId}
                             />
                         ) : (
-                            <SurfNmsServicesDetailPorts
+                            <SurfNmsServicesDetailPortsDEPRECATED
                                 subscriptionId={subscriptionId}
                             />
                         ))}

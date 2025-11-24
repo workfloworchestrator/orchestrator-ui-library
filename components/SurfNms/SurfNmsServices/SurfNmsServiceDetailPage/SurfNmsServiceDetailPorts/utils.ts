@@ -6,8 +6,10 @@ import {
     ProductBlockName,
 } from '@/types';
 
-import { NestedStructure } from './mapFlatStructureToNestedStructure';
+import { NmsProductBlockType } from './types';
+import type { NmsNestedProductBlock } from './types';
 
+/* DEPRECATED */
 const portTypes = [ProductBlockName.SP, ProductBlockName.IRB];
 
 export const isPort = (productBlock: NmsServiceProductBlock): boolean =>
@@ -130,30 +132,35 @@ export const flattenESIs = (
     });
 };
 
-export const getFromNestedStructure = <T>(
-    nestedStructure: NestedStructure<T> | undefined,
-    typeProp: keyof NestedStructure<T>,
-    path: string[],
-): NestedStructure<T> | undefined => {
-    if (!nestedStructure) {
-        return undefined;
-    }
+/* END DEPRECATED */
 
-    const children = nestedStructure.children;
-
-    const foundNestedObject = children.find(
-        (child) => child[typeProp] === path[0],
+export const getNestedProductBlockByAbsoluteTypePath = (
+    nmsNestedProductBlock: NmsNestedProductBlock,
+    typePath: NmsProductBlockType[],
+): NmsNestedProductBlock | undefined => {
+    const currentType = typePath.shift();
+    const nestedObject = nmsNestedProductBlock.productBlocks.find(
+        (productBlock) => productBlock.type === currentType,
     );
 
-    if (!foundNestedObject) {
-        return undefined;
+    if (typePath.length > 0 && nestedObject) {
+        return getNestedProductBlockByAbsoluteTypePath(nestedObject, typePath);
+    } else {
+        return nestedObject;
     }
+};
 
-    if (path.length === 1) {
-        return foundNestedObject;
-    }
-
-    const nextPaths = path.slice(1);
-
-    return getFromNestedStructure<T>(foundNestedObject, typeProp, nextPaths);
+export const getNestedProductBlocksByType = (
+    nmsNestedProductBlock: NmsNestedProductBlock,
+    type: NmsProductBlockType,
+): NmsNestedProductBlock[] => {
+    return nmsNestedProductBlock.productBlocks
+        .map((productBlock) => {
+            if (productBlock.type === type) {
+                return productBlock;
+            } else {
+                return getNestedProductBlocksByType(productBlock, type);
+            }
+        })
+        .flat();
 };

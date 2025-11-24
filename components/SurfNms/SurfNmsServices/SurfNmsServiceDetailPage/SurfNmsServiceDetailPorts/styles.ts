@@ -18,20 +18,17 @@ export const getSurfNmsServicesPortStyles = ({
     });
 
     const portGroupStyle = css({
-        display: 'grid',
-        gridTemplateColumns: `repeat(2, 1fr)`,
-        gridAutoFlow: 'dense',
         gap: theme.size.base,
-        [`@media (min-width: ${theme.breakpoint.xxl}px)`]: {
-            gridTemplateColumns: `repeat(3, 1fr)`,
-        },
-        [`@media (min-width: ${theme.breakpoint.s * 4}px)`]: {
-            gridTemplateColumns: `repeat(4, 1fr)`,
-        },
+        alignItems: 'flex-start',
+        flexWrap: 'wrap',
+        display: 'flex',
     });
 
     const portGroupContentStyle = css({
         padding: theme.size.s,
+        gap: theme.size.m,
+        flexWrap: 'wrap',
+        display: 'flex',
     });
 
     const portContentStyle = css({
@@ -40,7 +37,7 @@ export const getSurfNmsServicesPortStyles = ({
         gap: theme.size.m,
     });
 
-    const esiWrapperTitleStyles = css({
+    const containerWrapperTitleStyles = css({
         height: theme.base * 3,
         borderBottomLeftRadius: 0,
         borderBottomRightRadius: 0,
@@ -51,19 +48,21 @@ export const getSurfNmsServicesPortStyles = ({
         alignItems: 'center',
     });
 
-    const esiWrapperStyles = css(
-        isDarkThemeActive && {
-            boxShadow: `${toSecondaryColor(
-                theme.colors.primary,
-            )} 0px 0px 0px 2px`,
-        },
-    );
+    const containerWrapperStyles = css({
+        ...(isDarkThemeActive && {
+            boxShadow: `${toSecondaryColor(theme.colors.primary)} 0px 0px 0px 2px`,
+        }),
+        display: 'flex',
+        flexWrap: 'wrap',
+        flexDirection: 'column',
+        flexGrow: 0,
+    });
 
     const nonWrapperStyles = css({
         paddingTop: theme.base * 3.5,
     });
 
-    const esiGroupStyle = css({
+    const containerGroupStyle = css({
         paddingInline: theme.size.s,
         paddingBottom: theme.size.s,
     });
@@ -84,18 +83,26 @@ export const getSurfNmsServicesPortStyles = ({
         border: `1px solid ${theme.colors.lightShade}`,
     });
 
+    const containerTitleStyles = css({
+        maxWidth: '500px',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
+    });
+
     return {
         euiTabStyle,
         euiPanelStyle,
         portGroupStyle,
         portGroupContentStyle,
         portContentStyle,
-        esiWrapperStyles,
-        esiWrapperTitleStyles,
+        containerWrapperStyles,
+        containerWrapperTitleStyles,
         nonWrapperStyles,
-        servicePortGroupStyle: esiGroupStyle,
+        containerGroupStyle,
         tabContainerStyle,
         portGeneralInfoStyles,
+        containerTitleStyles,
         nmsServicesPortStyles,
     };
 };

@@ -5,6 +5,15 @@ import {
 } from '@/types';
 
 import {
+    NmsNestedProductBlock,
+    NmsProductBlockInstanceValues,
+    NmsProductBlockType,
+} from './types';
+import {
+    getNestedProductBlockByAbsoluteTypePath,
+    getNestedProductBlocksByType,
+} from './utils';
+import {
     flattenESIs,
     getEsis,
     getNmsFieldValue,
@@ -20,6 +29,24 @@ const mockSubscriptionInstance = {
         fullname: 'mock-customer-fullname',
         shortcode: 'mock-customer-shortcode',
     },
+};
+
+export const createNestedProductBlock = (
+    type: NmsProductBlockType = NmsProductBlockType.UNKNOWN,
+    subProductBlocks: NmsNestedProductBlock[] = [],
+    instanceValues: Partial<NmsProductBlockInstanceValues> = {},
+): NmsNestedProductBlock => {
+    return {
+        id: 'dummyId',
+        parent: 'dummyParent',
+        tags: [],
+        type,
+        productBlocks: subProductBlocks,
+        productBlockInstanceValues: {
+            type: NmsProductBlockType.UNKNOWN,
+            ...instanceValues,
+        } as NmsProductBlockInstanceValues,
+    };
 };
 
 const productBlocks: NmsServiceProductBlock[] = [
@@ -91,7 +118,7 @@ const productBlocks: NmsServiceProductBlock[] = [
     },
 ];
 
-describe('Product Block Utilities', () => {
+describe('DEPRECATED Product Block Utilities', () => {
     // Complete mock product block instance for testing
     const mockProductBlockInstance: NmsServiceProductBlockInstance = {
         id: 0,
@@ -283,5 +310,99 @@ describe('Product Block Utilities', () => {
             const result = flattenESIs(mockESIs);
             expect(result).toEqual(expectedOutput);
         });
+    });
+});
+
+describe('getNestedProductBlockByType', () => {
+    const mockNestedProductBlock = createNestedProductBlock(
+        NmsProductBlockType.SUBSCRIPTION,
+        [
+            createNestedProductBlock(NmsProductBlockType.CUSTOMER, [
+                createNestedProductBlock(NmsProductBlockType.PRODUCT),
+            ]),
+            createNestedProductBlock(NmsProductBlockType.PORT),
+        ],
+    );
+
+    it('should find a direct child block', () => {
+        const typePath = [NmsProductBlockType.CUSTOMER];
+        const result = getNestedProductBlockByAbsoluteTypePath(
+            mockNestedProductBlock,
+            typePath,
+        );
+
+        expect(result).toBeDefined();
+        expect(result?.type).toBe(NmsProductBlockType.CUSTOMER);
+    });
+
+    it('should find a nested block two levels deep', () => {
+        const typePath = [
+            NmsProductBlockType.CUSTOMER,
+            NmsProductBlockType.PRODUCT,
+        ];
+        const result = getNestedProductBlockByAbsoluteTypePath(
+            mockNestedProductBlock,
+            typePath,
+        );
+
+        expect(result).toBeDefined();
+        expect(result?.type).toBe(NmsProductBlockType.PRODUCT);
+    });
+
+    it('should return undefined when path does not exist', () => {
+        const typePath = [
+            NmsProductBlockType.CUSTOMER,
+            NmsProductBlockType.UNKNOWN,
+        ];
+        const result = getNestedProductBlockByAbsoluteTypePath(
+            mockNestedProductBlock,
+            typePath,
+        );
+
+        expect(result).toBeUndefined();
+    });
+});
+
+describe('getNestedProductBlcksByType', () => {
+    const mockNestedProductBlock = createNestedProductBlock(
+        NmsProductBlockType.SUBSCRIPTION,
+        [
+            createNestedProductBlock(NmsProductBlockType.CUSTOMER, [
+                createNestedProductBlock(NmsProductBlockType.PRODUCT),
+                createNestedProductBlock(NmsProductBlockType.PRODUCT, [
+                    createNestedProductBlock(NmsProductBlockType.PORT, [
+                        createNestedProductBlock(NmsProductBlockType.VC, [
+                            createNestedProductBlock(
+                                NmsProductBlockType.PORT,
+                                [],
+                            ),
+                        ]),
+                    ]),
+                ]),
+            ]),
+            createNestedProductBlock(NmsProductBlockType.PORT, [], {
+                type: NmsProductBlockType.PORT,
+                subscriptionInstanceId: 'subId-port-2',
+                title: 'Port 2',
+                portMode: 'mode-2',
+                imsCircuitId: 'ims-2',
+            }),
+        ],
+    );
+
+    it('should find all port blocks from different levels', () => {
+        const result = getNestedProductBlocksByType(
+            mockNestedProductBlock,
+            NmsProductBlockType.PORT,
+        );
+        expect(result.length).toBe(2);
+    });
+
+    it('should return empty array when for no results', () => {
+        const result = getNestedProductBlocksByType(
+            mockNestedProductBlock,
+            'FAKE_TYPE' as NmsProductBlockType,
+        );
+        expect(result).toEqual([]);
     });
 });
