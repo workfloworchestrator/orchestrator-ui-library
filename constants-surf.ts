@@ -64,4 +64,4 @@ export const PATH_METRICS_PORT_STATUS = 'port-status';
 export const PATH_METRICS_TRAFFIC = 'traffic';
 // RIPE
 export const RIPE_BASE_PATH = '/surf/ripe';
-export const RIPE_INETNUM_PATH = `${RIPE_BASE_PATH}/inet/:ipam_prefix_id`;
+export const RIPE_INETNUM_PATH = `${RIPE_BASE_PATH}/inet`;

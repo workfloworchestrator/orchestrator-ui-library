@@ -6,6 +6,7 @@ import {
     ValueOverrideFunction,
     WfoErrorWithMessage,
     WfoExpandableField,
+    WfoLoading,
     mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -20,7 +21,7 @@ export type SurfRipeDataProps = {
 
 export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, prefixId }) => {
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
-    const [getRipeDataForRange, { data, error }] =
+    const [getRipeDataForRange, { data, error, isLoading }] =
         useLazyGetRipeDataForRangeQuery();
 
     if (typeof value !== 'boolean') {
@@ -38,10 +39,11 @@ export const SurfRipeData: FC<SurfRipeDataProps> = ({ value, prefixId }) => {
             title={<EuiBadge>{value.toString()}</EuiBadge>}
             onExpandedChange={handleExpandChange}
         >
+            {isLoading && <WfoLoading />}
             {error && (
                 <WfoErrorWithMessage error={mapRtkErrorToWfoError(error)} />
             )}
-            {data && <SurfRipeKeyValueTable data={data.attributes.attribute} />}
+            {data && <SurfRipeKeyValueTable ripeData={data} />}
         </WfoExpandableField>
     );
 };

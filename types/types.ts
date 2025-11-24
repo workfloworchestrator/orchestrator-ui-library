@@ -774,22 +774,8 @@ export type NmsCustomerPort = {
 };
 
 // RIPE Proxy
-export type RipeLink = {
-    type: string;
-    href: string;
-};
 
-export type RipeKeyValue = {
-    name: string;
-    value: string;
-    link: RipeLink | undefined;
-};
-
-export type RipeData = {
-    attributes: {
-        attribute: RipeKeyValue[];
-    };
-};
+export type RipeData = Record<string, string | string[]>;
 
 export enum AlarmServerity {
     NOT_CLASSIFIED = 'not_classified',

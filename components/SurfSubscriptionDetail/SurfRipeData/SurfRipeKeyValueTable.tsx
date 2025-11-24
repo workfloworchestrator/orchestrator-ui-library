@@ -1,37 +1,37 @@
 import React, { FC } from 'react';
 
-import { EuiLink } from '@elastic/eui';
 import {
     WfoKeyValueTable,
     WfoKeyValueTableDataType,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { RipeKeyValue } from '@/types';
+import { RipeData } from '@/types';
 
 export type SurfRipeKeyValueTableProps = {
-    data: RipeKeyValue[];
+    ripeData: RipeData;
 };
 
 export const SurfRipeKeyValueTable: FC<SurfRipeKeyValueTableProps> = ({
-    data,
+    ripeData,
 }) => {
-    const keyValues: WfoKeyValueTableDataType[] = data.map((ripeKeyValue) => {
-        if (ripeKeyValue.link?.href) {
-            return {
-                key: ripeKeyValue.name,
-                value: (
-                    <EuiLink href={ripeKeyValue.link.href} target="_blank">
-                        {ripeKeyValue.value}
-                    </EuiLink>
-                ),
-            };
-        }
+    const keyValues: WfoKeyValueTableDataType[] = Object.entries(ripeData).map(
+        (ripeData) => {
+            const key = ripeData[0];
+            const value = ripeData[1];
 
-        return {
-            key: ripeKeyValue.name,
-            value: ripeKeyValue.value,
-        };
-    });
+            if (Array.isArray(value)) {
+                return {
+                    key: key,
+                    value: value.join(', '),
+                };
+            }
+
+            return {
+                key,
+                value,
+            };
+        },
+    );
 
     return (
         <>
