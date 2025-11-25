@@ -227,6 +227,13 @@ export const getLightPathPortComponents = (
     };
 };
 
+const getL2VPNPortComponents = (
+    nmsNestedProductBlock: NmsNestedProductBlock,
+    notePad: NotePad = {},
+): NmsNestedPortComponent | undefined => {
+    return getLightPathPortComponents(nmsNestedProductBlock, notePad);
+};
+
 export const mapNestedProductBlockToNestedComponent = (
     nmsNestedProductBlock?: NmsNestedProductBlock,
 ): NmsNestedPortComponent | undefined => {
@@ -239,10 +246,12 @@ export const mapNestedProductBlockToNestedComponent = (
         productInfo &&
         (productInfo.tag === 'LR' ||
             productInfo.tag === 'LP' ||
-            productInfo.tag === 'NSILP' ||
-            productInfo.tag === 'L2VPN')
+            productInfo.tag === 'NSILP')
     ) {
         return getLightPathPortComponents(nmsNestedProductBlock);
+    } else if (productInfo && productInfo.tag === 'L2VPN') {
+        // L2VPN handling can be added here in the future
+        return getL2VPNPortComponents(nmsNestedProductBlock);
     }
 
     return undefined;

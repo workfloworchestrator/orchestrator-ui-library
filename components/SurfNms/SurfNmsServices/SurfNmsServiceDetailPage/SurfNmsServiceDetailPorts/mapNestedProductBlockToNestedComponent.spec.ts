@@ -63,7 +63,7 @@ describe('getLightPathPortComponents', () => {
     // ----------------------------------------------------------
     // VC block → CONTAINER
     // ----------------------------------------------------------
-    it('handles VC block', () => {
+    it('handles VC block, it defaults to VC if title is missing', () => {
         const vcComponentBlock: NmsNestedPortComponent = {
             type: NmsNestedPortComponentType.CONTAINER,
             componentProps: {
@@ -86,7 +86,6 @@ describe('getLightPathPortComponents', () => {
             vcComponentBlock,
         );
 
-        // Defaults to VC if title is missing
         const vcComponentBlock2: NmsNestedPortComponent = {
             type: NmsNestedPortComponentType.CONTAINER,
             componentProps: {
