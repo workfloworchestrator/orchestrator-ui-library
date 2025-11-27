@@ -20,7 +20,9 @@ export const SurfServiceTicketCreatePage = () => {
     return (
         <>
             <WfoContentHeader
-                title={`${t('newServiceTicket')} - ${capitalize(cimTicketType)}`}
+                title={`${t('newServiceTicket')} - ${capitalize(
+                    cimTicketType,
+                )}`}
             />
 
             <EuiPanel>

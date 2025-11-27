@@ -1,17 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { FC, ReactNode, createContext } from 'react';
 
 import { SurfConfig } from '@/types';
 
 export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
-    const [surfConfig] = useState(initialSurfConfig);
-
-    return {
-        surfConfig,
-    };
+    return { surfConfig: initialSurfConfig };
 };
 
-const emptySurfConfig: SurfConfig = {
+export const emptySurfConfig: SurfConfig = {
     cimApiBaseUrl: '',
     imsBaseUrl: '',
     federationGraphqlEndpoint: '',

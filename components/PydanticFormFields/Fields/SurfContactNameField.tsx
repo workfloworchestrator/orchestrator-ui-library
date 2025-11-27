@@ -70,7 +70,9 @@ export const SurfContactNameField = ({
                 selectedOptions={selectedOption ? [selectedOption] : []}
                 onChange={handleContactNameChange}
                 onCreateOption={handleCreateOption}
-                customOptionText={`${t('add')} {searchValue} ${t('customOptionText')}`}
+                customOptionText={`${t('add')} {searchValue} ${t(
+                    'customOptionText',
+                )}`}
                 data-testid={`${pydanticFormField.id}-contact-person-select`}
                 isClearable
             />

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
+import _ from 'lodash';
 import { SessionProvider } from 'next-auth/react';
 import { NextAdapter } from 'next-query-params';
-import App, { AppContext, AppInitialProps, AppProps } from 'next/app';
+import App, { AppContext, AppProps } from 'next/app';
 import Head from 'next/head';
 import { QueryParamProvider } from 'use-query-params';
 
@@ -19,8 +20,10 @@ import {
     OrchestratorConfigProvider,
     StoreProvider,
     WfoErrorBoundary,
+    WfoLogoSpinner,
     WfoToastsList,
     defaultOrchestratorTheme,
+    emptyOrchestratorConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
@@ -31,7 +34,10 @@ import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
 } from '@/configuration';
-import { SurfConfigProvider } from '@/contexts/SurfConfigContext';
+import {
+    SurfConfigProvider,
+    emptySurfConfig,
+} from '@/contexts/SurfConfigContext';
 import { SurfErrorMonitoringProvider } from '@/contexts/SurfErrorMonitoringProvider';
 import { startPageOverrides } from '@/pages/index';
 import { subscriptionDetailOverrides } from '@/pages/subscriptions/[subscriptionId]';
@@ -45,15 +51,25 @@ type AppOwnProps = {
     surfConfig: SurfConfig | null;
 };
 
-function CustomApp({
-    Component,
-    pageProps,
-    orchestratorConfig,
-    surfConfig,
-}: AppProps & AppOwnProps) {
+function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
     const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
         ColorModes.LIGHT,
     );
+
+    const { orchestratorConfig, surfConfig } = pageProps;
+    const [orchestratorLoadedConfig, setOrchestratorLoadedConfig] =
+        useState<OrchestratorConfig>();
+    const [surfLoadedConfig, setSurfLoadedConfig] = useState<SurfConfig>();
+
+    useEffect(() => {
+        if (!_.isEqual(orchestratorConfig, emptyOrchestratorConfig)) {
+            setOrchestratorLoadedConfig(orchestratorConfig);
+        }
+
+        if (!_.isEqual(surfConfig, emptySurfConfig)) {
+            setSurfLoadedConfig(surfConfig);
+        }
+    }, [orchestratorConfig, surfConfig]);
 
     const handleThemeSwitch = (newThemeMode: EuiThemeColorMode) => {
         setThemeMode(newThemeMode);
@@ -77,23 +93,23 @@ function CustomApp({
     const customApis = [
         {
             apiName: ApiName.CIM,
-            apiBaseUrl: surfConfig?.cimApiBaseUrl ?? '',
+            apiBaseUrl: surfLoadedConfig?.cimApiBaseUrl ?? '',
         },
         {
             apiName: ApiName.GRAPHQL_CIM,
-            apiBaseUrl: surfConfig?.cimGraphqlEndpoint ?? '',
+            apiBaseUrl: surfLoadedConfig?.cimGraphqlEndpoint ?? '',
         },
         {
             apiName: ApiName.GRAPHQL_FEDERATION,
-            apiBaseUrl: surfConfig?.federationGraphqlEndpoint ?? '',
+            apiBaseUrl: surfLoadedConfig?.federationGraphqlEndpoint ?? '',
         },
         {
             apiName: ApiName.GRAPHQL_NMS_PARSER,
-            apiBaseUrl: surfConfig?.nmsParserGraphqlEndpoint ?? '',
+            apiBaseUrl: surfLoadedConfig?.nmsParserGraphqlEndpoint ?? '',
         },
         {
             apiName: ApiName.NMS,
-            apiBaseUrl: surfConfig?.nmsApiBaseUrl ?? '',
+            apiBaseUrl: surfLoadedConfig?.nmsApiBaseUrl ?? '',
         },
     ];
 
@@ -102,14 +118,19 @@ function CustomApp({
         startPage: startPageOverrides,
     };
 
+    if (!orchestratorLoadedConfig || !surfLoadedConfig)
+        return <WfoLogoSpinner />;
+
     return (
         <WfoErrorBoundary>
             <OrchestratorConfigProvider
-                initialOrchestratorConfig={orchestratorConfig}
+                initialOrchestratorConfig={orchestratorLoadedConfig}
             >
-                <SurfConfigProvider initialOrchestratorConfig={surfConfig}>
+                <SurfConfigProvider
+                    initialOrchestratorConfig={surfLoadedConfig}
+                >
                     <StoreProvider
-                        initialOrchestratorConfig={orchestratorConfig}
+                        initialOrchestratorConfig={orchestratorLoadedConfig}
                         orchestratorComponentOverride={
                             orchestratorComponentOverride
                         }
@@ -173,20 +194,15 @@ function CustomApp({
     );
 }
 
-CustomApp.getInitialProps = async (
-    context: AppContext,
-): Promise<AppOwnProps & AppInitialProps> => {
-    const ctx = await App.getInitialProps(context);
-    const isServerside = typeof window === 'undefined';
-
-    // The orchestratorConfig and surfConfig are only available on the server
-    // in environment variables.
+CustomApp.getInitialProps = async (context: AppContext) => {
+    const appProps = await App.getInitialProps(context);
     return {
-        ...ctx,
-        orchestratorConfig: isServerside
-            ? getInitialOrchestratorConfig()
-            : null,
-        surfConfig: isServerside ? getInitialSurfConfig() : null,
+        ...appProps,
+        pageProps: {
+            ...appProps.pageProps,
+            orchestratorConfig: getInitialOrchestratorConfig(),
+            surfConfig: getInitialSurfConfig(),
+        },
     };
 };
 
