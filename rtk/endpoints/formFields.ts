@@ -93,6 +93,7 @@ const formFieldsApi = orchestratorApi.injectEndpoints({
             extraOptions: {
                 baseQueryType: BaseQueryTypes.fetch,
             },
+            forceRefetch: () => true,
         }),
         freePortsByNodeSubscriptionIdAndSpeed: build.query<
             ImsPort[],
