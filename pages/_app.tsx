@@ -62,11 +62,14 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
     const [surfLoadedConfig, setSurfLoadedConfig] = useState<SurfConfig>();
 
     useEffect(() => {
-        if (!_.isEqual(orchestratorConfig, emptyOrchestratorConfig)) {
+        if (
+            orchestratorConfig &&
+            !_.isEqual(orchestratorConfig, emptyOrchestratorConfig)
+        ) {
             setOrchestratorLoadedConfig(orchestratorConfig);
         }
 
-        if (!_.isEqual(surfConfig, emptySurfConfig)) {
+        if (surfConfig && !_.isEqual(surfConfig, emptySurfConfig)) {
             setSurfLoadedConfig(surfConfig);
         }
     }, [orchestratorConfig, surfConfig]);
@@ -195,13 +198,17 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
 }
 
 CustomApp.getInitialProps = async (context: AppContext) => {
+    const isServerside = typeof window === 'undefined';
     const appProps = await App.getInitialProps(context);
+
     return {
         ...appProps,
         pageProps: {
             ...appProps.pageProps,
-            orchestratorConfig: getInitialOrchestratorConfig(),
-            surfConfig: getInitialSurfConfig(),
+            orchestratorConfig: isServerside
+                ? getInitialOrchestratorConfig()
+                : null,
+            surfConfig: isServerside ? getInitialSurfConfig() : null,
         },
     };
 };
