@@ -16,6 +16,7 @@ import {
     PAGE_SIZES_INCLUDING_SHOW_ALL,
     PATH_SUBSCRIPTIONS,
     Pagination,
+    ProductLifecycleStatus,
     SortOrder,
     TableColumnKeys,
     WfoDataSorting,
@@ -24,7 +25,6 @@ import {
     WfoStatusColorField,
     WfoTable,
     WfoTableColumnConfig,
-    ipamStates,
     parseDate,
     useGetCustomersWithSubscriptionCountQuery,
     useGetWorkflowOptionsQuery,
@@ -43,6 +43,7 @@ import {
     IpPrefixSubscription,
     IpPrefixSubscriptionListItem,
     IpamState,
+    ipamStates,
 } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils';
 import {
@@ -82,7 +83,7 @@ export const SurfLirPrefixesList = ({
     const { theme } = useOrchestratorTheme();
     const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
     const { data: workflowOptions, isFetching: workflowOptionsLoading } =
-        useGetWorkflowOptionsQuery();
+        useGetWorkflowOptionsQuery(ProductLifecycleStatus.ACTIVE);
     const ipPrefixProductId = workflowOptions?.startOptions.find(
         (workflowOption) =>
             workflowOption.productTag === IP_PREFIX_PRODUCT_TYPE,

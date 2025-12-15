@@ -1,8 +1,4 @@
-import {
-    IpPrefix,
-    ipamStates,
-} from '@orchestrator-ui/orchestrator-ui-components';
-
+import { IpPrefix, ipamStates } from '@/types';
 import { IpPrefixSubscription, IpamState, LirPrefixFilter } from '@/types';
 
 export const familyFullName = [

@@ -1,13 +1,16 @@
 import {
     BaseQueryTypes,
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    orchestratorApi,
+} from '@orchestrator-ui/orchestrator-ui-components';
+
+import {
     ImsNode,
     ImsPort,
-    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     NodeSubscriptionOption,
     NodeSubscriptionOptionsResult,
     VlanRange,
-    orchestratorApi,
-} from '@orchestrator-ui/orchestrator-ui-components';
+} from '@/types';
 
 const LOCATION_CODES_ENDPOINT = 'surf/crm/location_codes';
 const CONTACT_PERSONS_ENDPOINT = 'surf/crm/contacts';
@@ -33,6 +36,7 @@ const nodeSubscriptionsQuery = `query NodeSubscriptions(
 export interface ContactPerson {
     name: string;
     email: string;
+    phone: string;
 }
 
 const formFieldsApi = orchestratorApi.injectEndpoints({

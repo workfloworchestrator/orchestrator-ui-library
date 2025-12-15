@@ -1,4 +1,3 @@
-import { IpBlock, IpPrefix } from '@orchestrator-ui/orchestrator-ui-components';
 import {
     IPAM_FREE_SUBNETS_ENDPOINT,
     IPAM_IP_BLOCKS_ENDPOINT,
@@ -10,6 +9,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { IPAM_SUBNETS_ENDPOINT } from '@/constants-surf';
+import { IpBlock, IpPrefix } from '@/types';
 
 interface SubnetsResponse {
     subnets: string[];

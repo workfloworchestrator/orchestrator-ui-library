@@ -3,9 +3,12 @@ import React, { useEffect, useRef } from 'react';
 import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
 
 import { EuiFieldText } from '@elastic/eui';
-import { useContactPersonsQuery } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { CUSTOMER_ID_FIELD } from '@/components/PydanticFormFields/Fields/helper';
+import {
+    ContactPerson,
+    useContactPersonsQuery,
+} from '@/rtk/endpoints/formFields';
 
 export const SurfContactEmailPhoneField = ({
     pydanticFormField,
@@ -21,7 +24,7 @@ export const SurfContactEmailPhoneField = ({
         getValues(contactPersonsField) || watch(contactPersonsField) || '';
     const prevContactNameRef = useRef(contactName);
 
-    const contactFieldType =
+    const contactFieldType: keyof ContactPerson =
         (pydanticFormField.format as string) === 'email' ? 'email' : 'phone';
 
     const { data } = useContactPersonsQuery(
@@ -37,7 +40,10 @@ export const SurfContactEmailPhoneField = ({
                 (contact) => contact.name === contactName,
             );
             if (matchedContact) {
-                onChange(matchedContact[contactFieldType] ?? '');
+                const contactFieldValue = contactFieldType
+                    ? matchedContact[contactFieldType]
+                    : '';
+                onChange(contactFieldValue ?? '');
             }
             prevContactNameRef.current = contactName;
         }

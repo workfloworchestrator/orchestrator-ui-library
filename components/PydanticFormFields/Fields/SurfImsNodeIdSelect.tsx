@@ -6,8 +6,9 @@ import type { PydanticFormControlledElement } from 'pydantic-forms';
 import {
     WfoError,
     WfoReactSelect,
-    useImsNodesQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { useImsNodesQuery } from '@/rtk/endpoints/formFields';
 
 import { getUniformsProps } from './helper';
 

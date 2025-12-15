@@ -5,10 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import { EuiFlexItem, EuiSpacer, EuiTitle } from '@elastic/eui';
-import {
-    Option,
-    splitPrefixStyling,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { Option } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     getMinOptionPrefixLength,
@@ -23,6 +20,8 @@ import {
     toLengthOptions,
 } from '@/components/PydanticFormFields/Fields/helper';
 import { useSubnetsQuery } from '@/rtk/endpoints/ipam';
+
+import { splitPrefixStyling } from './styles';
 
 interface SurfSplitPrefixProps {
     id: string;

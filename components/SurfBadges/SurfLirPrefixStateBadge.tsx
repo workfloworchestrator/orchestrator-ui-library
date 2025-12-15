@@ -2,11 +2,10 @@ import React, { FC } from 'react';
 
 import {
     WfoBadge,
-    ipamStates,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { IpamState } from '@/types';
+import { IpamState, ipamStates } from '@/types';
 
 export type SurfLirPrefixStateBadgeProps = {
     state: IpamState;

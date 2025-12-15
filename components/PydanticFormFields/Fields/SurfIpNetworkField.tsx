@@ -3,12 +3,11 @@ import React, { useEffect, useState } from 'react';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
 
 import { EuiFormRow } from '@elastic/eui';
-import {
-    getCommonFormFieldStyles,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfSplitPrefix } from '@/components/PydanticFormFields';
+
+import { getCommonFormFieldStyles } from './styles';
 
 export enum IpVersion {
     'IPv4',

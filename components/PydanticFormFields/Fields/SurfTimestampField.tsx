@@ -1,15 +1,23 @@
 import React from 'react';
 
-import moment from 'moment-timezone';
+import moment, { Moment } from 'moment-timezone';
 import { PydanticFormControlledElementProps } from 'pydantic-forms';
 
 import { EuiDatePicker } from '@elastic/eui';
-import {
-    localMomentToUtcTimestamp,
-    utcTimestampToLocalMoment,
-} from '@orchestrator-ui/orchestrator-ui-components';
 
 const DATEPICKER_INTERVAL = 15;
+
+const utcTimestampToLocalMoment = (utc_timestamp: number) => {
+    // Convert UTC timestamp to localized Moment object
+    return moment
+        .unix(utc_timestamp)
+        .tz(moment.tz.guess() ?? 'Europe/Amsterdam');
+};
+
+const localMomentToUtcTimestamp = (local_moment: Moment) => {
+    // Convert localized Moment object to UTC timestamp
+    return local_moment.unix();
+};
 
 export const SurfTimestampField = ({
     onChange,

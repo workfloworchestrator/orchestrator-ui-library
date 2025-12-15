@@ -1,6 +1,5 @@
 import {
     BaseQueryTypes,
-    IpPrefix,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
@@ -11,7 +10,7 @@ import {
     IPAM_PREFIX_SUBSCRIPTIONS_PATH,
     LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
 } from '@/constants-surf';
-import { IpPrefixSubscription } from '@/types';
+import { IpPrefix, IpPrefixSubscription } from '@/types';
 
 const lirPrefixApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({

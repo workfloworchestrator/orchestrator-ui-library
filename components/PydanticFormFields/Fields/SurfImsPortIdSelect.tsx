@@ -6,15 +6,14 @@ import { useGetFieldDataStorage } from 'pydantic-forms';
 
 import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
 import { css } from '@emotion/react';
-import type {
-    NodeSubscriptionOption,
-    Option,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import type { Option } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoReactSelect } from '@orchestrator-ui/orchestrator-ui-components';
+
 import {
-    WfoReactSelect,
     useFreePortsByNodeSubscriptionIdAndSpeedQuery,
     useGetNodeSubscriptionOptionsQuery,
-} from '@orchestrator-ui/orchestrator-ui-components';
+} from '@/rtk/endpoints/formFields';
+import type { NodeSubscriptionOption } from '@/types';
 
 import { getUniformsProps } from './helper';
 

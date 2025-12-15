@@ -8,7 +8,8 @@ import {
     SubscriptionStatus,
     WorkflowTarget,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { ProductTag } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { ProductTag } from '@/types';
 
 import {
     getPortMode,

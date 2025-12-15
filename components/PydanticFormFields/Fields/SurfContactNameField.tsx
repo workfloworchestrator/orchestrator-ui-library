@@ -4,7 +4,8 @@ import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
 import { useTranslations } from 'use-intl';
 
 import { EuiComboBox, EuiComboBoxOptionOption } from '@elastic/eui';
-import { useContactPersonsQuery } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { useContactPersonsQuery } from '@/rtk/endpoints/formFields';
 
 export const SurfContactNameField = ({
     pydanticFormField,

@@ -4,10 +4,9 @@ import { TranslationValues, useTranslations } from 'next-intl';
 import { PydanticFormControlledElementProps } from 'pydantic-forms';
 
 import { EuiCheckbox, EuiFlexItem, EuiText } from '@elastic/eui';
-import {
-    getAcceptFieldStyles,
-    useWithOrchestratorTheme,
-} from '@orchestrator-ui/orchestrator-ui-components';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { getAcceptFieldStyles } from './styles';
 
 interface AcceptState {
     checks: { [index: number]: boolean };

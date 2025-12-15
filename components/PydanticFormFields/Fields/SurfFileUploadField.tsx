@@ -6,11 +6,12 @@ import { PydanticFormControlledElementProps } from 'pydantic-forms';
 
 import { EuiFilePicker, EuiFormRow, EuiText } from '@elastic/eui';
 import {
-    getCommonFormFieldStyles,
     useOrchestratorTheme,
     useUploadFileMutation,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+import { getCommonFormFieldStyles } from './styles';
 
 const cimUrlPath = '/cim';
 
