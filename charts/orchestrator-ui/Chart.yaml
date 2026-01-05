@@ -5,5 +5,5 @@ name: orchestrator-ui
 version: v1.3.2-dev
 dependencies:
   - name: surf-common
-    version: 0.1.5
+    version: 0.2.0
     repository: "oci://charts.automation.surf.net"
