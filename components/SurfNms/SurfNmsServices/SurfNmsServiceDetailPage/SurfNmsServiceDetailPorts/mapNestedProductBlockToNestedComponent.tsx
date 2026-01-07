@@ -39,7 +39,7 @@ export const getLightPathPortComponents = (
     const addNestedComponents = () => {
         return nmsNestedProductBlock.productBlocks
             .map((childBlock) =>
-                getLightPathPortComponents(childBlock, notePad),
+                getLightPathPortComponents(childBlock, { ...notePad }),
             )
             .filter((component) => component !== undefined);
     };
@@ -195,6 +195,7 @@ export const getLightPathPortComponents = (
         case NmsProductBlockType.PORT: {
             // We build a PORT_CARD for the service port
             // if there is no parent AGGREGATED_SERVICE_PORT
+
             if (!notePad.porCardCreated) {
                 const portDetail = getPortDetail(nmsNestedProductBlock);
                 return {
@@ -216,6 +217,33 @@ export const getLightPathPortComponents = (
             }
             break;
         }
+
+        case NmsProductBlockType.IRB: {
+            // IRBs are always directly inside a port card. They have no parent aggsp, msc or sp
+            return {
+                type: NmsNestedPortComponentType.PORT_CARD,
+                componentProps: {
+                    type: NmsNestedPortComponentType.PORT_CARD,
+                    portSubscriptionId:
+                        nmsNestedProductBlock.productBlockInstanceValues
+                            .portSubscriptionIds || '',
+                    title: nmsNestedProductBlock.productBlockInstanceValues
+                        .title,
+                    vlanRange: notePad.vlanRange || '',
+                    abbreviation: notePad.customerAbbreviation || '',
+                    portMode:
+                        nmsNestedProductBlock.productBlockInstanceValues
+                            .portMode,
+                    ports: [
+                        {
+                            id: 123,
+                            node: 'IRB NODE NAME',
+                        },
+                    ],
+                },
+                nestedComponents: addNestedComponents(),
+            };
+        }
     }
 
     return {
@@ -231,7 +259,14 @@ const getL2VPNPortComponents = (
     nmsNestedProductBlock: NmsNestedProductBlock,
     notePad: NotePad = {},
 ): NmsNestedPortComponent | undefined => {
-    return getLightPathPortComponents(nmsNestedProductBlock, notePad);
+    return getLightPathPortComponents(nmsNestedProductBlock, { ...notePad });
+};
+
+const getL3VPNPortComponents = (
+    nmsNestedProductBlock: NmsNestedProductBlock,
+    notePad: NotePad = {},
+): NmsNestedPortComponent | undefined => {
+    return getLightPathPortComponents(nmsNestedProductBlock, { ...notePad });
 };
 
 export const mapNestedProductBlockToNestedComponent = (
@@ -250,8 +285,11 @@ export const mapNestedProductBlockToNestedComponent = (
     ) {
         return getLightPathPortComponents(nmsNestedProductBlock);
     } else if (productInfo && productInfo.tag === 'L2VPN') {
-        // L2VPN handling can be added here in the future
+        // Specific L2VPN handling can be added here in the future
         return getL2VPNPortComponents(nmsNestedProductBlock);
+    } else if (productInfo && productInfo.tag === 'L3VPN') {
+        // Specific L3VPN handling can be added here in the future
+        return getL3VPNPortComponents(nmsNestedProductBlock);
     }
 
     return undefined;

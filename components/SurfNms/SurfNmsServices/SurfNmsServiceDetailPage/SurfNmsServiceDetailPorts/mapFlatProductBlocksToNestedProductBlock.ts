@@ -127,6 +127,22 @@ const getProductBlockInstanceValues = (
                 ] as string,
                 vlanrange: keyValuePairs['vlanrange'] as string,
             };
+        case NmsProductBlockType.SAPSS:
+            return {
+                type: NmsProductBlockType.SAPSS,
+                subscriptionInstanceId: keyValuePairs[
+                    'subscriptionInstanceId'
+                ] as string,
+                asn: keyValuePairs['asn'] as number,
+            };
+        case NmsProductBlockType.SAP_PB:
+            return {
+                type: NmsProductBlockType.SAP_PB,
+                subscriptionInstanceId: keyValuePairs[
+                    'subscriptionInstanceId'
+                ] as string,
+                title: keyValuePairs['title'] as string,
+            };
         case NmsProductBlockType.PORT:
             return {
                 type: NmsProductBlockType.PORT,
@@ -136,6 +152,18 @@ const getProductBlockInstanceValues = (
                 title: keyValuePairs['title'] as string,
                 portMode: keyValuePairs['portMode'] as string,
                 imsCircuitId: keyValuePairs['imsCircuitId'] as string,
+            };
+        case NmsProductBlockType.IRB:
+            return {
+                type: NmsProductBlockType.IRB,
+                subscriptionInstanceId: keyValuePairs[
+                    'subscriptionInstanceId'
+                ] as string,
+                portSubscriptionIds: keyValuePairs[
+                    'portSubscriptionIds'
+                ] as string,
+                title: keyValuePairs['title'] as string,
+                portMode: keyValuePairs['portMode'] as string,
             };
         case NmsProductBlockType.IMS:
             return {
