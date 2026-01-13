@@ -372,7 +372,9 @@
         "createLirPrefix": "Create",
         "freeIpPrefix": "Free space - generated",
         "filterByPrefix": "Filter by prefix",
-        "search": "Search"
+        "search": "Search",
+        "selectAll": "Select all",
+        "removeAll": "Remove all"
     },
     "subscriptions": {
         "detail": {

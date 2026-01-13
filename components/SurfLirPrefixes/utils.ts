@@ -14,34 +14,32 @@ export const familyFullName = [
 export const filterIpPrefixSubscriptionsByStateOrRootPrefix = (
     rootPrefixFilters: LirPrefixFilter[],
     prefixStateFilters: LirPrefixFilter[],
-    ipPrefixSubscriptions?: IpPrefixSubscription[],
+    ipPrefixSubscriptions: IpPrefixSubscription[] = [],
 ) => {
-    const filteredByStates = ipPrefixSubscriptions?.filter((item) =>
+    if (prefixStateFilters.length === 0 || rootPrefixFilters.length === 0) {
+        return [];
+    }
+    const filteredByStates = ipPrefixSubscriptions.filter((item) =>
         prefixStateFilters.some(
             (filter) => item.state === ipamStates.indexOf(filter.name),
         ),
     );
     if (rootPrefixFilters.length === 0) {
-        return filteredByStates ?? [];
-    } else {
-        return (
-            filteredByStates?.filter((item) =>
-                rootPrefixFilters.some((filter) => item.parent === filter.name),
-            ) ?? []
-        );
+        return filteredByStates;
     }
+    return filteredByStates.filter((item) =>
+        rootPrefixFilters.some((filter) => item.parent === filter.name),
+    );
 };
 
 export const getRootPrefixesFilters = (
     ipamFilters: IpPrefix[] | undefined,
-): LirPrefixFilter[] => {
-    return (
-        ipamFilters?.map((ipPrefix) => ({
-            name: ipPrefix.prefix,
-            selected: true,
-            count: 0,
-        })) || [{ name: '', selected: false, count: 0 }]
-    );
+): LirPrefixFilter[] | undefined => {
+    return ipamFilters?.map((ipPrefix) => ({
+        name: ipPrefix.prefix,
+        selected: true,
+        count: 0,
+    }));
 };
 
 export const getPrefixStatesFromIpamStates = () =>
@@ -49,7 +47,10 @@ export const getPrefixStatesFromIpamStates = () =>
         .filter((state) => state)
         .map((state) => ({
             name: state ?? '',
-            selected: state === ipamStates[IpamState.ALLOCATED],
+            selected: [
+                ipamStates[IpamState.ALLOCATED],
+                ipamStates[IpamState.FREE],
+            ].includes(state),
             count: 0,
         }));
 

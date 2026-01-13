@@ -367,7 +367,9 @@
         "createLirPrefix": "Maak",
         "freeIpPrefix": "Vrije ruimte - gegenereerd",
         "filterByPrefix": "Filter op prefix",
-        "search": "Zoek"
+        "search": "Zoek",
+        "selectAll": "Selecteer alles",
+        "removeAll": "Deselecteer alles"
     },
     "subscriptions": {
         "detail": {

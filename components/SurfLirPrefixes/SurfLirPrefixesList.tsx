@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -110,31 +110,6 @@ export const SurfLirPrefixesList = ({
         ],
     };
 
-    const getCustomerFromId = (customerId: string) => {
-        const customer = customers?.find(
-            (customer) => customer.customerId === customerId,
-        );
-        return customer;
-    };
-
-    const CustomerIdToName = ({ customerId }: { customerId: string }) => {
-        if (!customers) {
-            return <EuiLoadingSpinner />;
-        }
-
-        const customer = getCustomerFromId(customerId);
-
-        return customer ? (
-            <EuiText size="s">
-                <p>{customer.fullname}</p>
-            </EuiText>
-        ) : (
-            <EuiText size="s" color={theme.colors.darkShade}>
-                <p>N/A</p>
-            </EuiText>
-        );
-    };
-
     const CreateOrViewLirPrefixLink = ({
         subscriptionId,
         ipPrefixSubscription,
@@ -164,139 +139,170 @@ export const SurfLirPrefixesList = ({
         );
     };
 
-    const columns: WfoTableColumnConfig<IpPrefixSubscriptionListItem> = {
-        statusColor: {
-            columnType: ColumnType.CONTROL,
-            disableDefaultCellStyle: true,
-            width: '4px',
-            renderControl: (row) => {
-                return (
+    const columns = useMemo<WfoTableColumnConfig<IpPrefixSubscriptionListItem>>(
+        () => ({
+            statusColor: {
+                columnType: ColumnType.CONTROL,
+                disableDefaultCellStyle: true,
+                width: '4px',
+                renderControl: (row) => (
                     <WfoStatusColorField
                         color={getColorForState(
                             lirPrefixColorMappings,
                             row.state,
                         )}
                     />
-                );
+                ),
             },
-        },
-        prefix: {
-            columnType: ColumnType.DATA,
-            label: t('prefix'),
-            width: '150px',
-            isSortable: true,
-            renderData: (value) => value.label,
-        },
-        prefixLen: {
-            columnType: ColumnType.DATA,
-            label: t('prefixLen'),
-            width: '50px',
-            isSortable: true,
-            renderData: (value) => '/' + value,
-        },
-        customerId: {
-            columnType: ColumnType.DATA,
-            label: t('customer'),
-            width: '325px',
-            renderData: (value) => <CustomerIdToName customerId={value} />,
-        },
-        description: {
-            columnType: ColumnType.DATA,
-            label: t('description'),
-            width: '300px',
-            isSortable: true,
-            renderData: (value) => (value ? value : t('freeIpPrefix')),
-        },
-        state: {
-            columnType: ColumnType.DATA,
-            label: t('state'),
-            width: '125px',
-            isSortable: true,
-            renderData: (value) => <SurfLirPrefixStateBadge state={value} />,
-        },
-        subscriptionId: {
-            columnType: ColumnType.DATA,
-            label: t('subscriptionId'),
-            width: '100px',
-            isSortable: true,
-            renderData: (value, object) => (
-                <CreateOrViewLirPrefixLink
-                    subscriptionId={value}
-                    ipPrefixSubscription={object}
-                />
-            ),
-        },
-        family: {
-            columnType: ColumnType.DATA,
-            label: t('family'),
-            width: '60px',
-            isSortable: true,
-            renderData: (value) => familyFullName[value] || value,
-        },
-        parent: {
-            columnType: ColumnType.DATA,
-            label: t('parent'),
-            width: '150px',
-            isSortable: true,
-            renderData: (value) => value.label,
-        },
-        startDate: {
-            columnType: ColumnType.DATA,
-            label: t('startDate'),
-            width: '100px',
-            isSortable: true,
-            renderData: (value) => (
-                <WfoDateTime
-                    dateOrIsoString={parseDate(
-                        value * LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
-                    )}
-                />
-            ),
-        },
-    };
-
-    const mappedData = mapApiLirPrefixResultToLirPrefixListItems(
-        filteredPrefixSubscriptions,
+            prefix: {
+                columnType: ColumnType.DATA,
+                label: t('prefix'),
+                width: '150px',
+                isSortable: true,
+                renderData: (value) => value.label,
+            },
+            prefixLen: {
+                columnType: ColumnType.DATA,
+                label: t('prefixLen'),
+                width: '50px',
+                isSortable: true,
+                renderData: (value) => '/' + value,
+            },
+            customerId: {
+                columnType: ColumnType.DATA,
+                label: t('customer'),
+                width: '325px',
+                renderData: (value) => <CustomerIdToName customerId={value} />,
+            },
+            description: {
+                columnType: ColumnType.DATA,
+                label: t('description'),
+                width: '300px',
+                isSortable: true,
+                renderData: (value) => (value ? value : t('freeIpPrefix')),
+            },
+            state: {
+                columnType: ColumnType.DATA,
+                label: t('state'),
+                width: '125px',
+                isSortable: true,
+                renderData: (value) => (
+                    <SurfLirPrefixStateBadge state={value} />
+                ),
+            },
+            subscriptionId: {
+                columnType: ColumnType.DATA,
+                label: t('subscriptionId'),
+                width: '100px',
+                isSortable: true,
+                renderData: (value, object) => (
+                    <CreateOrViewLirPrefixLink
+                        subscriptionId={value}
+                        ipPrefixSubscription={object}
+                    />
+                ),
+            },
+            family: {
+                columnType: ColumnType.DATA,
+                label: t('family'),
+                width: '60px',
+                isSortable: true,
+                renderData: (value) => familyFullName[value] || value,
+            },
+            parent: {
+                columnType: ColumnType.DATA,
+                label: t('parent'),
+                width: '150px',
+                isSortable: true,
+                renderData: (value) => value.label,
+            },
+            startDate: {
+                columnType: ColumnType.DATA,
+                label: t('startDate'),
+                width: '100px',
+                isSortable: true,
+                renderData: (value) => (
+                    <WfoDateTime
+                        dateOrIsoString={parseDate(
+                            value * LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
+                        )}
+                    />
+                ),
+            },
+        }),
+        [t, theme, lirPrefixColorMappings, ipPrefixProductId],
     );
 
-    const sortedData = sortIpPrefixSubscriptionListItems(
-        mappedData,
-        dataSorting,
+    const customerMap = useMemo(() => {
+        if (!customers) return new Map<string, { fullname: string }>();
+        return new Map(customers.map((c) => [c.customerId, c]));
+    }, [customers]);
+
+    const mappedData = useMemo(
+        () =>
+            mapApiLirPrefixResultToLirPrefixListItems(
+                filteredPrefixSubscriptions,
+            ),
+        [filteredPrefixSubscriptions],
     );
 
-    const filteredData =
-        searchQuery && sortedData
-            ? sortedData.filter((prefix) => {
-                  const queryToLower = searchQuery.toLocaleLowerCase();
-                  const customer = prefix.customerId
-                      ? getCustomerFromId(prefix.customerId)
-                      : undefined;
+    const CustomerIdToName = React.memo(
+        ({ customerId }: { customerId: string }) => {
+            const customer = customerMap.get(customerId);
 
-                  return (
-                      prefix.prefix.label.includes(queryToLower) ||
-                      customer?.fullname.toLowerCase().includes(queryToLower) ||
-                      (prefix.description !== null &&
-                          prefix.description
-                              .toLowerCase()
-                              .includes(queryToLower)) ||
-                      ipamStates[prefix.state]
-                          ?.toLowerCase()
-                          .includes(queryToLower) ||
-                      ipamStates[prefix.state]
-                          ?.toLowerCase()
-                          .includes('free') ||
-                      queryToLower ===
-                          familyFullName[prefix.family].toLowerCase()
-                  );
-              })
-            : sortedData;
+            if (!customer) {
+                return (
+                    <EuiText size="s" color={theme.colors.darkShade}>
+                        <p>N/A</p>
+                    </EuiText>
+                );
+            }
 
-    const { pageOfItems, totalItemCount } =
-        paginateData<IpPrefixSubscriptionListItem>(
-            filteredData,
-            pageIndex,
-            pageSize,
-        );
+            return (
+                <EuiText size="s">
+                    <p>{customer.fullname}</p>
+                </EuiText>
+            );
+        },
+    );
+
+    const sortedData = useMemo(
+        () => sortIpPrefixSubscriptionListItems(mappedData, dataSorting),
+        [mappedData, dataSorting],
+    );
+
+    const filteredData = useMemo(() => {
+        if (!searchQuery) return sortedData;
+
+        const query = searchQuery.toLowerCase();
+
+        return sortedData.filter((prefix) => {
+            const customer = prefix.customerId
+                ? customerMap.get(prefix.customerId)
+                : undefined;
+
+            return (
+                prefix.prefix.label.toLowerCase().includes(query) ||
+                customer?.fullname.toLowerCase().includes(query) ||
+                prefix.description?.toLowerCase().includes(query) ||
+                ipamStates[prefix.state]?.toLowerCase().includes(query) ||
+                prefix.subscriptionId.toLowerCase().includes(query) ||
+                familyFullName[prefix.family]?.toLowerCase() === query ||
+                prefix.parent.label.toLowerCase().includes(query)
+            );
+        });
+    }, [sortedData, searchQuery, customerMap]);
+
+    const { pageOfItems, totalItemCount } = useMemo(
+        () =>
+            paginateData<IpPrefixSubscriptionListItem>(
+                filteredData,
+                pageIndex,
+                pageSize,
+            ),
+        [filteredData, pageIndex, pageSize],
+    );
+
     const pagination: Pagination = {
         pageIndex: pageIndex,
         pageSize: pageSize,
@@ -326,6 +332,8 @@ export const SurfLirPrefixesList = ({
                 onUpdateDataSorting={(currentSort) => {
                     setDataSorting(currentSort);
                 }}
+                isVirtualized={true}
+                height={700}
             />
         </>
     );

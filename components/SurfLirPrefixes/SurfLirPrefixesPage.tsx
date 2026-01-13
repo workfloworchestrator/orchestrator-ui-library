@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -42,6 +42,7 @@ export const SurfLirPrefixesPage = () => {
         useGetIpamFiltersQuery();
     const [prefixStatesFilters, setPrefixStatesFilters] = useState([
         prefixStates[1],
+        prefixStates[0],
     ]);
     const [rootPrefixesFilters, setRootPrefixesFilters] = useState<
         LirPrefixFilter[]
@@ -90,17 +91,20 @@ export const SurfLirPrefixesPage = () => {
     const { data: prefixSubscriptions, isFetching: lirPrefixesLoading } =
         usePrefixSubscriptionsQuery();
 
-    const allPrefixes = [
-        ...(prefixSubscriptions ?? []),
-        ...(freePrefixes ?? []),
-    ];
+    const allPrefixes = useMemo(
+        () => [...(prefixSubscriptions ?? []), ...(freePrefixes ?? [])],
+        [prefixSubscriptions, freePrefixes],
+    );
 
-    const filteredPrefixSubscriptions =
-        filterIpPrefixSubscriptionsByStateOrRootPrefix(
-            rootPrefixesFilters,
-            prefixStatesFilters,
-            allPrefixes,
-        );
+    const filteredPrefixSubscriptions = useMemo(
+        () =>
+            filterIpPrefixSubscriptionsByStateOrRootPrefix(
+                rootPrefixesFilters,
+                prefixStatesFilters,
+                allPrefixes,
+            ),
+        [rootPrefixesFilters, prefixStatesFilters, allPrefixes],
+    );
 
     return (
         <>
@@ -108,14 +112,14 @@ export const SurfLirPrefixesPage = () => {
                 title={t('lirPrefixesPageTitle')}
                 subtitle={<EuiHorizontalRule margin="s" />}
             />
-
-            <EuiFlexGroup>
+            <EuiFlexGroup alignItems="baseline">
                 <EuiFlexItem grow={true}>
                     <SurfLirPrefixFilter
                         filters={getRootPrefixesFilters(ipamFilters)}
                         filterBy={(filters) => setRootPrefixesFilters(filters)}
                         label={t('selectRootPrefixes')}
                         isLoading={ipamFiltersLoading}
+                        selectAllDefault={true}
                     />
                 </EuiFlexItem>
                 <EuiFlexItem>
