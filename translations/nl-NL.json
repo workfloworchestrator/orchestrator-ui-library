@@ -425,6 +425,9 @@
         "splitPrefix": {
             "loadingPrefixes": "Prefixes laden...",
             "selectPrefix": "Selecteer een prefix..."
+        },
+        "asPrependField": {
+            "asPrependSubtext": "Toegestane waarden: 0 of hoger, of laat het veld leeg."
         }
     }
 }

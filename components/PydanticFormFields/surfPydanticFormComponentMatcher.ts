@@ -2,6 +2,7 @@ import {
     ComponentMatcherExtender,
     PydanticComponentMatcher,
     PydanticFormFieldType,
+    zodValidationPresets,
 } from 'pydantic-forms';
 
 import { SurfContactEmailPhoneField } from '@/components/PydanticFormFields/Fields/SurfContactEmailPhoneField';
@@ -9,6 +10,7 @@ import { SurfContactNameField } from '@/components/PydanticFormFields/Fields/Sur
 
 import {
     SurfAcceptField,
+    SurfAsPrependField,
     SurfCustomerSelect,
     SurfDropdownField,
     SurfFileUploadField,
@@ -314,6 +316,21 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
+        const asPrepend: PydanticComponentMatcher = {
+            id: 'asPrepend',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfAsPrependField,
+            },
+            matcher: (field) => {
+                return (
+                    field.type === PydanticFormFieldType.INTEGER &&
+                    field.title === 'AS Prepend'
+                );
+            },
+            validator: zodValidationPresets.integer,
+        };
+
         return [
             optGroupMatcher,
             customerSelectMatcher,
@@ -334,6 +351,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             ipNetworkField,
             ipPrefixMatcher,
             acceptField,
+            asPrepend,
             ...wfoMatchers,
         ];
     };
