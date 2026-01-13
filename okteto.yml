@@ -36,6 +36,7 @@ deploy:
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_TRACING_ENABLED=0" >> $OKTETO_ENV
+          echo "DEFAULT_START_WORKFLOW_FILTERS='active,pre production,phase out'" >> $OKTETO_ENV
         else
           echo "DEFAULT_BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://orchestrator.dev.automation.surf.net/api/ws/events" >> $OKTETO_ENV
@@ -53,7 +54,8 @@ deploy:
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://localhost/api/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client" >> $OKTETO_ENV
           echo "DEFAULT_TRACING_ENABLED=0" >> $OKTETO_ENV
-        fi
+          echo "DEFAULT_START_WORKFLOW_FILTERS='active,pre production,phase out'" >> $OKTETO_ENV
+            fi
     - name: Set URL prefix
       command: >
         if [ -n "$PREVIEW_PREFIX" ]; then
@@ -122,4 +124,6 @@ deploy:
         --set-string env.TRACING_ENABLED="${TRACING_ENABLED:-$DEFAULT_TRACING_ENABLED}"
         --set env.CIM_GRAPHQL_PATH="${CIM_GRAPHQL_PATH:-/cim/graphql}"
         --set env.AGENT_URL="https://orchestrator.dev.automation.surf.net/agent"
+        --set-string env.ACTIVATE_PYDANTIC_FORMS="${ACTIVATE_PYDANTIC_FORMS:-true}"
+        --set env.START_WORKFLOW_FILTERS="active,pre production,phase out"
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui

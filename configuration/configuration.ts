@@ -85,6 +85,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         NMS_API_PATH,
         GNMI_WEBSOCKET_URL,
         GNMI_BACKEND_URL,
+        START_WORKFLOW_FILTERS,
     } = getEnvironmentVariables([
         'CIM_API_HOST',
         'CIM_API_PATH',
@@ -106,12 +107,16 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'NMS_API_PATH',
         'GNMI_WEBSOCKET_URL',
         'GNMI_BACKEND_URL',
+        'START_WORKFLOW_FILTERS',
     ]);
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
     const nmsApiBaseUrl = `${NMS_API_HOST}${NMS_API_PATH}`;
     const federationGraphqlEndpoint = `${FEDERATION_GRAPHQL_HOST}${FEDERATION_GRAPHQL_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
+    const startWorkflowFilters = START_WORKFLOW_FILTERS?.trim()
+        ? START_WORKFLOW_FILTERS.split(',')
+        : undefined;
 
     return {
         cimApiBaseUrl,
@@ -134,5 +139,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
         nmsApiBaseUrl: nmsApiBaseUrl,
         gnmiWebsocketUrl: GNMI_WEBSOCKET_URL,
         gnmiBackendUrl: GNMI_BACKEND_URL,
+        startWorkflowFilters: startWorkflowFilters,
     };
 };

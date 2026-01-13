@@ -28,6 +28,7 @@ export const emptySurfConfig: SurfConfig = {
     nmsApiBaseUrl: '',
     gnmiWebsocketUrl: '',
     gnmiBackendUrl: '',
+    startWorkflowFilters: undefined,
 };
 
 export const SurfConfigContext = createContext<SurfConfig>(emptySurfConfig);

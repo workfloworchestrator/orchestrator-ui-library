@@ -435,6 +435,7 @@ export type SurfConfig = {
     jiraAppBaseUrl: string;
     gnmiWebsocketUrl: string;
     gnmiBackendUrl: string;
+    startWorkflowFilters: string[] | undefined;
 };
 
 export enum ApiName {

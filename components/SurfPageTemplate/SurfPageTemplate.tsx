@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useContext } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -35,6 +35,7 @@ import {
     PATH_NMS_SERVICES,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
+import { SurfConfigContext } from '@/contexts';
 
 const PATH_SEARCH = '/search';
 const PATH_AGENT = '/llm-agent';
@@ -53,7 +54,7 @@ const urlPolicyMap = new Map<string, PolicyResourceSurf>([
 export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
     const router = useRouter();
     const { isAllowed } = usePolicy();
-
+    const { startWorkflowFilters } = useContext(SurfConfigContext);
     const t = useTranslations('main');
 
     const orchestratorMenuItems: EuiSideNavItemType<object>[] = [
@@ -357,7 +358,11 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
     ];
 
     return (
-        <WfoPageTemplate {...props} overrideMenuItems={getMenuItems}>
+        <WfoPageTemplate
+            {...props}
+            overrideMenuItems={getMenuItems}
+            overrideStartWorkflowFilters={startWorkflowFilters}
+        >
             {props.children}
         </WfoPageTemplate>
     );
