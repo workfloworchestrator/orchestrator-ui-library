@@ -115,7 +115,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
     const federationGraphqlEndpoint = `${FEDERATION_GRAPHQL_HOST}${FEDERATION_GRAPHQL_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
     const startWorkflowFilters = START_WORKFLOW_FILTERS?.trim()
-        ? START_WORKFLOW_FILTERS.split(',')
+        ? START_WORKFLOW_FILTERS.replace('_', ' ').split('|')
         : undefined;
 
     return {
