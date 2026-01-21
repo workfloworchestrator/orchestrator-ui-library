@@ -12,7 +12,6 @@ import {
     EuiText,
 } from '@elastic/eui';
 import {
-    PATH_SUBSCRIPTIONS,
     RenderableFieldValue,
     WfoFirstPartUUID,
     WfoPort,
@@ -23,7 +22,7 @@ import {
     SurfKeyValueProductBlockSection,
     SurfNmsServiceStatusBadge,
 } from '@/components';
-import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
 import { NmsServiceStatus } from '@/types';
 
 import { NmsNestedPortComponentType } from '../types';
@@ -111,7 +110,7 @@ export const SurfNmsPortDetailPortCard = ({
                             }}
                         >
                             <Link
-                                href={`${PATH_SUBSCRIPTIONS}/${portSubscriptionId}`}
+                                href={`${PATH_NMS_SERVICES}/${portSubscriptionId}`}
                             >
                                 <EuiText>
                                     <h4>{title}</h4>
