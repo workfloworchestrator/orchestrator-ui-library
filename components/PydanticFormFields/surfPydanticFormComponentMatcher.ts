@@ -41,8 +41,6 @@ enum SurfFieldFormats {
     ACCEPT = 'accept',
 }
 
-const CUSTOMER_FIELD_TITLE = 'Customer';
-
 export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
     (wfoMatchers): PydanticComponentMatcher[] => {
         const customerSelectMatcher: PydanticComponentMatcher = {
@@ -51,10 +49,12 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfCustomerSelect,
             },
-            matcher: ({ type, title }) => {
+            matcher: (field) => {
+                const { type, format } = field;
+
                 return (
                     type === PydanticFormFieldType.STRING &&
-                    title === CUSTOMER_FIELD_TITLE
+                    (format as string) === SurfFieldFormats.CUSTOMER_ID
                 );
             },
         };
@@ -121,10 +121,8 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfContactEmailPhoneField,
             },
-            matcher: ({ title, type }) => {
-                return (
-                    type === PydanticFormFieldType.STRING && title === 'Phone'
-                );
+            matcher: ({ type, id }) => {
+                return type === PydanticFormFieldType.STRING && id === 'phone';
             },
         };
 
@@ -281,10 +279,10 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: false,
                 Element: SurfRfoLabel,
             },
-            matcher: ({ type, title }) => {
+            matcher: ({ type, id }) => {
                 return (
                     type === PydanticFormFieldType.STRING &&
-                    title === 'Upload Rfo Report Label'
+                    id === 'upload_rfo_report_label'
                 );
             },
         };
@@ -295,10 +293,9 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfIpPrefixField,
             },
-            matcher: (field) => {
+            matcher: ({ type, id }) => {
                 return (
-                    field.type === PydanticFormFieldType.STRING &&
-                    field.title === 'IP Prefix'
+                    type === PydanticFormFieldType.STRING && id === 'ip_prefix'
                 );
             },
         };
@@ -322,10 +319,10 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfAsPrependField,
             },
-            matcher: (field) => {
+            matcher: ({ type, id }) => {
                 return (
-                    field.type === PydanticFormFieldType.INTEGER &&
-                    field.title === 'AS Prepend'
+                    type === PydanticFormFieldType.INTEGER &&
+                    id === 'as_prepend'
                 );
             },
             validator: zodValidationPresets.integer,

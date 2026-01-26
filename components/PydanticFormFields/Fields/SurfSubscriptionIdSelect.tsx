@@ -1,8 +1,8 @@
 import React from 'react';
 
+import { useTranslations } from 'next-intl';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
 import { getFormFieldValue, useGetForm } from 'pydantic-forms';
-import { useTranslations } from 'use-intl';
 
 import type { Option } from '@orchestrator-ui/orchestrator-ui-components';
 import { WfoReactSelect } from '@orchestrator-ui/orchestrator-ui-components';

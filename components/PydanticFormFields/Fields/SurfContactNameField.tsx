@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
+import { useTranslations } from 'next-intl';
 import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
-import { useTranslations } from 'use-intl';
 
 import { EuiComboBox, EuiComboBoxOptionOption } from '@elastic/eui';
 
