@@ -81,7 +81,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 return response.notifications;
             },
             extraOptions: {
-                apiName: ApiName.GRAPHQL_FEDERATION,
+                apiName: ApiName.GRAPHQL_CIM,
                 baseQueryType: BaseQueryTypes.graphql,
             },
         }),
@@ -93,7 +93,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 return response.notifications;
             },
             extraOptions: {
-                apiName: ApiName.GRAPHQL_FEDERATION,
+                apiName: ApiName.GRAPHQL_CIM,
                 baseQueryType: BaseQueryTypes.graphql,
             },
         }),
