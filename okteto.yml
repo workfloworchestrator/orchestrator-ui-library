@@ -59,16 +59,16 @@ deploy:
     - name: Set URL prefix
       command: >
         if [ -n "$PREVIEW_PREFIX" ]; then
-          echo "URL: wfo-${PREVIEW_PREFIX}"
-          echo "URL_P=wfo-${PREVIEW_PREFIX}" >> $OKTETO_ENV
+          echo "URL: ${PREVIEW_PREFIX}"
+          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
         elif [ -n "$URL_PREFIX" ]; then
           echo "URL_PREFIX is ${URL_PREFIX}"
-          echo "URL: ${URL_PREFIX}-wfo-${OKTETO_NAMESPACE}"
-          echo "URL_P=${URL_PREFIX}-wfo-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
+          echo "URL: ${URL_PREFIX}-${OKTETO_NAMESPACE}"
+          echo "URL_P=${URL_PREFIX}-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         else
           echo "URL_PREFIX is ''"
-          echo "URL: wfo-${OKTETO_NAMESPACE}"
-          echo "URL_P=wfo-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
+          echo "URL: ${OKTETO_NAMESPACE}"
+          echo "URL_P=${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         fi
     - name: Deploy
       command: >
@@ -119,7 +119,7 @@ deploy:
         --set env.OIDC_CONF_FULL_WELL_KNOWN_URL="${OIDC_CONF_FULL_WELL_KNOWN_URL:-$DEFAULT_OIDC_CONF_FULL_WELL_KNOWN_URL}"
         --set env.OPA_PUBLIC_BUNDLE_URL="${OPA_PUBLIC_BUNDLE_URL:-$DEFAULT_OPA_PUBLIC_BUNDLE_URL}"
         --set env.OPA_CLIENT_ID="${OPA_CLIENT_ID:-$DEFAULT_OPA_CLIENT_ID}"
-        --set env.NEXTAUTH_URL="${NEXTAUTH_URL:-$DEFAULT_BACKEND_URL/api/auth}"
+        --set env.NEXTAUTH_URL="${NEXTAUTH_URL:-https://${URL_P}.test.automation.surf.net/api/auth}"
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set-string env.TRACING_ENABLED="${TRACING_ENABLED:-$DEFAULT_TRACING_ENABLED}"
         --set env.CIM_GRAPHQL_PATH="${CIM_GRAPHQL_PATH:-/cim/graphql}"
