@@ -430,9 +430,6 @@
         "splitPrefix": {
             "loadingPrefixes": "Loading prefixes...",
             "selectPrefix": "Select prefix..."
-        },
-        "asPrependField": {
-            "asPrependSubtext": "Allowed values: 0 or higher, or leave empty."
         }
     }
 }

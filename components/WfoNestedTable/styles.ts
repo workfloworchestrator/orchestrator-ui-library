@@ -2,14 +2,14 @@ import { css } from '@emotion/react';
 import {
     CONTROL_CELL_CLASS,
     DATA_CELL_CLASS,
-    WfoTheme,
+    WfoThemeHelpers,
     getWfoGroupedTableStyles,
     getWfoTableStyles,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { WIDTH_BUTTON_COLUMN } from './constants';
 
-export const getWfoNestedTableStyles = (wfoTheme: WfoTheme) => {
+export const getWfoNestedTableStyles = (wfoTheme: WfoThemeHelpers) => {
     const { expandedRowStyle } = getWfoTableStyles(wfoTheme);
     const { innerTableHeaderStyle } = getWfoGroupedTableStyles(wfoTheme);
 

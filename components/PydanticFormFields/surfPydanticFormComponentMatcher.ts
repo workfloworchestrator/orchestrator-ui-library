@@ -5,12 +5,12 @@ import {
     zodValidationPresets,
 } from 'pydantic-forms';
 
+import { SurfAsPrependField } from '@/components/PydanticFormFields/Fields/SurfAsPrependField';
 import { SurfContactEmailPhoneField } from '@/components/PydanticFormFields/Fields/SurfContactEmailPhoneField';
 import { SurfContactNameField } from '@/components/PydanticFormFields/Fields/SurfContactNameField';
 
 import {
     SurfAcceptField,
-    SurfAsPrependField,
     SurfCustomerSelect,
     SurfDropdownField,
     SurfFileUploadField,
@@ -319,10 +319,10 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfAsPrependField,
             },
-            matcher: ({ type, id }) => {
+            matcher: (field) => {
                 return (
-                    type === PydanticFormFieldType.INTEGER &&
-                    id === 'as_prepend'
+                    field.type === PydanticFormFieldType.INTEGER &&
+                    field.title === 'AS Prepend'
                 );
             },
             validator: zodValidationPresets.integer,

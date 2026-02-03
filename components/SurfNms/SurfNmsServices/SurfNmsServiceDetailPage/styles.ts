@@ -1,7 +1,9 @@
 import { css } from '@emotion/react';
-import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoThemeHelpers } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const getSurfNmsServiceDetailsPageStyles = ({ theme }: WfoTheme) => {
+export const getSurfNmsServiceDetailsPageStyles = ({
+    theme,
+}: WfoThemeHelpers) => {
     const contentHeaderStyle = css({
         display: 'flex',
         alignItems: 'center',

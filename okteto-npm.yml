@@ -32,7 +32,6 @@ deploy:
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_TRACING_ENABLED=0" >> $OKTETO_ENV
-          echo 'DEFAULT_START_WORKFLOW_FILTERS="active|pre_production|phase_out"' >> $OKTETO_ENV
         else
           echo "DEFAULT_BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://orchestrator.dev.automation.surf.net/api/ws/events" >> $OKTETO_ENV
@@ -49,7 +48,6 @@ deploy:
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://localhost/api/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client" >> $OKTETO_ENV
           echo "DEFAULT_TRACING_ENABLED=0" >> $OKTETO_ENV
-          echo 'DEFAULT_START_WORKFLOW_FILTERS="active|pre_production|phase_out"' >> $OKTETO_ENV
         fi
     - name: Set URL prefix
       command: >
@@ -88,7 +86,7 @@ deploy:
         --set env.CIM_API_HOST="${CIM_API_HOST:-$DEFAULT_CIM_API_HOST}"
         --set env.CIM_API_PATH="${CIM_API_PATH:-/cim}"
         --set env.NMS_API_HOST="${NMS_API_HOST:-$DEFAULT_NMS_API_HOST}"
-        --set env.NMS_API_PATH="${NMS_API_PATH:-/nms/endpoint/private/graphql}"
+        --set env.NMS_API_PATH="${NMS_API_PATH:-/nms-api/endpoint/private/graphql}"
         --set env.IMS_BASE_URL="${IMS_BASE_URL:-$DEFAULT_BACKEND_URL}"
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-true}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
@@ -104,7 +102,7 @@ deploy:
         --set env.FEDERATION_GRAPHQL_HOST="${FEDERATION_GRAPHQL_HOST:-$DEFAULT_FEDERATION_GRAPHQL_HOST}"
         --set env.FEDERATION_GRAPHQL_PATH="${FEDERATION_GRAPHQL_PATH:-/endpoint/graphql}"
         --set env.NMS_PARSER_GRAPHQL_HOST="${NMS_PARSER_GRAPHQL_HOST:-$DEFAULT_NMS_PARSER_GRAPHQL_HOST}"
-        --set env.NMS_PARSER_GRAPHQL_PATH="${NMS_PARSER_GRAPHQL_PATH:-/nms/endpoint/private/graphql}"
+        --set env.NMS_PARSER_GRAPHQL_PATH="${NMS_PARSER_GRAPHQL_PATH:-/nms-api/endpoint/private/graphql}"
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.NEXTAUTH_PROVIDER_ID="${NEXTAUTH_PROVIDER_ID:-keycloak}"
         --set env.NEXTAUTH_PROVIDER_NAME="${NEXTAUTH_PROVIDER_NAME:-Keycloak}"
@@ -119,5 +117,4 @@ deploy:
         --set env.CIM_GRAPHQL_PATH="/cim/graphql"
         --set env.AGENT_URL="https://orchestrator.dev.automation.surf.net/agent"
         --set-string env.ACTIVATE_PYDANTIC_FORMS="${ACTIVATE_PYDANTIC_FORMS:-true}"
-        --set-string env.START_WORKFLOW_FILTERS=""${START_WORKFLOW_FILTERS:-$DEFAULT_START_WORKFLOW_FILTERS}""
         ${DEPLOY_NAME:-orchestrator-ui} charts/orchestrator-ui

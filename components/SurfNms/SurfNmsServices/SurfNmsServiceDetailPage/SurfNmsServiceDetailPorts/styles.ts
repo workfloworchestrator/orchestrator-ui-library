@@ -1,11 +1,11 @@
 import { css } from '@emotion/react';
-import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoThemeHelpers } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const getSurfNmsServicesPortStyles = ({
     theme,
     toSecondaryColor,
-    isDarkThemeActive,
-}: WfoTheme) => {
+    isDarkModeActive,
+}: WfoThemeHelpers) => {
     const euiTabStyle = css({
         maxWidth: theme.base * 8,
     });
@@ -49,8 +49,10 @@ export const getSurfNmsServicesPortStyles = ({
     });
 
     const containerWrapperStyles = css({
-        ...(isDarkThemeActive && {
-            boxShadow: `${toSecondaryColor(theme.colors.primary)} 0px 0px 0px 2px`,
+        ...(isDarkModeActive && {
+            boxShadow: `${toSecondaryColor(
+                theme.colors.primary,
+            )} 0px 0px 0px 2px`,
         }),
         display: 'flex',
         flexWrap: 'wrap',

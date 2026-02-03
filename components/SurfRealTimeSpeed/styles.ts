@@ -1,7 +1,7 @@
 import { css } from '@emotion/react';
-import { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import { WfoThemeHelpers } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const getSurfRealTimeSpeedStyles = ({ theme }: WfoTheme) => {
+export const getSurfRealTimeSpeedStyles = ({ theme }: WfoThemeHelpers) => {
     const containerStyle = css({
         padding: theme.size.s,
         border: theme.border.thin,

@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import type { WfoTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import type { WfoThemeHelpers } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const getSurfObjectFieldStyles = () => {
     const surfObjectFieldStyles = css({
@@ -13,7 +13,7 @@ export const getSurfObjectFieldStyles = () => {
     };
 };
 
-export const getAcceptFieldStyles = ({ theme }: WfoTheme) => {
+export const getAcceptFieldStyles = ({ theme }: WfoThemeHelpers) => {
     const acceptFieldStyle = css({
         '.acceptField': {
             'label.warning': {
@@ -45,7 +45,7 @@ export const getAcceptFieldStyles = ({ theme }: WfoTheme) => {
     };
 };
 
-export const getCommonFormFieldStyles = ({ theme }: WfoTheme) => {
+export const getCommonFormFieldStyles = ({ theme }: WfoThemeHelpers) => {
     const formRowStyle = css({
         marginBottom: theme.base * 2,
 

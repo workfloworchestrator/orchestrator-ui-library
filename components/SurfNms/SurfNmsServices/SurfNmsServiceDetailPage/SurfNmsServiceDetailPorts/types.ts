@@ -18,12 +18,8 @@ export enum NmsProductBlockType {
     MSC = 'MSC',
     VC = 'VC',
     SAP = 'SAP',
-    SAPS = 'SAPS', // Container for multiple SAP's
-    SAPSS = 'SAPSS', // Sap service settings
-    SAP_PB = 'SAP_PB', // Sap product block
     PORT = 'PORT',
     IMS = 'IMS',
-    IRB = 'IRB', // Integrated routing and bridging
     NODE = 'NODE',
     UNKNOWN = 'UNKNOWN',
 }
@@ -103,22 +99,6 @@ type SapProductBlockInstanceValues = {
     vlanrange: string;
 };
 
-type SapsProductBlockInstanceValues = {
-    type: NmsProductBlockType.SAPS;
-};
-
-type SapServiceSettingsBlockInstanceValues = {
-    type: NmsProductBlockType.SAPSS;
-    subscriptionInstanceId: string;
-    asn: number;
-};
-
-type SapProductBlockProductBlockInstanceValues = {
-    type: NmsProductBlockType.SAP_PB;
-    subscriptionInstanceId: string;
-    title: string;
-};
-
 type PortProductBlockInstanceValues = {
     type: NmsProductBlockType.PORT;
     subscriptionInstanceId: string;
@@ -137,14 +117,6 @@ type ImsProductBlockInstanceValues = {
     patchposition: string;
     port: string;
     status: string;
-};
-
-type IrbProductBlockInstanceValues = {
-    type: NmsProductBlockType.IRB;
-    subscriptionInstanceId: string;
-    portSubscriptionIds: string;
-    portMode: string;
-    title: string;
 };
 
 type NodeProductBlockInstanceValues = {
@@ -167,14 +139,10 @@ export type NmsProductBlockInstanceValues =
     | MscProductBlockInstanceValues
     | VcProductBlockInstanceValues
     | SapProductBlockInstanceValues
-    | SapsProductBlockInstanceValues
     | PortProductBlockInstanceValues
     | ImsProductBlockInstanceValues
     | NodeProductBlockInstanceValues
     | EsiProductBlockInstanceValues
-    | SapServiceSettingsBlockInstanceValues
-    | SapProductBlockProductBlockInstanceValues
-    | IrbProductBlockInstanceValues
     | UnknownProductBlockInstanceValues;
 
 export enum NmsNestedPortComponentType {

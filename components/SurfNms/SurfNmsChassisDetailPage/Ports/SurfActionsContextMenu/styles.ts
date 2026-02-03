@@ -1,10 +1,10 @@
 import { css } from '@emotion/react';
 import {
     TABLE_ROW_HEIGHT,
-    WfoTheme,
+    WfoThemeHelpers,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const getSurfActionsTableCellStyles = ({ theme }: WfoTheme) => {
+export const getSurfActionsTableCellStyles = ({ theme }: WfoThemeHelpers) => {
     const cellStyle = css({
         display: 'flex',
         height: TABLE_ROW_HEIGHT,

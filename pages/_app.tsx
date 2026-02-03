@@ -7,11 +7,7 @@ import App, { AppContext, AppProps } from 'next/app';
 import Head from 'next/head';
 import { QueryParamProvider } from 'use-query-params';
 
-import {
-    EuiProvider,
-    EuiThemeAmsterdam,
-    EuiThemeColorMode,
-} from '@elastic/eui';
+import { EuiProvider, EuiThemeColorMode } from '@elastic/eui';
 import {
     ColorModes,
     ConfirmationDialogContextWrapper,
@@ -22,8 +18,8 @@ import {
     WfoErrorBoundary,
     WfoLogoSpinner,
     WfoToastsList,
-    defaultOrchestratorTheme,
     emptyOrchestratorConfig,
+    wfoThemeModifications,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
@@ -52,14 +48,11 @@ type AppOwnProps = {
 };
 
 function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
-    const [themeMode, setThemeMode] = useState<EuiThemeColorMode>(
-        ColorModes.LIGHT,
-    );
-
     const { orchestratorConfig, surfConfig } = pageProps;
     const [orchestratorLoadedConfig, setOrchestratorLoadedConfig] =
         useState<OrchestratorConfig>();
     const [surfLoadedConfig, setSurfLoadedConfig] = useState<SurfConfig>();
+    const colorModeState = useState<EuiThemeColorMode>(ColorModes.LIGHT);
 
     useEffect(() => {
         if (
@@ -73,25 +66,6 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
             setSurfLoadedConfig(surfConfig);
         }
     }, [orchestratorConfig, surfConfig]);
-
-    const handleThemeSwitch = (newThemeMode: EuiThemeColorMode) => {
-        setThemeMode(newThemeMode);
-        localStorage.setItem('themeMode', newThemeMode);
-    };
-
-    useEffect(() => {
-        // Initialize theme mode from localStorage or set it to 'light' if not present
-        const storedTheme = localStorage.getItem('themeMode');
-        if (
-            !storedTheme ||
-            (storedTheme !== ColorModes.LIGHT &&
-                storedTheme !== ColorModes.DARK)
-        ) {
-            handleThemeSwitch(ColorModes.LIGHT);
-        } else {
-            handleThemeSwitch(storedTheme);
-        }
-    }, []);
 
     const customApis = [
         {
@@ -146,9 +120,8 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
                             <SessionProvider session={pageProps.session}>
                                 <SurfAuthWithPolicy>
                                     <EuiProvider
-                                        theme={EuiThemeAmsterdam}
-                                        colorMode={themeMode}
-                                        modify={defaultOrchestratorTheme}
+                                        colorMode={colorModeState[0]}
+                                        modify={wfoThemeModifications}
                                     >
                                         <TranslationsProvider>
                                             <Head>
@@ -164,8 +137,8 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
                                                 <ConfirmationDialogContextWrapper>
                                                     <SurfPageTemplate
                                                         getAppLogo={getAppLogo}
-                                                        onThemeSwitch={
-                                                            handleThemeSwitch
+                                                        colorModeState={
+                                                            colorModeState
                                                         }
                                                     >
                                                         <QueryParamProvider
