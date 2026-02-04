@@ -1,6 +1,7 @@
 import {
     ComponentMatcherExtender,
     PydanticComponentMatcher,
+    PydanticFormFieldFormat,
     PydanticFormFieldType,
     zodValidationPresets,
 } from 'pydantic-forms';
@@ -23,7 +24,6 @@ import {
     SurfRfoLabel,
     SurfSubscriptionIdSelect,
     SurfSubscriptionSummary,
-    SurfTimestampField,
     SurfVlan,
 } from './Fields';
 
@@ -203,37 +203,6 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             },
         };
 
-        const buttonTypesMatcher: PydanticComponentMatcher = {
-            id: 'buttonTypes',
-            ElementMatch: {
-                isControlledElement: false,
-                Element: () => null,
-            },
-            matcher: ({ type, title }) => {
-                return (
-                    [
-                        PydanticFormFieldType.STRING,
-                        PydanticFormFieldType.OBJECT,
-                    ].includes(type) &&
-                    ['ButtonConfig', 'Buttons', 'ButtonColor'].includes(title)
-                );
-            },
-        };
-
-        const timestampField: PydanticComponentMatcher = {
-            id: 'timestampField',
-            ElementMatch: {
-                isControlledElement: true,
-                Element: SurfTimestampField,
-            },
-            matcher: ({ type, format }) => {
-                return (
-                    type === PydanticFormFieldType.NUMBER &&
-                    format === 'timestamp'
-                );
-            },
-        };
-
         const acceptField: PydanticComponentMatcher = {
             id: 'acceptField',
             ElementMatch: {
@@ -251,12 +220,14 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 isControlledElement: true,
                 Element: SurfDropdownField,
             },
-            matcher: ({ type, schema, format }) => {
+            matcher: (field) => {
+                const { type, schema, format } = field;
                 const hasEnum = Array.isArray(schema?.enum);
                 const hasNestedEnum = Array.isArray(schema?.anyOf?.[0]?.enum);
                 return (
                     type === PydanticFormFieldType.STRING &&
                     (format as string) !== SurfFieldFormats.ACCEPT &&
+                    (format as string) !== PydanticFormFieldFormat.RADIO &&
                     (hasEnum || hasNestedEnum)
                 );
             },
@@ -340,8 +311,6 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             imsPortIdSelectMatcher,
             subscriptionIdSelectMatcher,
             vlanFieldMatcher,
-            buttonTypesMatcher,
-            timestampField,
             dropdownFieldMatcher,
             rfoFieldMatcher,
             rfoLabel,

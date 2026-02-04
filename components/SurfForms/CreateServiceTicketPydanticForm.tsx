@@ -7,12 +7,10 @@ import { PydanticFormApiProvider } from 'pydantic-forms';
 
 import {
     Footer,
-    Header,
     HttpStatus,
-    Row,
     ToastTypes,
+    useGetPydanticFormsConfig,
     useShowToastMessage,
-    useWfoPydanticFormConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
@@ -36,12 +34,6 @@ export function CreateServiceTicketPydanticForm({
     const [cimForm] = useCimFormMutation();
     const { showToastMessage } = useShowToastMessage();
     const router = useRouter();
-
-    const {
-        wfoComponentMatcherExtender,
-        pydanticLabelProvider,
-        customTranslations,
-    } = useWfoPydanticFormConfig();
 
     const { cimTicketType } = router.query as {
         cimTicketType: ServiceTicketType;
@@ -93,6 +85,8 @@ export function CreateServiceTicketPydanticForm({
         [cimForm, getInitialInput, router, showToastMessage],
     );
 
+    const config = useGetPydanticFormsConfig(getCimFormProvider, Footer);
+
     const onSuccess = useCallback(
         (_: object, onSuccessCallback: PydanticFormSuccessResponse) => {
             const onSuccessData =
@@ -134,15 +128,7 @@ export function CreateServiceTicketPydanticForm({
             formId={formId}
             onCancel={handleCancel}
             onSuccess={onSuccess}
-            config={{
-                apiProvider: getCimFormProvider(),
-                footerRenderer: Footer,
-                headerRenderer: Header,
-                componentMatcherExtender: wfoComponentMatcherExtender,
-                rowRenderer: Row,
-                labelProvider: pydanticLabelProvider,
-                customTranslations: customTranslations,
-            }}
+            config={config}
         />
     );
 }

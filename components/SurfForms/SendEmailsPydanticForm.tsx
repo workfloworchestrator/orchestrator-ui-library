@@ -11,14 +11,12 @@ import { PydanticForm } from 'pydantic-forms';
 
 import {
     Footer,
-    Header,
     HttpStatus,
-    Row,
     ToastTypes,
     snakeToHuman,
     upperCaseFirstChar,
+    useGetPydanticFormsConfig,
     useShowToastMessage,
-    useWfoPydanticFormConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
@@ -40,11 +38,6 @@ export function SendEmailsPydanticForm({
     const router = useRouter();
     const t = useTranslations('cim.serviceTickets.toasts');
     const translate = useCallback((text: string) => t(text), [t]);
-    const {
-        wfoComponentMatcherExtender,
-        pydanticLabelProvider,
-        customTranslations,
-    } = useWfoPydanticFormConfig();
 
     const [sendEmail] = useSendEmailMutation();
 
@@ -173,21 +166,14 @@ export function SendEmailsPydanticForm({
         ],
     );
 
+    const config = useGetPydanticFormsConfig(getCimFormProvider, Footer);
     return (
         <PydanticForm
             formKey={formKey}
             formId={formId}
             onCancel={handleCancel}
             onSuccess={onSuccess}
-            config={{
-                apiProvider: getCimFormProvider(),
-                footerRenderer: Footer,
-                headerRenderer: Header,
-                componentMatcherExtender: wfoComponentMatcherExtender,
-                rowRenderer: Row,
-                labelProvider: pydanticLabelProvider,
-                customTranslations: customTranslations,
-            }}
+            config={config}
         />
     );
 }
