@@ -4,8 +4,12 @@ import ReactSelect, { SingleValue } from 'react-select';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiFlexItem, EuiSpacer, EuiTitle } from '@elastic/eui';
+import { EuiSpacer, EuiTitle } from '@elastic/eui';
 import { Option } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    getWfoReactSelectStyles,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     getMinOptionPrefixLength,
@@ -20,8 +24,6 @@ import {
     toLengthOptions,
 } from '@/components/PydanticFormFields/Fields/helper';
 import { useSubnetsQuery } from '@/rtk/endpoints/ipam';
-
-import { splitPrefixStyling } from './styles';
 
 interface SurfSplitPrefixProps {
     id: string;
@@ -129,41 +131,43 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
         (option) => option.value === selectedDesiredPrefix,
     );
 
+    const { reactSelectInnerComponentStyles } = useWithOrchestratorTheme(
+        getWfoReactSelectStyles,
+    );
+
     return (
-        <EuiFlexItem css={splitPrefixStyling}>
-            <section>
-                <EuiTitle size="xs">
-                    <h3>
-                        Selected prefix: {subnet}/{formattedprefixLenFromSplit}
-                    </h3>
-                </EuiTitle>
-                <EuiSpacer size="s" />
-                <div>Desired netmask of the new subnet:</div>
+        <section>
+            <EuiTitle size="xs">
+                <h3>
+                    Selected prefix: {subnet}/{formattedprefixLenFromSplit}
+                </h3>
+            </EuiTitle>
+            <EuiSpacer size="s" />
+            <div>Desired netmask of the new subnet:</div>
+            <ReactSelect
+                id={`${id}.desired-netmask`}
+                name={`${formName}.desired-netmask`}
+                onChange={changePrefixLength}
+                options={lengthOptions}
+                value={selectedLength}
+                styles={reactSelectInnerComponentStyles}
+            />
+            <div>
+                <div>Desired prefix:</div>
                 <ReactSelect
-                    id={`${id}.desired-netmask`}
-                    name={`${formName}.desired-netmask`}
-                    onChange={changePrefixLength}
-                    options={lengthOptions}
-                    value={selectedLength}
+                    isDisabled={isFetching}
+                    isLoading={isFetching}
+                    id={`${id}.desired-prefix`}
+                    name={`${formName}.desired-prefix`}
+                    options={desiredPrefixOptions}
+                    onChange={selectSubnet}
+                    value={selectedDesiredPrefixOption}
+                    placeholder={
+                        isFetching ? t('loadingPrefixes') : t('selectPrefix')
+                    }
+                    styles={reactSelectInnerComponentStyles}
                 />
-                <div>
-                    <div>Desired prefix:</div>
-                    <ReactSelect
-                        isDisabled={isFetching}
-                        isLoading={isFetching}
-                        id={`${id}.desired-prefix`}
-                        name={`${formName}.desired-prefix`}
-                        options={desiredPrefixOptions}
-                        onChange={selectSubnet}
-                        value={selectedDesiredPrefixOption}
-                        placeholder={
-                            isFetching
-                                ? t('loadingPrefixes')
-                                : t('selectPrefix')
-                        }
-                    />
-                </div>
-            </section>
-        </EuiFlexItem>
+            </div>
+        </section>
     );
 };

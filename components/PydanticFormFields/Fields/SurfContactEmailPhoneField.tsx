@@ -5,6 +5,7 @@ import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
 import { EuiFieldText } from '@elastic/eui';
 
 import { CUSTOMER_ID_FIELD } from '@/components/PydanticFormFields/Fields/helper';
+import { useGetSurfContactFieldStyles } from '@/components/PydanticFormFields/Fields/styles';
 import {
     ContactPerson,
     useContactPersonsQuery,
@@ -23,6 +24,7 @@ export const SurfContactEmailPhoneField = ({
     const contactName =
         getValues(contactPersonsField) || watch(contactPersonsField) || '';
     const prevContactNameRef = useRef(contactName);
+    const { surfContactFieldStyles } = useGetSurfContactFieldStyles();
 
     const contactFieldType: keyof ContactPerson =
         (pydanticFormField.format as string) === 'email' ? 'email' : 'phone';
@@ -52,6 +54,7 @@ export const SurfContactEmailPhoneField = ({
     return (
         <div css={{ width: '100%' }}>
             <EuiFieldText
+                css={surfContactFieldStyles}
                 fullWidth
                 value={value}
                 onChange={onChange}

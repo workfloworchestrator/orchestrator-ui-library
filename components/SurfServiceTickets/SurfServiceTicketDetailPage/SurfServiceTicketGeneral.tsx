@@ -213,7 +213,7 @@ export const SurfServiceTicketGeneral = ({
                     <EuiButtonIcon
                         onClick={() => setDefaultSendingLevelModalIsOpen(true)}
                         iconSize={'l'}
-                        iconType={'iInCircle'}
+                        iconType={'info'}
                         style={{ marginLeft: theme.size.xxs }}
                         aria-label={t('defaultSendingLevelModalTitle')}
                     />

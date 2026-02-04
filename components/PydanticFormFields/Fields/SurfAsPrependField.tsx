@@ -11,9 +11,7 @@ export const SurfAsPrependField: PydanticFormControlledElement = (props) => {
     return (
         <div data-testid={props.pydanticFormField.id}>
             <WfoInteger {...props} />
-            <EuiText size={'xs'} color="subdued">
-                {t('asPrependSubtext')}
-            </EuiText>
+            <EuiText size={'xs'}>{t('asPrependSubtext')}</EuiText>
         </div>
     );
 };

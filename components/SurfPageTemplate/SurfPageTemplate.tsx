@@ -112,7 +112,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_METADATA_PRODUCTS}
                     translationString="metadata"
                     hasSubItems={true}
-                    isSubItem={true}
+                    isSelected={router.pathname.startsWith(PATH_METADATA)}
                 />
             ),
             items: [
@@ -239,6 +239,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_AGENT}
                     translationString="LLM Agent (Beta)"
                     isSelected={router.pathname === PATH_AGENT}
+                    isSubItem={true}
                 />
             ),
         },
@@ -367,6 +368,14 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                             path={getFirstHref(orchestratorMenuItems[0])}
                             translationString="Orchestrator"
                             hasSubItems={true}
+                            isSelected={[
+                                PATH_SUBSCRIPTIONS,
+                                PATH_WORKFLOWS,
+                                PATH_TASKS,
+                                PATH_METADATA,
+                                PATH_SETTINGS,
+                                PATH_AGENT,
+                            ].some((path) => router.pathname.startsWith(path))}
                         />
                     ),
                 },

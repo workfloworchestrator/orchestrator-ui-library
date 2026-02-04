@@ -1,15 +1,24 @@
 import { css } from '@emotion/react';
 import type { WfoThemeHelpers } from '@orchestrator-ui/orchestrator-ui-components';
+import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-export const getSurfObjectFieldStyles = () => {
-    const surfObjectFieldStyles = css({
-        width: '100%',
-        '& > div': {
-            width: '100%',
+export const useGetSurfContactFieldStyles = () => {
+    const { theme } = useOrchestratorTheme();
+    const surfContactFieldStyles = css({
+        backgroundColor: theme.colors.backgroundBaseSubdued,
+        '.euiComboBox__inputWrap': {
+            backgroundColor: theme.colors.backgroundBaseSubdued,
+
+            '&:focus-within': {
+                backgroundColor: theme.colors.backgroundBaseNeutral,
+            },
+        },
+        '&:focus-within': {
+            backgroundColor: theme.colors.backgroundBaseNeutral,
         },
     });
     return {
-        surfObjectFieldStyles,
+        surfContactFieldStyles,
     };
 };
 
@@ -74,13 +83,3 @@ export const getCommonFormFieldStyles = ({ theme }: WfoThemeHelpers) => {
         formRowStyle,
     };
 };
-
-export const splitPrefixStyling = css`
-    section.split-prefix {
-        display: flex;
-        flex-direction: column;
-        flex-wrap: wrap;
-        width: 100%;
-        height: 80;
-    }
-`;

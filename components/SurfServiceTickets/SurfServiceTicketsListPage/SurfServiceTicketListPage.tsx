@@ -105,7 +105,7 @@ export const SurfServiceTicketListPage = () => {
         return (
             <EuiFlexGroup gutterSize="s">
                 <EuiButton
-                    // fill
+                    fill
                     iconType={() => (
                         <WfoPlusCircleFill color={'currentColor'} />
                     )}

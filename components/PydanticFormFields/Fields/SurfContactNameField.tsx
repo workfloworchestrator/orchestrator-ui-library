@@ -5,6 +5,7 @@ import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
 
 import { EuiComboBox, EuiComboBoxOptionOption } from '@elastic/eui';
 
+import { useGetSurfContactFieldStyles } from '@/components/PydanticFormFields/Fields/styles';
 import { useContactPersonsQuery } from '@/rtk/endpoints/formFields';
 
 export const SurfContactNameField = ({
@@ -18,6 +19,7 @@ export const SurfContactNameField = ({
     const initialCustomerId = reactHookForm.getValues('customer_id');
     const watchedCustomerId = reactHookForm.watch('customer_id');
     const customerId = watchedCustomerId || initialCustomerId || '';
+    const { surfContactFieldStyles } = useGetSurfContactFieldStyles();
 
     const handleChange = (contactInfo: Partial<string>) => {
         setContactPerson(() => {
@@ -62,8 +64,12 @@ export const SurfContactNameField = ({
     };
 
     return (
-        <div className="select-contact" css={{ width: '100%' }}>
+        <div
+            className="select-contact"
+            css={{ width: '100%', backgroundColor: 'transparent' }}
+        >
             <EuiComboBox
+                css={surfContactFieldStyles}
                 fullWidth
                 placeholder={t('selectPlaceholder')}
                 singleSelection={{ asPlainText: true }}
