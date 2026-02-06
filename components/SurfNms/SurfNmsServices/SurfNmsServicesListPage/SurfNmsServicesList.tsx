@@ -87,6 +87,7 @@ export const SurfNmsServicesList = ({
                 label: t('subscriptionId'),
                 width: '125px',
                 columnType: ColumnType.DATA,
+                isSortable: true,
                 renderData: (value) => <WfoFirstPartUUID UUID={value} />,
                 renderTooltip: (value) => value,
             },
@@ -94,6 +95,7 @@ export const SurfNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('description'),
                 width: '520px',
+                isSortable: true,
                 renderData: (cellValue, row) => (
                     <Link href={`${PATH_NMS_SERVICES}/${row.subscriptionId}`}>
                         {cellValue}
@@ -104,6 +106,7 @@ export const SurfNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('status'),
                 width: '100px',
+                isSortable: true,
                 renderData: (cellValue) => (
                     <SurfNmsServiceStatusBadge
                         serviceStatus={(cellValue as NmsServiceStatus) ?? ''}
@@ -114,12 +117,14 @@ export const SurfNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('productType'),
                 width: '150px',
+                isSortable: true,
                 renderData: (cellValue) => cellValue,
             },
             customer: {
                 columnType: ColumnType.DATA,
                 label: t('customer'),
                 width: '150px',
+                isSortable: true,
                 renderData: ({ shortcode }) => (
                     <Link href={`${PATH_NMS_CUSTOMERS}/${shortcode}`}>
                         {shortcode}
@@ -130,6 +135,7 @@ export const SurfNmsServicesList = ({
                 columnType: ColumnType.DATA,
                 label: t('note'),
                 width: '300px',
+                isSortable: true,
                 renderData: (value, row) => (
                     <WfoSubscriptionNoteEdit
                         subscriptionId={row.subscriptionId}

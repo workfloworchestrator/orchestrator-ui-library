@@ -351,7 +351,9 @@
                     "customerDescription": "Customer description",
                     "note": "Note"
                 }
-            }
+            },
+            "sort_asc": "Sort A to Z",
+            "sort_desc": "Sort Z to A"
         }
     },
     "lirPrefixes": {

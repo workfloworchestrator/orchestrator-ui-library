@@ -133,6 +133,7 @@ export const SurfNmsChassisList = ({
                 columnType: ColumnType.DATA,
                 label: t('status'),
                 width: '175px',
+                isSortable: true,
                 renderData: (value) => (
                     <WfoSubscriptionStatusBadge status={value} />
                 ),
@@ -141,6 +142,7 @@ export const SurfNmsChassisList = ({
                 columnType: ColumnType.DATA,
                 label: t('note'),
                 width: '270px',
+                isSortable: true,
                 renderData: (value, row) => (
                     <SurfNmsChassisNoteEdit
                         subscriptionId={row.subscriptionId}

@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import {
+    EuiButtonIcon,
     EuiFlexGroup,
     EuiHighlight,
     EuiSelectable,
     EuiSelectableOption,
     EuiText,
+    EuiToolTip,
 } from '@elastic/eui';
 import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -19,25 +22,33 @@ interface SurfNmsCustomersListOption {
 }
 
 export const SurfNmsCustomersList = () => {
+    const t = useTranslations('nms.customers');
     const { theme } = useOrchestratorTheme();
     const { data, isLoading } = useGetCustomersWithSubscriptionsQuery();
     const router = useRouter();
+    const [sortAscending, setSortAscending] = useState(true);
 
     const handleClickCustomer = (shortcode: string) => {
         router.push(`${PATH_NMS_CUSTOMERS}/${shortcode}`);
     };
 
     const options: EuiSelectableOption<SurfNmsCustomersListOption>[] =
-        data?.map((customer) => {
-            return {
-                label: customer.fullname,
-                searchableLabel: customer.shortcode + customer.fullname,
-                title: '',
-                data: {
-                    shortcode: customer.shortcode ?? '',
-                },
-            };
-        }) ?? [];
+        data
+            ?.map((customer) => {
+                return {
+                    label: customer.fullname,
+                    searchableLabel: customer.shortcode + customer.fullname,
+                    title: '',
+                    data: {
+                        shortcode: customer.shortcode ?? '',
+                    },
+                };
+            })
+            .sort((a, b) =>
+                sortAscending
+                    ? a.label.localeCompare(b.label)
+                    : b.label.localeCompare(a.label),
+            ) ?? [];
 
     const renderCustom = (
         option: EuiSelectableOption<SurfNmsCustomersListOption>,
@@ -72,7 +83,39 @@ export const SurfNmsCustomersList = () => {
         >
             {(list, search) => (
                 <>
-                    {search}
+                    <div css={{ position: 'relative' }}>
+                        {search}
+                        <div
+                            css={{
+                                position: 'absolute',
+                                right: theme.size.s,
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                            }}
+                        >
+                            <EuiToolTip
+                                content={
+                                    sortAscending
+                                        ? t('sort_desc')
+                                        : t('sort_asc')
+                                }
+                            >
+                                <EuiButtonIcon
+                                    iconType={
+                                        sortAscending ? 'sortDown' : 'sortUp'
+                                    }
+                                    aria-label={
+                                        sortAscending
+                                            ? t('sort_desc')
+                                            : t('sort_asc')
+                                    }
+                                    onClick={() =>
+                                        setSortAscending(!sortAscending)
+                                    }
+                                />
+                            </EuiToolTip>
+                        </div>
+                    </div>
                     {list}
                 </>
             )}

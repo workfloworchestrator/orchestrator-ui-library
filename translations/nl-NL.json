@@ -346,7 +346,9 @@
                     "customerDescription": "Klant omschrijving",
                     "note": "Notitie"
                 }
-            }
+            },
+            "sort_asc": "Sorteer A tot Z",
+            "sort_desc": "Sorteer Z tot A"
         }
     },
     "lirPrefixes": {
