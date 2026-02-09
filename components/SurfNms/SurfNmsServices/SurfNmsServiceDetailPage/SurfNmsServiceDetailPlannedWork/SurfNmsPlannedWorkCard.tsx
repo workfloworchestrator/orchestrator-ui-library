@@ -110,7 +110,7 @@ export const SurfNmsPlannedWorkCard = ({
                         </EuiFlexGroup>
                     </EuiText>
                     <EuiText>
-                        <p>{plannedWork.summary}</p>
+                        <p>{plannedWork.titleEn}</p>
                     </EuiText>
                 </EuiFlexItem>
                 <EuiFlexItem grow={1}>
@@ -130,17 +130,15 @@ export const SurfNmsPlannedWorkCard = ({
                         <EuiText css={{ minWidth: theme.base * 5.5 }}>
                             <h5>{t('startTime')}:</h5>
                         </EuiText>
-                        <EuiText>
-                            {formatDate(plannedWork.startTimestamp)}
-                        </EuiText>
+                        <EuiText>{formatDate(plannedWork.startDate)}</EuiText>
                     </EuiFlexGroup>
                     <EuiFlexGroup alignItems="center" gutterSize="s">
                         <EuiText css={{ minWidth: theme.base * 5.5 }}>
                             <h5>{t('endTime')}:</h5>
                         </EuiText>
                         <EuiText>
-                            {plannedWork.endTimestamp
-                                ? formatDate(plannedWork.endTimestamp)
+                            {plannedWork.endDate
+                                ? formatDate(plannedWork.endDate)
                                 : '-'}
                         </EuiText>
                     </EuiFlexGroup>

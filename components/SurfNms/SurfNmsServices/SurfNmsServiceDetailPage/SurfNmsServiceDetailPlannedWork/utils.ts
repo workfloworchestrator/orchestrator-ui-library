@@ -50,12 +50,13 @@ export const nmsPlannedWorkGroupMapper = (
     return nmsPlannedWorks
         .filter(
             (work) =>
-                work.status.toLowerCase() !== ServiceTicketProcessState.ABORTED,
+                work.processState.toLowerCase() !==
+                ServiceTicketProcessState.ABORTED,
         )
         .reduce(
             (acc: GroupedPlannedWork, item: NmsPlannedWork) => {
-                const startTime = new Date(item.startTimestamp);
-                const endTime = parseDate(item.endTimestamp);
+                const startTime = new Date(item.startDate);
+                const endTime = parseDate(item.endDate);
 
                 if (
                     isOverlap(

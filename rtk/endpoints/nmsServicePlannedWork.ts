@@ -7,25 +7,38 @@ import {
 import { ApiName, Impact } from '@/types';
 
 const cimNotificationFragment = `
-    fragment NotificationFields on Notification {
-      category
-      endTimestamp
-      heading
-      id
-      impact
-      planTimestamp
-      startTimestamp
-      status
-      summary
-      tags
-      urgency
+  fragment NotificationFields on Notification {
+    id
+    category
+    heading
+    impact
+    planTimestamp
+    urgency
+    tags
+    updates {
+      description
+      timestamp
+      language
     }
+
+    # Use non-deprecated fields
+    startDate
+    endDate
+    processState
+    titleEn
+  }
 `;
 
 export const cimNotificationsSubscription = `
-query CimNotificationsSubscription($subscriptionIds: [UUID!]) {
-  notifications(filter: {subscriptionIds: $subscriptionIds}) {
-    ...NotificationFields
+query CimNotificationsSubscription($subscriptionIds: String!) {
+  notifications(
+    filterBy: [
+      { field: "subscription_ids", value: $subscriptionIds }
+    ]
+  ) {
+    page {
+      ...NotificationFields
+    }
   }
 }
 `;
@@ -33,7 +46,9 @@ query CimNotificationsSubscription($subscriptionIds: [UUID!]) {
 export const cimAllNotifications = `
 query CimNotifications {
   notifications {
-    ...NotificationFields
+    page {
+      ...NotificationFields
+    }
   }
 }
 `;
@@ -51,22 +66,24 @@ export enum PlannedWorkCategory {
 
 // Type for representing a single notification
 export type NmsPlannedWork = {
-    category: PlannedWorkCategory;
-    endTimestamp: string | null;
-    heading: string;
     id: string;
+    category: PlannedWorkCategory;
+    heading: string;
     impact: Impact;
     planTimestamp: string | null;
-    startTimestamp: string;
-    status: string;
-    summary: string;
+    urgency: string;
     tags: string[];
     updates: PlannedWorkUpdate[];
-    urgency: string;
+    startDate: string;
+    endDate: string | null;
+    processState: string;
+    titleEn: string;
 };
 
 export type NotificationsResponse = {
-    notifications: NmsPlannedWork[];
+    notifications: {
+        page: NmsPlannedWork[];
+    };
 } & BaseGraphQlResult;
 
 const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
@@ -78,7 +95,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 variables,
             }),
             transformResponse: (response: NotificationsResponse) => {
-                return response.notifications;
+                return response.notifications.page;
             },
             extraOptions: {
                 apiName: ApiName.GRAPHQL_CIM,
@@ -90,7 +107,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 document: cimAllNotifications + cimNotificationFragment,
             }),
             transformResponse: (response: NotificationsResponse) => {
-                return response.notifications;
+                return response.notifications.page;
             },
             extraOptions: {
                 apiName: ApiName.GRAPHQL_CIM,

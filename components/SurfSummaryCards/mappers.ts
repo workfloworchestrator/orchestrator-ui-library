@@ -25,10 +25,10 @@ export const mapPlannedWorkToSummaryCardListItem = (
         title:
             jiraTicketId +
             ' - ' +
-            (plannedWork.summary.length > 0
-                ? plannedWork.summary
+            (plannedWork.titleEn.length > 0
+                ? plannedWork.titleEn
                 : plannedWorkType),
-        value: formatDate(plannedWork.startTimestamp),
+        value: formatDate(plannedWork.startDate),
         url: `${PATH_SERVICE_TICKETS}/${plannedWork.id}`,
     };
 };

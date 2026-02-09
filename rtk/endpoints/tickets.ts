@@ -23,7 +23,7 @@ export const serviceTicketListQuery = `
         $filterBy: [GraphqlFilter!]
         $query: String
     ) {
-      notificationsWfo(
+      notifications(
             first: $first
             after: $after
             sortBy: $sortBy
@@ -58,7 +58,7 @@ export const serviceTicketListQuery = `
 `;
 
 type ServiceTicketListResult<T = ServiceTicketListColumns> = {
-    notificationsWfo: GraphQlResultPage<T>;
+    notifications: GraphQlResultPage<T>;
 };
 
 export type ServiceTicketListResponse = {
@@ -80,11 +80,11 @@ const ticketsApi = orchestratorApi
                 transformResponse: (
                     response: ServiceTicketListResult,
                 ): ServiceTicketListResponse => {
-                    const serviceTickets = response.notificationsWfo.page;
+                    const serviceTickets = response.notifications.page;
 
                     return {
                         serviceTickets,
-                        pageInfo: response.notificationsWfo?.pageInfo || {},
+                        pageInfo: response.notifications?.pageInfo || {},
                     };
                 },
                 extraOptions: {

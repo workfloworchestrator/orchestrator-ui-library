@@ -24,8 +24,8 @@ export const SurfPlannedWorksSummaryCard = () => {
     const plannedWorkCount = actualWork.length + upcomingWork.length;
     const sortedPlannedWork = [...actualWork, ...upcomingWork].toSorted(
         (a, b) =>
-            (parseDate(b.startTimestamp)?.getTime() ?? 0) -
-            (parseDate(a.startTimestamp)?.getTime() ?? 0),
+            (parseDate(b.startDate)?.getTime() ?? 0) -
+            (parseDate(a.endDate)?.getTime() ?? 0),
     );
 
     return (

@@ -1,6 +1,6 @@
 dependencies:
 - name: surf-common
   repository: oci://charts.automation.surf.net
-  version: 1.4.0
-digest: sha256:7cfc7262504cbeb7ce5fcbf4a3ba07cceead0c1763cc347a7e20369e6e873f2a
-generated: "2026-01-22T11:49:22.053861+01:00"
+  version: 1.4.2
+digest: sha256:2d456d00373cf76e16e09ee1e8640172fb4bd546ec0f975472478a618cb46fe3
+generated: "2026-01-29T16:16:58.239898+01:00"
