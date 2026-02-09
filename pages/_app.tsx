@@ -52,7 +52,9 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
     const [orchestratorLoadedConfig, setOrchestratorLoadedConfig] =
         useState<OrchestratorConfig>();
     const [surfLoadedConfig, setSurfLoadedConfig] = useState<SurfConfig>();
-    const colorModeState = useState<EuiThemeColorMode>(ColorModes.LIGHT);
+    const [colorMode, setColorMode] = useState<EuiThemeColorMode>(
+        ColorModes.LIGHT,
+    );
 
     useEffect(() => {
         if (
@@ -120,7 +122,7 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
                             <SessionProvider session={pageProps.session}>
                                 <SurfAuthWithPolicy>
                                     <EuiProvider
-                                        colorMode={colorModeState[0]}
+                                        colorMode={colorMode}
                                         modify={wfoThemeModifications}
                                     >
                                         <TranslationsProvider>
@@ -137,8 +139,9 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
                                                 <ConfirmationDialogContextWrapper>
                                                     <SurfPageTemplate
                                                         getAppLogo={getAppLogo}
-                                                        colorModeState={
-                                                            colorModeState
+                                                        colorMode={colorMode}
+                                                        setColorMode={
+                                                            setColorMode
                                                         }
                                                     >
                                                         <QueryParamProvider
