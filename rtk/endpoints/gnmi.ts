@@ -17,7 +17,7 @@ const gnmiApi = orchestratorApi.injectEndpoints({
         >({
             query: ({ target, gnmiBackendUrl }) => {
                 return {
-                    url: `${gnmiBackendUrl}/${target}/info`,
+                    url: `${gnmiBackendUrl}/nodes/${target}/info`,
                 };
             },
             extraOptions: {
