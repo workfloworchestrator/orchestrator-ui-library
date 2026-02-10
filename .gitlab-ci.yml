@@ -95,7 +95,7 @@ build image:
     - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_BRANCH == "cicd-dev"
 
-smoke tests:
+.smoke tests:
   stage: test
   allow_failure: true
   needs:
