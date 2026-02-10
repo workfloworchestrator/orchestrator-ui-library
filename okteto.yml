@@ -36,6 +36,7 @@ deploy:
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/oidc-proxy/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_TRACING_ENABLED=0" >> $OKTETO_ENV
+          echo "DEFAULT_START_WORKFLOW_FILTERS='active|pre_production|phase_out'" >> $OKTETO_ENV
         else
           echo "NO LOCAL BACKEND"
           echo "DEFAULT_BACKEND_URL=https://orchestrator.dev.automation.surf.net" >> $OKTETO_ENV
@@ -54,6 +55,7 @@ deploy:
           echo "DEFAULT_OPA_PUBLIC_BUNDLE_URL=https://localhost/api/v1/opa/public-bundle" >> $OKTETO_ENV
           echo "DEFAULT_OPA_CLIENT_ID=orchestrator-client" >> $OKTETO_ENV
           echo "DEFAULT_TRACING_ENABLED=0" >> $OKTETO_ENV
+          echo "DEFAULT_START_WORKFLOW_FILTERS='active|pre_production|phase_out'" >> $OKTETO_ENV
         fi
     - name: Set URL prefix
       command: >
@@ -121,6 +123,7 @@ deploy:
         --set env.NEXTAUTH_URL="${NEXTAUTH_URL:-https://${URL_P}.test.automation.surf.net/api/auth}"
         --set env.NEXTAUTH_SECRET="${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}"
         --set-string env.TRACING_ENABLED="${TRACING_ENABLED:-$DEFAULT_TRACING_ENABLED}"
+        --set-string env.START_WORKFLOW_FILTERS="${START_WORKFLOW_FILTERS:-$DEFAULT_START_WORKFLOW_FILTERS}"
         --set env.CIM_GRAPHQL_PATH="${CIM_GRAPHQL_PATH:-/cim/graphql}"
         --set env.AGENT_URL="https://orchestrator.dev.automation.surf.net/agent"
         --set-string env.ACTIVATE_PYDANTIC_FORMS="${ACTIVATE_PYDANTIC_FORMS:-true}"
