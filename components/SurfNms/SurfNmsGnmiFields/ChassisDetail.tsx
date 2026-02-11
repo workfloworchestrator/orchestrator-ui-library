@@ -18,7 +18,7 @@ export const SurfNmsGnmiFieldsChassisDetail: FC<
     const { gnmiBackendUrl } = useGetSurfConfig();
     const { isFetching, isError, data } = useGetGnmiChassisDetailsQuery({
         target: `${chassisName}.dcn.surf.net`,
-        gnmiBackendUrl,
+        gnmiBackendUrl: `${gnmiBackendUrl}/gnmi/nodes`,
     });
 
     return (
