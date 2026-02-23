@@ -13,21 +13,18 @@ import {
 } from '@elastic/eui';
 import {
     RenderableFieldValue,
-    WfoFirstPartUUID,
     WfoPort,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     SurfKeyValueProductBlockSection,
-    SurfNmsServiceStatusBadge,
+    SurfRealTimeSpeed,
 } from '@/components';
 import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
-import { NmsServiceStatus } from '@/types';
 
 import { NmsNestedPortComponentType } from '../types';
-import { SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
-import { NmsPortDetail } from './SurfNmsPortDetailTabs';
+import { NmsPortDetail, SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
 
 export interface SurfNmsPortDetailPortCardProps {
     portSubscriptionId: string;
@@ -116,22 +113,11 @@ export const SurfNmsPortDetailPortCard = ({
                                     <h4>{title}</h4>
                                 </EuiText>
                             </Link>
-                            <EuiFlexGroup alignItems="center" gutterSize="s">
-                                <EuiFlexItem grow={false}>
-                                    <SurfNmsServiceStatusBadge
-                                        serviceStatus={
-                                            NmsServiceStatus.NOT_AVAILABLE
-                                        }
-                                    />
-                                </EuiFlexItem>
-                                <EuiFlexItem
-                                    css={{ paddingTop: theme.size.xxs }}
-                                >
-                                    <WfoFirstPartUUID
-                                        UUID={portSubscriptionId}
-                                    />
-                                </EuiFlexItem>
-                            </EuiFlexGroup>
+                            <SurfRealTimeSpeed
+                                shouldShowPortTab={false}
+                                subscriptionId={portSubscriptionId}
+                                size="xs"
+                            />
                         </EuiFlexItem>
                     </EuiFlexGroup>
                     <EuiSpacer size="m" />

@@ -293,6 +293,7 @@ describe('getLightPathPortComponents', () => {
                         connector: 'IMS-CONNECTORTYPE',
                         fiberType: 'IMS-FIBERTYPE',
                         patch: 'IMS-PATCHPOSITION',
+                        portSubscriptionId: 'PORTSUB1',
                     },
                     {
                         id: 1,
@@ -302,6 +303,7 @@ describe('getLightPathPortComponents', () => {
                         connector: 'IMS-CONNECTORTYPE',
                         fiberType: 'IMS-FIBERTYPE',
                         patch: 'IMS-PATCHPOSITION',
+                        portSubscriptionId: 'PORTSUB1',
                     },
                 ],
             },
@@ -376,6 +378,7 @@ describe('getLightPathPortComponents', () => {
                         connector: 'IMS-CONNECTORTYPE',
                         fiberType: 'IMS-FIBERTYPE',
                         patch: 'IMS-PATCHPOSITION',
+                        portSubscriptionId: 'PORTCARDSUB1',
                     },
                 ],
             },

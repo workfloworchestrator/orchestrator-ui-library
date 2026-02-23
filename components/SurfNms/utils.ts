@@ -6,7 +6,7 @@ export const getChassisNameFromSubscriptionDescription = (
     return subscriptionDescription.split(' ', 3)[1];
 };
 
-export const getInterfaces = (ports: NmsChassisPort[]) =>
+export const addInterfacePrefixToPorts = (ports: NmsChassisPort[]) =>
     ports?.map((port) => {
         if (port.speed === '100G') {
             return 'et-' + port.name;

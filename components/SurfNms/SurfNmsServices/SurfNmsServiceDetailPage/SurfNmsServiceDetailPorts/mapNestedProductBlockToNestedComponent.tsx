@@ -104,6 +104,7 @@ export const getLightPathPortComponents = (
             connector: imsData?.connectorType,
             fiberType: imsData?.fiberType,
             patch: imsData?.patchposition,
+            portSubscriptionId: notePad.portSubscriptionId || '',
         };
     };
 

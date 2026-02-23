@@ -6,6 +6,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
+    PATH_METRICS_PHYSICAL_CHANNEL,
     PATH_METRICS_PORT_STATUS,
     PATH_METRICS_TRAFFIC,
 } from '@/constants-surf';
@@ -15,12 +16,27 @@ import { NmsServiceStatus } from '@/types';
 const PING_INTERVAL_MS = 30000;
 const NO_PONG_RECEIVED_TIMEOUT_MS = 35000;
 
+const getTrafficWebsocketUrlBySubscriptionIds = (
+    gnmiWebsocketUrl: string,
+    subscriptionIds: string[],
+) => {
+    const trimmedBaseUrl = gnmiWebsocketUrl.replace(/\/+$/, '');
+    const wsBaseUrl = trimmedBaseUrl.endsWith('/ws')
+        ? trimmedBaseUrl
+        : `${trimmedBaseUrl}/ws`;
+    const subIdParam = subscriptionIds.map(encodeURIComponent).join(',');
+
+    return `${wsBaseUrl}/traffic?subid=${subIdParam}`;
+};
+
 export type GnmiMetricMessage = {
     datetime: string;
     timestamp: number;
     interface: string;
+    component?: string;
     type: string;
     value: NmsServiceStatus;
+    rate?: string | number;
 };
 
 export const useStreamPortStatus = (
@@ -39,13 +55,28 @@ export const useStreamPortStatus = (
     });
 };
 
-export const useStreamTraffic = (
+export const useStreamTraffic = (subscriptionIds: string[]) => {
+    const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const pathMetricType = PATH_METRICS_TRAFFIC;
+    const filteredSubscriptionIds = subscriptionIds.filter(Boolean);
+
+    return useStreamMetricsQuery({
+        interfaces: [],
+        portsAmount: Math.max(filteredSubscriptionIds.length, 1),
+        chassisName: '',
+        gnmiWebsocketUrl,
+        pathMetricType,
+        subscriptionIds: filteredSubscriptionIds,
+    });
+};
+
+export const useStreamPhysicalChannel = (
     interfaces: string[],
     portsAmount: number,
     chassisName: string,
 ) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
-    const pathMetricType = PATH_METRICS_TRAFFIC;
+    const pathMetricType = PATH_METRICS_PHYSICAL_CHANNEL;
     return useStreamMetricsQuery({
         interfaces,
         portsAmount,
@@ -65,6 +96,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                 chassisName: string;
                 gnmiWebsocketUrl: string;
                 pathMetricType: string;
+                subscriptionIds?: string[];
             }
         >({
             queryFn: () => ({ data: [] }),
@@ -75,17 +107,35 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                     chassisName,
                     gnmiWebsocketUrl,
                     pathMetricType,
+                    subscriptionIds = [],
                 },
                 { updateCachedData, cacheDataLoaded, cacheEntryRemoved },
             ) {
-                if (!gnmiWebsocketUrl || gnmiWebsocketUrl === 'DISABLED') {
+                const useTrafficBySubscriptionIds =
+                    pathMetricType === PATH_METRICS_TRAFFIC &&
+                    subscriptionIds.length > 0;
+
+                if (
+                    !gnmiWebsocketUrl ||
+                    gnmiWebsocketUrl === 'DISABLED' ||
+                    (!useTrafficBySubscriptionIds &&
+                        (!chassisName ||
+                            interfaces.length === 0 ||
+                            portsAmount <= 0))
+                ) {
                     return;
                 }
                 let buffer: GnmiMetricMessage[] = [];
                 const maxMessages = portsAmount * 2;
                 await cacheDataLoaded;
-                const interfaceParam = encodeURIComponent(interfaces.join(','));
-                const wsUrl = `${gnmiWebsocketUrl}/${chassisName}/metrics/${pathMetricType}?interface=${interfaceParam}`;
+                const wsUrl = useTrafficBySubscriptionIds
+                    ? getTrafficWebsocketUrlBySubscriptionIds(
+                          gnmiWebsocketUrl,
+                          subscriptionIds,
+                      )
+                    : `${gnmiWebsocketUrl}/ws/nodes/${chassisName}/metrics/${pathMetricType}?interface=${encodeURIComponent(
+                          interfaces.join(','),
+                      )}`;
                 const socket = await getWebSocket(wsUrl);
 
                 const flushBufferToCache = () => {

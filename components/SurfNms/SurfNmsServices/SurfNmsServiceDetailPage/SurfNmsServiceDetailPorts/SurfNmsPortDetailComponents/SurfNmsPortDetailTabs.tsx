@@ -9,10 +9,11 @@ import type { RenderableFieldValue } from '@orchestrator-ui/orchestrator-ui-comp
 
 import {
     SurfKeyValueProductBlockSection,
-    SurfNmsServiceStatusBadge,
+    SurfRealTimePortPower,
+    SurfRealTimePortStatus,
+    SurfRealTimeSpeed,
 } from '@/components';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
-import { NmsServiceStatus } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
 
@@ -24,6 +25,7 @@ export type NmsPortDetail = {
     connector?: string;
     fiberType?: string;
     patch?: string;
+    portSubscriptionId: string;
 };
 
 interface SurfNmsPortDetailTabsProps {
@@ -54,8 +56,27 @@ export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
         {
             field: t('status'),
             value: (
-                <SurfNmsServiceStatusBadge
-                    serviceStatus={NmsServiceStatus.NOT_AVAILABLE}
+                <SurfRealTimePortStatus
+                    subscriptionId={selectedPort.portSubscriptionId}
+                    size="s"
+                />
+            ),
+        },
+        {
+            field: t('power'),
+            value: (
+                <SurfRealTimePortPower
+                    subscriptionId={selectedPort.portSubscriptionId}
+                />
+            ),
+        },
+        {
+            field: t('speed'),
+            value: (
+                <SurfRealTimeSpeed
+                    shouldShowPortTab={false}
+                    subscriptionId={selectedPort.portSubscriptionId}
+                    size="s"
                 />
             ),
         },

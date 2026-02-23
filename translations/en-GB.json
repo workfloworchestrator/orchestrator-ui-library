@@ -303,10 +303,12 @@
                 }
             },
             "ports": {
+                "subscriptionId": "Subscription Id",
                 "owner": "Owner",
                 "mode": "Mode",
                 "vlanId": "Vlan Id",
                 "status": "Status",
+                "power": "Power",
                 "node": "Node",
                 "interface": "Interface",
                 "physicalPort": "Physical port",

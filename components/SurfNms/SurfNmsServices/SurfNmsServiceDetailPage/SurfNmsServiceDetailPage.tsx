@@ -22,16 +22,17 @@ import {
     SurfNmsServiceDetailGeneral,
     SurfNmsServiceDetailPorts,
     SurfNmsServiceDetailTabs,
-    SurfNmsServiceStatusBadge,
     SurfNmsServicesDetailPlannedWork,
     SurfNmsServicesDetailPortsDEPRECATED,
     SurfRealTimeSpeed,
     nmsPlannedWorkGroupMapper,
 } from '@/components';
 import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/styles';
+import { hasPortStatus } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/utils';
+import { SurfRealTimePortStatus } from '@/components/SurfRealTime/SurfRealTimePortStatus';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
-import { NmsServiceStatus, ProductTag } from '@/types';
+import { ProductTag } from '@/types';
 
 export const supportedProductTags: string[] = [
     ProductTag.LP,
@@ -47,8 +48,8 @@ export const supportedProductTags: string[] = [
 const betaPortTags: string[] = [
     ProductTag.LP,
     ProductTag.LR,
-    ProductTag.L2VPN,
     ProductTag.NSILP,
+    ProductTag.L2VPN,
 ];
 
 export const SurfNmsServiceDetailPage = () => {
@@ -111,6 +112,7 @@ export const SurfNmsServiceDetailPage = () => {
     }
 
     const hiddenTabs = shouldShowPortTab ? [] : [ServiceDetailTab.PORTS];
+    const hasPortStatusForSubscription = hasPortStatus(subscriptionDetail);
 
     return (
         <>
@@ -124,15 +126,18 @@ export const SurfNmsServiceDetailPage = () => {
                         }
                         subtitle={
                             <div css={contentHeaderStyle}>
-                                <SurfNmsServiceStatusBadge
-                                    serviceStatus={
-                                        NmsServiceStatus.NOT_AVAILABLE
-                                    }
-                                    size="m"
-                                />
+                                {hasPortStatusForSubscription && (
+                                    <SurfRealTimePortStatus
+                                        subscriptionId={
+                                            subscriptionDetail.subscriptionId
+                                        }
+                                    />
+                                )}
                                 <SurfRealTimeSpeed
                                     shouldShowPortTab={shouldShowPortTab}
-                                    subscriptionDetail={subscriptionDetail}
+                                    subscriptionId={
+                                        subscriptionDetail.subscriptionId
+                                    }
                                 />
                             </div>
                         }

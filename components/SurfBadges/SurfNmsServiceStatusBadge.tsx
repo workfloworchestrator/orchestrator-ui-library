@@ -1,5 +1,7 @@
 import React, { FC } from 'react';
 
+import { EuiLoadingSpinner } from '@elastic/eui';
+import { EuiLoadingSpinnerSize } from '@elastic/eui/src/components/loading/loading_spinner';
 import {
     WfoBadge,
     WfoBadgeProps,
@@ -11,11 +13,13 @@ import { NmsServiceStatus } from '@/types';
 export type WfoNmsServiceStatusBadgeProps = {
     serviceStatus: NmsServiceStatus;
     size?: WfoBadgeProps['size'];
+    isLoading?: boolean;
 };
 
 export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
     serviceStatus,
     size,
+    isLoading,
 }) => {
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
@@ -54,5 +58,9 @@ export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
         }
     };
 
-    return getBadgeColorFromNmsServiceStatus(serviceStatus);
+    return isLoading ? (
+        <EuiLoadingSpinner size={size as EuiLoadingSpinnerSize} />
+    ) : (
+        getBadgeColorFromNmsServiceStatus(serviceStatus)
+    );
 };

@@ -33,7 +33,7 @@ import {
 } from '@/types';
 import { sortPortListItems } from '@/utils';
 
-import { getInterfaces } from '../utils';
+import { addInterfacePrefixToPorts } from '../utils';
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
@@ -54,7 +54,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const tCommon = useTranslations('common');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
-    const interfaces = getInterfaces(ports ?? []);
+    const interfaces = addInterfacePrefixToPorts(ports ?? []);
     const portsCount = ports.length;
     const { data: portStatuses = [], isFetching: statusesFetching } =
         useStreamPortStatus(interfaces, portsCount, `${chassisNameQuery}`);

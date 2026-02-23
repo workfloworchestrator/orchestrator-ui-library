@@ -62,6 +62,7 @@ export const IMS_PORT_BY_IMS_PORT = `${IMS_BASE_PATH}/port_by_ims_port`;
 // GNMI
 export const PATH_METRICS_PORT_STATUS = 'port-status';
 export const PATH_METRICS_TRAFFIC = 'traffic';
+export const PATH_METRICS_PHYSICAL_CHANNEL = 'physical-channel';
 // RIPE
 export const RIPE_BASE_PATH = '/surf/ripe';
 export const RIPE_INETNUM_PATH = `${RIPE_BASE_PATH}/inet`;

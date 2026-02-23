@@ -3,6 +3,7 @@ import {
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { ImsServiceData, PortResult } from '@/components/SurfRealTime/types';
 import {
     IMS_INTERNAL_PORT_BY_IMS_PORT,
     IMS_NODE_BY_ID_PATH,
@@ -19,24 +20,21 @@ const imsDetailApi = orchestratorApi.injectEndpoints({
                 baseQueryType: BaseQueryTypes.fetch,
             },
         }),
-        getImsPortByImsPort: builder.query<object, string>({
+        getImsPortByImsPort: builder.query<PortResult, string>({
             query: (id) => `${IMS_PORT_BY_IMS_PORT}/${id}`,
             extraOptions: {
                 baseQueryType: BaseQueryTypes.fetch,
             },
         }),
-        getImsInternalPortByImsPort: builder.query<object, string>({
+        getImsInternalPortByImsPort: builder.query<PortResult, string>({
             query: (id) => `${IMS_INTERNAL_PORT_BY_IMS_PORT}/${id}`,
             extraOptions: {
                 baseQueryType: BaseQueryTypes.fetch,
             },
         }),
-
-        getImsServiceByImsServiceId: builder.query<object, string>({
+        getImsServiceByImsServiceId: builder.query<ImsServiceData, string>({
             query: (id) => `${IMS_SERVICE_BY_IMS_SERVICE_ID_PATH}/${id}`,
-            extraOptions: {
-                baseQueryType: BaseQueryTypes.fetch,
-            },
+            extraOptions: { baseQueryType: BaseQueryTypes.fetch },
         }),
     }),
 });
