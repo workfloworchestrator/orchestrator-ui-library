@@ -21,12 +21,9 @@ const getTrafficWebsocketUrlBySubscriptionIds = (
     subscriptionIds: string[],
 ) => {
     const trimmedBaseUrl = gnmiWebsocketUrl.replace(/\/+$/, '');
-    const wsBaseUrl = trimmedBaseUrl.endsWith('/ws')
-        ? trimmedBaseUrl
-        : `${trimmedBaseUrl}/ws`;
     const subIdParam = subscriptionIds.map(encodeURIComponent).join(',');
 
-    return `${wsBaseUrl}/traffic?subid=${subIdParam}`;
+    return `${trimmedBaseUrl}/traffic?subid=${subIdParam}`;
 };
 
 export type GnmiMetricMessage = {
@@ -133,7 +130,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                           gnmiWebsocketUrl,
                           subscriptionIds,
                       )
-                    : `${gnmiWebsocketUrl}/ws/nodes/${chassisName}/metrics/${pathMetricType}?interface=${encodeURIComponent(
+                    : `${gnmiWebsocketUrl}/nodes/${chassisName}/metrics/${pathMetricType}?interface=${encodeURIComponent(
                           interfaces.join(','),
                       )}`;
                 const socket = await getWebSocket(wsUrl);
