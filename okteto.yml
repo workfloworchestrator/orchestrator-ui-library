@@ -20,6 +20,7 @@ deploy:
     - name: Set backend URL
       command: >
         if [ $LOCAL_BACKEND = "true" ]; then
+          echo "LOCAL BACKEND"
           echo "DEFAULT_BACKEND_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_ORCHESTRATOR_WEBSOCKET_URL=wss://${OKTETO_NAMESPACE}.test.automation.surf.net/api/ws/events" >> $OKTETO_ENV
           echo "DEFAULT_CIM_API_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
@@ -60,16 +61,16 @@ deploy:
     - name: Set URL prefix
       command: >
         if [ -n "$PREVIEW_PREFIX" ]; then
-          echo "URL: ${PREVIEW_PREFIX}"
-          echo "URL_P=${PREVIEW_PREFIX}" >> $OKTETO_ENV
+          echo "URL: wfo-${PREVIEW_PREFIX}"
+          echo "URL_P=wfo-${PREVIEW_PREFIX}" >> $OKTETO_ENV
         elif [ -n "$URL_PREFIX" ]; then
-          echo "URL_PREFIX is ${URL_PREFIX}"
-          echo "URL: ${URL_PREFIX}-${OKTETO_NAMESPACE}"
+          echo "URL: ${URL_PREFIX}-wfo-${OKTETO_NAMESPACE}"
+          echo "URL_P=${URL_PREFIX}-wfo-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
           echo "URL_P=${URL_PREFIX}-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         else
           echo "URL_PREFIX is ''"
-          echo "URL: ${OKTETO_NAMESPACE}"
-          echo "URL_P=${OKTETO_NAMESPACE}" >> $OKTETO_ENV
+          echo "URL: wfo-${OKTETO_NAMESPACE}"
+          echo "URL_P=wfo-${OKTETO_NAMESPACE}" >> $OKTETO_ENV
         fi
     - name: Deploy
       command: >

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -28,7 +28,7 @@ export const SurfLirPrefixFilter = ({
     isLoading,
     selectAllDefault = false,
 }: SurfLirPrefixFilterProps) => {
-    const [filtered, setFiltered] = useState<boolean>(false);
+    const [filtered, setFiltered] = useState(false);
     const t = useTranslations('lirPrefixes');
     const transformFilterToComboOption = (filter: LirPrefixFilter) => ({
         label: filter.name,
@@ -43,7 +43,9 @@ export const SurfLirPrefixFilter = ({
         ?.filter((filter) => filter.selected)
         .map((filter) => filter.name);
 
-    const optionsStatic = filters?.map(transformFilterToComboOption) ?? [];
+    const optionsStatic = useMemo(() => {
+        return filters?.map(transformFilterToComboOption) ?? [];
+    }, [filters]);
 
     const defaultSelection = optionsStatic?.filter((filter) => {
         return selectedFilterNames?.includes(filter.name);

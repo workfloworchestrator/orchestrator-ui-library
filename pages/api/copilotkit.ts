@@ -1,7 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { getServerSession } from 'next-auth';
 
-import { HttpAgent, HttpAgentConfig } from '@ag-ui/client';
+import { HttpAgent } from '@ag-ui/client';
 import {
     CopilotRuntime,
     ExperimentalEmptyAdapter,
@@ -28,14 +28,13 @@ export default async function copilotHandler(
         headers['Authorization'] = `Bearer ${session.accessToken}`;
     }
 
-    const agentConfig: HttpAgentConfig = {
-        url: process.env.AGENT_URL || 'http://localhost:8080/agent/',
-        headers,
-    };
-
     const runtime = new CopilotRuntime({
         agents: {
-            query_agent: new HttpAgent(agentConfig),
+            query_agent: new HttpAgent({
+                url:
+                    process.env.AGENT_URL || 'http://localhost:8080/api/agent/',
+                headers,
+            }),
         },
     });
 

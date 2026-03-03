@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -59,7 +59,7 @@ export const LIR_PREFIX_FIELD_PARENT: keyof IpPrefixSubscriptionListItem =
 interface SurfLirPrefixesListProps {
     filteredPrefixSubscriptions: IpPrefixSubscription[];
     lirPrefixesLoading: boolean;
-    alwaysOnFilters?: FilterQuery<IpPrefixSubscriptionListItem>[];
+    alwaysOnFilters?: FilterQuery<IpPrefixSubscription>[];
     defaultHiddenColumns:
         | TableColumnKeys<IpPrefixSubscriptionListItem>
         | undefined;
@@ -97,49 +97,84 @@ export const SurfLirPrefixesList = ({
         sortOrder: SortOrder.ASC,
     });
 
-    const [searchQuery, setSearchQuery] = useState<string>('');
+    const [searchQuery, setSearchQuery] = useState('');
 
-    const lirPrefixColorMappings: ColorMappings<IpamState> = {
-        [theme.colors.success]: [IpamState.FREE],
-        [theme.colors.warning]: [IpamState.PLANNED],
-        [theme.colors.primary]: [IpamState.ALLOCATED],
-        [theme.colors.lightShade]: [
-            IpamState.EXPIRED,
-            IpamState.RESERVED,
-            IpamState.SUSPEND,
-        ],
-    };
+    const lirPrefixColorMappings: ColorMappings<IpamState> = useMemo(() => {
+        return {
+            [theme.colors.success]: [IpamState.FREE],
+            [theme.colors.warning]: [IpamState.PLANNED],
+            [theme.colors.primary]: [IpamState.ALLOCATED],
+            [theme.colors.lightShade]: [
+                IpamState.EXPIRED,
+                IpamState.RESERVED,
+                IpamState.SUSPEND,
+            ],
+        };
+    }, [
+        theme.colors.lightShade,
+        theme.colors.primary,
+        theme.colors.success,
+        theme.colors.warning,
+    ]);
 
-    const CreateOrViewLirPrefixLink = ({
-        subscriptionId,
-        ipPrefixSubscription,
-    }: {
-        subscriptionId: string;
-        ipPrefixSubscription: IpPrefixSubscriptionListItem;
-    }) => {
-        const { prefix, prefixLen } = ipPrefixSubscription;
-        const network = prefix.label.split('/')[0];
+    const CreateOrViewLirPrefixLink = useCallback(
+        ({
+            subscriptionId,
+            ipPrefixSubscriptionListItem,
+        }: {
+            subscriptionId: string;
+            ipPrefixSubscriptionListItem: IpPrefixSubscriptionListItem;
+        }) => {
+            const { prefix, prefixLen } = ipPrefixSubscriptionListItem;
+            const network = prefix.label.split('/')[0];
 
-        if (!workflowOptionsLoading && subscriptionId) {
-            return (
-                <EuiLink href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}>
-                    <WfoFirstPartUUID UUID={subscriptionId} />
+            if (!workflowOptionsLoading && subscriptionId) {
+                return (
+                    <EuiLink href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}>
+                        <WfoFirstPartUUID UUID={subscriptionId} />
+                    </EuiLink>
+                );
+            }
+            return !workflowOptionsLoading && !subscriptionId ? (
+                <EuiLink
+                    href={`${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}`}
+                    target="_blank"
+                >
+                    <b>{t('createLirPrefix')}</b>
                 </EuiLink>
+            ) : (
+                <EuiLoadingSpinner />
             );
-        }
-        return !workflowOptionsLoading && !subscriptionId ? (
-            <EuiLink
-                href={`${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}`}
-                target="_blank"
-            >
-                <b>{t('createLirPrefix')}</b>
-            </EuiLink>
-        ) : (
-            <EuiLoadingSpinner />
-        );
-    };
+        },
+        [ipPrefixProductId, t, workflowOptionsLoading],
+    );
 
-    const columns = useMemo<WfoTableColumnConfig<IpPrefixSubscriptionListItem>>(
+    const customerMap = useMemo(() => {
+        if (!customers) return new Map();
+        return new Map(customers.map((c) => [c.customerId, c]));
+    }, [customers]);
+
+    const CustomerIdToName = React.memo(
+        ({ customerId }: { customerId: string }) => {
+            const customer = customerMap.get(customerId);
+
+            if (!customer) {
+                return (
+                    <EuiText size="s" color={theme.colors.darkShade}>
+                        <p>N/A</p>
+                    </EuiText>
+                );
+            }
+
+            return (
+                <EuiText size="s">
+                    <p>{customer.fullname}</p>
+                </EuiText>
+            );
+        },
+    );
+
+    const columns: WfoTableColumnConfig<IpPrefixSubscriptionListItem> = useMemo(
         () => ({
             statusColor: {
                 columnType: ColumnType.CONTROL,
@@ -195,10 +230,12 @@ export const SurfLirPrefixesList = ({
                 label: t('subscriptionId'),
                 width: '100px',
                 isSortable: true,
-                renderData: (value, object) => (
+                renderData: (value, ipPrefixSubscriptionListItem) => (
                     <CreateOrViewLirPrefixLink
                         subscriptionId={value}
-                        ipPrefixSubscription={object}
+                        ipPrefixSubscriptionListItem={
+                            ipPrefixSubscriptionListItem
+                        }
                     />
                 ),
             },
@@ -230,13 +267,13 @@ export const SurfLirPrefixesList = ({
                 ),
             },
         }),
-        [t, theme, lirPrefixColorMappings, ipPrefixProductId],
+        [
+            t,
+            lirPrefixColorMappings,
+            CustomerIdToName,
+            CreateOrViewLirPrefixLink,
+        ],
     );
-
-    const customerMap = useMemo(() => {
-        if (!customers) return new Map<string, { fullname: string }>();
-        return new Map(customers.map((c) => [c.customerId, c]));
-    }, [customers]);
 
     const mappedData = useMemo(
         () =>
@@ -244,26 +281,6 @@ export const SurfLirPrefixesList = ({
                 filteredPrefixSubscriptions,
             ),
         [filteredPrefixSubscriptions],
-    );
-
-    const CustomerIdToName = React.memo(
-        ({ customerId }: { customerId: string }) => {
-            const customer = customerMap.get(customerId);
-
-            if (!customer) {
-                return (
-                    <EuiText size="s" color={theme.colors.darkShade}>
-                        <p>N/A</p>
-                    </EuiText>
-                );
-            }
-
-            return (
-                <EuiText size="s">
-                    <p>{customer.fullname}</p>
-                </EuiText>
-            );
-        },
     );
 
     const sortedData = useMemo(
@@ -294,12 +311,7 @@ export const SurfLirPrefixesList = ({
     }, [sortedData, searchQuery, customerMap]);
 
     const { pageOfItems, totalItemCount } = useMemo(
-        () =>
-            paginateData<IpPrefixSubscriptionListItem>(
-                filteredData,
-                pageIndex,
-                pageSize,
-            ),
+        () => paginateData(filteredData, pageIndex, pageSize),
         [filteredData, pageIndex, pageSize],
     );
 

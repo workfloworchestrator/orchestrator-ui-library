@@ -35,7 +35,7 @@ export const SurfPlannedWorksSummaryCard = () => {
             headerBadge={{
                 iconType: () => (
                     <WfoActualWork
-                        color={theme.colors.ghost}
+                        color={theme.colors.textGhost}
                         width={26}
                         height={26}
                     />
