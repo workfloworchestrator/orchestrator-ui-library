@@ -113,6 +113,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     translationString="metadata"
                     hasSubItems={true}
                     isSelected={router.pathname.startsWith(PATH_METADATA)}
+                    isSubItem={true}
                 />
             ),
             items: [
@@ -299,7 +300,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_NMS_CHASSIS}
                     translationString="chassis"
                     isSelected={router.pathname.startsWith(PATH_NMS_CHASSIS)}
-                    isSubItem={true}
                 />
             ),
         },
@@ -313,7 +313,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_NMS_SERVICES}
                     translationString="services"
                     isSelected={router.pathname.startsWith(PATH_NMS_SERVICES)}
-                    isSubItem={true}
                 />
             ),
         },
@@ -327,7 +326,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_NMS_CUSTOMERS}
                     translationString="customers"
                     isSelected={router.pathname.startsWith(PATH_NMS_CUSTOMERS)}
-                    isSubItem={true}
                 />
             ),
         },

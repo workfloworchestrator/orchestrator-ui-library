@@ -22,11 +22,9 @@ export const SurfSubscriptionSummary = ({
 
     return (
         <div data-testid={pydanticFormField.id} css={{ marginBottom: '2rem' }}>
-            return (
             <WfoSubscriptionDetailSection
                 subscriptionDetail={subscriptionDetail}
             />
-            );
         </div>
     );
 };
