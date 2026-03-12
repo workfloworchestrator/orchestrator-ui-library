@@ -35,7 +35,7 @@ export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
                         color={toSecondaryColor(success)}
                         size={size}
                     >
-                        UP
+                        U
                     </WfoBadge>
                 );
             case NmsServiceStatus.DOWN:
@@ -45,7 +45,7 @@ export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
                         color={toSecondaryColor(danger)}
                         size={size}
                     >
-                        DN
+                        D
                     </WfoBadge>
                 );
             case NmsServiceStatus.NOT_AVAILABLE:

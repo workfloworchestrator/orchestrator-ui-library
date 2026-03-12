@@ -223,6 +223,10 @@
                     "noSubscriptionFound": "No subscription found",
                     "adminStatus": "Admin status",
                     "operationalStatus": "Operational status",
+                    "txPower": "Tx power",
+                    "rxPower": "Rx power",
+                    "inTraffic": "In",
+                    "outTraffic": "Out",
                     "actionsContextMenu": {
                         "notAuthorized": "You are not authorized to perform this action.",
                         "loadingActions": "Loading actions...",

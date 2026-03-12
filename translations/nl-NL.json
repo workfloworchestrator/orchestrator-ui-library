@@ -218,6 +218,10 @@
                     "noSubscriptionFound": "Subscription niet gevonden",
                     "adminStatus": "Admin status",
                     "operationalStatus": "Operationele status",
+                    "txPower": "Tx power",
+                    "rxPower": "Rx power",
+                    "inTraffic": "In",
+                    "outTraffic": "Out",
                     "actionsContextMenu": {
                         "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren.",
                         "loadingActions": "Acties laden...",

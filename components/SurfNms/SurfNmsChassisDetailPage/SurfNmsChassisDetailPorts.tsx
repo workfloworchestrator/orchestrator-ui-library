@@ -23,9 +23,13 @@ import {
 import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfAlarmBadgeBell';
 import { SurfNmsPortStatusBadges } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/SurfNmsPortStatusBadges';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
-import { PORT_SPEED_VCG } from '@/constants-surf';
+import { PATH_METRICS_TRAFFIC, PORT_SPEED_VCG } from '@/constants-surf';
 import { useGetSurfConfig } from '@/contexts';
-import { useStreamPortStatus } from '@/rtk/endpoints/gnmiWebsocket';
+import {
+    useStreamMetricsQuery,
+    useStreamPhysicalChannel,
+    useStreamPortStatus,
+} from '@/rtk/endpoints/gnmiWebsocket';
 import {
     NmsChassisPort,
     NmsPortTableColumns,
@@ -54,14 +58,26 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const tCommon = useTranslations('common');
     const router = useRouter();
     const { chassisNameQuery } = router.query;
+    const { gnmiWebsocketUrl } = useGetSurfConfig();
     const interfaces = addInterfacePrefixToPorts(ports ?? []);
     const portsCount = ports.length;
     const { data: portStatuses = [], isFetching: statusesFetching } =
         useStreamPortStatus(interfaces, portsCount, `${chassisNameQuery}`);
     const statusesLoading =
         portStatuses.length < portsCount * 2 || statusesFetching;
-
-    const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const { data: powerMetrics = [], isFetching: powerFetching } =
+        useStreamPhysicalChannel(interfaces, portsCount, `${chassisNameQuery}`);
+    const powerLoading = powerMetrics.length < portsCount * 2 || powerFetching;
+    const { data: trafficMetrics = [], isFetching: trafficFetching } =
+        useStreamMetricsQuery({
+            interfaces,
+            portsAmount: portsCount,
+            chassisName: `${chassisNameQuery}`,
+            gnmiWebsocketUrl,
+            pathMetricType: PATH_METRICS_TRAFFIC,
+        });
+    const trafficLoading =
+        trafficMetrics.length < portsCount * 2 || trafficFetching;
 
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<NmsPortTableColumns>
@@ -100,14 +116,31 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 status: {
                     columnType: ColumnType.DATA,
                     label: t('status'),
-                    width: '150px',
+                    width: '320px',
                     isFilterable: false,
                     isSortable: false,
-                    renderData: ({ adminStatus, operationalStatus }) => (
+                    renderData: (
+                        {
+                            adminStatus,
+                            operationalStatus,
+                            txPower,
+                            rxPower,
+                            inTraffic,
+                            outTraffic,
+                        },
+                        row,
+                    ) => (
                         <SurfNmsPortStatusBadges
+                            interfaceName={row.port}
                             adminStatus={adminStatus}
                             operationalStatus={operationalStatus}
                             statusesLoading={statusesLoading}
+                            txPower={txPower}
+                            rxPower={rxPower}
+                            powerLoading={powerLoading}
+                            inTraffic={inTraffic}
+                            outTraffic={outTraffic}
+                            trafficLoading={trafficLoading}
                         />
                     ),
                 },
@@ -171,7 +204,12 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         dataSorting,
     );
 
-    const portsWithStatuses = mergePortsWithStatus(sortedData, portStatuses);
+    const portsWithStatuses = mergePortsWithStatus(
+        sortedData,
+        portStatuses,
+        powerMetrics,
+        trafficMetrics,
+    );
 
     const startExport = () => {
         const portsStringified: StringifyObject<

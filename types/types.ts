@@ -559,6 +559,10 @@ export type NmsChassisPort = {
 export type NmsPortStatuses = {
     adminStatus: NmsServiceStatus;
     operationalStatus: NmsServiceStatus;
+    txPower?: number;
+    rxPower?: number;
+    inTraffic?: string | number;
+    outTraffic?: string | number;
 };
 
 export type NmsPortTableColumns = {
