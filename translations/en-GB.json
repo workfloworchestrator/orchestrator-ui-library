@@ -313,6 +313,7 @@
                 "vlanId": "Vlan Id",
                 "status": "Status",
                 "power": "Power",
+                "traffic": "Traffic",
                 "node": "Node",
                 "interface": "Interface",
                 "physicalPort": "Physical port",

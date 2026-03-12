@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -13,9 +13,6 @@ import { NmsServiceStatus } from '@/types';
 
 import { getStyles } from './styles';
 import { formatTrafficBadgeValue, formatTrafficTooltipValue } from './utils';
-
-const isPrimitiveTrafficValue = (value: unknown): value is string | number =>
-    typeof value === 'string' || typeof value === 'number';
 
 type PortStatusBadgesProps = {
     interfaceName: string;
@@ -42,25 +39,6 @@ export const SurfNmsPortStatusBadges: FC<PortStatusBadgesProps> = ({
     powerLoading,
     trafficLoading,
 }) => {
-    const [latestAdmin, setLatestAdmin] = useState<NmsServiceStatus>(
-        NmsServiceStatus.NOT_AVAILABLE,
-    );
-    const [latestOper, setLatestOper] = useState<NmsServiceStatus>(
-        NmsServiceStatus.NOT_AVAILABLE,
-    );
-    const [latestTxPower, setLatestTxPower] = useState<number | undefined>(
-        undefined,
-    );
-    const [latestRxPower, setLatestRxPower] = useState<number | undefined>(
-        undefined,
-    );
-    const [latestInTraffic, setLatestInTraffic] = useState<
-        string | number | undefined
-    >(undefined);
-    const [latestOutTraffic, setLatestOutTraffic] = useState<
-        string | number | undefined
-    >(undefined);
-
     const t = useTranslations('nms.chassis.detail.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
     const {
@@ -69,34 +47,6 @@ export const SurfNmsPortStatusBadges: FC<PortStatusBadgesProps> = ({
         metricBadgeValueStyle,
     } = getStyles();
     const isAeInterface = interfaceName.toLowerCase().startsWith('ae');
-
-    useEffect(() => {
-        if (adminStatus !== NmsServiceStatus.NOT_AVAILABLE) {
-            setLatestAdmin(adminStatus);
-        }
-        if (operationalStatus !== NmsServiceStatus.NOT_AVAILABLE) {
-            setLatestOper(operationalStatus);
-        }
-        if (txPower !== undefined) {
-            setLatestTxPower(txPower);
-        }
-        if (rxPower !== undefined) {
-            setLatestRxPower(rxPower);
-        }
-        if (isPrimitiveTrafficValue(inTraffic)) {
-            setLatestInTraffic(inTraffic);
-        }
-        if (isPrimitiveTrafficValue(outTraffic)) {
-            setLatestOutTraffic(outTraffic);
-        }
-    }, [
-        adminStatus,
-        inTraffic,
-        operationalStatus,
-        outTraffic,
-        rxPower,
-        txPower,
-    ]);
 
     const formatPowerBadgeValue = (value?: number) =>
         value === undefined ? NmsServiceStatus.NOT_AVAILABLE : value.toFixed(1);
@@ -164,12 +114,12 @@ export const SurfNmsPortStatusBadges: FC<PortStatusBadgesProps> = ({
 
     return (
         <EuiFlexGroup gutterSize="xs" responsive={false}>
-            {renderBadge(latestAdmin, 'adminStatus')}
-            {renderBadge(latestOper, 'operationalStatus')}
-            {!isAeInterface && renderPowerBadge(latestTxPower, 'txPower')}
-            {!isAeInterface && renderPowerBadge(latestRxPower, 'rxPower')}
-            {renderTrafficBadge(latestInTraffic, 'inTraffic')}
-            {renderTrafficBadge(latestOutTraffic, 'outTraffic')}
+            {renderBadge(adminStatus, 'adminStatus')}
+            {renderBadge(operationalStatus, 'operationalStatus')}
+            {!isAeInterface && renderPowerBadge(txPower, 'txPower')}
+            {!isAeInterface && renderPowerBadge(rxPower, 'rxPower')}
+            {renderTrafficBadge(inTraffic, 'inTraffic')}
+            {renderTrafficBadge(outTraffic, 'outTraffic')}
         </EuiFlexGroup>
     );
 };

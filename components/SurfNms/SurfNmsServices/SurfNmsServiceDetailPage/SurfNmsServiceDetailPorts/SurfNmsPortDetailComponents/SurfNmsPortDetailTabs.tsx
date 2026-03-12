@@ -71,7 +71,7 @@ export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
             ),
         },
         {
-            field: t('speed'),
+            field: t('traffic'),
             value: (
                 <SurfRealTimeSpeed
                     shouldShowPortTab={false}
