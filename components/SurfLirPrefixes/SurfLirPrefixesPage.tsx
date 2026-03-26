@@ -28,7 +28,7 @@ import {
     LIR_PREFIXES_TABLE_LOCAL_STORAGE_KEY,
 } from '@/constants-surf';
 import {
-    useGetAllFreeSubnetsQuery,
+    useGetFreeLirPrefixesQuery,
     useGetIpamFiltersQuery,
     usePrefixSubscriptionsQuery,
 } from '@/rtk/endpoints/lirPrefixes';
@@ -49,13 +49,7 @@ export const SurfLirPrefixesPage = () => {
     >([]);
 
     const { data: freePrefixes, isFetching: freePrefixesFetching } =
-        useGetAllFreeSubnetsQuery(
-            {
-                networkAddressesWithPrefixLen:
-                    ipamFilters?.map((ipamFilter) => ipamFilter.prefix) ?? [],
-            },
-            { skip: ipamFiltersLoading },
-        );
+        useGetFreeLirPrefixesQuery();
 
     const [tableDefaults, setTableDefaults] =
         useState<StoredTableConfig<IpPrefixSubscriptionListItem>>();

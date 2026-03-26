@@ -2,15 +2,18 @@ import {
     BaseQueryTypes,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
-import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 import {
-    IPAM_FREE_SUBNETS_ENDPOINT,
+    IPAM_FREE_LIR_PREFIXES_PATH,
     IPAM_PREFIX_FILTERS_PATH,
     IPAM_PREFIX_SUBSCRIPTIONS_PATH,
     LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
 } from '@/constants-surf';
-import { IpPrefix, IpPrefixSubscription } from '@/types';
+import {
+    FreeLirPrefixesResponse,
+    IpPrefix,
+    IpPrefixSubscription,
+} from '@/types';
 
 const lirPrefixApi = orchestratorApi.injectEndpoints({
     endpoints: (builder) => ({
@@ -32,51 +35,26 @@ const lirPrefixApi = orchestratorApi.injectEndpoints({
                 baseQueryType: BaseQueryTypes.fetch,
             },
         }),
-        getAllFreeSubnets: builder.query<
-            IpPrefixSubscription[],
-            { networkAddressesWithPrefixLen: string[] }
-        >({
-            queryFn: async (args, api, extraOptions, fetchWithBaseQuery) => {
-                const promises = args.networkAddressesWithPrefixLen.map(
-                    (address) =>
-                        fetchWithBaseQuery(
-                            `${IPAM_FREE_SUBNETS_ENDPOINT}/${address}`,
-                        ),
-                );
-                const results = (await Promise.all(promises)) as {
-                    data: string[];
-                    error?: FetchBaseQueryError;
-                }[];
-                const errors = results.filter((result) => result.error);
-                if (errors.length > 0) {
-                    console.error('Error fetching free prefixes: ', errors);
-                }
-                const formattedData: IpPrefixSubscription[] = results.flatMap(
-                    (result, index) => {
-                        const parentAddress =
-                            args.networkAddressesWithPrefixLen[index];
-                        const data = result?.data || [];
-                        return data.map((prefix: string) => ({
-                            id: 0,
-                            description: '',
-                            state: 0,
-                            subscription_id: '',
-                            start_date:
-                                Date.now() /
-                                LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
-                            customer_id: '',
-                            parent: parentAddress,
-                            prefix: prefix,
-                            network_address_as_int: 0,
-                            prefixlen: parseInt(prefix.split('/')[1]),
-                            family: prefix.includes(':') ? 6 : 4,
-                            version: 0,
-                        }));
-                    },
-                );
-
-                return { data: formattedData };
-            },
+        getFreeLirPrefixes: builder.query<IpPrefixSubscription[], void>({
+            query: () => IPAM_FREE_LIR_PREFIXES_PATH,
+            transformResponse: (response: FreeLirPrefixesResponse[]) =>
+                response.flatMap(({ root_prefix, free_lir_prefixes }) =>
+                    free_lir_prefixes.map((prefix) => ({
+                        id: 0,
+                        description: '',
+                        state: 0,
+                        subscription_id: '',
+                        start_date:
+                            Date.now() / LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER,
+                        customer_id: '',
+                        parent: root_prefix,
+                        prefix,
+                        network_address_as_int: 0,
+                        prefixlen: parseInt(prefix.split('/')[1]),
+                        family: prefix.includes(':') ? 6 : 4,
+                        version: 0,
+                    })),
+                ),
             extraOptions: {
                 baseQueryType: BaseQueryTypes.fetch,
             },
@@ -87,5 +65,5 @@ const lirPrefixApi = orchestratorApi.injectEndpoints({
 export const {
     useGetIpamFiltersQuery,
     usePrefixSubscriptionsQuery,
-    useGetAllFreeSubnetsQuery,
+    useGetFreeLirPrefixesQuery,
 } = lirPrefixApi;

@@ -50,6 +50,7 @@ export const IPAM_PREFIX_BY_ID_PATH = `${IPAM_BASE_PATH}/prefix_by_id`;
 export const IPAM_PREFIX_FILTERS_PATH = `${IPAM_BASE_PATH}/prefix_filters`;
 export const IPAM_PREFIX_SUBSCRIPTIONS_PATH = `${IPAM_BASE_PATH}/prefix_subscriptions`;
 export const IPAM_FREE_SUBNETS_ENDPOINT = `${IPAM_ENDPOINT}/free_subnets`;
+export const IPAM_FREE_LIR_PREFIXES_PATH = `${IPAM_BASE_PATH}/free_lir_prefixes`;
 export const IPAM_SUBNETS_ENDPOINT = `${IPAM_ENDPOINT}/subnets`;
 
 // IMS

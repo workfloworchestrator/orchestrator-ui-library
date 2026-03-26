@@ -852,6 +852,11 @@ export interface IpPrefix {
     version: number;
 }
 
+export type FreeLirPrefixesResponse = {
+    root_prefix: string;
+    free_lir_prefixes: string[];
+};
+
 export interface IpBlock {
     id: number;
     prefix: string;
