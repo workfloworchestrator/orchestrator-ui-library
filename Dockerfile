@@ -1,5 +1,5 @@
 FROM node:22-alpine AS builder
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_TELEMETRY_DISABLED=1
 ARG RANDOM_STRING_FORCE_REBUILD
 
 ####################################
@@ -30,7 +30,7 @@ CMD cd apps/wfo-ui-surf && npm start
 ### Okteto image - Builder
 # NOTE For Okteto (or other builds) we run npm build in Docker
 FROM builder AS npm-build-stage
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_TELEMETRY_DISABLED=1
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -44,7 +44,7 @@ RUN npm run build
 ### IMAGE FOR OKTETO - BASED ON LATEST PUBLISHED VERSION ON NPM
 
 FROM node:22-alpine AS full-app-build
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --from=npm-build-stage /app/.next/standalone /app
 COPY --from=npm-build-stage /app/.next/static /app/.next/static
@@ -59,13 +59,19 @@ CMD ["node", "server.js"]
 # NOTE this step only works in the Gitlab pipeline
 # It does not work in Okteto because the pre-built npm
 # artifacts are not available.
-FROM node:22-alpine
-ENV NEXT_TELEMETRY_DISABLED 1
+FROM gcr.io/distroless/nodejs22-debian12 AS prod
 
-COPY ./.next/standalone /app
-COPY ./.next/static /app/.next/static
-COPY ./public /app/public
+LABEL maintainer="SURFnet Automation <automation-nw@surf.nl>"
+
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --chown=nonroot:nonroot ./.next/standalone /app
+COPY --chown=nonroot:nonroot ./.next/static /app/.next/static
+COPY --chown=nonroot:nonroot ./public /app/public
 
 WORKDIR /app
 EXPOSE 3000
-CMD ["node", "server.js"]
+
+USER nonroot:nonroot
+
+CMD ["server.js"]
