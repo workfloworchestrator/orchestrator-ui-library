@@ -64,6 +64,7 @@ FROM gcr.io/distroless/nodejs22-debian12 AS prod
 LABEL maintainer="SURFnet Automation <automation-nw@surf.nl>"
 
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME=0.0.0.0
 
 COPY --chown=nonroot:nonroot ./.next/standalone /app
 COPY --chown=nonroot:nonroot ./.next/static /app/.next/static
