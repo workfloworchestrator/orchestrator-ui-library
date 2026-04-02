@@ -1,49 +1,48 @@
-import { GnmiMetricMessage } from '@/rtk/endpoints/gnmiWebsocket';
-import { NmsPortTableColumns, NmsServiceStatus } from '@/types';
+import { GnmiMessage } from '@/rtk/endpoints/gnmiWebsocket';
+import { NmsPortStatuses, NmsServiceStatus } from '@/types';
 
-const getMetricNumberValue = (
-    metric?: GnmiMetricMessage,
-): number | undefined => {
+const getMetricNumberValue = (metric?: GnmiMessage): number | undefined => {
     if (!metric) return undefined;
     const value = Number(metric.value);
     return Number.isFinite(value) ? value : undefined;
 };
 
-const getTrafficScalarValue = (
-    metric?: GnmiMetricMessage,
-): string | number | undefined => {
+const getTrafficScalarValue = (metric?: GnmiMessage): number | undefined => {
     if (!metric) return undefined;
-    if (typeof metric.rate === 'string' || typeof metric.rate === 'number') {
+    if (typeof metric.rate === 'number') {
         return metric.rate;
     }
-    if (typeof metric.value === 'string' || typeof metric.value === 'number') {
-        return metric.value;
-    }
-    return undefined;
+    const numValue = Number(metric.value);
+    return Number.isFinite(numValue) ? numValue : undefined;
 };
 
-export function mergePortsWithStatus(
-    ports: NmsPortTableColumns[],
-    portStatuses: GnmiMetricMessage[],
-    powerMetrics: GnmiMetricMessage[] = [],
-    trafficMetrics: GnmiMetricMessage[] = [],
-): NmsPortTableColumns[] {
+type PortWithStatus<T> = T & { status: NmsPortStatuses };
+
+export function mergePortsWithStatus<T>(
+    ports: T[],
+    portStatuses: GnmiMessage[],
+    powerMetrics: GnmiMessage[] = [],
+    trafficMetrics: GnmiMessage[] = [],
+    getPortKey: (port: T) => string,
+): PortWithStatus<T>[] {
     return ports.map((port) => {
+        const portKey = getPortKey(port);
+
         const filteredPortStatuses = portStatuses.filter((portStatus) =>
-            portStatus.interface.includes(port.port),
+            portStatus.interface.includes(portKey),
         );
         const filteredPowerMetrics = powerMetrics.filter((powerMetric) =>
-            powerMetric.component?.includes(port.port),
+            powerMetric.component?.includes(portKey),
         );
         const filteredTrafficMetrics = trafficMetrics.filter((trafficMetric) =>
-            trafficMetric.interface.includes(port.port),
+            trafficMetric.interface.includes(portKey),
         );
 
-        const getByType = (
+        const getByType = <T extends GnmiMessage>(
             type: string,
-            filteredItems: GnmiMetricMessage[],
-        ): GnmiMetricMessage | undefined => {
-            return filteredItems.find((portStatus) => portStatus.type === type);
+            filteredItems: T[],
+        ): T | undefined => {
+            return filteredItems.find((item) => item.type === type);
         };
 
         const latestAdminStatus = getByType(

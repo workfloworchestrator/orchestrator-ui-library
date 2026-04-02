@@ -3,49 +3,30 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { EuiFlexGroup, EuiToolTip } from '@elastic/eui';
-import { useGetSubscriptionDetailQuery } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components';
-import {
-    getNodeDetailsFromSubscriptionDetail,
-    useSurfRealTimePorts,
-} from '@/components/SurfRealTime/utils';
-import { useGetImsServiceByImsServiceIdQuery } from '@/rtk';
 import { useStreamPortStatus } from '@/rtk/endpoints/gnmiWebsocket';
 import { NmsServiceStatus } from '@/types';
 
 interface SurfRealTimePortStatusProps {
-    subscriptionId: string;
+    physicalPort: string;
+    nodeId: string;
     size?: 'xs' | 's' | 'm' | 'relative';
 }
 
 export const SurfRealTimePortStatus: FC<SurfRealTimePortStatusProps> = ({
-    subscriptionId,
+    physicalPort,
+    nodeId,
     size = 'm',
 }) => {
     const t = useTranslations('nms.chassis.detail.ports');
 
-    const { data } = useGetSubscriptionDetailQuery({
-        subscriptionId,
-    });
-
-    const subscriptionDetail = data?.subscription;
-    const nodeDetails =
-        getNodeDetailsFromSubscriptionDetail(subscriptionDetail);
-    const imsId = nodeDetails?.ImsCircuitId?.toString() || '';
-    const nodeId = nodeDetails?.Node?.toString() || '';
-    const { data: imsServiceData } = useGetImsServiceByImsServiceIdQuery(imsId);
-
-    const ports = useSurfRealTimePorts({
-        endpoints: imsServiceData?.endpoints,
-    });
-
     const { data: portStatuses = [], isLoading } = useStreamPortStatus(
-        ports,
+        [physicalPort],
         1,
-        `${nodeId}`,
+        nodeId,
     );
-    const statusesFetching = isLoading || ports.length <= 0;
+    const statusesFetching = isLoading;
 
     const latestStatuses = [...portStatuses].reverse();
     const latestAdminStatus =

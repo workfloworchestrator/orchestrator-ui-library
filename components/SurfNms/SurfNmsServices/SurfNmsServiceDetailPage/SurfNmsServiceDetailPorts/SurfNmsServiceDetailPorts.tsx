@@ -6,22 +6,26 @@ import {
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import type { NmsNestedProductBlock } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/types';
+
 import { SurfNmsPortDetailComponentRenderer } from './SurfNmsPortDetailComponents';
 import { getSurfNmsServicesPortStyles } from './styles';
-import { useNmsNestedPortComponents } from './useNestedPortComponents';
+import { useNmsNestedPortComponentFromProductBlock } from './useNestedPortComponents';
 
 export type SurfNmsServiceDetailPortsProps = {
-    subscriptionId: string;
+    nmsNestedProductBlock: NmsNestedProductBlock | undefined;
+    isLoading: boolean;
 };
 
 export const SurfNmsServiceDetailPorts: FC<SurfNmsServiceDetailPortsProps> = ({
-    subscriptionId,
+    nmsNestedProductBlock,
+    isLoading,
 }) => {
     const { portGroupStyle } = useWithOrchestratorTheme(
         getSurfNmsServicesPortStyles,
     );
-    const { isLoading, nmsNestedPortComponent } =
-        useNmsNestedPortComponents(subscriptionId);
+    const { nmsNestedPortComponent } =
+        useNmsNestedPortComponentFromProductBlock(nmsNestedProductBlock);
 
     if (isLoading) {
         return <WfoLoading />;

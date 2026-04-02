@@ -17,7 +17,7 @@ import {
     initiateCsvFileDownload,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
+import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsMetricsBadges/SurfNmsServiceStatusBadge';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { RelatedSubscriptionsForChassisVariables } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';

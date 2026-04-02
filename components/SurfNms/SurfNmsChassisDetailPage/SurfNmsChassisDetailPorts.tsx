@@ -116,7 +116,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 status: {
                     columnType: ColumnType.DATA,
                     label: t('status'),
-                    width: '320px',
+                    width: '325px',
                     isFilterable: false,
                     isSortable: false,
                     renderData: (
@@ -209,6 +209,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         portStatuses,
         powerMetrics,
         trafficMetrics,
+        (port) => port.port,
     );
 
     const startExport = () => {

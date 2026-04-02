@@ -2,13 +2,13 @@ import { useGetNmsServiceProductBlocksQuery } from '@/rtk/endpoints/nmsServicePr
 
 import { mapFlatProductBlocksToNestedProductBlock } from './mapFlatProductBlocksToNestedProductBlock';
 import { mapNestedProductBlockToNestedComponent } from './mapNestedProductBlockToNestedComponent';
-import type { NmsNestedPortComponent } from './types';
+import type { NmsNestedPortComponent, NmsNestedProductBlock } from './types';
 
-export const useNmsNestedPortComponents = (
+export const useNmsNestedProductBlock = (
     subscriptionId: string,
 ): {
     isLoading: boolean;
-    nmsNestedPortComponent?: NmsNestedPortComponent;
+    nmsNestedProductBlock?: NmsNestedProductBlock;
 } => {
     const { data: flatNmsProductBlocks, isLoading } =
         useGetNmsServiceProductBlocksQuery({
@@ -20,12 +20,23 @@ export const useNmsNestedPortComponents = (
               flatNmsProductBlocks.productBlocks.data,
           )
         : undefined;
-    const nmsNestedPortComponent = mapNestedProductBlockToNestedComponent(
-        nmsNestedProductBlock,
-    );
 
     return {
         isLoading,
+        nmsNestedProductBlock,
+    };
+};
+
+export const useNmsNestedPortComponentFromProductBlock = (
+    nmsNestedProductBlock?: NmsNestedProductBlock,
+): {
+    nmsNestedPortComponent?: NmsNestedPortComponent;
+} => {
+    const nmsNestedPortComponent = nmsNestedProductBlock
+        ? mapNestedProductBlockToNestedComponent(nmsNestedProductBlock)
+        : undefined;
+
+    return {
         nmsNestedPortComponent,
     };
 };

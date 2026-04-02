@@ -1,4 +1,4 @@
-export * from './SurfNmsServiceStatusBadge';
+export * from './SurfNmsMetricsBadges';
 export * from './SurfImpactLevelBadge';
 export * from './SurfLirPrefixStateBadge';
 export * from './SurfTransitionActionBadge';

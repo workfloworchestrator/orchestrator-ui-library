@@ -26,7 +26,7 @@ const getTrafficWebsocketUrlBySubscriptionIds = (
     return `${trimmedBaseUrl}/traffic?subid=${subIdParam}`;
 };
 
-export type GnmiMetricMessage = {
+export type GnmiMessage = {
     datetime: string;
     timestamp: number;
     interface: string;
@@ -34,6 +34,10 @@ export type GnmiMetricMessage = {
     type: string;
     value: NmsServiceStatus;
     rate?: string | number;
+};
+
+export type GnmiTrafficMessage = Omit<GnmiMessage, 'value'> & {
+    value: number;
 };
 
 export const useStreamPortStatus = (
@@ -86,7 +90,7 @@ export const useStreamPhysicalChannel = (
 export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         streamMetrics: build.query<
-            GnmiMetricMessage[],
+            GnmiMessage[],
             {
                 interfaces: string[];
                 portsAmount: number;
@@ -122,7 +126,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                 ) {
                     return;
                 }
-                let buffer: GnmiMetricMessage[] = [];
+                let buffer: GnmiMessage[] = [];
                 const maxMessages = portsAmount * 2;
                 await cacheDataLoaded;
                 const wsUrl = useTrafficBySubscriptionIds
@@ -185,9 +189,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                             return; // Ignore pong messages
                         }
 
-                        const message: GnmiMetricMessage = JSON.parse(
-                            event.data,
-                        );
+                        const message: GnmiMessage = JSON.parse(event.data);
                         buffer.push(message);
                         if (buffer.length >= portsAmount) {
                             flushBufferToCache();

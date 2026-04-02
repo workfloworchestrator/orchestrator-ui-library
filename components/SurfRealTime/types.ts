@@ -1,5 +1,3 @@
-import { NmsServiceStatus } from '@/types';
-
 export type ImsEndpoint = {
     id: number | string;
     type?: string;
@@ -17,15 +15,6 @@ export type PortResult = {
 
 export type ImsServiceData = {
     endpoints?: ImsEndpoint[];
-};
-
-export type GnmiTrafficMessage = {
-    datetime: string;
-    timestamp: number;
-    interface: string;
-    type: string;
-    value: NmsServiceStatus;
-    rate: string;
 };
 
 export interface UseSurfRealTimePortsProps {

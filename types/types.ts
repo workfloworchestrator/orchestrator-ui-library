@@ -561,8 +561,8 @@ export type NmsPortStatuses = {
     operationalStatus: NmsServiceStatus;
     txPower?: number;
     rxPower?: number;
-    inTraffic?: string | number;
-    outTraffic?: string | number;
+    inTraffic?: number;
+    outTraffic?: number;
 };
 
 export type NmsPortTableColumns = {

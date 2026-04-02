@@ -21,7 +21,7 @@ import {
     getQueryStringHandler,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsServiceStatusBadge';
+import { SurfNmsServiceStatusBadge } from '@/components/SurfBadges/SurfNmsMetricsBadges/SurfNmsServiceStatusBadge';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
 import {
     graphQlNmsServicesSortMapper,

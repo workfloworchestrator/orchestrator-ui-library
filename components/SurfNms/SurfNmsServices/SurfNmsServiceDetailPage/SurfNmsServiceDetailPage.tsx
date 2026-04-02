@@ -27,6 +27,8 @@ import {
     SurfRealTimeSpeed,
     nmsPlannedWorkGroupMapper,
 } from '@/components';
+import { getPortDetails } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/mapNestedProductBlockToNestedComponent';
+import { useNmsNestedProductBlock } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/useNestedPortComponents';
 import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/styles';
 import { hasPortStatus } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/utils';
 import { SurfRealTimePortStatus } from '@/components/SurfRealTime/SurfRealTimePortStatus';
@@ -63,6 +65,10 @@ export const SurfNmsServiceDetailPage = () => {
     const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
         subscriptionId,
     });
+
+    const { isLoading: isLoadingNms, nmsNestedProductBlock } =
+        useNmsNestedProductBlock(subscriptionId);
+    const portDetail = getPortDetails(nmsNestedProductBlock)[0];
 
     const shouldShowPortTab =
         data?.subscription.product.tag &&
@@ -126,11 +132,10 @@ export const SurfNmsServiceDetailPage = () => {
                         }
                         subtitle={
                             <div css={contentHeaderStyle}>
-                                {hasPortStatusForSubscription && (
+                                {hasPortStatusForSubscription && portDetail && (
                                     <SurfRealTimePortStatus
-                                        subscriptionId={
-                                            subscriptionDetail.subscriptionId
-                                        }
+                                        physicalPort={portDetail.physicalPort}
+                                        nodeId={portDetail.node}
                                     />
                                 )}
                                 <SurfRealTimeSpeed
@@ -185,7 +190,8 @@ export const SurfNmsServiceDetailPage = () => {
                     {activeTab === ServiceDetailTab.PORTS &&
                         (isBetaPortTag ? (
                             <SurfNmsServiceDetailPorts
-                                subscriptionId={subscriptionId}
+                                nmsNestedProductBlock={nmsNestedProductBlock}
+                                isLoading={isLoadingNms}
                             />
                         ) : (
                             <SurfNmsServicesDetailPortsDEPRECATED
