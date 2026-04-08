@@ -15,7 +15,7 @@ query ChassisList (
     $query: String
 ) {
   subscriptions(
-    filterBy: [{field: "status", value: "active-disabled-initial-migrating-provisioning"}, {field: "tag", value: "Node"}]
+    filterBy: [{field: "status", value: "active-disabled-initial-migrating-provisioning"}, {field: "product", value: "Node%"}]
     first: $first
     after: $after
     sortBy: $sortBy

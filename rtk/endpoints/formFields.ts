@@ -22,7 +22,7 @@ const nodeSubscriptionsQuery = `query NodeSubscriptions(
     $statuses: String!
 ) {
     subscriptions(filterBy: [
-        {field: "tag", value: "Node"},
+        {field: "product", value: "Node%"},
         {field: "status", value: $statuses}
 
     ], first: ${NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS}, after: 0) {
