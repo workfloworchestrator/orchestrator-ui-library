@@ -28,7 +28,10 @@ export const filterIpPrefixSubscriptionsByStateOrRootPrefix = (
         return filteredByStates;
     }
     return filteredByStates.filter((item) =>
-        rootPrefixFilters.some((filter) => item.parent === filter.name),
+        rootPrefixFilters.some(
+            (filter) =>
+                item.parent === filter.name || item.prefix === filter.name,
+        ),
     );
 };
 
