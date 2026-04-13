@@ -55,7 +55,7 @@ export const SurfNmsCustomersList = () => {
         searchValue: string,
     ) => (
         <EuiFlexGroup gutterSize="s" alignItems="center">
-            <EuiText color={theme.colors.primaryText}>
+            <EuiText color={theme.colors.link}>
                 <EuiHighlight search={searchValue}>
                     {`${option.shortcode ?? ''} - ${option.label}`}
                 </EuiHighlight>
