@@ -15,6 +15,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsCustomerPortsList } from '@/components';
+import { decodeCustomerAbbr } from '@/constants-surf';
 import { NmsChassisDetailTab } from '@/types';
 
 import { SurfNmsCustomerServicesTab } from './SurfNmsCustomerServicesTab';
@@ -39,13 +40,13 @@ export const SurfNmsCustomerDetailPage = () => {
         withDefault(StringParam, NmsChassisDetailTab.PORTS),
     );
     const { data, isLoading } = useGetCustomersWithSubscriptionCountQuery();
-    const findCustomerByAbbr = (abbr: string | undefined) => {
-        return data?.find(
-            (customer) =>
-                customer.shortcode.toUpperCase() === abbr?.toUpperCase(),
-        );
-    };
-    const currentCustomer = findCustomerByAbbr(customerAbbr?.toString());
+    const decodedAbbr = customerAbbr
+        ? decodeCustomerAbbr(customerAbbr)
+        : undefined;
+    const currentCustomer = data?.find(
+        (customer) =>
+            customer.shortcode.toUpperCase() === decodedAbbr?.toUpperCase(),
+    );
     const pageSubTitle = `${
         currentCustomer ? currentCustomer?.fullname : t('loadingCustomer')
     } (${currentCustomer?.shortcode})`;

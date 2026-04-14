@@ -13,7 +13,7 @@ import {
     formatDate,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { getCustomerDetailPath } from '@/constants-surf';
 
 export type SurfNmsServiceDetailSectionProps = {
     subscriptionDetail: SubscriptionDetail;
@@ -59,7 +59,7 @@ export const SurfNmsServiceDetailSection: FC<
         {
             key: t('customer'),
             value: customer ? (
-                <Link href={`${PATH_NMS_CUSTOMERS}/${customer.shortcode}`}>
+                <Link href={getCustomerDetailPath(customer.shortcode)}>
                     {customer.fullname}
                 </Link>
             ) : (

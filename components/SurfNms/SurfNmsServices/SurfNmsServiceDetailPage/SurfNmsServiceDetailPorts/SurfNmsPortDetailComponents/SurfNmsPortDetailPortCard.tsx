@@ -21,7 +21,7 @@ import {
     SurfKeyValueProductBlockSection,
     SurfRealTimeSpeed,
 } from '@/components';
-import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
+import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
 
 import { NmsNestedPortComponentType } from '../types';
 import { NmsPortDetail, SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
@@ -51,7 +51,7 @@ export const SurfNmsPortDetailPortCard = ({
         {
             field: t('owner'),
             value: (
-                <Link href={`${PATH_NMS_CUSTOMERS}/${abbreviation}`}>
+                <Link href={getCustomerDetailPath(abbreviation)}>
                     {abbreviation}
                 </Link>
             ),

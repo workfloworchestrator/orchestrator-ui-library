@@ -67,3 +67,15 @@ export const PATH_METRICS_PHYSICAL_CHANNEL = 'physical-channel';
 // RIPE
 export const RIPE_BASE_PATH = '/surf/ripe';
 export const RIPE_INETNUM_PATH = `${RIPE_BASE_PATH}/inet`;
+
+// Customer abbreviation URL helpers
+const encodeCustomerAbbr = (shortcode: string): string =>
+    shortcode.split('/').map(encodeURIComponent).join('/');
+
+export const getCustomerDetailPath = (shortcode: string): string =>
+    `${PATH_NMS_CUSTOMERS}/${encodeCustomerAbbr(shortcode)}`;
+
+export const decodeCustomerAbbr = (segments: string | string[]): string => {
+    const parts = Array.isArray(segments) ? segments : [segments];
+    return parts.map(decodeURIComponent).join('/');
+};

@@ -18,7 +18,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsServiceStatusBadge } from '@/components';
-import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
+import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
 import { RelatedSubscriptionsForChassisVariables } from '@/rtk';
 import { NmsServiceStatus, RelatedSubscriptionForChassis } from '@/types';
 
@@ -84,7 +84,7 @@ export const SurfNmsChassisDetailServices: FC<
             label: t('common.customer'),
             columnType: ColumnType.DATA,
             renderData: (value) => (
-                <Link href={`${PATH_NMS_CUSTOMERS}/${value.shortcode}`}>
+                <Link href={getCustomerDetailPath(value.shortcode)}>
                     {value.fullname}
                 </Link>
             ),

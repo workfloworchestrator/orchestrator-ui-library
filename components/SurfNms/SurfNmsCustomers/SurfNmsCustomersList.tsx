@@ -14,7 +14,7 @@ import {
 } from '@elastic/eui';
 import { useOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { getCustomerDetailPath } from '@/constants-surf';
 import { useGetCustomersWithSubscriptionsQuery } from '@/rtk/endpoints/customers';
 
 interface SurfNmsCustomersListOption {
@@ -29,7 +29,7 @@ export const SurfNmsCustomersList = () => {
     const [sortAscending, setSortAscending] = useState(true);
 
     const handleClickCustomer = (shortcode: string) => {
-        router.push(`${PATH_NMS_CUSTOMERS}/${shortcode}`);
+        router.push(getCustomerDetailPath(shortcode));
     };
 
     const options: EuiSelectableOption<SurfNmsCustomersListOption>[] =

@@ -26,7 +26,7 @@ import {
     getNmsFieldValue,
     isPort,
 } from '@/components';
-import { PATH_NMS_CUSTOMERS } from '@/constants-surf';
+import { getCustomerDetailPath } from '@/constants-surf';
 import { NmsServiceProductBlock, NmsServiceStatus } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
@@ -49,7 +49,7 @@ export const SurfNmsServicesPort: FC<SurfNmsServicePortProps> = ({
         {
             field: t('owner'),
             value: (
-                <Link href={`${PATH_NMS_CUSTOMERS}/${customerName}`}>
+                <Link href={getCustomerDetailPath(customerName)}>
                     {customerName}
                 </Link>
             ),

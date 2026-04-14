@@ -27,7 +27,7 @@ import {
     graphQlNmsServicesSortMapper,
     mapGraphQlSubscriptionsResultToServicesListItems,
 } from '@/components/SurfNms/nmsObjectMappers';
-import { PATH_NMS_CUSTOMERS, PATH_NMS_SERVICES } from '@/constants-surf';
+import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
 import { useGetServicesQuery } from '@/rtk/endpoints/nmsServices';
 import { NmsServiceListItem, NmsServiceStatus } from '@/types';
 
@@ -126,7 +126,7 @@ export const SurfNmsServicesList = ({
                 width: '150px',
                 isSortable: true,
                 renderData: ({ shortcode }) => (
-                    <Link href={`${PATH_NMS_CUSTOMERS}/${shortcode}`}>
+                    <Link href={getCustomerDetailPath(shortcode)}>
                         {shortcode}
                     </Link>
                 ),
