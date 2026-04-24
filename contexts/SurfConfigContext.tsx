@@ -16,6 +16,7 @@ export const emptySurfConfig: SurfConfig = {
         clientId: '',
     },
     cimGraphqlEndpoint: '',
+    cimWebsocketEndpoint: '',
     nmsParserGraphqlEndpoint: '',
     grafanaBaseUrl: '',
     networkDashboardBaseUrl: '',

@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 
-import { WfoContentHeader } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    WfoContentHeader,
+    WfoTitleWithWebsocketBadge,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfServiceTicketControls } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketControls';
 import { SurfServiceTicketDetailTabs } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketDetailTabs';
@@ -8,7 +11,7 @@ import { SurfServiceTicketGeneral } from '@/components/SurfServiceTickets/SurfSe
 import { SurfServiceTicketNotificationLog } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketNotificationLog';
 import { SurfServiceTicketSentEmails } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfServiceTicketSentEmails';
 import { getInformedCustomersWithIndex } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
-import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
+import { useGetSurfConfig } from '@/contexts';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
 import { ServiceTicketTabIds } from '@/types';
@@ -24,12 +27,9 @@ export const SurfServiceTicket = ({
         ServiceTicketTabIds.GENERAL_TAB,
     );
 
-    const { data: serviceTicket } = useGetTicketDetailQuery(
-        {
-            serviceTicketId: serviceTicketId,
-        },
-        { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
-    );
+    const { data: serviceTicket } = useGetTicketDetailQuery({
+        serviceTicketId: serviceTicketId,
+    });
     const { data: cimSettings } = useGetAppSettingsQuery();
 
     const informCustomersWithIndex = getInformedCustomersWithIndex(
@@ -37,11 +37,19 @@ export const SurfServiceTicket = ({
         cimSettings,
     );
 
+    const { cimWebsocketEndpoint } = useGetSurfConfig();
+    const title = (title: string) => (
+        <WfoTitleWithWebsocketBadge
+            title={title}
+            wsUrl={cimWebsocketEndpoint}
+        />
+    );
+
     return (
         <>
             {serviceTicket?.title_nl && (
                 <>
-                    <WfoContentHeader title={serviceTicket.title_nl}>
+                    <WfoContentHeader title={title(serviceTicket.title_nl)}>
                         <SurfServiceTicketControls
                             serviceTicketDetail={serviceTicket}
                         />

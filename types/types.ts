@@ -424,6 +424,7 @@ export type SurfConfig = {
         clientId: string;
     };
     cimGraphqlEndpoint: string;
+    cimWebsocketEndpoint: string;
     nmsParserGraphqlEndpoint: string;
     grafanaBaseUrl: string;
     networkDashboardBaseUrl: string;

@@ -22,6 +22,7 @@ import {
     EmailType,
     ServiceTicketWithDetails,
 } from '@/types';
+import { getSurfCacheTag } from '@/utils/surfCacheTag';
 
 const ticketDetailApi = orchestratorApi
     .enhanceEndpoints({ addTagTypes: [CimCacheTags.serviceTickets] })
@@ -37,9 +38,15 @@ const ticketDetailApi = orchestratorApi
                     apiName: ApiName.CIM,
                     baseQueryType: BaseQueryTypes.fetch,
                 },
-                providesTags: (result, error, { serviceTicketId }) => [
-                    { type: CimCacheTags.serviceTickets, id: serviceTicketId },
-                ],
+                providesTags: (result, error, queryArguments) => {
+                    if (!error && result) {
+                        return getSurfCacheTag(
+                            CimCacheTags.serviceTickets,
+                            queryArguments.serviceTicketId,
+                        );
+                    }
+                    return [];
+                },
             }),
             acceptImpact: build.mutation<
                 ServiceTicketWithDetails,

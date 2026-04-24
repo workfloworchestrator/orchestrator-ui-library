@@ -1,6 +1,7 @@
 import {
     BaseGraphQlResult,
     BaseQueryTypes,
+    CACHETAG_TYPE_LIST,
     GraphQlResultPage,
     GraphqlQueryVariables,
     orchestratorApi,
@@ -11,9 +12,10 @@ import {
     ApiName,
     CimCacheTags,
     CreateServiceTicketPayload,
-    ServiceTicketDefinition,
+    ServiceTicketDefinitionGraphQl,
     ServiceTicketListColumns,
 } from '@/types';
+import { getSurfCacheTag } from '@/utils/surfCacheTag';
 
 export const serviceTicketListQuery = `
     query ServiceTicketListQuery(
@@ -91,10 +93,13 @@ const ticketsApi = orchestratorApi
                     apiName: ApiName.GRAPHQL_CIM,
                     baseQueryType: BaseQueryTypes.graphql,
                 },
-                providesTags: [CimCacheTags.serviceTickets],
+                providesTags: getSurfCacheTag(
+                    CimCacheTags.serviceTickets,
+                    CACHETAG_TYPE_LIST,
+                ),
             }),
             createTicket: build.mutation<
-                ServiceTicketDefinition[],
+                ServiceTicketDefinitionGraphQl[],
                 CreateServiceTicketPayload
             >({
                 query: (payload: CreateServiceTicketPayload) => ({

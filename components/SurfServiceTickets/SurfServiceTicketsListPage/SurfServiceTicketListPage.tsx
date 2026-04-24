@@ -11,6 +11,7 @@ import {
     WfoContentHeader,
     WfoFilterTabs,
     WfoPlusCircleFill,
+    WfoTitleWithWebsocketBadge,
     useDataDisplayParams,
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -28,6 +29,7 @@ import {
     DEFAULT_SERVICE_TICKET_LIST_PAGE_SIZE,
     PATH_SERVICE_TICKETS,
 } from '@/constants-surf';
+import { useGetSurfConfig } from '@/contexts';
 import {
     ServiceTicketListColumns,
     ServiceTicketType,
@@ -39,6 +41,7 @@ import { defaultServiceTicketsListTabs } from './tabConfig';
 export const SurfServiceTicketListPage = () => {
     const router = useRouter();
     const t = useTranslations('cim.serviceTickets');
+    const { cimWebsocketEndpoint } = useGetSurfConfig();
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',
@@ -149,9 +152,16 @@ export const SurfServiceTicketListPage = () => {
         );
     };
 
+    const title = (
+        <WfoTitleWithWebsocketBadge
+            title={t('serviceTicketPageTitle')}
+            wsUrl={cimWebsocketEndpoint}
+        />
+    );
+
     return (
         <>
-            <WfoContentHeader title={t('serviceTicketPageTitle')}>
+            <WfoContentHeader title={title}>
                 <NewServiceTicketButtons />
             </WfoContentHeader>
 

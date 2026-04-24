@@ -27,7 +27,6 @@ import {
 import { SurfServiceTicketStatusBadge } from '@/components';
 import { SurfTransitionActionBadge } from '@/components';
 import { SurfDeleteServiceTicketButton } from '@/components';
-import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetCimTicketsGraphQlQuery } from '@/rtk';
 import { ServiceTicketListColumns, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
@@ -81,7 +80,6 @@ export const SurfServiceTicketsList = ({
 
     const { data, isLoading } = useGetCimTicketsGraphQlQuery(
         serviceTicketListQueryVars,
-        { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
     );
 
     const serviceTicketColorMappings: ColorMappings<ServiceTicketProcessState> =
