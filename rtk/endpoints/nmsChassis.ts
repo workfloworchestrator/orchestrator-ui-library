@@ -28,6 +28,7 @@ query ChassisList (
       note
       ... on NodeSubscription {
         node {
+          nsoDeviceId
           nodeLocation
         }
       }

@@ -526,6 +526,7 @@ export enum IpamState {
 // NMS
 
 export type NmsNodeChassis = {
+    nsoDeviceId: string;
     nodeLocation: string;
     chassis: {
         name: string;
@@ -606,6 +607,7 @@ export type NmsChassisDetail = Pick<
     GnmiChassisDetails;
 
 export type NmsChassisListItem = {
+    nsoDeviceId: string;
     location: string;
 } & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'> &
     Pick<GnmiChassisDetails, 'chassisType' | 'softwareVersion'>;

@@ -1,7 +1,5 @@
 import { SubscriptionDetail } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
-
 export enum ProductType {
     PORT = 'Port',
     CORELINK = 'Corelink',
@@ -21,7 +19,10 @@ export const getProductTypeFromString = (
         (type) => type.toLowerCase() === productTypeString.toLowerCase(),
     ) ?? null;
 
-export const getGrafanaPath = (subscription: SubscriptionDetail) => {
+export const getGrafanaPath = (
+    subscription: SubscriptionDetail,
+    nsoDeviceId: string | null,
+) => {
     if (
         subscription.product &&
         (subscription.product.productType === ProductType.PORT ||
@@ -35,10 +36,7 @@ export const getGrafanaPath = (subscription: SubscriptionDetail) => {
         subscription.product.tag !== 'MSC'
     ) {
         if (subscription.product.productType === ProductType.NODE) {
-            const nodeName = getChassisNameFromSubscriptionDescription(
-                subscription.description,
-            );
-            return `d/000000020/?&var-Hostname=${nodeName}.dcn.surf.net`;
+            return `d/000000020/?&var-Hostname=${nsoDeviceId}.dcn.surf.net`;
         }
         return `d/aejnug1xf2yv4c/customer-traffic-per-subscription?orgId=1&from=now-24h&to=now&timezone=browser&var-SUBSCRIPTIONID=${subscription.subscriptionId}`;
     }

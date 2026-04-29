@@ -47,6 +47,7 @@ export const mapGraphQlSubscriptionsResultToChassisListItems = (
     subscriptions: NmsChassisSubscription[],
 ): NmsChassisListItem[] => {
     return subscriptions.map((subscription: NmsChassisSubscription) => ({
+        nsoDeviceId: subscription.node.nsoDeviceId,
         location: subscription.node.nodeLocation,
         description: subscription.description,
         status: subscription.status,

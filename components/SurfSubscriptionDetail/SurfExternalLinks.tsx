@@ -13,10 +13,23 @@ import {
 import { getGrafanaPath, getNetworkDashboardPath } from '@/components';
 import { useGetSurfConfig } from '@/contexts';
 
+const getNsoDeviceId = (
+    subscriptionDetail: SubscriptionDetail,
+): string | null => {
+    for (const block of subscriptionDetail.productBlockInstances) {
+        const value = block.productBlockInstanceValues.find(
+            (v) => v.field === 'nsoDeviceId',
+        )?.value;
+        if (value != null) return String(value);
+    }
+    return null;
+};
+
 export const getExternalLinksSectionConfig = (
     subscriptionDetail: SubscriptionDetail,
 ): WfoSubscriptionDetailGeneralConfiguration | null => {
-    const grafanaPath = getGrafanaPath(subscriptionDetail);
+    const nsoDeviceId = getNsoDeviceId(subscriptionDetail);
+    const grafanaPath = getGrafanaPath(subscriptionDetail, nsoDeviceId);
     const networkDashboardPath = getNetworkDashboardPath(subscriptionDetail);
 
     if (!grafanaPath && !networkDashboardPath) {

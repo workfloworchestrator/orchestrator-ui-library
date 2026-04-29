@@ -27,7 +27,6 @@ import {
     graphQlNmsChassisSortMapper,
     mapGraphQlSubscriptionsResultToChassisListItems,
 } from '@/components/SurfNms/nmsObjectMappers';
-import { getChassisNameFromSubscriptionDescription } from '@/components/SurfNms/utils';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import {
     NmsChassisResponse,
@@ -60,7 +59,7 @@ export const SurfNmsChassisList = ({
 
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
 
-    const processListQueryVars = {
+    const nodeListQueryVars = {
         first: pageSize,
         after: pageIndex * pageSize,
         sortBy: graphQlNmsChassisSortMapper(sortBy),
@@ -68,20 +67,18 @@ export const SurfNmsChassisList = ({
         query: queryString || undefined,
     };
 
-    const query = useGetChassisQuery(processListQueryVars);
+    const query = useGetChassisQuery(nodeListQueryVars);
     const { data: chassisData, isFetching } = query;
     const { chassis, pageInfo } = chassisData || {};
 
     const defaultTableColumns: WfoAdvancedTableColumnConfig<NmsChassisListItem> =
         {
-            description: {
+            nsoDeviceId: {
                 columnType: ColumnType.DATA,
                 label: t('chassisName'),
                 width: '350px',
                 isSortable: true,
-                renderData: (value) => {
-                    const chassisName =
-                        getChassisNameFromSubscriptionDescription(value);
+                renderData: (chassisName) => {
                     return (
                         <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
                             {chassisName}
@@ -94,10 +91,7 @@ export const SurfNmsChassisList = ({
                 label: t('chassisType'),
                 width: '175px',
                 renderData: (_, row) => {
-                    const chassisName =
-                        getChassisNameFromSubscriptionDescription(
-                            row['description'],
-                        );
+                    const chassisName = row['nsoDeviceId'];
                     return (
                         <SurfNmsGnmiFieldsChassisDetail
                             field={'chassisType'}
@@ -111,10 +105,7 @@ export const SurfNmsChassisList = ({
                 label: t('softwareVersion'),
                 width: '175px',
                 renderData: (_, row) => {
-                    const chassisName =
-                        getChassisNameFromSubscriptionDescription(
-                            row['description'],
-                        );
+                    const chassisName = row['nsoDeviceId'];
                     return (
                         <SurfNmsGnmiFieldsChassisDetail
                             field={'softwareVersion'}
@@ -153,7 +144,7 @@ export const SurfNmsChassisList = ({
                                 NmsChassisDetail
                             >
                         }
-                        graphqlQueryVariables={processListQueryVars}
+                        graphqlQueryVariables={nodeListQueryVars}
                     />
                 ),
             },
