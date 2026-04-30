@@ -1,5 +1,7 @@
 import React, { FC } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { EuiLoadingSpinner, EuiToolTip } from '@elastic/eui';
 import { EuiLoadingSpinnerSize } from '@elastic/eui/src/components/loading/loading_spinner';
 import {
@@ -8,16 +10,25 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getNmsMetricStyles } from '@/components';
+import { getBlinkColor, getNmsMetricStyles } from '@/components';
+import {
+    useLoadingTimeout,
+    useTemporaryHighlightOnChange,
+} from '@/components/SurfBadges/SurfNmsMetricsBadges/utils';
 import { NmsServiceStatus } from '@/types';
 
-export type WfoNmsServiceStatusBadgeProps = {
+export enum StatusLabel {
+    AdminStatus = 'adminStatus',
+    OperationalStatus = 'operationalStatus',
+}
+
+export interface WfoNmsServiceStatusBadgeProps {
     serviceStatus: NmsServiceStatus;
     size?: WfoBadgeProps['size'];
     isLoading?: boolean;
-    label?: string;
+    label?: StatusLabel;
     fullText?: boolean;
-};
+}
 
 export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
     serviceStatus,
@@ -26,59 +37,73 @@ export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
     label,
     fullText = false,
 }) => {
-    const { theme, toSecondaryColor } = useOrchestratorTheme();
+    const t = useTranslations('nms.chassis.detail.ports');
+    const { theme, toSecondaryColor, isDarkModeActive } =
+        useOrchestratorTheme();
     const { metricBadgeStyle } = getNmsMetricStyles();
+    const { highlight } = useTemporaryHighlightOnChange(serviceStatus);
 
-    const getBadgeColorFromNmsServiceStatus = (status: NmsServiceStatus) => {
+    const timeoutReached = useLoadingTimeout();
+    const spinnerVisible = (!serviceStatus && !timeoutReached) || isLoading;
+
+    const getStatusBadgeConfig = (status: NmsServiceStatus) => {
         const { danger, dangerText, success, successText, lightShade, text } =
             theme.colors;
 
-        switch (status.toUpperCase()) {
+        switch (status) {
             case NmsServiceStatus.UP:
-                return (
-                    <WfoBadge
-                        textColor={successText}
-                        color={toSecondaryColor(success)}
-                        size={size}
-                        style={fullText ? metricBadgeStyle : undefined}
-                    >
-                        {fullText ? 'UP' : 'UP'}
-                    </WfoBadge>
-                );
+                return {
+                    textColor: successText,
+                    color: toSecondaryColor(success),
+                    displayText: 'UP',
+                    isNA: false,
+                };
             case NmsServiceStatus.DOWN:
-                return (
-                    <WfoBadge
-                        textColor={dangerText}
-                        color={toSecondaryColor(danger)}
-                        size={size}
-                        style={fullText ? metricBadgeStyle : undefined}
-                    >
-                        {fullText ? 'DOWN' : 'DN'}
-                    </WfoBadge>
-                );
-            case NmsServiceStatus.NOT_AVAILABLE:
+                return {
+                    textColor: dangerText,
+                    color: toSecondaryColor(danger),
+                    displayText: fullText ? 'DOWN' : 'DN',
+                    isNA: false,
+                };
             default:
-                return (
-                    <WfoBadge
-                        textColor={text}
-                        color={lightShade}
-                        size={size}
-                        style={fullText ? metricBadgeStyle : undefined}
-                    >
-                        NA
-                    </WfoBadge>
-                );
+                return {
+                    textColor: text,
+                    color: lightShade,
+                    displayText: 'NA',
+                    isNA: true,
+                };
         }
     };
 
-    const badge = isLoading ? (
-        <EuiLoadingSpinner size={size as EuiLoadingSpinnerSize} />
-    ) : (
-        getBadgeColorFromNmsServiceStatus(serviceStatus)
+    if (spinnerVisible) {
+        return <EuiLoadingSpinner size={size as EuiLoadingSpinnerSize} />;
+    }
+
+    const {
+        textColor,
+        color: baseColor,
+        displayText,
+        isNA,
+    } = getStatusBadgeConfig(serviceStatus);
+
+    const badgeColor =
+        !isNA && highlight
+            ? getBlinkColor(baseColor, isDarkModeActive)
+            : baseColor;
+
+    const badge = (
+        <WfoBadge
+            textColor={textColor}
+            color={badgeColor}
+            size={size}
+            style={fullText ? metricBadgeStyle : undefined}
+        >
+            {displayText}
+        </WfoBadge>
     );
 
     if (label) {
-        const tooltipContent = `${label}: ${serviceStatus}`;
+        const tooltipContent = `${t(label)}: ${serviceStatus}`;
         return <EuiToolTip content={tooltipContent}>{badge}</EuiToolTip>;
     }
     return badge;

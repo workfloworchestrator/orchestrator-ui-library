@@ -32,7 +32,7 @@ export type GnmiMessage = {
     interface: string;
     component?: string;
     type: string;
-    value: NmsServiceStatus;
+    value: NmsServiceStatus | undefined;
     rate?: string | number;
 };
 
@@ -127,7 +127,6 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                     return;
                 }
                 let buffer: GnmiMessage[] = [];
-                const maxMessages = portsAmount * 2;
                 await cacheDataLoaded;
                 const wsUrl = useTrafficBySubscriptionIds
                     ? getTrafficWebsocketUrlBySubscriptionIds(
@@ -141,12 +140,30 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
 
                 const flushBufferToCache = () => {
                     if (buffer.length === 0) return;
+
                     updateCachedData((draft) => {
                         draft.push(...buffer);
-                        if (draft.length > maxMessages) {
-                            draft.splice(0, draft.length - maxMessages);
+
+                        // Keep only the newest message per interface+type (traffic/port-status)
+                        const seen = new Set<string>();
+                        const filtered: GnmiMessage[] = [];
+
+                        for (let i = draft.length - 1; i >= 0; i--) {
+                            const message = draft[i];
+                            const groupKey = message.component
+                                ? `${message.component}:${message.type}`
+                                : `${message.interface}:${message.type}`;
+
+                            if (!seen.has(groupKey)) {
+                                filtered.push(message);
+                                seen.add(groupKey);
+                            }
                         }
+
+                        filtered.reverse();
+                        draft.splice(0, draft.length, ...filtered);
                     });
+
                     buffer = [];
                 };
 
@@ -188,11 +205,19 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                             debounceClosingConnection();
                             return; // Ignore pong messages
                         }
-
-                        const message: GnmiMessage = JSON.parse(event.data);
-                        buffer.push(message);
                         if (buffer.length >= portsAmount) {
                             flushBufferToCache();
+                        }
+
+                        const message: GnmiMessage = JSON.parse(event.data);
+                        // Traffic messages sometimes contain null value which should be ignored
+                        if (
+                            pathMetricType === PATH_METRICS_TRAFFIC &&
+                            typeof message.rate !== 'number'
+                        ) {
+                            return;
+                        } else {
+                            buffer.push(message);
                         }
                     } catch (e) {
                         console.error(
@@ -211,10 +236,10 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                     console.error('GNMI WebSocket closed');
                 };
 
-                // Every 5 seconds, flush buffer to the query cache
+                // Every 3 seconds, flush buffer to the query cache
                 const interval = setInterval(() => {
                     flushBufferToCache();
-                }, 5000);
+                }, 3000);
 
                 // Cleanup when subscription/cache entry is removed
                 await cacheEntryRemoved;

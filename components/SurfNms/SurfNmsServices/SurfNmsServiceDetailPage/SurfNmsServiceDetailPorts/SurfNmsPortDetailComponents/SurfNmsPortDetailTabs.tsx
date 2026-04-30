@@ -64,9 +64,9 @@ export const SurfNmsPortDetailFieldValues: FC<
             value: (
                 <div style={metricRowStyle}>
                     <SurfNmsStatusBadgeGroup
-                        adminStatus={selectedPort.status.adminStatus}
+                        adminStatus={selectedPort?.status?.adminStatus}
                         operationalStatus={
-                            selectedPort.status.operationalStatus
+                            selectedPort?.status?.operationalStatus
                         }
                         statusesLoading={statusesLoading}
                         fullText={true}

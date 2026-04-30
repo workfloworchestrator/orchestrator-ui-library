@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -17,11 +17,13 @@ import {
 
 import {
     ProductType,
+    SurfNmsPowerBadgeGroup,
+    SurfNmsStatusBadgeGroup,
+    SurfNmsTrafficBadgeGroup,
     WfoNestedTable,
     mapNmsPortsToNmsPortTableListItems,
 } from '@/components';
 import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfAlarmBadgeBell';
-import { SurfNmsPortStatusBadges } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/SurfNmsPortStatusBadges';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
 import { PATH_METRICS_TRAFFIC, PORT_SPEED_VCG } from '@/constants-surf';
 import { useGetSurfConfig } from '@/contexts';
@@ -57,27 +59,50 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const t = useTranslations('nms.chassis.detail.ports');
     const tCommon = useTranslations('common');
     const router = useRouter();
-    const { chassisNameQuery } = router.query;
     const { gnmiWebsocketUrl } = useGetSurfConfig();
-    const interfaces = addInterfacePrefixToPorts(ports ?? []);
-    const portsCount = ports.length;
+
+    const chassisName = useMemo(() => {
+        if (!router.isReady) return '';
+        const value = router.query.chassisNameQuery;
+        return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
+    }, [router.isReady, router.query.chassisNameQuery]);
+
+    const interfaces = useMemo(
+        () => addInterfacePrefixToPorts(ports ?? []),
+        [ports],
+    );
+
+    const portsCount = useMemo(() => ports.length, [ports]);
+
+    const shouldSubscribe = router.isReady && !!chassisName && portsCount > 0;
+
+    const stableInterfaces = shouldSubscribe ? interfaces : [];
+    const stableChassisName = shouldSubscribe ? chassisName : '';
+
     const { data: portStatuses = [], isFetching: statusesFetching } =
-        useStreamPortStatus(interfaces, portsCount, `${chassisNameQuery}`);
-    const statusesLoading =
-        portStatuses.length < portsCount * 2 || statusesFetching;
+        useStreamPortStatus(stableInterfaces, portsCount, stableChassisName);
+
+    const statusesLoading = shouldSubscribe && statusesFetching;
+
     const { data: powerMetrics = [], isFetching: powerFetching } =
-        useStreamPhysicalChannel(interfaces, portsCount, `${chassisNameQuery}`);
-    const powerLoading = powerMetrics.length < portsCount * 2 || powerFetching;
+        useStreamPhysicalChannel(
+            stableInterfaces,
+            portsCount,
+            stableChassisName,
+        );
+
+    const powerLoading = shouldSubscribe && powerFetching;
+
     const { data: trafficMetrics = [], isFetching: trafficFetching } =
         useStreamMetricsQuery({
-            interfaces,
+            interfaces: stableInterfaces,
             portsAmount: portsCount,
-            chassisName: `${chassisNameQuery}`,
+            chassisName: stableChassisName,
             gnmiWebsocketUrl,
             pathMetricType: PATH_METRICS_TRAFFIC,
         });
-    const trafficLoading =
-        trafficMetrics.length < portsCount * 2 || trafficFetching;
+
+    const trafficLoading = shouldSubscribe && trafficFetching;
 
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<NmsPortTableColumns>
@@ -130,18 +155,28 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                         },
                         row,
                     ) => (
-                        <SurfNmsPortStatusBadges
-                            interfaceName={row.port}
-                            adminStatus={adminStatus}
-                            operationalStatus={operationalStatus}
-                            statusesLoading={statusesLoading}
-                            txPower={txPower}
-                            rxPower={rxPower}
-                            powerLoading={powerLoading}
-                            inTraffic={inTraffic}
-                            outTraffic={outTraffic}
-                            trafficLoading={trafficLoading}
-                        />
+                        <EuiFlexGroup gutterSize="xs" responsive={false}>
+                            <SurfNmsStatusBadgeGroup
+                                adminStatus={adminStatus}
+                                operationalStatus={operationalStatus}
+                                statusesLoading={statusesLoading}
+                            />
+                            <SurfNmsPowerBadgeGroup
+                                txPower={txPower}
+                                rxPower={rxPower}
+                                powerLoading={powerLoading}
+                                notApplicableMessage={
+                                    row.port.toLowerCase().startsWith('ae')
+                                        ? t('aggregationPortPowerNotApplicable')
+                                        : undefined
+                                }
+                            />
+                            <SurfNmsTrafficBadgeGroup
+                                inTraffic={inTraffic}
+                                outTraffic={outTraffic}
+                                trafficLoading={trafficLoading}
+                            />
+                        </EuiFlexGroup>
                     ),
                 },
             }),
@@ -242,9 +277,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         initiateCsvFileDownload(
             portsStringified,
             csvKeyOrder,
-            getCsvFileNameWithDate(
-                `Chassis Detail (${chassisNameQuery}) - Ports`,
-            ),
+            getCsvFileNameWithDate(`Chassis Detail (${chassisName}) - Ports`),
         );
     };
 

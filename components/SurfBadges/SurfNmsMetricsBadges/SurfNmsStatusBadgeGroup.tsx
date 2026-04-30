@@ -1,36 +1,19 @@
 import React, { FC } from 'react';
 
-import { useTranslations } from 'next-intl';
-
 import { getNmsMetricStyles } from '@/components';
 import { NmsServiceStatus } from '@/types';
 
-import { SurfNmsServiceStatusBadge } from './SurfNmsServiceStatusBadge';
+import {
+    StatusLabel,
+    SurfNmsServiceStatusBadge,
+} from './SurfNmsServiceStatusBadge';
 
-type StatusBadgesProps = {
-    adminStatus: NmsServiceStatus;
-    operationalStatus: NmsServiceStatus;
+interface StatusBadgesProps {
+    adminStatus?: NmsServiceStatus;
+    operationalStatus?: NmsServiceStatus;
     statusesLoading: boolean;
     fullText?: boolean;
-};
-
-type StatusBadgeWrapperProps = {
-    fullText?: boolean;
-    children: React.ReactNode;
-};
-
-const StatusBadgeWrapper: FC<StatusBadgeWrapperProps> = ({
-    fullText = false,
-    children,
-}) => {
-    const { metricBadgeContainerStyle } = getNmsMetricStyles();
-
-    return (
-        <span style={fullText ? metricBadgeContainerStyle : undefined}>
-            {children}
-        </span>
-    );
-};
+}
 
 export const SurfNmsStatusBadgeGroup: FC<StatusBadgesProps> = ({
     adminStatus,
@@ -38,32 +21,54 @@ export const SurfNmsStatusBadgeGroup: FC<StatusBadgesProps> = ({
     statusesLoading,
     fullText = false,
 }) => {
-    const t = useTranslations('nms.chassis.detail.ports');
+    const { metricBadgeContainerStyle, metricBadgeSmallContainerStyle } =
+        getNmsMetricStyles();
+    const upperCaseAdminStatus = adminStatus?.toUpperCase() as NmsServiceStatus;
+    const upperCaseOperationalStatus =
+        operationalStatus?.toUpperCase() as NmsServiceStatus;
+    const calculateIsLoading = (
+        status: NmsServiceStatus,
+        statusesLoading: boolean,
+    ) => {
+        return statusesLoading && status === NmsServiceStatus.NOT_AVAILABLE;
+    };
 
     return (
         <>
-            <StatusBadgeWrapper fullText={fullText}>
+            <span
+                style={
+                    fullText
+                        ? metricBadgeContainerStyle
+                        : metricBadgeSmallContainerStyle
+                }
+            >
                 <SurfNmsServiceStatusBadge
-                    serviceStatus={adminStatus}
-                    isLoading={
-                        statusesLoading &&
-                        adminStatus === NmsServiceStatus.NOT_AVAILABLE
-                    }
-                    label={t('adminStatus')}
+                    serviceStatus={upperCaseAdminStatus}
+                    isLoading={calculateIsLoading(
+                        upperCaseAdminStatus,
+                        statusesLoading,
+                    )}
+                    label={StatusLabel.AdminStatus}
                     fullText={fullText}
                 />
-            </StatusBadgeWrapper>
-            <StatusBadgeWrapper fullText={fullText}>
+            </span>
+            <span
+                style={
+                    fullText
+                        ? metricBadgeContainerStyle
+                        : metricBadgeSmallContainerStyle
+                }
+            >
                 <SurfNmsServiceStatusBadge
-                    serviceStatus={operationalStatus}
-                    isLoading={
-                        statusesLoading &&
-                        operationalStatus === NmsServiceStatus.NOT_AVAILABLE
-                    }
-                    label={t('operationalStatus')}
+                    serviceStatus={upperCaseOperationalStatus}
+                    isLoading={calculateIsLoading(
+                        upperCaseOperationalStatus,
+                        statusesLoading,
+                    )}
+                    label={StatusLabel.OperationalStatus}
                     fullText={fullText}
                 />
-            </StatusBadgeWrapper>
+            </span>
         </>
     );
 };

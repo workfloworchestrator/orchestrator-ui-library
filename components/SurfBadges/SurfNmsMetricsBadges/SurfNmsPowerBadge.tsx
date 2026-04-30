@@ -1,56 +1,96 @@
 import React, { FC } from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { EuiLoadingSpinner, EuiToolTip } from '@elastic/eui';
 import { EuiLoadingSpinnerSize } from '@elastic/eui/src/components/loading/loading_spinner';
 import {
+    WfoArrowDown,
+    WfoArrowUp,
     WfoBadge,
     WfoBadgeProps,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getNmsMetricStyles } from '@/components';
-import { NmsServiceStatus } from '@/types';
+import { getBlinkColor, getNmsMetricStyles } from '@/components';
+import {
+    useLoadingTimeout,
+    useTemporaryHighlightOnChange,
+} from '@/components/SurfBadges/SurfNmsMetricsBadges/utils';
+import {
+    formatPowerBadgeValue,
+    formatPowerTooltipValue,
+} from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
+
+export enum PowerLabel {
+    RxPower = 'rxPower',
+    TxPower = 'txPower',
+}
 
 export type SurfNmsPowerBadgeProps = {
     power?: number;
     size?: WfoBadgeProps['size'];
     isLoading?: boolean;
-    label?: string;
+    label?: PowerLabel;
+    customTooltipContent?: string;
 };
-
-const formatPowerBadgeValue = (power?: number) =>
-    power === undefined ? NmsServiceStatus.NOT_AVAILABLE : power.toFixed(1);
-
-const formatPowerTooltipValue = (power?: number) =>
-    power === undefined ? NmsServiceStatus.NOT_AVAILABLE : `${power} dBm`;
 
 export const SurfNmsPowerBadge: FC<SurfNmsPowerBadgeProps> = ({
     power,
     size,
     isLoading,
     label,
+    customTooltipContent,
 }) => {
-    const { theme, toSecondaryColor } = useOrchestratorTheme();
-    const { badgeStyle, metricBadgeValueStyle } = getNmsMetricStyles();
+    const { theme, toSecondaryColor, isDarkModeActive } =
+        useOrchestratorTheme();
+    const { badgeStyle, metricBadgeValueStyle, arrowStyle } =
+        getNmsMetricStyles();
+    const t = useTranslations('nms.chassis.detail.ports');
 
-    const badge = isLoading ? (
+    const timeoutReached = useLoadingTimeout();
+    const spinnerVisible = (!power && !timeoutReached) || isLoading;
+
+    const isNA = power === undefined;
+    const formattedPowerValue = formatPowerBadgeValue(power);
+    const { highlight } = useTemporaryHighlightOnChange(formattedPowerValue);
+    const baseColor = isNA
+        ? theme.colors.lightShade
+        : toSecondaryColor(theme.colors.warning);
+    const badgeColor =
+        !isNA && highlight
+            ? getBlinkColor(baseColor, isDarkModeActive)
+            : baseColor;
+
+    const badge = spinnerVisible ? (
         <EuiLoadingSpinner size={size as EuiLoadingSpinnerSize} />
     ) : (
         <WfoBadge
             textColor={theme.colors.text}
-            color={toSecondaryColor(theme.colors.warning)}
+            color={badgeColor}
             size={size}
             style={badgeStyle}
         >
             <span style={metricBadgeValueStyle}>
-                {formatPowerBadgeValue(power)}
+                {formattedPowerValue}
+                {!isNA && (
+                    <div style={arrowStyle}>
+                        {label === PowerLabel.RxPower ? (
+                            <WfoArrowDown width={8} height={8} />
+                        ) : (
+                            <WfoArrowUp width={8} height={8} />
+                        )}
+                    </div>
+                )}
             </span>
         </WfoBadge>
     );
 
-    if (label) {
-        const tooltipContent = `${label}: ${formatPowerTooltipValue(power)}`;
-        return <EuiToolTip content={tooltipContent}>{badge}</EuiToolTip>;
+    const resolvedTooltip =
+        customTooltipContent ??
+        (label ? `${t(label)}: ${formatPowerTooltipValue(power)}` : undefined);
+    if (resolvedTooltip) {
+        return <EuiToolTip content={resolvedTooltip}>{badge}</EuiToolTip>;
     }
     return badge;
 };

@@ -222,6 +222,7 @@
                     "rxPower": "Rx power",
                     "inTraffic": "In",
                     "outTraffic": "Out",
+                    "aggregationPortPowerNotApplicable": "Rx/Tx data niet van toepassing voor aggregatiepoorten",
                     "actionsContextMenu": {
                         "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren.",
                         "loadingActions": "Acties laden...",

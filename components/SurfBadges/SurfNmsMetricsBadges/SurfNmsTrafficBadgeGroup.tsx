@@ -1,8 +1,9 @@
 import React, { FC } from 'react';
 
-import { useTranslations } from 'next-intl';
-
-import { SurfNmsTrafficBadge } from '@/components/SurfBadges/SurfNmsMetricsBadges/SurfNmsTrafficBadge';
+import {
+    SurfNmsTrafficBadge,
+    TrafficLabel,
+} from '@/components/SurfBadges/SurfNmsMetricsBadges/SurfNmsTrafficBadge';
 
 import { getNmsMetricStyles } from './styles';
 
@@ -44,15 +45,13 @@ export const SurfNmsTrafficBadgeGroup: FC<TrafficBadgesProps> = ({
     trafficLoading,
     size,
 }) => {
-    const t = useTranslations('nms.chassis.detail.ports');
-
     return (
         <>
             <TrafficBadgeWrapper size={size}>
                 <SurfNmsTrafficBadge
                     traffic={inTraffic}
                     isLoading={trafficLoading}
-                    label={t('inTraffic')}
+                    label={TrafficLabel.InTraffic}
                     size={size}
                 />
             </TrafficBadgeWrapper>
@@ -60,7 +59,7 @@ export const SurfNmsTrafficBadgeGroup: FC<TrafficBadgesProps> = ({
                 <SurfNmsTrafficBadge
                     traffic={outTraffic}
                     isLoading={trafficLoading}
-                    label={t('outTraffic')}
+                    label={TrafficLabel.OutTraffic}
                     size={size}
                 />
             </TrafficBadgeWrapper>

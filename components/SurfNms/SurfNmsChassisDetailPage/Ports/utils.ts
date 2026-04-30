@@ -64,11 +64,8 @@ export function mergePortsWithStatus<T>(
         return {
             ...port,
             status: {
-                adminStatus:
-                    latestAdminStatus?.value ?? NmsServiceStatus.NOT_AVAILABLE,
-                operationalStatus:
-                    latestOperationalStatus?.value ??
-                    NmsServiceStatus.NOT_AVAILABLE,
+                adminStatus: latestAdminStatus?.value,
+                operationalStatus: latestOperationalStatus?.value,
                 txPower: getMetricNumberValue(latestTxPower),
                 rxPower: getMetricNumberValue(latestRxPower),
                 inTraffic: getTrafficScalarValue(latestInTraffic),
@@ -77,6 +74,12 @@ export function mergePortsWithStatus<T>(
         };
     });
 }
+
+export const formatToThreeDigits = (value: number): string => {
+    if (Math.abs(value) >= 100) return value.toFixed(0); // 102 → "102"
+    if (Math.abs(value) >= 10) return value.toFixed(1); // 10.2 → "10.2"
+    return value.toFixed(2); // 1.02 → "1.02"
+};
 
 export const formatTrafficRateFromWs = (
     rateValue?: string | number,
@@ -93,28 +96,25 @@ export const formatTrafficRateFromWs = (
 
     const rateOctetsPerSec = Number(rateValue);
     if (!Number.isFinite(rateOctetsPerSec) || rateOctetsPerSec <= 0) {
-        return unitFormat === 'long' ? '0.0 Kbit/s' : '0.0K';
+        return unitFormat === 'long' ? '0.00 Kbit/s' : '0.00k';
     }
 
     const bitsPerSec = rateOctetsPerSec * 8;
     const G_BIT = Math.pow(10, 9);
     const M_BIT = Math.pow(10, 6);
     const K_BIT = Math.pow(10, 3);
-    const decimals = 1;
 
     if (bitsPerSec >= G_BIT) {
-        return unitFormat === 'long'
-            ? `${(bitsPerSec / G_BIT).toFixed(decimals)} Gbit/s`
-            : `${(bitsPerSec / G_BIT).toFixed(decimals)}G`;
+        const val = formatToThreeDigits(bitsPerSec / G_BIT);
+        return unitFormat === 'long' ? `${val} Gbit/s` : `${val}G`;
     }
     if (bitsPerSec >= M_BIT) {
-        return unitFormat === 'long'
-            ? `${(bitsPerSec / M_BIT).toFixed(decimals)} Mbit/s`
-            : `${(bitsPerSec / M_BIT).toFixed(decimals)}M`;
+        const val = formatToThreeDigits(bitsPerSec / M_BIT);
+        return unitFormat === 'long' ? `${val} Mbit/s` : `${val}M`;
     }
-    return unitFormat === 'long'
-        ? `${(bitsPerSec / K_BIT).toFixed(decimals)} Kbit/s`
-        : `${(bitsPerSec / K_BIT).toFixed(decimals)}K`;
+
+    const val = formatToThreeDigits(bitsPerSec / K_BIT);
+    return unitFormat === 'long' ? `${val} Kbit/s` : `${val}k`;
 };
 
 export const formatTrafficBadgeValue = (value?: string | number) =>
@@ -122,3 +122,11 @@ export const formatTrafficBadgeValue = (value?: string | number) =>
 
 export const formatTrafficTooltipValue = (value?: string | number) =>
     formatTrafficRateFromWs(value, 'long');
+
+export const formatPowerTooltipValue = (power?: number) =>
+    power === undefined ? NmsServiceStatus.NOT_AVAILABLE : `${power} dBm`;
+
+export const formatPowerBadgeValue = (power?: number) =>
+    power === undefined
+        ? NmsServiceStatus.NOT_AVAILABLE
+        : formatToThreeDigits(power);
