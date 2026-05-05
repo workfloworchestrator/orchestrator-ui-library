@@ -172,6 +172,7 @@
             "status": "Status",
             "note": "Notitie",
             "chassisType": "Chassistype",
+            "nodeRole": "Node Rol",
             "ipv4Loopback": " Loopback address (IPv4)",
             "softwareVersion": "Softwareversie",
             "detail": {

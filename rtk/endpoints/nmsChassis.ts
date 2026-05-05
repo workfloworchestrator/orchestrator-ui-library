@@ -32,6 +32,9 @@ query ChassisList (
           nodeLocation
         }
       }
+      product {
+        tag
+      }
     }
     pageInfo {
       endCursor

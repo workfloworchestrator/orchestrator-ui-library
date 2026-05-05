@@ -595,6 +595,7 @@ export enum NmsServicesDetailTab {
 
 export type NmsChassisSubscription = {
     node: NmsNodeChassis;
+    product: Pick<ProductDefinition, 'tag'>;
 } & Pick<
     Subscription,
     'description' | 'status' | 'subscriptionId' | 'note' | 'insync'
@@ -609,6 +610,7 @@ export type NmsChassisDetail = Pick<
 export type NmsChassisListItem = {
     nsoDeviceId: string;
     location: string;
+    nodeRole: string;
 } & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'> &
     Pick<GnmiChassisDetails, 'chassisType' | 'softwareVersion'>;
 

@@ -86,6 +86,12 @@ export const SurfNmsChassisList = ({
                     );
                 },
             },
+            nodeRole: {
+                columnType: ColumnType.DATA,
+                label: t('nodeRole'),
+                width: '150px',
+                renderData: (value) => value,
+            },
             chassisType: {
                 columnType: ColumnType.DATA,
                 label: t('chassisType'),
