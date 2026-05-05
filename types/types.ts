@@ -544,17 +544,9 @@ export type NmsChassisPort = {
     name: string;
     description: string | null;
     circuitId: number | null;
-    subscription: null | {
-        product: {
-            type: ProductType;
-        };
-        productBlocks: [
-            {
-                resourceTypes: {
-                    maintenance_mode?: boolean;
-                };
-            },
-        ];
+    maintenanceMode: boolean | null;
+    product: {
+        type: ProductType | null;
     };
 };
 

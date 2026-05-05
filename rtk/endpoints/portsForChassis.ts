@@ -21,13 +21,9 @@ query PortsForChassis($chassisName: String!) {
             name
             description
             circuitId
-            subscription {
-                productBlocks(resourceTypes: ["maintenance_mode"]) {
-                    resourceTypes
-                }
-                product {
-                    type
-                }
+            maintenanceMode
+            product {
+                type
             }
         }
     }
@@ -77,7 +73,7 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
             },
             providesTags: getCacheTag(CacheTagType.subscriptions),
             extraOptions: {
-                apiName: ApiName.GRAPHQL_FEDERATION,
+                apiName: ApiName.GRAPHQL_NMS_PARSER,
                 baseQueryType: BaseQueryTypes.graphql,
             },
         }),

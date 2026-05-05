@@ -1,11 +1,8 @@
-import { first } from 'lodash';
-
 import {
     GraphQLSort,
     GraphqlFilter,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { getProductTypeFromString } from '@/components';
 import { NmsPortTableExpandedRowColumns } from '@/components/SurfNms/SurfNmsChassisDetailPage';
 import { NmsServicesResponse } from '@/rtk/endpoints/nmsServices';
 import {
@@ -70,12 +67,8 @@ export const mapNmsPortsToNmsPortTableListItems = (
         description: port.description ?? '',
         patch: port.patch ?? '',
         speed: port.speed ?? '',
-        productType:
-            port.subscription &&
-            getProductTypeFromString(port.subscription.product.type),
-        isInMaintenanceMode:
-            first(port.subscription?.productBlocks)?.resourceTypes
-                .maintenance_mode ?? false,
+        productType: port.product.type,
+        isInMaintenanceMode: port.maintenanceMode ?? false,
     }));
 
 export const mapNmsSubscriptionToNmsVlanListItems = (

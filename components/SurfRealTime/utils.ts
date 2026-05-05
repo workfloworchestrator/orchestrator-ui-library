@@ -144,7 +144,8 @@ export const useSurfRealTimePorts = ({
                             patch: null,
                             description: null,
                             circuitId: null,
-                            subscription: null,
+                            maintenanceMode: null,
+                            product: { type: null },
                         };
                     });
                 const prefixedPorts = addInterfacePrefixToPorts(allPorts);
