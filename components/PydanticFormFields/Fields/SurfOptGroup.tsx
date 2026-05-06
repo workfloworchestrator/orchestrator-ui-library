@@ -20,7 +20,7 @@ export const SurfOptGroup: PydanticFormElement = ({ pydanticFormField }) => {
 
     const components = getPydanticFormComponents(
         pydanticFormField.properties || {},
-        config?.componentMatcherExtender,
+        config?.componentMatcher,
     );
 
     const visibleComponents = components.filter((component) => {

@@ -68,6 +68,7 @@ const testSubscriptionDetail: SubscriptionDetail = {
                 workflowTarget: WorkflowTarget.CREATE,
                 workflowName: 'Test workflow name',
                 isTask: false,
+                note: 'test note',
             },
         ],
     },
