@@ -33,6 +33,7 @@ import {
     useGetChassisQuery,
 } from '@/rtk/endpoints/nmsChassis';
 import { NmsChassisDetail, NmsChassisListItem } from '@/types';
+import { formatImsLocationId } from '@/utils';
 
 import { SurfNmsGnmiFieldsChassisDetail } from '../SurfNmsGnmiFields';
 
@@ -90,7 +91,7 @@ export const SurfNmsChassisList = ({
                 columnType: ColumnType.DATA,
                 label: t('nodeRole'),
                 width: '150px',
-                renderData: (value) => value,
+                renderData: (value) => value?.toLowerCase(),
             },
             chassisType: {
                 columnType: ColumnType.DATA,
@@ -124,7 +125,7 @@ export const SurfNmsChassisList = ({
                 columnType: ColumnType.DATA,
                 width: '200px',
                 label: t('location'),
-                renderData: (value) => value,
+                renderData: (value) => formatImsLocationId(value),
             },
             status: {
                 columnType: ColumnType.DATA,
