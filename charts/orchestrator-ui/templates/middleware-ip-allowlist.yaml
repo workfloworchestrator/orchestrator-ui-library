@@ -1,0 +1,18 @@
+{{- $allowlist := concat .Values.gateway.whitelistSourceRange .Values.gateway.extraWhitelistSourceRange }}
+{{- if and .Values.gateway.enabled $allowlist }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ .Release.Name }}-ip-allowlist
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/name: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
+spec:
+  ipAllowList:
+    sourceRange:
+      {{- toYaml $allowlist | nindent 6 }}
+{{- end }}

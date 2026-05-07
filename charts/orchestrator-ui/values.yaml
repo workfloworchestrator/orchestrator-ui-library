@@ -16,6 +16,31 @@ service:
   port: 80
   internalPort: 3000
 
+gateway:
+  enabled: false
+  name: traefik-gateway-development
+  port: 8443
+  timeoutSeconds: 300
+  additionalHosts: []
+  whitelistSourceRange:
+    - 145.90.230.0/23
+    - 145.101.60.0/23
+    - 91.208.87.0/24
+    - 95.142.102.0/24
+    - 185.150.69.52/32
+    - 192.87.118.43/32
+    - 145.144.240.0/24
+    - 192.87.102.192/27
+    - 195.169.126.0/23
+    - 145.101.126.0/24
+    - 145.145.2.81/32
+    - 150.254.160.135/32 # uptime kuma
+    - 2001:610:450:5b::/80 # eduVPN IPv6
+    - fd12:3456:789a::/64
+    - fc00:610:188::/64
+  extraWhitelistSourceRange: []
+  environmentUrl:
+
 ingress:
   enabled: true
   environmentUrl:
