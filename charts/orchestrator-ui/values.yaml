@@ -17,7 +17,7 @@ service:
   internalPort: 3000
 
 gateway:
-  enabled: false
+  enabledStr: "false"
   name: traefik-gateway-development
   port: 8443
   timeoutSeconds: 300
