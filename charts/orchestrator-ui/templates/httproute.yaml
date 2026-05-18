@@ -28,6 +28,12 @@ spec:
         - path:
             type: PathPrefix
             value: /
+        - path:
+            type: RegularExpression
+            value: /api/auth/.*
+        - path:
+            type: Exact
+            value: /api/copilotkit
       filters:
         {{- if $allowlist }}
         - type: ExtensionRef
