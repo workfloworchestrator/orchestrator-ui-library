@@ -26,16 +26,18 @@ export function mergePortsWithStatus<T>(
     getPortKey: (port: T) => string,
 ): PortWithStatus<T>[] {
     return ports.map((port) => {
-        const portKey = getPortKey(port);
+        const portKeyLower = getPortKey(port).toLowerCase();
+        const matches = (value: string | undefined) =>
+            value?.toLowerCase().includes(portKeyLower) ?? false;
 
         const filteredPortStatuses = portStatuses.filter((portStatus) =>
-            portStatus.interface.includes(portKey),
+            matches(portStatus.interface),
         );
         const filteredPowerMetrics = powerMetrics.filter((powerMetric) =>
-            powerMetric.component?.includes(portKey),
+            matches(powerMetric.component),
         );
         const filteredTrafficMetrics = trafficMetrics.filter((trafficMetric) =>
-            trafficMetric.interface.includes(portKey),
+            matches(trafficMetric.interface),
         );
 
         const getByType = <T extends GnmiMessage>(
