@@ -14,7 +14,6 @@ import {
     mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
 import { WfoInnerTable, useNestedRows } from '@/components';
-import { NON_TERMINATED_SUBSCRIPTION_STATUSES } from '@/components/SurfNms/constants';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     VlansForPortSubscriptionQueryVariables,
@@ -42,9 +41,7 @@ export const SurfChassisPortVlanRangesTable = ({
     const t = useTranslations('nms.chassis.detail.ports');
 
     const graphqlQueryVariables: VlansForPortSubscriptionQueryVariables = {
-        id: subscriptionId,
-        inUseBySubscriptionStatusFilter:
-            NON_TERMINATED_SUBSCRIPTION_STATUSES.join(','),
+        subscriptionId,
     };
 
     const { data, isLoading } = useGetVlansForPortSubscriptionQuery(

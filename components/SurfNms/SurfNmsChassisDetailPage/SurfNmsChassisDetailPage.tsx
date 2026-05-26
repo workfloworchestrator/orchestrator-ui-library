@@ -183,6 +183,10 @@ export const SurfNmsChassisDetailPage = () => {
         },
     ];
 
+    if (!router.isReady) {
+        return <WfoLoading />;
+    }
+
     if (!chassisNameQuery || Array.isArray(chassisNameQuery)) {
         return <WfoError />;
     }

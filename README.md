@@ -52,7 +52,19 @@ git push --follow-tags
 
 Instructions to get started with development on orchestrator-ui.
 
-TODO:
+- Clone this repository and run `npm install`
+- Copy `.env.example` to `.env` and follow the instructions at the top of the file to configure it for the right environment
+- Run `npm run dev` to start the development server on port 3001
+
+Key environment variable groups:
+
+| Group            | Variables                                                           | Purpose                   |
+| ---------------- | ------------------------------------------------------------------- | ------------------------- |
+| Orchestrator API | `ORCHESTRATOR_API_HOST/PATH`, `ORCHESTRATOR_GRAPHQL_HOST/PATH`      | Core orchestrator backend |
+| CIM              | `CIM_API_HOST/PATH`, `CIM_GRAPHQL_PATH`                             | Service ticket API        |
+| NMS              | `NMS_API_HOST`, `NMS_API_PATH`, `NMS_PARSER_GRAPHQL_HOST/PATH`      | Network Management System |
+| Auth             | `OAUTH2_ACTIVE`, `OAUTH2_CLIENT_ID/SECRET`, `OPA_PUBLIC_BUNDLE_URL` | Keycloak + OPA            |
+| Sentry           | `SENTRY_DSN_URL`, `SENTRY_ENVIRONMENT`                              | Error monitoring          |
 
 ## Start development on the app and library
 

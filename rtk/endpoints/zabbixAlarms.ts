@@ -87,7 +87,7 @@ const alarmsApi = orchestratorApi.injectEndpoints({
             transformResponse: (response: {
                 zabbixProblems: ZabbixAlarm[];
             }): ZabbixAlarm[] => {
-                return response.zabbixProblems;
+                return response?.zabbixProblems ?? [];
             },
             extraOptions: {
                 apiName: ApiName.NMS,

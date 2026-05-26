@@ -142,7 +142,6 @@ export const { useGetItemsQuery } = myApi;
 | --------- | -------------------------------------------- | ---------------------------- |
 | GraphQL   | Orchestrator core (subscriptions, workflows) | (default)                    |
 | GraphQL   | CIM service tickets                          | `ApiName.GRAPHQL_CIM`        |
-| GraphQL   | Federation (multi-system queries)            | `ApiName.GRAPHQL_FEDERATION` |
 | GraphQL   | NMS parser                                   | `ApiName.GRAPHQL_NMS_PARSER` |
 | REST      | CIM ticket mutations (POST/PUT/DELETE)       | `ApiName.CIM`                |
 | REST      | NMS port/chassis data                        | `ApiName.NMS`                |

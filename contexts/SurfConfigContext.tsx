@@ -10,7 +10,6 @@ export const useSurfConfig = (initialSurfConfig: SurfConfig) => {
 export const emptySurfConfig: SurfConfig = {
     cimApiBaseUrl: '',
     imsBaseUrl: '',
-    federationGraphqlEndpoint: '',
     openPolicyAgent: {
         publicBundleUrl: '',
         clientId: '',

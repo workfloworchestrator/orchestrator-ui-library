@@ -80,8 +80,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
         CIM_WEBSOCKET_URL,
         GRAFANA_BASE_URL,
         NETWORK_DASHBOARD_BASE_URL,
-        FEDERATION_GRAPHQL_HOST,
-        FEDERATION_GRAPHQL_PATH,
         NMS_PARSER_GRAPHQL_HOST,
         NMS_PARSER_GRAPHQL_PATH,
         SENTRY_ENVIRONMENT,
@@ -102,8 +100,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'CIM_WEBSOCKET_URL',
         'GRAFANA_BASE_URL',
         'NETWORK_DASHBOARD_BASE_URL',
-        'FEDERATION_GRAPHQL_HOST',
-        'FEDERATION_GRAPHQL_PATH',
         'NMS_PARSER_GRAPHQL_HOST',
         'NMS_PARSER_GRAPHQL_PATH',
         'SENTRY_ENVIRONMENT',
@@ -118,12 +114,10 @@ export const getInitialSurfConfig = (): SurfConfig => {
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
     const nmsApiBaseUrl = `${NMS_API_HOST}${NMS_API_PATH}`;
-    const federationGraphqlEndpoint = `${FEDERATION_GRAPHQL_HOST}${FEDERATION_GRAPHQL_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
 
     return {
         cimApiBaseUrl,
-        federationGraphqlEndpoint,
         imsBaseUrl,
         openPolicyAgent: {
             publicBundleUrl: OPA_PUBLIC_BUNDLE_URL,
