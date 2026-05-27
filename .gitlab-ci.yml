@@ -17,8 +17,6 @@ include:
     file: gitlab-jobs/test-test-node-app.yml
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/build-build-chart.yml
-  - project: netdev/automation/projects/build-container
-    file: gitlab-jobs/build-generate-supergraph.yml
   - project: netdev/automation/projects/developer-toolkit
     file: templates/gitlab/trigger-okteto-build.yml
     rules:
