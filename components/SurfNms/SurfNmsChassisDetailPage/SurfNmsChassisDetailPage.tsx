@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
 
-import { EuiFlexGroup, EuiPageHeader, EuiSpacer } from '@elastic/eui';
+import { EuiFlexGroup, EuiSpacer } from '@elastic/eui';
 import {
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     WfoContentHeader,
@@ -14,6 +14,7 @@ import {
     WfoFilterTabs,
     WfoLoading,
     WfoSubscriptionActions,
+    WfoTitleWithWebsocketBadge,
     mapRtkErrorToWfoError,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -215,7 +216,9 @@ export const SurfNmsChassisDetailPage = () => {
 
     return (
         <>
-            <WfoContentHeader title={<EuiPageHeader pageTitle={pageTitle} />}>
+            <WfoContentHeader
+                title={<WfoTitleWithWebsocketBadge title={pageTitle} />}
+            >
                 <WfoSubscriptionActions
                     subscriptionId={chassisSubscription?.subscriptionId ?? ''}
                     isLoading={isFetching}

@@ -116,7 +116,6 @@ export const SurfNmsPortDetailPortCard = ({
                             <SurfRealTimeSpeed
                                 shouldShowPortTab={false}
                                 subscriptionId={portSubscriptionId}
-                                size="xs"
                             />
                         </EuiFlexItem>
                     </EuiFlexGroup>
