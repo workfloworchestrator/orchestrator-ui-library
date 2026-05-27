@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { SubscriptionDetail } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { addInterfacePrefixToPorts } from '@/components/SurfNms/utils';
 import {
     useLazyGetImsInternalPortByImsPortQuery,
     useLazyGetImsPortByImsPortQuery,
@@ -148,8 +147,8 @@ export const useSurfRealTimePorts = ({
                             product: { type: null },
                         };
                     });
-                const prefixedPorts = addInterfacePrefixToPorts(allPorts);
-                setPorts(prefixedPorts);
+                const portNames = allPorts.map((port) => port.name);
+                setPorts(portNames);
             })
             .catch((err) => {
                 console.error('Failed to fetch ports', err);

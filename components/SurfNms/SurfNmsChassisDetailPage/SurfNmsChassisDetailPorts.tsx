@@ -39,7 +39,6 @@ import {
 } from '@/types';
 import { sortPortListItems } from '@/utils';
 
-import { addInterfacePrefixToPorts } from '../utils';
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
 
@@ -68,7 +67,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     }, [router.isReady, router.query.chassisNameQuery]);
 
     const interfaces = useMemo(
-        () => addInterfacePrefixToPorts(ports ?? []),
+        () => (ports ?? []).map((port) => port.name),
         [ports],
     );
 
