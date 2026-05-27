@@ -66,17 +66,17 @@ export const SurfNmsServiceDetailPage = () => {
         subscriptionId,
     });
 
+    const isBetaPortTag =
+        data?.subscription.product.tag &&
+        betaPortTags.includes(data.subscription.product.tag);
+
     const { isLoading: isLoadingNms, nmsNestedProductBlock } =
-        useNmsNestedProductBlock(subscriptionId);
+        useNmsNestedProductBlock(subscriptionId, !isBetaPortTag);
     const portDetail = getPortDetails(nmsNestedProductBlock)[0];
 
     const shouldShowPortTab =
         data?.subscription.product.tag &&
         supportedProductTags.includes(data.subscription.product.tag);
-
-    const isBetaPortTag =
-        data?.subscription.product.tag &&
-        betaPortTags.includes(data.subscription.product.tag);
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',

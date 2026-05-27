@@ -6,14 +6,13 @@ import type { NmsNestedPortComponent, NmsNestedProductBlock } from './types';
 
 export const useNmsNestedProductBlock = (
     subscriptionId: string,
+    skip = false,
 ): {
     isLoading: boolean;
     nmsNestedProductBlock?: NmsNestedProductBlock;
 } => {
     const { data: flatNmsProductBlocks, isLoading } =
-        useGetNmsServiceProductBlocksQuery({
-            subscriptionId,
-        });
+        useGetNmsServiceProductBlocksQuery({ subscriptionId }, { skip });
 
     const nmsNestedProductBlock = flatNmsProductBlocks
         ? mapFlatProductBlocksToNestedProductBlock(
