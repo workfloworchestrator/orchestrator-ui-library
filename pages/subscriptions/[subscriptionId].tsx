@@ -25,6 +25,8 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
             // IPAM - Address
             corelinkIpv4IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
             corelinkIpv6IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            ipv4IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
+            ipv6IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
             ipv4IpamAddressId: ipamRenderFunction(IpamResourceType.ADDRESS),
             ipv6IpamAddressId: ipamRenderFunction(IpamResourceType.ADDRESS),
             nodeIpv6IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
@@ -53,6 +55,7 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
             imsCorelinkTrunkId: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsCircuitId: imsRenderFunction(ImsResourceType.CIRCUIT),
             imsNodeId: imsRenderFunction(ImsResourceType.NODE),
+            imsPortId: imsRenderFunction(ImsResourceType.PORT),
             imsPortId1: imsRenderFunction(ImsResourceType.PORT),
             imsPortId2: imsRenderFunction(ImsResourceType.PORT),
             imsAggregatePortId: imsRenderFunction(
