@@ -24,7 +24,6 @@ Source: GitLab at `git.ia.surfsara.nl:netdev/automation/projects/orchestrator-ui
 | Auth             | next-auth v4 + Open Policy Agent (OPA) WASM          |
 | i18n             | next-intl v3 (en-GB, nl-NL)                          |
 | Error monitoring | Sentry (`@sentry/nextjs`)                            |
-| AI copilot       | CopilotKit (`@copilotkit/react-*`)                   |
 | Package manager  | npm                                                  |
 | Node version     | 22 (Dockerfile), 21.6.1 (README)                     |
 

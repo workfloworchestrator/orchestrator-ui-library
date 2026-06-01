@@ -38,7 +38,6 @@ import {
 } from '@/constants-surf';
 
 const PATH_SEARCH = '/search';
-const PATH_AGENT = '/llm-agent';
 
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
@@ -230,20 +229,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                 />
             ),
         },
-        {
-            name: 'LLM Agent',
-            id: 'agent',
-            isSelected: router.pathname === PATH_AGENT,
-            href: PATH_AGENT,
-            renderItem: () => (
-                <WfoMenuItemLink
-                    path={PATH_AGENT}
-                    translationString="LLM Agent (Beta)"
-                    isSelected={router.pathname === PATH_AGENT}
-                    isSubItem={true}
-                />
-            ),
-        },
     ].filter(({ href }) => menuItemIsAllowed(href, urlPolicyMap, isAllowed));
 
     const surfMenuItems: EuiSideNavItemType<object>[] = [
@@ -372,7 +357,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                                 PATH_TASKS,
                                 PATH_METADATA,
                                 PATH_SETTINGS,
-                                PATH_AGENT,
                             ].some((path) => router.pathname.startsWith(path))}
                         />
                     ),
