@@ -3,6 +3,10 @@ const { withSentryConfig } = require('@sentry/nextjs');
 module.exports = {
     reactStrictMode: false,
     output: 'standalone',
+    serverExternalPackages: [
+        '@opentelemetry/instrumentation',
+        '@prisma/instrumentation',
+    ],
     i18n: {
         // These are all the locales you want to support in
         // your application
