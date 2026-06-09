@@ -15,7 +15,7 @@
     },
     "dependencies": {
         "@elastic/datemath": "^5.0.3",
-        "@elastic/eui": "^113.3.0",
+        "@elastic/eui": "^113.0.0",
         "@emotion/css": "^11.11.2",
         "@emotion/react": "^11.11.1",
         "@open-policy-agent/opa-wasm": "^1.2.0",
@@ -23,6 +23,7 @@
         "@reduxjs/toolkit": "^2.9.0",
         "@sentry/nextjs": "^10.40.0",
         "moment": "^2.29.4",
+        "moment-timezone": "^0.6.2",
         "next": "^15.5.7",
         "next-auth": "^4.24.5",
         "next-intl": "^3.4.1",
@@ -54,6 +55,6 @@
         "jest-junit": "^16.0.0",
         "jest-watch-typeahead": "^3.0.1",
         "prettier": "^3.5.3",
-        "typescript": "^5.5.2"
+        "typescript": "5.9.3"
     }
 }
