@@ -58,16 +58,25 @@ export const SurfNmsPortDetailFieldValues: FC<
     const t = useTranslations('nms.services.ports');
     const { metricRowStyle } = getNmsMetricStyles();
 
+    const {
+        status,
+        node,
+        interface: portInterface,
+        physicalPort,
+        connector,
+        fiberType,
+        patch,
+    } = selectedPort;
+    const lowerCaseNode = node.toLowerCase();
+
     const fieldValues: RenderableFieldValue[] = [
         {
             field: t('status'),
             value: (
                 <div style={metricRowStyle}>
                     <SurfNmsStatusBadgeGroup
-                        adminStatus={selectedPort?.status?.adminStatus}
-                        operationalStatus={
-                            selectedPort?.status?.operationalStatus
-                        }
+                        adminStatus={status?.adminStatus}
+                        operationalStatus={status?.operationalStatus}
                         statusesLoading={statusesLoading}
                         fullText={true}
                     />
@@ -79,8 +88,8 @@ export const SurfNmsPortDetailFieldValues: FC<
             value: (
                 <div style={metricRowStyle}>
                     <SurfNmsPowerBadgeGroup
-                        rxPower={selectedPort.status.rxPower}
-                        txPower={selectedPort.status.txPower}
+                        rxPower={status.rxPower}
+                        txPower={status.txPower}
                         powerLoading={powerLoading}
                     />
                 </div>
@@ -91,8 +100,8 @@ export const SurfNmsPortDetailFieldValues: FC<
             value: (
                 <div style={metricRowStyle}>
                     <SurfNmsTrafficBadgeGroup
-                        inTraffic={selectedPort.status.inTraffic}
-                        outTraffic={selectedPort.status.outTraffic}
+                        inTraffic={status.inTraffic}
+                        outTraffic={status.outTraffic}
                         trafficLoading={trafficLoading}
                     />
                 </div>
@@ -101,18 +110,16 @@ export const SurfNmsPortDetailFieldValues: FC<
         {
             field: t('node'),
             value: (
-                <Link
-                    href={`${PATH_NMS_CHASSIS}/${selectedPort.node.toLowerCase()}`}
-                >
-                    <p>{selectedPort.node.toLowerCase()}</p>
+                <Link href={`${PATH_NMS_CHASSIS}/${lowerCaseNode}`}>
+                    <p>{lowerCaseNode}</p>
                 </Link>
             ),
         },
-        { field: t('interface'), value: selectedPort.interface },
-        { field: t('physicalPort'), value: selectedPort.physicalPort },
-        { field: t('connector'), value: selectedPort.connector },
-        { field: t('fiberType'), value: selectedPort.fiberType },
-        { field: t('patch'), value: selectedPort.patch },
+        { field: t('interface'), value: portInterface },
+        { field: t('physicalPort'), value: physicalPort },
+        { field: t('connector'), value: connector },
+        { field: t('fiberType'), value: fiberType },
+        { field: t('patch'), value: patch },
     ];
 
     return <SurfKeyValueProductBlockSection fieldValues={fieldValues} />;
