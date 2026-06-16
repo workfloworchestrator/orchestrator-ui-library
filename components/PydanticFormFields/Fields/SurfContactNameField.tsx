@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
-import { PydanticFormControlledElementProps, useGetForm } from 'pydantic-forms';
+import {
+    PydanticFormControlledElementProps,
+    getFormFieldIdWithPath,
+    useGetForm,
+} from 'pydantic-forms';
 
 import { EuiComboBox, EuiComboBoxOptionOption } from '@elastic/eui';
 
@@ -21,46 +25,86 @@ export const SurfContactNameField = ({
     const customerId = watchedCustomerId || initialCustomerId || '';
     const { surfContactFieldStyles } = useGetSurfContactFieldStyles();
 
-    const handleChange = (contactInfo: Partial<string>) => {
-        setContactPerson(() => {
-            onChange(contactInfo);
-            return contactInfo;
-        });
-    };
-
-    const { data } = useContactPersonsQuery(
+    const { data, isLoading } = useContactPersonsQuery(
         { customerIdValue: customerId },
         { skip: !customerId },
     );
 
-    const options: EuiComboBoxOptionOption<string>[] =
+    const comboBoxOptions: EuiComboBoxOptionOption<string>[] =
         data?.map((contact) => ({
+            key: contact.email,
             label: contact.name,
             value: contact.name,
         })) ?? [];
 
-    const selectedOption: EuiComboBoxOptionOption<string> | undefined =
-        options.find((opt) => opt.label === contactPerson) ??
-        (contactPerson ? { label: contactPerson } : undefined);
+    const setFormFieldValue = (field: string, value: string) => {
+        reactHookForm.setValue(field, value, {
+            shouldValidate: true,
+            shouldDirty: true,
+        });
+    };
+
+    // Sibling fields linked to this contact - email is the unique identifier
+    // since multiple contacts can share the same name.
+    const emailField = getFormFieldIdWithPath(pydanticFormField.id, 'email');
+    const phoneField = getFormFieldIdWithPath(pydanticFormField.id, 'phone');
+    const selectedEmail =
+        reactHookForm.watch(emailField) ||
+        reactHookForm.getValues(emailField) ||
+        '';
+
+    // Detect the selected option by email (unique) so no duplicate selections
+    // Fall back to name match, then free-text value.
+    const exactMatch = comboBoxOptions.find(
+        (option) =>
+            option.key === selectedEmail && option.label === contactPerson,
+    );
+    const contactPersonMatch = comboBoxOptions.find(
+        (option) => option.label === contactPerson,
+    );
+    const fallbackContactPersonOption = contactPerson
+        ? { label: contactPerson }
+        : undefined;
+
+    const selectedOption =
+        exactMatch ?? contactPersonMatch ?? fallbackContactPersonOption;
+
+    const setContactValues = (name: string, email: string, phone: string) => {
+        setContactPerson(name);
+        onChange(name);
+        setFormFieldValue(emailField, email);
+        setFormFieldValue(phoneField, phone);
+    };
 
     const handleContactNameChange = (
         selectedOptions: EuiComboBoxOptionOption<string>[],
     ) => {
         const selected = selectedOptions[0];
 
-        if (selected?.value) {
-            handleChange(selected.value);
-        } else if (selected) {
-            onChange(selected.label);
-        } else {
-            onChange('');
+        // Reset the name and the linked email/phone
+        if (!selected) {
+            setContactValues('', '', '');
+            return;
         }
+
+        // Match on the email key to pick the exact contact.
+        const matchedContact = data?.find(
+            (contact) => contact.email === selected.key,
+        );
+
+        // Push to the email and phone fields.
+        setContactValues(
+            selected.value ?? selected.label,
+            matchedContact?.email ?? '',
+            matchedContact?.phone ?? '',
+        );
     };
 
     const handleCreateOption = (searchValue: string) => {
         const trimmed = searchValue.trim();
         if (!trimmed) return;
-        handleChange(trimmed);
+        setContactPerson(trimmed);
+        onChange(trimmed);
     };
 
     return (
@@ -73,7 +117,7 @@ export const SurfContactNameField = ({
                 fullWidth
                 placeholder={t('selectPlaceholder')}
                 singleSelection={{ asPlainText: true }}
-                options={options}
+                options={comboBoxOptions}
                 selectedOptions={selectedOption ? [selectedOption] : []}
                 onChange={handleContactNameChange}
                 onCreateOption={handleCreateOption}
@@ -82,6 +126,7 @@ export const SurfContactNameField = ({
                 )}`}
                 data-testid={`${pydanticFormField.id}-contact-person-select`}
                 isClearable
+                isLoading={isLoading}
             />
         </div>
     );
