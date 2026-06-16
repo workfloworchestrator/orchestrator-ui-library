@@ -101,8 +101,10 @@ export const SurfNmsPortDetailFieldValues: FC<
         {
             field: t('node'),
             value: (
-                <Link href={`${PATH_NMS_CHASSIS}/${selectedPort.node}`}>
-                    <p>{selectedPort.node}</p>
+                <Link
+                    href={`${PATH_NMS_CHASSIS}/${selectedPort.node.toLowerCase()}`}
+                >
+                    <p>{selectedPort.node.toLowerCase()}</p>
                 </Link>
             ),
         },
