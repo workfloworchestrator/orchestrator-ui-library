@@ -135,7 +135,7 @@ const myApi = orchestratorApi.injectEndpoints({
 export const { useGetItemsQuery } = myApi;
 ```
 
-### API Protocols
+### API Protocol
 
 | Protocol  | Used for                                     | API name constant            |
 | --------- | -------------------------------------------- | ---------------------------- |
