@@ -1,9 +1,9 @@
 {{- $allowlist := concat .Values.gateway.whitelistSourceRange .Values.gateway.extraWhitelistSourceRange }}
-{{- if and (eq .Values.gateway.enabledStr "true") $allowlist }}
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
+{{- if and .Values.gateway.enabled $allowlist }}
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
 metadata:
-  name: {{ .Release.Name }}-ip-allowlist
+  name: {{ .Release.Name }}-security-policy
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/instance: {{ .Release.Name }}
@@ -12,7 +12,16 @@ metadata:
     app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
     helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
 spec:
-  ipAllowList:
-    sourceRange:
-      {{- toYaml $allowlist | nindent 6 }}
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ .Release.Name }}
+  authorization:
+    defaultAction: Deny
+    rules:
+      - name: allow-ip-ranges
+        action: Allow
+        principal:
+          clientCIDRs:
+            {{- toYaml $allowlist | nindent 12 }}
 {{- end }}

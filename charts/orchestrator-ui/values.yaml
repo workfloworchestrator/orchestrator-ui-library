@@ -17,9 +17,10 @@ service:
   internalPort: 3000
 
 gateway:
-  enabledStr: "false"
-  name: traefik-gateway-development
-  port: 8443
+  enabled: false
+  name: ""
+  namespace: ""
+  sectionName: ""
   timeoutSeconds: 300
   additionalHosts: []
   whitelistSourceRange:

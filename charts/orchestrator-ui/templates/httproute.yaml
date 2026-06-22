@@ -1,5 +1,4 @@
-{{- if eq .Values.gateway.enabledStr "true" -}}
-{{- $allowlist := concat .Values.gateway.whitelistSourceRange .Values.gateway.extraWhitelistSourceRange }}
+{{- if .Values.gateway.enabled -}}
 
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -14,8 +13,11 @@ metadata:
     helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
 spec:
   parentRefs:
-    - name: {{ .Values.gateway.name }}
-      port: {{ .Values.gateway.port }}
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: {{ .Values.gateway.name }}
+      namespace: {{ .Values.gateway.namespace }}
+      sectionName: {{ .Values.gateway.sectionName }}
   hostnames:
     {{- if .Values.gateway.environmentUrl }}
     - {{ .Values.gateway.environmentUrl }}
@@ -31,14 +33,6 @@ spec:
         - path:
             type: RegularExpression
             value: /api/auth/.*
-      filters:
-        {{- if $allowlist }}
-        - type: ExtensionRef
-          extensionRef:
-            group: traefik.io
-            kind: Middleware
-            name: {{ .Release.Name }}-ip-allowlist
-        {{- end }}
       timeouts:
         request: {{ .Values.gateway.timeoutSeconds }}s
       backendRefs:
