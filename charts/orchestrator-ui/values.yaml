@@ -5,7 +5,7 @@
 replicaCount: 1
 
 image:
-  repository: git.ia.surfsara.nl:5050/netdev/automation/projects/orchestrator-ui/main
+  repository: git.ia.surf.nl:5050/netdev/automation/projects/orchestrator-ui/main
   tag: latest
   setTag: true
   pullPolicy: IfNotPresent
