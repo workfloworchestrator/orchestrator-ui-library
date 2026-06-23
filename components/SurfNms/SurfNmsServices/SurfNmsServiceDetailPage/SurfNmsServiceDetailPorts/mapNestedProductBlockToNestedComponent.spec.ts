@@ -415,4 +415,83 @@ describe('getLightPathPortComponents', () => {
 
         expect(result?.type).toBe(NmsNestedPortComponentType.SKIP);
     });
+
+    // ----------------------------------------------------------
+    // portCardCreated set by an AGGREGATED_SERVICE_PORT in one ESI
+    // branch must NOT suppress a plain PORT in a sibling ESI branch.
+    // ----------------------------------------------------------
+    it('does not leak portCardCreated across sibling ESI branches', () => {
+        (getNestedProductBlocksByType as jest.Mock).mockReturnValue([
+            createNestedProductBlock(NmsProductBlockType.PORT, [], {
+                type: NmsProductBlockType.PORT,
+            }),
+        ]);
+        (
+            getNestedProductBlockByAbsoluteTypePath as jest.Mock
+        ).mockImplementation((_, path) => {
+            if (path.includes(NmsProductBlockType.NODE)) {
+                return createNestedProductBlock(NmsProductBlockType.NODE, [], {
+                    type: NmsProductBlockType.NODE,
+                    name: 'NODE-1',
+                });
+            }
+            if (path.includes(NmsProductBlockType.IMS)) {
+                return createNestedProductBlock(NmsProductBlockType.IMS, [], {
+                    type: NmsProductBlockType.IMS,
+                    id: '1',
+                });
+            }
+            return undefined;
+        });
+
+        // ESI A contains an AGGREGATED_SERVICE_PORT (sets portCardCreated).
+        const esiWithAggsp = createNestedProductBlock(
+            NmsProductBlockType.ESI,
+            [
+                createNestedProductBlock(
+                    NmsProductBlockType.AGGREGATED_SERVICE_PORT,
+                    [],
+                    {
+                        type: NmsProductBlockType.AGGREGATED_SERVICE_PORT,
+                        title: 'AGGSP-TITLE',
+                        portMode: 'tagged',
+                    },
+                ),
+            ],
+            { type: NmsProductBlockType.ESI, title: 'ESI-AGGSP' },
+        );
+
+        // ESI B (a later sibling) contains a plain PORT.
+        const esiWithPort = createNestedProductBlock(
+            NmsProductBlockType.ESI,
+            [
+                createNestedProductBlock(NmsProductBlockType.PORT, [], {
+                    type: NmsProductBlockType.PORT,
+                    title: 'PORT-TITLE',
+                    portMode: 'tagged',
+                }),
+            ],
+            { type: NmsProductBlockType.ESI, title: 'ESI-PORT' },
+        );
+
+        const vcBlock = createNestedProductBlock(
+            NmsProductBlockType.VC,
+            [esiWithAggsp, esiWithPort],
+            { type: NmsProductBlockType.VC, title: 'VC-TITLE' },
+        );
+
+        const result = getLightPathPortComponents(vcBlock, {});
+
+        const [aggspContainer, portContainer] = result?.nestedComponents ?? [];
+
+        // The AGGSP branch still renders its PORT_CARD.
+        expect(aggspContainer?.nestedComponents[0]?.type).toBe(
+            NmsNestedPortComponentType.PORT_CARD,
+        );
+        // The sibling PORT branch must also render a PORT_CARD and not be
+        // suppressed by the porCardCreated flag set in the AGGSP branch.
+        expect(portContainer?.nestedComponents[0]?.type).toBe(
+            NmsNestedPortComponentType.PORT_CARD,
+        );
+    });
 });

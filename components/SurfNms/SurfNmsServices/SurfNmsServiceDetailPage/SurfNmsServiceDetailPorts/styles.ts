@@ -39,6 +39,9 @@ export const getSurfNmsServicesPortStyles = ({
 
     const containerWrapperTitleStyles = css({
         height: theme.base * 3,
+        minHeight: theme.base * 3,
+        maxHeight: theme.base * 3,
+        flexShrink: 0,
         borderBottomLeftRadius: 0,
         borderBottomRightRadius: 0,
         backgroundColor: toSecondaryColor(theme.colors.primary),

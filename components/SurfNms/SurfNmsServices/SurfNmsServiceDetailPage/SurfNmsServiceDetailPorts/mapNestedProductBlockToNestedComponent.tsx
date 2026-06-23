@@ -100,7 +100,7 @@ export const getLightPathPortComponents = (
     const addNestedComponents = () => {
         return nmsNestedProductBlock.productBlocks
             .map((childBlock) =>
-                getLightPathPortComponents(childBlock, notePad),
+                getLightPathPortComponents(childBlock, { ...notePad }),
             )
             .filter((component) => component !== undefined);
     };
