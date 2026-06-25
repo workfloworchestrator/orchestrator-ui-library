@@ -1,4 +1,9 @@
-FROM node:22-alpine AS builder
+# Optional Docker Hub registry prefix for pulling through a dependency proxy.
+# Empty (the default, e.g. local builds) pulls directly from Docker Hub.
+# In CI it is set to ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/ (note the trailing slash).
+ARG IMAGE_PREFIX=
+
+FROM ${IMAGE_PREFIX}node:22-alpine AS builder
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG RANDOM_STRING_FORCE_REBUILD
 
@@ -43,7 +48,7 @@ RUN npm run build
 ####################################
 ### IMAGE FOR OKTETO - BASED ON LATEST PUBLISHED VERSION ON NPM
 
-FROM node:22-alpine AS full-app-build
+FROM ${IMAGE_PREFIX}node:22-alpine AS full-app-build
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --from=npm-build-stage /app/.next/standalone /app
