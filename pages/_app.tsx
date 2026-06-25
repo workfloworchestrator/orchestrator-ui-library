@@ -79,12 +79,8 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
             apiBaseUrl: surfLoadedConfig?.cimGraphqlEndpoint ?? '',
         },
         {
-            apiName: ApiName.GRAPHQL_NMS_PARSER,
-            apiBaseUrl: surfLoadedConfig?.nmsParserGraphqlEndpoint ?? '',
-        },
-        {
-            apiName: ApiName.NMS,
-            apiBaseUrl: surfLoadedConfig?.nmsApiBaseUrl ?? '',
+            apiName: ApiName.GRAPHQL_NMS_API,
+            apiBaseUrl: surfLoadedConfig?.nmsApiGraphqlEndpoint ?? '',
         },
     ];
 

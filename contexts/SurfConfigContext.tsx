@@ -16,7 +16,7 @@ export const emptySurfConfig: SurfConfig = {
     },
     cimGraphqlEndpoint: '',
     cimWebsocketEndpoint: '',
-    nmsParserGraphqlEndpoint: '',
+    nmsApiGraphqlEndpoint: '',
     grafanaBaseUrl: '',
     networkDashboardBaseUrl: '',
     sentry: {
@@ -25,7 +25,6 @@ export const emptySurfConfig: SurfConfig = {
         traceSampleRate: '',
     },
     jiraAppBaseUrl: '',
-    nmsApiBaseUrl: '',
     gnmiWebsocketUrl: '',
     gnmiBackendUrl: '',
 };

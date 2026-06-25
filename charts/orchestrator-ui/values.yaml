@@ -79,14 +79,12 @@ resources:
 env:
   ORCHESTRATOR_API_PATH: "/api"
   ORCHESTRATOR_GRAPHQL_PATH: "/api/graphql"
-  FEDERATION_GRAPHQL_PATH: "/endpoint/graphql"
   CIM_GRAPHQL_PATH: "/cim/graphql"
   CIM_API_PATH: "/cim"
-  NMS_API_PATH: "/nms/endpoint/private/graphql"
   USE_THEME_TOGGLE: "true"
   SHOW_WORKFLOW_INFORMATION_LINK: "true"
   WORKFLOW_INFORMATION_LINK_URL: "https://confluence.ia.surf.nl/display/SURFNOC/"
-  NMS_PARSER_GRAPHQL_PATH: "/nms/endpoint/private/graphql"
+  NMS_API_GRAPHQL_PATH: "/nms/endpoint/private/graphql"
   RIPE_PROXY_PATH: "/ripe"
 
 opa:

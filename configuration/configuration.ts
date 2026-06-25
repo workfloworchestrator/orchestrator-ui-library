@@ -80,14 +80,12 @@ export const getInitialSurfConfig = (): SurfConfig => {
         CIM_WEBSOCKET_URL,
         GRAFANA_BASE_URL,
         NETWORK_DASHBOARD_BASE_URL,
-        NMS_PARSER_GRAPHQL_HOST,
-        NMS_PARSER_GRAPHQL_PATH,
+        NMS_API_GRAPHQL_HOST,
+        NMS_API_GRAPHQL_PATH,
         SENTRY_ENVIRONMENT,
         SENTRY_DSN_URL,
         TRACE_SAMPLE_RATE,
         JIRA_APPLICATION_URL,
-        NMS_API_HOST,
-        NMS_API_PATH,
         GNMI_WEBSOCKET_URL,
         GNMI_BACKEND_URL,
     } = getEnvironmentVariables([
@@ -100,20 +98,17 @@ export const getInitialSurfConfig = (): SurfConfig => {
         'CIM_WEBSOCKET_URL',
         'GRAFANA_BASE_URL',
         'NETWORK_DASHBOARD_BASE_URL',
-        'NMS_PARSER_GRAPHQL_HOST',
-        'NMS_PARSER_GRAPHQL_PATH',
+        'NMS_API_GRAPHQL_HOST',
+        'NMS_API_GRAPHQL_PATH',
         'SENTRY_ENVIRONMENT',
         'SENTRY_DSN_URL',
         'TRACE_SAMPLE_RATE',
         'JIRA_APPLICATION_URL',
-        'NMS_API_HOST',
-        'NMS_API_PATH',
         'GNMI_WEBSOCKET_URL',
         'GNMI_BACKEND_URL',
     ]);
 
     const cimApiBaseUrl = `${CIM_API_HOST}${CIM_API_PATH}`;
-    const nmsApiBaseUrl = `${NMS_API_HOST}${NMS_API_PATH}`;
     const imsBaseUrl = IMS_BASE_URL;
 
     return {
@@ -125,7 +120,7 @@ export const getInitialSurfConfig = (): SurfConfig => {
         },
         cimGraphqlEndpoint: `${CIM_API_HOST}${CIM_GRAPHQL_PATH}`,
         cimWebsocketEndpoint: `${CIM_WEBSOCKET_URL}`,
-        nmsParserGraphqlEndpoint: `${NMS_PARSER_GRAPHQL_HOST}${NMS_PARSER_GRAPHQL_PATH}`,
+        nmsApiGraphqlEndpoint: `${NMS_API_GRAPHQL_HOST}${NMS_API_GRAPHQL_PATH}`,
         grafanaBaseUrl: GRAFANA_BASE_URL,
         networkDashboardBaseUrl: NETWORK_DASHBOARD_BASE_URL,
         sentry: {
@@ -134,7 +129,6 @@ export const getInitialSurfConfig = (): SurfConfig => {
             traceSampleRate: TRACE_SAMPLE_RATE,
         },
         jiraAppBaseUrl: JIRA_APPLICATION_URL,
-        nmsApiBaseUrl: nmsApiBaseUrl,
         gnmiWebsocketUrl: GNMI_WEBSOCKET_URL,
         gnmiBackendUrl: GNMI_BACKEND_URL,
     };

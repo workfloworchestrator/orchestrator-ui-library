@@ -73,7 +73,7 @@ const portsForChassisApi = orchestratorApi.injectEndpoints({
             },
             providesTags: getCacheTag(CacheTagType.subscriptions),
             extraOptions: {
-                apiName: ApiName.GRAPHQL_NMS_PARSER,
+                apiName: ApiName.GRAPHQL_NMS_API,
                 baseQueryType: BaseQueryTypes.graphql,
             },
         }),

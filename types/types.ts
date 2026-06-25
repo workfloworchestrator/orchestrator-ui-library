@@ -416,7 +416,6 @@ export type CimAppSettings = {
 
 export type SurfConfig = {
     cimApiBaseUrl: string;
-    nmsApiBaseUrl: string;
     imsBaseUrl: string;
     openPolicyAgent: {
         publicBundleUrl: string;
@@ -424,7 +423,7 @@ export type SurfConfig = {
     };
     cimGraphqlEndpoint: string;
     cimWebsocketEndpoint: string;
-    nmsParserGraphqlEndpoint: string;
+    nmsApiGraphqlEndpoint: string;
     grafanaBaseUrl: string;
     networkDashboardBaseUrl: string;
     sentry: {
@@ -440,8 +439,7 @@ export type SurfConfig = {
 export enum ApiName {
     CIM = 'cim',
     GRAPHQL_CIM = 'graphqlCim',
-    GRAPHQL_NMS_PARSER = 'graphqlNmsParser',
-    NMS = 'nms',
+    GRAPHQL_NMS_API = 'graphqlNmsApi',
     GNMI = 'gnmi',
 }
 

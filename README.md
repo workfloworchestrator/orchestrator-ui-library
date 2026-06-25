@@ -62,7 +62,7 @@ Key environment variable groups:
 | ---------------- | ------------------------------------------------------------------- | ------------------------- |
 | Orchestrator API | `ORCHESTRATOR_API_HOST/PATH`, `ORCHESTRATOR_GRAPHQL_HOST/PATH`      | Core orchestrator backend |
 | CIM              | `CIM_API_HOST/PATH`, `CIM_GRAPHQL_PATH`                             | Service ticket API        |
-| NMS              | `NMS_API_HOST`, `NMS_API_PATH`, `NMS_PARSER_GRAPHQL_HOST/PATH`      | Network Management System |
+| NMS              | `NMS_API_GRAPHQL_HOST`, `NMS_API_GRAPHQL_PATH`                      | Network Management System |
 | Auth             | `OAUTH2_ACTIVE`, `OAUTH2_CLIENT_ID/SECRET`, `OPA_PUBLIC_BUNDLE_URL` | Keycloak + OPA            |
 | Sentry           | `SENTRY_DSN_URL`, `SENTRY_ENVIRONMENT`                              | Error monitoring          |
 

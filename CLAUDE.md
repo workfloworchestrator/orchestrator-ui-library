@@ -137,14 +137,14 @@ export const { useGetItemsQuery } = myApi;
 
 ### API Protocol
 
-| Protocol  | Used for                                     | API name constant            |
-| --------- | -------------------------------------------- | ---------------------------- |
-| GraphQL   | Orchestrator core (subscriptions, workflows) | (default)                    |
-| GraphQL   | CIM service tickets                          | `ApiName.GRAPHQL_CIM`        |
-| GraphQL   | NMS parser                                   | `ApiName.GRAPHQL_NMS_PARSER` |
-| REST      | CIM ticket mutations (POST/PUT/DELETE)       | `ApiName.CIM`                |
-| REST      | NMS port/chassis data                        | `ApiName.NMS`                |
-| WebSocket | Real-time data (GNMI, port status, traffic)  | via dedicated hooks          |
+| Protocol  | Used for                                     | API name constant         |
+| --------- | -------------------------------------------- | ------------------------- |
+| GraphQL   | Orchestrator core (subscriptions, workflows) | (default)                 |
+| GraphQL   | CIM service tickets                          | `ApiName.GRAPHQL_CIM`     |
+| GraphQL   | NMS API                                      | `ApiName.GRAPHQL_NMS_API` |
+| REST      | CIM ticket mutations (POST/PUT/DELETE)       | `ApiName.CIM`             |
+| REST      | NMS port/chassis data                        | `ApiName.NMS`             |
+| WebSocket | Real-time data (GNMI, port status, traffic)  | via dedicated hooks       |
 
 Custom APIs are registered in `_app.tsx` via the `customApis` array passed to
 `StoreProvider`.

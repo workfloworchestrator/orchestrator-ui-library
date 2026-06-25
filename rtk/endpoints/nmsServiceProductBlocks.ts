@@ -156,7 +156,7 @@ const npmPortDetailsForServiceApi = orchestratorApi.injectEndpoints({
                 }),
                 extraOptions: {
                     baseQueryType: BaseQueryTypes.graphql,
-                    apiName: ApiName.GRAPHQL_NMS_PARSER,
+                    apiName: ApiName.GRAPHQL_NMS_API,
                 },
             }),
         };
