@@ -27,7 +27,7 @@ include:
     file: gitlab-jobs/deploy-merge-deployment-request.yml
 
 build app:
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/node:22.20
+  image: ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/node:22.20
   script:
     - echo "Build application ($APP_NAME:$APP_VERSION)"
     - apt update && apt -y install jq
@@ -83,7 +83,7 @@ build image:
     CI_APPLICATION_REPOSITORY: "${CI_APPLICATION_REPOSITORY}"
     CI_APPLICATION_TAG: "${CI_APPLICATION_TAG}"
   services:
-    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:20.10.12-dind
+    - name: ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/docker:20.10.12-dind
       command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
       alias: docker
   stage: build
@@ -103,7 +103,7 @@ build image:
     - job: "build image"
   image: mcr.microsoft.com/playwright:v1.49.1-noble
   services:
-    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:dind
+    - name: ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/docker:dind
       alias: docker
   variables:
     DOCKER_HOST: tcp://docker:2375

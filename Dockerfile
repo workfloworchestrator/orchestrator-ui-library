@@ -1,6 +1,6 @@
 # Optional Docker Hub registry prefix for pulling through a dependency proxy.
 # Empty (the default, e.g. local builds) pulls directly from Docker Hub.
-# In CI it is set to ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/ (note the trailing slash).
+# In CI it is set to ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/ (note the trailing slash).
 ARG IMAGE_PREFIX=
 
 FROM ${IMAGE_PREFIX}node:22-alpine AS builder
