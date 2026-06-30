@@ -52,6 +52,9 @@ const betaPortTags: string[] = [
     ProductTag.LR,
     ProductTag.NSILP,
     ProductTag.L2VPN,
+    ProductTag.L3VPN,
+    ProductTag.IPS,
+    ProductTag.IPBGP,
 ];
 
 export const SurfNmsServiceDetailPage = () => {

@@ -137,6 +137,21 @@ const getProductBlockInstanceValues = (
                 portMode: keyValuePairs['portMode'] as string,
                 imsCircuitId: keyValuePairs['imsCircuitId'] as string,
             };
+        case NmsProductBlockType.IRB:
+            return {
+                type: NmsProductBlockType.IRB,
+                imsCircuitId: keyValuePairs['imsCircuitId'] as number,
+                label: keyValuePairs['label'] as string,
+                name: keyValuePairs['name'] as string,
+                nsoServiceId: keyValuePairs['nsoServiceId'] as string,
+                ownerSubscriptionId: keyValuePairs[
+                    'ownerSubscriptionId'
+                ] as string,
+                subscriptionInstanceId: keyValuePairs[
+                    'subscriptionInstanceId'
+                ] as string,
+                title: keyValuePairs['title'] as string,
+            };
         case NmsProductBlockType.IMS:
             return {
                 type: NmsProductBlockType.IMS,

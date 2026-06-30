@@ -555,6 +555,11 @@ export type NmsPortStatuses = {
     outTraffic?: number;
 };
 
+export enum NmsPortType {
+    SERVICE_PORT = 'service_port',
+    IRB = 'irb',
+}
+
 export type NmsPortTableColumns = {
     subscriptionId: string | null;
     port: string;

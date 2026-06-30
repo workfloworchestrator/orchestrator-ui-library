@@ -25,6 +25,7 @@ import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
 
 import { NmsNestedPortComponentType } from '../types';
 import { NmsPortDetail, SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
+import { PortMetricKind, anyPortSupports } from './portTypeCapabilities';
 
 export interface SurfNmsPortDetailPortCardProps {
     portSubscriptionId: string;
@@ -113,14 +114,15 @@ export const SurfNmsPortDetailPortCard = ({
                                     <h4>{title}</h4>
                                 </EuiText>
                             </Link>
-                            <SurfRealTimeSpeed
-                                shouldShowPortTab={false}
-                                subscriptionId={portSubscriptionId}
-                            />
+                            {anyPortSupports(ports, PortMetricKind.TRAFFIC) && (
+                                <SurfRealTimeSpeed
+                                    shouldShowPortTab={false}
+                                    subscriptionId={portSubscriptionId}
+                                />
+                            )}
                         </EuiFlexItem>
                     </EuiFlexGroup>
                     <EuiSpacer size="m" />
-
                     <SurfKeyValueProductBlockSection
                         fieldValues={fieldValues}
                     />

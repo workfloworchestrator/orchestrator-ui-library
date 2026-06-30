@@ -14,27 +14,23 @@ import {
     SurfNmsTrafficBadgeGroup,
     getNmsMetricStyles,
 } from '@/components';
-import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
-import { PATH_METRICS_TRAFFIC, PATH_NMS_CHASSIS } from '@/constants-surf';
-import { useGetSurfConfig } from '@/contexts';
-import {
-    useStreamMetricsQuery,
-    useStreamPhysicalChannel,
-    useStreamPortStatus,
-} from '@/rtk/endpoints/gnmiWebsocket';
-import { NmsPortStatuses } from '@/types';
+import { PATH_NMS_CHASSIS } from '@/constants-surf';
+import { NmsPortStatuses, NmsPortType } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
+import { PORT_TYPE_CAPABILITIES, PortMetricKind } from './portTypeCapabilities';
+import { usePortDetailMetrics } from './usePortDetailMetrics';
 
 export type NmsPortDetail = {
+    type: NmsPortType;
     id: number;
     node: string;
-    interface: string;
     physicalPort: string;
+    portSubscriptionId: string;
+    interface?: string;
     connector?: string;
     fiberType?: string;
     patch?: string;
-    portSubscriptionId: string;
 };
 
 export type NmsPortDetailWithStatus = NmsPortDetail & {
@@ -59,6 +55,7 @@ export const SurfNmsPortDetailFieldValues: FC<
     const { metricRowStyle } = getNmsMetricStyles();
 
     const {
+        type,
         status,
         node,
         interface: portInterface,
@@ -68,9 +65,12 @@ export const SurfNmsPortDetailFieldValues: FC<
         patch,
     } = selectedPort;
     const lowerCaseNode = node.toLowerCase();
+    const { metrics, fields } = PORT_TYPE_CAPABILITIES[type];
 
-    const fieldValues: RenderableFieldValue[] = [
-        {
+    const fieldValues: RenderableFieldValue[] = [];
+
+    if (metrics.has(PortMetricKind.STATUS)) {
+        fieldValues.push({
             field: t('status'),
             value: (
                 <div style={metricRowStyle}>
@@ -82,8 +82,11 @@ export const SurfNmsPortDetailFieldValues: FC<
                     />
                 </div>
             ),
-        },
-        {
+        });
+    }
+
+    if (metrics.has(PortMetricKind.POWER)) {
+        fieldValues.push({
             field: t('power'),
             value: (
                 <div style={metricRowStyle}>
@@ -94,8 +97,11 @@ export const SurfNmsPortDetailFieldValues: FC<
                     />
                 </div>
             ),
-        },
-        {
+        });
+    }
+
+    if (metrics.has(PortMetricKind.TRAFFIC)) {
+        fieldValues.push({
             field: t('traffic'),
             value: (
                 <div style={metricRowStyle}>
@@ -106,21 +112,31 @@ export const SurfNmsPortDetailFieldValues: FC<
                     />
                 </div>
             ),
-        },
-        {
-            field: t('node'),
-            value: (
-                <Link href={`${PATH_NMS_CHASSIS}/${lowerCaseNode}`}>
-                    <p>{lowerCaseNode}</p>
-                </Link>
-            ),
-        },
-        { field: t('interface'), value: portInterface },
-        { field: t('physicalPort'), value: physicalPort },
-        { field: t('connector'), value: connector },
-        { field: t('fiberType'), value: fiberType },
-        { field: t('patch'), value: patch },
-    ];
+        });
+    }
+
+    fieldValues.push({
+        field: t('node'),
+        value: (
+            <Link href={`${PATH_NMS_CHASSIS}/${lowerCaseNode}`}>
+                <p>{lowerCaseNode}</p>
+            </Link>
+        ),
+    });
+
+    if (fields.has('interface')) {
+        fieldValues.push({ field: t('interface'), value: portInterface });
+    }
+    fieldValues.push({ field: t('physicalPort'), value: physicalPort });
+    if (fields.has('connector')) {
+        fieldValues.push({ field: t('connector'), value: connector });
+    }
+    if (fields.has('fiberType')) {
+        fieldValues.push({ field: t('fiberType'), value: fiberType });
+    }
+    if (fields.has('patch')) {
+        fieldValues.push({ field: t('patch'), value: patch });
+    }
 
     return <SurfKeyValueProductBlockSection fieldValues={fieldValues} />;
 };
@@ -128,37 +144,13 @@ export const SurfNmsPortDetailFieldValues: FC<
 export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
     ports,
 }) => {
-    const { gnmiWebsocketUrl } = useGetSurfConfig();
     const { euiTabStyle, euiPanelStyle, tabContainerStyle } =
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
 
-    const interfaces = ports.map((port) => port.physicalPort);
-    const nodeName = ports[0]?.node ?? '';
-    const portsCount = ports.length;
-
-    const { data: portStatuses = [], isFetching: statusesFetching } =
-        useStreamPortStatus(interfaces, ports.length, nodeName);
-    const { data: powerMetrics = [], isFetching: powerFetching } =
-        useStreamPhysicalChannel(interfaces, portsCount, nodeName);
-    const { data: trafficMetrics = [], isFetching: trafficFetching } =
-        useStreamMetricsQuery({
-            interfaces,
-            portsAmount: portsCount,
-            chassisName: nodeName,
-            gnmiWebsocketUrl,
-            pathMetricType: PATH_METRICS_TRAFFIC,
-        });
+    const { portsWithStatuses, loading } = usePortDetailMetrics(ports);
 
     const [selectedPortId, setSelectedPortId] = useState<number>(
         ports.length ? ports[0].id : -1,
-    );
-
-    const portsWithStatuses = mergePortsWithStatus(
-        ports,
-        portStatuses,
-        powerMetrics,
-        trafficMetrics,
-        (port: NmsPortDetail) => port.physicalPort,
     );
 
     const selectedPort = portsWithStatuses.find(
@@ -187,9 +179,9 @@ export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
                 <EuiSpacer size="xs" />
                 <SurfNmsPortDetailFieldValues
                     selectedPort={selectedPort}
-                    statusesLoading={statusesFetching}
-                    powerLoading={powerFetching}
-                    trafficLoading={trafficFetching}
+                    statusesLoading={loading.status}
+                    powerLoading={loading.power}
+                    trafficLoading={loading.traffic}
                 />
             </EuiPanel>
         </div>

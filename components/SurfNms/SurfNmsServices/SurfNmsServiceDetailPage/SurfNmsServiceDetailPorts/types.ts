@@ -22,6 +22,7 @@ export enum NmsProductBlockType {
     IMS = 'IMS',
     NODE = 'NODE',
     UNKNOWN = 'UNKNOWN',
+    IRB = 'IRB',
 }
 
 export type NmsNestedProductBlock = {
@@ -107,6 +108,17 @@ type PortProductBlockInstanceValues = {
     imsCircuitId: string;
 };
 
+type IrbPortBlockInstanceValues = {
+    type: NmsProductBlockType.IRB;
+    imsCircuitId: number;
+    label: string;
+    name: string;
+    nsoServiceId: string;
+    ownerSubscriptionId: string;
+    subscriptionInstanceId: string;
+    title: string;
+};
+
 type ImsProductBlockInstanceValues = {
     type: NmsProductBlockType.IMS;
     id: string;
@@ -143,6 +155,7 @@ export type NmsProductBlockInstanceValues =
     | ImsProductBlockInstanceValues
     | NodeProductBlockInstanceValues
     | EsiProductBlockInstanceValues
+    | IrbPortBlockInstanceValues
     | UnknownProductBlockInstanceValues;
 
 export enum NmsNestedPortComponentType {

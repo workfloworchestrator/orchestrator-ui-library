@@ -14,19 +14,21 @@ export const SurfKeyValueProductBlockSection: FC<
     SurfKeyValueProductBlockSectionProps
 > = ({ fieldValues }) => {
     return (
-        <>
-            {fieldValues.map((fieldValue) => (
-                <WfoProductBlockKeyValueRow
-                    css={{
-                        [`.${KEY_CELL_CLASS_NAME}`]: {
-                            width: '40%',
-                        },
-                    }}
-                    key={fieldValue.field}
-                    fieldValue={fieldValue}
-                    allFieldValues={fieldValues}
-                />
-            ))}
-        </>
+        <table width="100%">
+            <tbody>
+                {fieldValues.map((fieldValue) => (
+                    <WfoProductBlockKeyValueRow
+                        css={{
+                            [`.${KEY_CELL_CLASS_NAME}`]: {
+                                width: '40%',
+                            },
+                        }}
+                        key={fieldValue.field}
+                        fieldValue={fieldValue}
+                        allFieldValues={fieldValues}
+                    />
+                ))}
+            </tbody>
+        </table>
     );
 };

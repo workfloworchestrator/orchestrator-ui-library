@@ -1,7 +1,9 @@
 // getLightPathPortComponents.test.ts
+import { NmsPortType } from '@/types';
+
 import {
     NotePad,
-    getLightPathPortComponents,
+    getPortComponents,
 } from './mapNestedProductBlockToNestedComponent';
 import { NmsNestedPortComponent, NmsNestedPortComponentType } from './types';
 import {
@@ -55,7 +57,7 @@ describe('getLightPathPortComponents', () => {
     // ----------------------------------------------------------
     it('returns undefined when root block is missing', () => {
         const nestedProductBlock = createNestedProductBlock();
-        expect(getLightPathPortComponents(nestedProductBlock, {})).toEqual(
+        expect(getPortComponents(nestedProductBlock, {})).toEqual(
             unknownComponentBlock,
         );
     });
@@ -82,7 +84,7 @@ describe('getLightPathPortComponents', () => {
             },
         );
 
-        expect(getLightPathPortComponents(nestedProductBlock, {})).toEqual(
+        expect(getPortComponents(nestedProductBlock, {})).toEqual(
             vcComponentBlock,
         );
 
@@ -104,7 +106,7 @@ describe('getLightPathPortComponents', () => {
             },
         );
 
-        expect(getLightPathPortComponents(nestedProductBlock2, {})).toEqual(
+        expect(getPortComponents(nestedProductBlock2, {})).toEqual(
             vcComponentBlock2,
         );
     });
@@ -131,7 +133,7 @@ describe('getLightPathPortComponents', () => {
             },
         );
 
-        expect(getLightPathPortComponents(nestedProductBlock, {})).toEqual(
+        expect(getPortComponents(nestedProductBlock, {})).toEqual(
             esiComponentBlock,
         );
 
@@ -154,7 +156,7 @@ describe('getLightPathPortComponents', () => {
             },
         );
 
-        expect(getLightPathPortComponents(nestedProductBlock2, {})).toEqual(
+        expect(getPortComponents(nestedProductBlock2, {})).toEqual(
             esiComponentBlock2,
         );
     });
@@ -198,7 +200,7 @@ describe('getLightPathPortComponents', () => {
 
         const notePad: NotePad = {};
 
-        const result = getLightPathPortComponents(mscBlock, notePad);
+        const result = getPortComponents(mscBlock, notePad);
 
         expect(result?.type).toBe(NmsNestedPortComponentType.CONTAINER);
         expect(notePad.customerAbbreviation).toBe('ABC');
@@ -218,7 +220,7 @@ describe('getLightPathPortComponents', () => {
         // no children → returns SKIP
         const notePad: NotePad = {};
 
-        const result = getLightPathPortComponents(sapBlock, notePad);
+        const result = getPortComponents(sapBlock, notePad);
 
         expect(result?.type).toBe(NmsNestedPortComponentType.SKIP);
         expect(notePad.vlanRange).toBe('100-200');
@@ -286,6 +288,7 @@ describe('getLightPathPortComponents', () => {
                 portMode: 'ACCESS',
                 ports: [
                     {
+                        type: NmsPortType.SERVICE_PORT,
                         id: 1,
                         node: 'NODE-1',
                         interface: 'IMS-IFACETYPE',
@@ -296,6 +299,7 @@ describe('getLightPathPortComponents', () => {
                         portSubscriptionId: 'PORTSUB1',
                     },
                     {
+                        type: NmsPortType.SERVICE_PORT,
                         id: 1,
                         node: 'NODE-1',
                         interface: 'IMS-IFACETYPE',
@@ -315,7 +319,7 @@ describe('getLightPathPortComponents', () => {
             vlanRange: 'VLANRANGE',
             customerAbbreviation: 'CUSTOMERABBR',
         };
-        const result = getLightPathPortComponents(aggspBlock, notePad);
+        const result = getPortComponents(aggspBlock, notePad);
         expect(notePad.porCardCreated).toBe(true);
         expect(result).toEqual(expectedComponentBlock);
     });
@@ -371,6 +375,7 @@ describe('getLightPathPortComponents', () => {
                 portMode: 'PORT-MODE',
                 ports: [
                     {
+                        type: NmsPortType.SERVICE_PORT,
                         id: 1,
                         node: 'NODE-A',
                         interface: 'IMS-IFACETYPE',
@@ -391,7 +396,7 @@ describe('getLightPathPortComponents', () => {
             vlanRange: 'VLANRANGE',
             customerAbbreviation: 'CUSTOMERABBR',
         };
-        const result = getLightPathPortComponents(portBlock, notePad);
+        const result = getPortComponents(portBlock, notePad);
         expect(result).toEqual(expectedComponentBlock);
     });
 
@@ -409,7 +414,7 @@ describe('getLightPathPortComponents', () => {
             },
         );
 
-        const result = getLightPathPortComponents(portBlock, {
+        const result = getPortComponents(portBlock, {
             porCardCreated: true,
         });
 
@@ -480,7 +485,7 @@ describe('getLightPathPortComponents', () => {
             { type: NmsProductBlockType.VC, title: 'VC-TITLE' },
         );
 
-        const result = getLightPathPortComponents(vcBlock, {});
+        const result = getPortComponents(vcBlock, {});
 
         const [aggspContainer, portContainer] = result?.nestedComponents ?? [];
 

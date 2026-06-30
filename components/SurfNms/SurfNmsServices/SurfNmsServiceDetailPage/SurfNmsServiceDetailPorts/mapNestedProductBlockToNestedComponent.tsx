@@ -1,3 +1,5 @@
+import { NmsPortType, PortMode } from '@/types';
+
 import { NmsPortDetail } from './SurfNmsPortDetailComponents/SurfNmsPortDetailTabs';
 import { NmsNestedPortComponentType, NmsProductBlockType } from './types';
 import type { NmsNestedPortComponent, NmsNestedProductBlock } from './types';
@@ -15,7 +17,7 @@ export type NotePad = {
     porCardCreated?: boolean;
 };
 
-export const getPortDetail = (
+export const getServicePortDetail = (
     portDetailBlock: NmsNestedProductBlock | undefined,
     notePad?: NotePad,
 ): NmsPortDetail | undefined => {
@@ -45,6 +47,7 @@ export const getPortDetail = (
             : undefined;
 
     return {
+        type: NmsPortType.SERVICE_PORT,
         id: imsData?.id ? parseInt(imsData.id, 10) : 0,
         node: nodeData?.name || '',
         interface: imsData?.ifaceType || '',
@@ -54,6 +57,40 @@ export const getPortDetail = (
         patch: imsData?.patchposition,
         portSubscriptionId: notePad?.portSubscriptionId || '',
     };
+};
+
+export const getIrbDetail = (
+    portDetailBlock: NmsNestedProductBlock | undefined,
+): NmsPortDetail | undefined => {
+    const irbDetails =
+        portDetailBlock?.type === NmsProductBlockType.IRB &&
+        portDetailBlock?.productBlockInstanceValues.type ===
+            NmsProductBlockType.IRB
+            ? portDetailBlock.productBlockInstanceValues
+            : undefined;
+
+    const nodeBlock = portDetailBlock
+        ? getNestedProductBlockByAbsoluteTypePath(portDetailBlock, [
+              NmsProductBlockType.IMS,
+              NmsProductBlockType.NODE,
+          ])
+        : undefined;
+
+    const nodeData =
+        nodeBlock &&
+        nodeBlock.productBlockInstanceValues.type === NmsProductBlockType.NODE
+            ? nodeBlock.productBlockInstanceValues
+            : undefined;
+
+    return (
+        irbDetails && {
+            type: NmsPortType.IRB,
+            id: irbDetails.imsCircuitId,
+            node: nodeData?.name || '',
+            physicalPort: 'IRB',
+            portSubscriptionId: irbDetails.subscriptionInstanceId,
+        }
+    );
 };
 
 export const getPortDetails = (
@@ -70,7 +107,7 @@ export const getPortDetails = (
     return portDetailBlocks
         ? portDetailBlocks
               .map((portDetailBlock) => {
-                  return getPortDetail(portDetailBlock, notePad);
+                  return getServicePortDetail(portDetailBlock, notePad);
               })
               .filter((portDetail) => portDetail !== undefined)
         : [];
@@ -89,7 +126,7 @@ const getProductInfo = (nmsNestedProductBlock?: NmsNestedProductBlock) => {
         : undefined;
 };
 
-export const getLightPathPortComponents = (
+export const getPortComponents = (
     nmsNestedProductBlock: NmsNestedProductBlock,
     notePad: NotePad = {},
 ): NmsNestedPortComponent | undefined => {
@@ -99,9 +136,7 @@ export const getLightPathPortComponents = (
 
     const addNestedComponents = () => {
         return nmsNestedProductBlock.productBlocks
-            .map((childBlock) =>
-                getLightPathPortComponents(childBlock, { ...notePad }),
-            )
+            .map((childBlock) => getPortComponents(childBlock, { ...notePad }))
             .filter((component) => component !== undefined);
     };
 
@@ -208,7 +243,7 @@ export const getLightPathPortComponents = (
             // We build a PORT_CARD for the service port
             // if there is no parent AGGREGATED_SERVICE_PORT
             if (!notePad.porCardCreated) {
-                const portDetail = getPortDetail(
+                const portDetail = getServicePortDetail(
                     nmsNestedProductBlock,
                     notePad,
                 );
@@ -231,6 +266,29 @@ export const getLightPathPortComponents = (
             }
             break;
         }
+
+        case NmsProductBlockType.IRB: {
+            // We build a PORT_CARD for the service port
+            // if there is no parent AGGREGATED_SERVICE_PORT
+            if (!notePad.porCardCreated) {
+                const portDetail = getIrbDetail(nmsNestedProductBlock);
+                return {
+                    type: NmsNestedPortComponentType.PORT_CARD,
+                    componentProps: {
+                        type: NmsNestedPortComponentType.PORT_CARD,
+                        portSubscriptionId: notePad.portSubscriptionId || '',
+                        title: nmsNestedProductBlock.productBlockInstanceValues
+                            .title,
+                        vlanRange: notePad.vlanRange || '',
+                        abbreviation: notePad.customerAbbreviation || '',
+                        portMode: PortMode.TAGGED, // IRB is always tagged
+                        ports: portDetail ? [portDetail] : [],
+                    },
+                    nestedComponents: addNestedComponents(),
+                };
+            }
+            break;
+        }
     }
 
     return {
@@ -242,13 +300,6 @@ export const getLightPathPortComponents = (
     };
 };
 
-const getL2VPNPortComponents = (
-    nmsNestedProductBlock: NmsNestedProductBlock,
-    notePad: NotePad = {},
-): NmsNestedPortComponent | undefined => {
-    return getLightPathPortComponents(nmsNestedProductBlock, notePad);
-};
-
 export const mapNestedProductBlockToNestedComponent = (
     nmsNestedProductBlock?: NmsNestedProductBlock,
 ): NmsNestedPortComponent | undefined => {
@@ -257,16 +308,8 @@ export const mapNestedProductBlockToNestedComponent = (
     }
     const productInfo = getProductInfo(nmsNestedProductBlock);
 
-    if (
-        productInfo &&
-        (productInfo.tag === 'LR' ||
-            productInfo.tag === 'LP' ||
-            productInfo.tag === 'NSILP')
-    ) {
-        return getLightPathPortComponents(nmsNestedProductBlock);
-    } else if (productInfo && productInfo.tag === 'L2VPN') {
-        // L2VPN handling can be added here in the future
-        return getL2VPNPortComponents(nmsNestedProductBlock);
+    if (productInfo) {
+        return getPortComponents(nmsNestedProductBlock);
     }
 
     return undefined;
