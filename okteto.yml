@@ -94,6 +94,7 @@ deploy:
         --set-string env.USE_WEB_SOCKETS="${USE_WEB_SOCKETS:-true}"
         --set-string env.USE_THEME_TOGGLE="${USE_THEME_TOGGLE:-true}"
         --set-string env.SHOW_WORKFLOW_INFORMATION_LINK="${SHOW_WORKFLOW_INFORMATION_LINK:-true}"
+        --set-string env.SHOW_WORKFLOW_USER_GUIDE="${SHOW_WORKFLOW_USER_GUIDE:-true}"
         --set env.WORKFLOW_INFORMATION_LINK_URL="${WORKFLOW_INFORMATION_LINK_URL:-https://confluence.ia.surf.nl/display/SURFNOC/}"
         --set-string env.ENABLE_AO_STACK_STATUS="${ENABLE_AO_STACK_STATUS:-true}"
         --set env.AO_STACK_STATUS_URL="${AO_STACK_STATUS_URL:-https://status.orchestration.surf/status/prd}"
