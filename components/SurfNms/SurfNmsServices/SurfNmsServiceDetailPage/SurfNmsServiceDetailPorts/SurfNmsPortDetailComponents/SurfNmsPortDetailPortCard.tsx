@@ -13,6 +13,7 @@ import {
 } from '@elastic/eui';
 import {
     RenderableFieldValue,
+    WfoFirstPartUUID,
     WfoPort,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -103,8 +104,9 @@ export const SurfNmsPortDetailPortCard = ({
                         />
                         <EuiFlexItem
                             css={{
-                                height: theme.base * 4,
+                                height: theme.base * 3,
                                 justifyContent: 'center',
+                                gap: theme.size.xs,
                             }}
                         >
                             <Link
@@ -114,12 +116,19 @@ export const SurfNmsPortDetailPortCard = ({
                                     <h4>{title}</h4>
                                 </EuiText>
                             </Link>
-                            {anyPortSupports(ports, PortMetricKind.TRAFFIC) && (
-                                <SurfRealTimeSpeed
-                                    shouldShowPortTab={false}
-                                    subscriptionId={portSubscriptionId}
-                                />
-                            )}
+                            <EuiFlexGroup alignItems="center" gutterSize="m">
+                                {anyPortSupports(
+                                    ports,
+                                    PortMetricKind.TRAFFIC,
+                                ) && (
+                                    <SurfRealTimeSpeed
+                                        shouldShowPortTab={false}
+                                        subscriptionId={portSubscriptionId}
+                                        size="s"
+                                    />
+                                )}
+                                <WfoFirstPartUUID UUID={portSubscriptionId} />
+                            </EuiFlexGroup>
                         </EuiFlexItem>
                     </EuiFlexGroup>
                     <EuiSpacer size="m" />
