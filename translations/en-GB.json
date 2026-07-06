@@ -295,6 +295,7 @@
             "general": {
                 "detail": {
                     "blockTitleSubscriptionDetails": "Service details",
+                    "blockTitleRealtimeMetrics": "Realtime metrics",
                     "productType": "Product Type",
                     "description": "Description",
                     "customerAlias": "Customer Alias",

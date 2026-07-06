@@ -290,6 +290,7 @@
             "general": {
                 "detail": {
                     "blockTitleSubscriptionDetails": "Service details",
+                    "blockTitleRealtimeMetrics": "Realtime statistieken",
                     "productType": "Product soort",
                     "description": "Omschrijving",
                     "customerAlias": "Klant alias",

@@ -14,7 +14,6 @@ import {
     WfoSubscriptionDetailTree,
     WfoTitleWithWebsocketBadge,
     useGetSubscriptionDetailQuery,
-    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
@@ -24,14 +23,11 @@ import {
     SurfNmsServiceDetailTabs,
     SurfNmsServicesDetailPlannedWork,
     SurfNmsServicesDetailPortsDEPRECATED,
-    SurfRealTimeSpeed,
     nmsPlannedWorkGroupMapper,
 } from '@/components';
 import { getPortDetails } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/mapNestedProductBlockToNestedComponent';
 import { useNmsNestedProductBlock } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/useNestedPortComponents';
-import { getSurfNmsServiceDetailsPageStyles } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/styles';
-import { hasPortStatus } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/utils';
-import { SurfRealTimePortStatus } from '@/components/SurfRealTime/SurfRealTimePortStatus';
+import { SurfRealTimePortMetrics } from '@/components/SurfRealTime/SurfRealTimePortMetrics';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
 import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
 import { ProductTag } from '@/types';
@@ -55,15 +51,13 @@ const betaPortTags: string[] = [
     ProductTag.L3VPN,
     ProductTag.IPS,
     ProductTag.IPBGP,
+    ProductTag.SP,
+    ProductTag.SPNL,
 ];
 
 export const SurfNmsServiceDetailPage = () => {
     const router = useRouter();
     const subscriptionId = router.query.subscriptionId as string;
-
-    const { contentHeaderStyle } = useWithOrchestratorTheme(
-        getSurfNmsServiceDetailsPageStyles,
-    );
 
     const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
         subscriptionId,
@@ -121,7 +115,6 @@ export const SurfNmsServiceDetailPage = () => {
     }
 
     const hiddenTabs = shouldShowPortTab ? [] : [ServiceDetailTab.PORTS];
-    const hasPortStatusForSubscription = hasPortStatus(subscriptionDetail);
 
     return (
         <>
@@ -134,20 +127,13 @@ export const SurfNmsServiceDetailPage = () => {
                             />
                         }
                         subtitle={
-                            <div css={contentHeaderStyle}>
-                                {hasPortStatusForSubscription && portDetail && (
-                                    <SurfRealTimePortStatus
-                                        physicalPort={portDetail.physicalPort}
-                                        nodeId={portDetail.node}
-                                    />
-                                )}
-                                <SurfRealTimeSpeed
-                                    shouldShowPortTab={shouldShowPortTab}
-                                    subscriptionId={
-                                        subscriptionDetail.subscriptionId
-                                    }
-                                />
-                            </div>
+                            <SurfRealTimePortMetrics
+                                subscriptionId={
+                                    subscriptionDetail.subscriptionId
+                                }
+                                physicalPort={portDetail?.physicalPort}
+                                nodeId={portDetail?.node}
+                            />
                         }
                     >
                         <WfoSubscriptionActions
