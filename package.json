@@ -26,7 +26,7 @@
         "moment-timezone": "^0.6.2",
         "next": "^15.5.7",
         "next-auth": "^4.24.5",
-        "next-intl": "^3.4.1",
+        "next-intl": "^3.26.5",
         "next-query-params": "^5.0.0",
         "process": "0.11.10",
         "prop-types": "^15.8.1",

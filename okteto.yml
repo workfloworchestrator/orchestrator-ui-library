@@ -105,7 +105,7 @@ deploy:
         --set env.JIRA_APPLICATION_URL="${JIRA_APPLICATION_URL:-$DEFAULT_JIRA_APPLICATION_URL}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL:-$DEFAULT_NETWORK_DASHBOARD_BASE_URL}"
         --set env.NMS_API_GRAPHQL_HOST="${NMS_API_GRAPHQL_HOST:-$DEFAULT_NMS_API_GRAPHQL_HOST}"
-        --set env.NMS_API_GRAPHQL_PATH="${NMS_API_GRAPHQL_PATH:-/nms-api/endpoint/private/graphql}"
+        --set env.NMS_API_GRAPHQL_PATH="${NMS_API_GRAPHQL_PATH:-/nms/endpoint/private/graphql}"
         --set-string env.OAUTH2_ACTIVE="${AUTH_ACTIVE:-true}"
         --set env.NEXTAUTH_PROVIDER_ID="${NEXTAUTH_PROVIDER_ID:-keycloak}"
         --set env.NEXTAUTH_PROVIDER_NAME="${NEXTAUTH_PROVIDER_NAME:-Keycloak}"

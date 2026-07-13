@@ -15,6 +15,7 @@ import {
     PATH_SETTINGS,
     PATH_START,
     PATH_SUBSCRIPTIONS,
+    PATH_SUBSCRIPTIONS_BETA,
     PATH_TASKS,
     PATH_WORKFLOWS,
     WfoMenuItemLink,
@@ -46,6 +47,7 @@ const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_TASKS, PolicyResourceSurf.TASKS],
     [PATH_WORKFLOWS, PolicyResourceSurf.WORKFLOWS],
     [PATH_SUBSCRIPTIONS, PolicyResourceSurf.SUBSCRIPTIONS],
+    [PATH_SUBSCRIPTIONS_BETA, PolicyResourceSurf.SUBSCRIPTIONS],
     [PATH_SETTINGS, PolicyResourceSurf.SETTINGS],
     [PATH_METADATA, PolicyResourceSurf.METADATA],
 ]);
@@ -67,6 +69,20 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_SUBSCRIPTIONS}
                     translationString="subscriptions"
                     isSelected={router.pathname.startsWith(PATH_SUBSCRIPTIONS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: 'Subscriptions (Beta)',
+            id: 'beta-subscriptions',
+            isSelected: router.pathname.startsWith(PATH_SUBSCRIPTIONS_BETA),
+            href: PATH_SUBSCRIPTIONS_BETA,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SUBSCRIPTIONS_BETA}
+                    translationString="Subscriptions (Beta)"
+                    isSelected={router.pathname === PATH_SUBSCRIPTIONS_BETA}
                     isSubItem={true}
                 />
             ),
@@ -357,6 +373,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                                 PATH_TASKS,
                                 PATH_METADATA,
                                 PATH_SETTINGS,
+                                PATH_SUBSCRIPTIONS_BETA,
                             ].some((path) => router.pathname.startsWith(path))}
                         />
                     ),
