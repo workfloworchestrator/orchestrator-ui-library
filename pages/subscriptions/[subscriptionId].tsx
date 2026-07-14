@@ -12,6 +12,7 @@ import {
     imsRenderFunction,
     ipamRenderFunction,
     ripeDataRenderFunction,
+    wavelengthRenderFunction,
 } from '@/components';
 
 // Page
@@ -62,8 +63,11 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
                 ImsResourceType.INTERNAL_PORT,
             ),
 
-            // RIPE
+            // Prefix RT
             writeToRipeDb: ripeDataRenderFunction,
+
+            // Corelink RT
+            wavelength: wavelengthRenderFunction,
         },
         generalSectionConfigurationOverride: (
             defaultSections,
