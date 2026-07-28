@@ -138,6 +138,7 @@ export const SurfNmsServiceDetailPage = () => {
                     >
                         <WfoSubscriptionActions
                             subscriptionId={subscriptionId}
+                            subscriptionPath={PATH_NMS_SERVICES}
                         />
                     </WfoContentHeader>
 

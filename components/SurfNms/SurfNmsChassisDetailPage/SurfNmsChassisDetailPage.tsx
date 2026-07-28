@@ -28,6 +28,7 @@ import { SurfNmsChassisDetailPorts } from '@/components/SurfNms/SurfNmsChassisDe
 import { SurfNmsChassisDetailServices } from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisDetailServices';
 import SurfNmsChassisGeneralPage from '@/components/SurfNms/SurfNmsChassisDetailPage/SurfNmsChassisGeneralPage';
 import { FILTER_NON_TERMINATED_VALUE } from '@/components/SurfNms/constants';
+import { PATH_NMS_SERVICES } from '@/constants-surf';
 import {
     PortsForChassisQueryVariables,
     RelatedSubscriptionsForChassisVariables,
@@ -222,6 +223,7 @@ export const SurfNmsChassisDetailPage = () => {
                 <WfoSubscriptionActions
                     subscriptionId={chassisSubscription?.subscriptionId ?? ''}
                     isLoading={isFetching}
+                    subscriptionPath={PATH_NMS_SERVICES}
                 />
             </WfoContentHeader>
 
