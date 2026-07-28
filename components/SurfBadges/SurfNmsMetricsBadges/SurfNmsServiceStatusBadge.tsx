@@ -3,7 +3,6 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { EuiLoadingSpinner, EuiToolTip } from '@elastic/eui';
-import { EuiLoadingSpinnerSize } from '@elastic/eui/src/components/loading/loading_spinner';
 import {
     WfoBadge,
     WfoBadgeProps,
@@ -12,6 +11,7 @@ import {
 
 import { getBlinkColor, getNmsMetricStyles } from '@/components';
 import {
+    mapBadgeSizeToLoadingSpinnerSize,
     useLoadingTimeout,
     useTemporaryHighlightOnChange,
 } from '@/components/SurfBadges/SurfNmsMetricsBadges/utils';
@@ -76,7 +76,9 @@ export const SurfNmsServiceStatusBadge: FC<WfoNmsServiceStatusBadgeProps> = ({
     };
 
     if (spinnerVisible) {
-        return <EuiLoadingSpinner size={size as EuiLoadingSpinnerSize} />;
+        return (
+            <EuiLoadingSpinner size={mapBadgeSizeToLoadingSpinnerSize(size)} />
+        );
     }
 
     const {

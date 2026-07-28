@@ -56,19 +56,22 @@ export const useStreamPortStatus = (
     });
 };
 
-export const useStreamTraffic = (subscriptionIds: string[]) => {
+export const useStreamTraffic = (subscriptionIds: string[], skip = false) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
     const pathMetricType = PATH_METRICS_TRAFFIC;
     const filteredSubscriptionIds = subscriptionIds.filter(Boolean);
 
-    return useStreamMetricsQuery({
-        interfaces: [],
-        portsAmount: Math.max(filteredSubscriptionIds.length, 1),
-        chassisName: '',
-        gnmiWebsocketUrl,
-        pathMetricType,
-        subscriptionIds: filteredSubscriptionIds,
-    });
+    return useStreamMetricsQuery(
+        {
+            interfaces: [],
+            portsAmount: Math.max(filteredSubscriptionIds.length, 1),
+            chassisName: '',
+            gnmiWebsocketUrl,
+            pathMetricType,
+            subscriptionIds: filteredSubscriptionIds,
+        },
+        { skip },
+    );
 };
 
 export const useStreamPhysicalChannel = (
@@ -78,6 +81,22 @@ export const useStreamPhysicalChannel = (
 ) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
     const pathMetricType = PATH_METRICS_PHYSICAL_CHANNEL;
+    return useStreamMetricsQuery({
+        interfaces,
+        portsAmount,
+        chassisName,
+        gnmiWebsocketUrl,
+        pathMetricType,
+    });
+};
+
+export const useStreamTrafficByInterface = (
+    interfaces: string[],
+    portsAmount: number,
+    chassisName: string,
+) => {
+    const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const pathMetricType = PATH_METRICS_TRAFFIC;
     return useStreamMetricsQuery({
         interfaces,
         portsAmount,

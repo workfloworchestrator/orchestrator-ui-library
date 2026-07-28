@@ -12,12 +12,16 @@ import {
     useStreamPhysicalChannel,
     useStreamPortStatus,
     useStreamTraffic,
+    useStreamTrafficByInterface,
 } from '@/rtk/endpoints/gnmiWebsocket';
 
 interface SurfRealTimePortMetricsProps {
     subscriptionId: string;
     physicalPort?: string;
     nodeId?: string;
+    isSinglePort?: boolean;
+    isPortInfoLoading?: boolean;
+    size?: 'xs' | 's' | 'm' | 'relative' | undefined;
 }
 
 /**
@@ -30,6 +34,9 @@ export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = ({
     subscriptionId,
     physicalPort,
     nodeId,
+    isSinglePort = false,
+    isPortInfoLoading = false,
+    size = 'xs',
 }) => {
     const showPortMetrics = !!physicalPort && !!nodeId;
 
@@ -46,28 +53,38 @@ export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = ({
             nodeId ?? '',
         );
 
-    // Reuse the shared merge so status/power match the chassis ports table.
+    const {
+        data: interfaceTrafficMetrics = [],
+        isFetching: interfaceTrafficFetching,
+    } = useStreamTrafficByInterface(
+        isSinglePort && physicalPort ? [physicalPort] : [],
+        1,
+        nodeId ?? '',
+    );
+
+    const {
+        data: aggregatedTrafficMetrics = [],
+        isFetching: aggregatedTrafficFetching,
+    } = useStreamTraffic([subscriptionId], isSinglePort || isPortInfoLoading);
+
     const [portWithStatus] = mergePortsWithStatus(
         [{ physicalPort: physicalPort ?? '' }],
         portStatuses,
         powerMetrics,
-        [],
+        isSinglePort ? interfaceTrafficMetrics : [],
         (port) => port.physicalPort,
     );
     const status = portWithStatus?.status;
 
-    // Traffic stays aggregated across the whole subscription (subid stream).
     const [speedIn, setSpeedIn] = useState(0);
     const [speedOut, setSpeedOut] = useState(0);
-    const { data: trafficMetrics = [], isLoading: trafficLoading } =
-        useStreamTraffic([subscriptionId]);
 
     useEffect(() => {
-        if (trafficMetrics.length === 0) return;
+        if (aggregatedTrafficMetrics.length === 0) return;
 
         let totalIn = 0;
         let totalOut = 0;
-        for (const message of trafficMetrics) {
+        for (const message of aggregatedTrafficMetrics) {
             if (message.type.includes('in-octets')) {
                 totalIn += Number(message.rate) || 0;
             }
@@ -77,7 +94,13 @@ export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = ({
         }
         if (totalIn !== 0) setSpeedIn(totalIn);
         if (totalOut !== 0) setSpeedOut(totalOut);
-    }, [trafficMetrics]);
+    }, [aggregatedTrafficMetrics]);
+
+    const inTraffic = isSinglePort ? (status?.inTraffic ?? 0) : speedIn;
+    const outTraffic = isSinglePort ? (status?.outTraffic ?? 0) : speedOut;
+    const trafficLoading = isSinglePort
+        ? interfaceTrafficFetching
+        : aggregatedTrafficFetching || isPortInfoLoading;
 
     return (
         <EuiFlexGroup
@@ -91,18 +114,21 @@ export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = ({
                         adminStatus={status?.adminStatus}
                         operationalStatus={status?.operationalStatus}
                         statusesLoading={statusesFetching}
+                        size={size}
                     />
                     <SurfNmsPowerBadgeGroup
                         txPower={status?.txPower}
                         rxPower={status?.rxPower}
                         powerLoading={powerFetching}
+                        size={size}
                     />
                 </>
             )}
             <SurfNmsTrafficBadgeGroup
-                inTraffic={speedIn}
-                outTraffic={speedOut}
+                inTraffic={inTraffic}
+                outTraffic={outTraffic}
                 trafficLoading={trafficLoading}
+                size={size}
             />
         </EuiFlexGroup>
     );

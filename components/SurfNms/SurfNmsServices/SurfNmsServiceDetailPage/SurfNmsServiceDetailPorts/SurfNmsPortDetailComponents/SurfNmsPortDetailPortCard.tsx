@@ -20,13 +20,14 @@ import {
 
 import {
     SurfKeyValueProductBlockSection,
-    SurfRealTimeSpeed,
+    SurfNmsTrafficBadgeGroup,
 } from '@/components';
 import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
 
 import { NmsNestedPortComponentType } from '../types';
 import { NmsPortDetail, SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
 import { PortMetricKind, anyPortSupports } from './portTypeCapabilities';
+import { usePortDetailMetrics } from './usePortDetailMetrics';
 
 export interface SurfNmsPortDetailPortCardProps {
     portSubscriptionId: string;
@@ -48,6 +49,18 @@ export const SurfNmsPortDetailPortCard = ({
 }: SurfNmsPortDetailPortCardProps) => {
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
+
+    // Stream the per-interface metrics once here and share them with the tabs,
+    // combining the ports' throughput for the header badge.
+    const { portsWithStatuses, loading } = usePortDetailMetrics(ports);
+
+    const { inTraffic, outTraffic } = portsWithStatuses.reduce(
+        (totals, port) => ({
+            inTraffic: totals.inTraffic + (port.status.inTraffic ?? 0),
+            outTraffic: totals.outTraffic + (port.status.outTraffic ?? 0),
+        }),
+        { inTraffic: 0, outTraffic: 0 },
+    );
 
     const fieldValues: RenderableFieldValue[] = [
         {
@@ -116,15 +129,16 @@ export const SurfNmsPortDetailPortCard = ({
                                     <h4>{title}</h4>
                                 </EuiText>
                             </Link>
-                            <EuiFlexGroup alignItems="center" gutterSize="m">
+                            <EuiFlexGroup alignItems="center" gutterSize="s">
                                 {anyPortSupports(
                                     ports,
                                     PortMetricKind.TRAFFIC,
                                 ) && (
-                                    <SurfRealTimeSpeed
-                                        shouldShowPortTab={false}
-                                        subscriptionId={portSubscriptionId}
-                                        size="s"
+                                    <SurfNmsTrafficBadgeGroup
+                                        inTraffic={inTraffic}
+                                        outTraffic={outTraffic}
+                                        trafficLoading={loading.traffic}
+                                        size="m"
                                     />
                                 )}
                                 <WfoFirstPartUUID UUID={portSubscriptionId} />
@@ -137,7 +151,10 @@ export const SurfNmsPortDetailPortCard = ({
                     />
                 </div>
                 <EuiSpacer size="m" />
-                <SurfNmsServicePortTabs ports={ports} />
+                <SurfNmsServicePortTabs
+                    portsWithStatuses={portsWithStatuses}
+                    loading={loading}
+                />
             </EuiPanel>
         </EuiFlexItem>
     );

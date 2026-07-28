@@ -19,7 +19,7 @@ import { NmsPortStatuses, NmsPortType } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
 import { PORT_TYPE_CAPABILITIES, PortMetricKind } from './portTypeCapabilities';
-import { usePortDetailMetrics } from './usePortDetailMetrics';
+import { PortDetailMetricsLoading } from './usePortDetailMetrics';
 
 export type NmsPortDetail = {
     type: NmsPortType;
@@ -38,7 +38,8 @@ export type NmsPortDetailWithStatus = NmsPortDetail & {
 };
 
 interface SurfNmsPortDetailTabsProps {
-    ports: NmsPortDetail[];
+    portsWithStatuses: NmsPortDetailWithStatus[];
+    loading: PortDetailMetricsLoading;
 }
 
 type SurfNmsPortDetailFieldValuesProps = {
@@ -142,15 +143,14 @@ export const SurfNmsPortDetailFieldValues: FC<
 };
 
 export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
-    ports,
+    portsWithStatuses,
+    loading,
 }) => {
     const { euiTabStyle, euiPanelStyle, tabContainerStyle } =
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
 
-    const { portsWithStatuses, loading } = usePortDetailMetrics(ports);
-
     const [selectedPortId, setSelectedPortId] = useState<number>(
-        ports.length ? ports[0].id : -1,
+        portsWithStatuses.length ? portsWithStatuses[0].id : -1,
     );
 
     const selectedPort = portsWithStatuses.find(

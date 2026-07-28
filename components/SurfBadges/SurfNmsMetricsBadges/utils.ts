@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { EuiLoadingSpinnerSize } from '@elastic/eui/src/components/loading/loading_spinner';
+import { WfoBadgeProps } from '@orchestrator-ui/orchestrator-ui-components';
+
 const LOADING_TIMEOUT_MS = 15000;
+
+export const mapBadgeSizeToLoadingSpinnerSize = (
+    size?: WfoBadgeProps['size'],
+): EuiLoadingSpinnerSize => (size === 'm' ? 'm' : 's');
 
 export const useLoadingTimeout = (): boolean => {
     const [timeoutReached, setTimeoutReached] = useState(false);

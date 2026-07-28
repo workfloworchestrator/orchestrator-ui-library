@@ -1,13 +1,14 @@
 import React, { FC } from 'react';
 
+import { MetricBadgeWrapper } from './MetricBadgeWrapper';
 import { PowerLabel, SurfNmsPowerBadge } from './SurfNmsPowerBadge';
-import { getNmsMetricStyles } from './styles';
 
 interface PowerBadgesProps {
     txPower?: number;
     rxPower?: number;
     powerLoading: boolean;
     notApplicableMessage?: string;
+    size?: 'xs' | 's' | 'm' | 'relative' | undefined;
 }
 
 export const SurfNmsPowerBadgeGroup: FC<PowerBadgesProps> = ({
@@ -15,12 +16,11 @@ export const SurfNmsPowerBadgeGroup: FC<PowerBadgesProps> = ({
     rxPower,
     powerLoading,
     notApplicableMessage,
+    size = 'xs',
 }) => {
-    const { metricBadgeContainerStyle } = getNmsMetricStyles();
-
     return (
         <>
-            <span style={metricBadgeContainerStyle}>
+            <MetricBadgeWrapper size={size}>
                 <SurfNmsPowerBadge
                     power={rxPower}
                     isLoading={
@@ -30,9 +30,10 @@ export const SurfNmsPowerBadgeGroup: FC<PowerBadgesProps> = ({
                     }
                     label={PowerLabel.RxPower}
                     customTooltipContent={notApplicableMessage}
+                    size={size}
                 />
-            </span>
-            <span style={metricBadgeContainerStyle}>
+            </MetricBadgeWrapper>
+            <MetricBadgeWrapper size={size}>
                 <SurfNmsPowerBadge
                     power={txPower}
                     isLoading={
@@ -42,8 +43,9 @@ export const SurfNmsPowerBadgeGroup: FC<PowerBadgesProps> = ({
                     }
                     label={PowerLabel.TxPower}
                     customTooltipContent={notApplicableMessage}
+                    size={size}
                 />
-            </span>
+            </MetricBadgeWrapper>
         </>
     );
 };

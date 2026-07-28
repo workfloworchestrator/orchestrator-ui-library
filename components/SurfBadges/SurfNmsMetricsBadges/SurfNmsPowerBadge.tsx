@@ -3,7 +3,6 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { EuiLoadingSpinner, EuiToolTip } from '@elastic/eui';
-import { EuiLoadingSpinnerSize } from '@elastic/eui/src/components/loading/loading_spinner';
 import {
     WfoArrowDown,
     WfoArrowUp,
@@ -14,6 +13,7 @@ import {
 
 import { getBlinkColor, getNmsMetricStyles } from '@/components';
 import {
+    mapBadgeSizeToLoadingSpinnerSize,
     useLoadingTimeout,
     useTemporaryHighlightOnChange,
 } from '@/components/SurfBadges/SurfNmsMetricsBadges/utils';
@@ -44,7 +44,7 @@ export const SurfNmsPowerBadge: FC<SurfNmsPowerBadgeProps> = ({
 }) => {
     const { theme, toSecondaryColor, isDarkModeActive } =
         useOrchestratorTheme();
-    const { badgeStyle, metricBadgeValueStyle, arrowStyle } =
+    const { badgeStyle, badgeStyleMedium, metricBadgeValueStyle, arrowStyle } =
         getNmsMetricStyles();
     const t = useTranslations('nms.chassis.detail.ports');
 
@@ -63,13 +63,13 @@ export const SurfNmsPowerBadge: FC<SurfNmsPowerBadgeProps> = ({
             : baseColor;
 
     const badge = spinnerVisible ? (
-        <EuiLoadingSpinner size={size as EuiLoadingSpinnerSize} />
+        <EuiLoadingSpinner size={mapBadgeSizeToLoadingSpinnerSize(size)} />
     ) : (
         <WfoBadge
             textColor={theme.colors.text}
             color={badgeColor}
             size={size}
-            style={badgeStyle}
+            style={size == 'm' ? badgeStyleMedium : badgeStyle}
         >
             <span style={metricBadgeValueStyle}>
                 {formattedPowerValue}

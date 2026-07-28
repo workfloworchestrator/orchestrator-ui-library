@@ -1,3 +1,4 @@
+export * from './MetricBadgeWrapper';
 export * from './SurfNmsServiceStatusBadge';
 export * from './SurfNmsPowerBadge';
 export * from './SurfNmsTrafficBadge';

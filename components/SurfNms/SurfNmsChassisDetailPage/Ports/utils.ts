@@ -55,8 +55,8 @@ export function mergePortsWithStatus<T>(
             'oper-status',
             filteredPortStatuses,
         );
-        const latestTxPower = getByType('rx', filteredPowerMetrics);
-        const latestRxPower = getByType('tx', filteredPowerMetrics);
+        const latestTxPower = getByType('tx', filteredPowerMetrics);
+        const latestRxPower = getByType('rx', filteredPowerMetrics);
         const latestInTraffic = getByType('in-octets', filteredTrafficMetrics);
         const latestOutTraffic = getByType(
             'out-octets',

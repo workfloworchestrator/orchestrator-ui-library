@@ -69,7 +69,14 @@ export const SurfNmsServiceDetailPage = () => {
 
     const { isLoading: isLoadingNms, nmsNestedProductBlock } =
         useNmsNestedProductBlock(subscriptionId, !isBetaPortTag);
-    const portDetail = getPortDetails(nmsNestedProductBlock)[0];
+    const portDetails = getPortDetails(nmsNestedProductBlock);
+    const portDetail = portDetails[0];
+    const isSinglePort = portDetails.length === 1;
+    // For beta port tags the port list is fetched asynchronously; until it
+    // resolves the port count is unknown. Flag this so the header metrics skip
+    // the subscription-aggregated traffic socket for what may be a single port.
+    const isPortInfoLoading =
+        (Boolean(isBetaPortTag) && !nmsNestedProductBlock) || isLoadingNms;
 
     const shouldShowPortTab =
         data?.subscription.product.tag &&
@@ -133,6 +140,9 @@ export const SurfNmsServiceDetailPage = () => {
                                 }
                                 physicalPort={portDetail?.physicalPort}
                                 nodeId={portDetail?.node}
+                                isSinglePort={isSinglePort}
+                                isPortInfoLoading={isPortInfoLoading}
+                                size={'m'}
                             />
                         }
                     >
@@ -156,7 +166,6 @@ export const SurfNmsServiceDetailPage = () => {
                                     subscriptionDetail.productBlockInstances
                                 }
                                 subscriptionId={subscriptionId}
-                                subscriptionPath={PATH_NMS_SERVICES}
                             />
                         </TreeProvider>
                     )}
@@ -168,7 +177,6 @@ export const SurfNmsServiceDetailPage = () => {
                     {activeTab === ServiceDetailTab.RELATED_SERVICES && (
                         <WfoRelatedSubscriptions
                             subscriptionId={subscriptionDetail.subscriptionId}
-                            subscriptionPath={PATH_NMS_SERVICES}
                         />
                     )}
                     {activeTab === ServiceDetailTab.PLANNED_WORK && (

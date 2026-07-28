@@ -5,38 +5,13 @@ import {
     TrafficLabel,
 } from '@/components/SurfBadges/SurfNmsMetricsBadges/SurfNmsTrafficBadge';
 
-import { getNmsMetricStyles } from './styles';
+import { MetricBadgeWrapper } from './MetricBadgeWrapper';
 
 type TrafficBadgesProps = {
     inTraffic?: number;
     outTraffic?: number;
     trafficLoading: boolean;
-    size?: 'xs' | 's' | 'm';
-};
-
-type TrafficBadgeWrapperProps = {
-    size?: TrafficBadgesProps['size'];
-    children: React.ReactNode;
-};
-
-const TrafficBadgeWrapper: FC<TrafficBadgeWrapperProps> = ({
-    size,
-    children,
-}) => {
-    const { metricBadgeContainerStyle, metricBadgeMediumContainerStyle } =
-        getNmsMetricStyles();
-
-    return (
-        <span
-            style={
-                size === 'm'
-                    ? metricBadgeMediumContainerStyle
-                    : metricBadgeContainerStyle
-            }
-        >
-            {children}
-        </span>
-    );
+    size?: 'xs' | 's' | 'm' | 'relative' | undefined;
 };
 
 export const SurfNmsTrafficBadgeGroup: FC<TrafficBadgesProps> = ({
@@ -47,22 +22,22 @@ export const SurfNmsTrafficBadgeGroup: FC<TrafficBadgesProps> = ({
 }) => {
     return (
         <>
-            <TrafficBadgeWrapper size={size}>
+            <MetricBadgeWrapper size={size}>
                 <SurfNmsTrafficBadge
                     traffic={inTraffic}
                     isLoading={trafficLoading}
                     label={TrafficLabel.InTraffic}
                     size={size}
                 />
-            </TrafficBadgeWrapper>
-            <TrafficBadgeWrapper size={size}>
+            </MetricBadgeWrapper>
+            <MetricBadgeWrapper size={size}>
                 <SurfNmsTrafficBadge
                     traffic={outTraffic}
                     isLoading={trafficLoading}
                     label={TrafficLabel.OutTraffic}
                     size={size}
                 />
-            </TrafficBadgeWrapper>
+            </MetricBadgeWrapper>
         </>
     );
 };

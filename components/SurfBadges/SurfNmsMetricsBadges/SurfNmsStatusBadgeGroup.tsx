@@ -13,6 +13,7 @@ interface StatusBadgesProps {
     operationalStatus?: NmsServiceStatus;
     statusesLoading: boolean;
     fullText?: boolean;
+    size?: 'xs' | 's' | 'm' | 'relative' | undefined;
 }
 
 export const SurfNmsStatusBadgeGroup: FC<StatusBadgesProps> = ({
@@ -20,6 +21,7 @@ export const SurfNmsStatusBadgeGroup: FC<StatusBadgesProps> = ({
     operationalStatus,
     statusesLoading,
     fullText = false,
+    size = 'xs',
 }) => {
     const { metricBadgeContainerStyle, metricBadgeSmallContainerStyle } =
         getNmsMetricStyles();
@@ -50,6 +52,7 @@ export const SurfNmsStatusBadgeGroup: FC<StatusBadgesProps> = ({
                     )}
                     label={StatusLabel.AdminStatus}
                     fullText={fullText}
+                    size={size}
                 />
             </span>
             <span
@@ -67,6 +70,7 @@ export const SurfNmsStatusBadgeGroup: FC<StatusBadgesProps> = ({
                     )}
                     label={StatusLabel.OperationalStatus}
                     fullText={fullText}
+                    size={size}
                 />
             </span>
         </>
