@@ -28,6 +28,7 @@ const mockSubscriptionInstance = {
     customer: {
         fullname: 'mock-customer-fullname',
         shortcode: 'mock-customer-shortcode',
+        customerId: 'mock-customer-id',
     },
 };
 
