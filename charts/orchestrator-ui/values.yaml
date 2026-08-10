@@ -72,9 +72,11 @@ healthChecks:
 
 resources:
   limits:
-    memory: 1000Mi
+    cpu: 500m
+    memory: 500Mi
   requests:
-    memory: 1000Mi
+    cpu: 50m
+    memory: 250Mi
 
 env:
   ORCHESTRATOR_API_PATH: "/api"
