@@ -27,6 +27,7 @@ import {
 import { SurfServiceTicketStatusBadge } from '@/components';
 import { SurfTransitionActionBadge } from '@/components';
 import { SurfDeleteServiceTicketButton } from '@/components';
+import { SurfServiceTicketTypeBadge } from '@/components';
 import { useGetCimTicketsGraphQlQuery } from '@/rtk';
 import { ServiceTicketListColumns, ServiceTicketProcessState } from '@/types';
 import { ColorMappings, getColorForState } from '@/utils/getColorForState';
@@ -117,6 +118,15 @@ export const SurfServiceTicketsList = ({
                 />
             ),
             renderTooltip: (_, object) => object.id,
+            isSortable: true,
+        },
+        category: {
+            columnType: ColumnType.DATA,
+            label: t('type'),
+            width: '140px',
+            renderData: (value) => (
+                <SurfServiceTicketTypeBadge serviceTicketCategory={value} />
+            ),
             isSortable: true,
         },
         priority: {

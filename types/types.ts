@@ -97,6 +97,7 @@ export type ServiceTicketDefinitionGraphQl = {
     titleNl: string;
     titleEn: string | null;
     transitionAction: ServiceTicketTransition | null;
+    category: ServiceTicketType;
 };
 
 export type ServiceTicketListColumns = ServiceTicketDefinitionGraphQl &
