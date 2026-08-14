@@ -102,7 +102,7 @@ export const SurfMaintenanceModeContextMenu: FC<
     };
 
     const subscriptionMaintenanceAction: SubscriptionAction | undefined =
-        subscriptionActions?.modify.find(
+        subscriptionActions?.MODIFY.find(
             (action) =>
                 action.name ===
                 OrchestratorWorkflow.MODIFY_CORE_LINK_MAINTENANCE,
