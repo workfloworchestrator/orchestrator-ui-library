@@ -88,7 +88,7 @@ npm install
 - Read the instructions at the top of `apps/wfo-ui-surf/.env` to configure it for the right environment
 - Run `npm run dev:surf`
 - Navigate to http://localhost:3001 and wait for the initial compile to finish
-- If anything doesn't work, check console for `wfo-ui:dev: Warning: Missing required environment variables:` warnings.
+- If anything doesn't work, check your console for `wfo-ui:dev: Warning: Missing required environment variables:` warnings.
 
 Now you can, for example, edit library components in `./packages/orchestrator-ui-components/src/components` and see the effect in your browser.
 If the changes don't show, double check that `./apps/wfo-ui-surf/package.json` has `"@orchestrator-ui/orchestrator-ui-components": "*"` (and not a specific version pin).
