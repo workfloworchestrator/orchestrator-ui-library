@@ -45,7 +45,7 @@ export const serviceTicketListQuery = `
                 titleEn
                 titleNl
                 transitionAction
-                category
+                ticket_type
             }
             pageInfo {
                 endCursor

@@ -120,7 +120,7 @@ export const SurfServiceTicketsList = ({
             renderTooltip: (_, object) => object.id,
             isSortable: true,
         },
-        category: {
+        ticket_type: {
             columnType: ColumnType.DATA,
             label: t('type'),
             width: '140px',
