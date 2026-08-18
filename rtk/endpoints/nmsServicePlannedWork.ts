@@ -98,7 +98,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 return response.notifications.page;
             },
             extraOptions: {
-                apiName: ApiName.GRAPHQL_CIM,
+                apiName: ApiName.GRAPHQL_NMS_API,
                 baseQueryType: BaseQueryTypes.graphql,
             },
         }),
