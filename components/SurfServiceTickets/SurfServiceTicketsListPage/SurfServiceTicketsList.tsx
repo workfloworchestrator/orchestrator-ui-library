@@ -120,12 +120,12 @@ export const SurfServiceTicketsList = ({
             renderTooltip: (_, object) => object.id,
             isSortable: true,
         },
-        ticket_type: {
+        ticketType: {
             columnType: ColumnType.DATA,
             label: t('type'),
             width: '140px',
             renderData: (value) => (
-                <SurfServiceTicketTypeBadge serviceTicketCategory={value} />
+                <SurfServiceTicketTypeBadge serviceTicketType={value} />
             ),
             isSortable: true,
         },

@@ -8,12 +8,12 @@ import {
 import { ServiceTicketType } from '@/types';
 
 type SurfServiceTicketTypeBadgeProps = {
-    serviceTicketCategory: ServiceTicketType;
+    serviceTicketType: ServiceTicketType;
 };
 
 export const SurfServiceTicketTypeBadge: FC<
     SurfServiceTicketTypeBadgeProps
-> = ({ serviceTicketCategory }) => {
+> = ({ serviceTicketType }) => {
     const { theme, toSecondaryColor } = useOrchestratorTheme();
 
     const getBadgeColorFromServiceTicketType = () => {
@@ -26,7 +26,7 @@ export const SurfServiceTicketTypeBadge: FC<
             dangerText,
         } = theme.colors;
 
-        switch (serviceTicketCategory) {
+        switch (serviceTicketType) {
             case ServiceTicketType.PLANNED_WORK:
                 return {
                     badgeColor: toSecondaryColor(primary),
@@ -54,7 +54,7 @@ export const SurfServiceTicketTypeBadge: FC<
 
     return (
         <WfoBadge textColor={textColor} color={badgeColor}>
-            {serviceTicketCategory}
+            {serviceTicketType}
         </WfoBadge>
     );
 };
