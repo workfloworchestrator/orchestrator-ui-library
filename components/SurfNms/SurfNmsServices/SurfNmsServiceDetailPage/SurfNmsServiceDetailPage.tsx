@@ -93,9 +93,7 @@ export const SurfNmsServiceDetailPage = () => {
     );
 
     const { data: plannedWorkData = [], isLoading: isPlannedWorkLoading } =
-        useGetPlannedWorkForServiceQuery({
-            subscriptionIds: subscriptionId,
-        });
+        useGetPlannedWorkForServiceQuery({ subscriptionId: subscriptionId });
 
     const groupedPlannedWork = nmsPlannedWorkGroupMapper(plannedWorkData);
 
