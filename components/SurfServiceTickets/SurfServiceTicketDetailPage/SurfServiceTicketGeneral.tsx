@@ -56,6 +56,9 @@ export const SurfServiceTicketGeneral = ({
     informCustomersWithIndex,
 }: WfoSubscriptionGeneralProps) => {
     const t = useTranslations('cim.serviceTickets.detail.tabDetails.general');
+    const tServiceDomains = useTranslations(
+        'cim.serviceTickets.detail.tabDetails.general.impactedServiceDomainLabels',
+    );
     const { theme, toSecondaryColor } = useOrchestratorTheme();
     const { jiraAppBaseUrl } = useGetSurfConfig();
     const [defaultSendingLevelModalIsOpen, setDefaultSendingLevelModalIsOpen] =
@@ -137,6 +140,27 @@ export const SurfServiceTicketGeneral = ({
         {
             key: t('type'),
             value: serviceTicketDetail.type,
+        },
+        {
+            key: t('impactedObjectSource'),
+            value: serviceTicketDetail.impacted_object_source,
+        },
+        {
+            key: t('impactedServiceDomains'),
+            value:
+                serviceTicketDetail.product_type_selection?.impacted_services
+                    ?.map((domain) => tServiceDomains(domain))
+                    .join(', ') ?? '-',
+        },
+        {
+            key: t('impactedProductTags'),
+            value: serviceTicketDetail.impacted_product_tags?.join(', ') ?? '-',
+        },
+        {
+            key: t('expectedImpact'),
+            value:
+                serviceTicketDetail.product_type_selection?.expected_impact ??
+                '-',
         },
         ...toOptionalArrayEntry(
             {

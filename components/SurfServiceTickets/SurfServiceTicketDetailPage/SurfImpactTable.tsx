@@ -121,7 +121,7 @@ export const SurfImpactTable = ({
         },
         imsCalculatedImpact: {
             columnType: ColumnType.DATA,
-            label: t('imsCalculatedImpact'),
+            label: t('expectedServiceImpact'),
             width: '75',
             renderData: (value) => (
                 <SurfImpactLevelBadge impactedObjectImpact={value.label} />

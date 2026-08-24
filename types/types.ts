@@ -17,14 +17,35 @@ import type {
 import { ProductType } from '@/components';
 import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
 
+// Mirrors the backend `ProductTag` StrEnum. A subset is grouped into service
+// domains via PRODUCT_TAGS_BY_SERVICE_DOMAIN on the backend.
 export enum ProductTag {
-    LP = 'LP',
-    LR = 'LR',
+    AGGSP = 'AGGSP',
+    AGGSPNL = 'AGGSPNL',
+    IPBGP = 'IPBGP',
+    IPS = 'IPS',
     L2VPN = 'L2VPN',
     L3VPN = 'L3VPN',
-    IPS = 'IPS',
-    IPBGP = 'IPBGP',
+    LP = 'LP',
+    LR = 'LR',
+    MSC = 'MSC',
+    MSCNL = 'MSCNL',
     NSILP = 'NSILP',
+    NSISTP = 'NSISTP',
+    NSISTPNL = 'NSISTPNL',
+    SP = 'SP',
+    SPNL = 'SPNL',
+
+    // Product tags that carry inform roles beyond the default (SNM, IMLC).
+    FW = 'FW',
+    OS_TFT = 'OS-TFT',
+    WIRED = 'WIRED',
+    OS_ALIEN = 'OS-ALIEN',
+    OS_TRAIL = 'OS-TRAIL',
+
+    // Frontend-only: used by the tagged-port logic in PydanticFormFields.
+    // Not present in the backend ProductTag enum.
+    IRBSP = 'IRBSP',
 }
 
 // Incomplete list, only the workflows that need to be hardcoded in the UI
@@ -32,11 +53,18 @@ export enum OrchestratorWorkflow {
     MODIFY_CORE_LINK_MAINTENANCE = 'modify_core_link_maintenance',
 }
 
+export interface ProductTypeSelection {
+    impacted_services: ImpactedServiceDomains[]; // backend requires min 1 item
+    expected_impact: Impact;
+}
+
 export interface CreateServiceTicketPayload {
     ims_pw_id: string | null;
     jira_ticket_id: string;
     title_nl: string;
     type: ServiceTicketType;
+    product_type_selection: ProductTypeSelection | null;
+    impacted_product_tags: ProductTag[] | null;
 }
 
 export enum ServiceTicketProcessState {
@@ -226,6 +254,18 @@ export enum ImpactedCustomerRelation {
     GRANTED_PERMISSION = 'granted permission',
 }
 
+export enum ImpactedServiceDomains {
+    SURF_NETWORK = 'surf_network',
+    FIREWALL = 'firewall',
+    TFT = 'tft',
+    OPTICAL = 'optical',
+}
+
+export enum ImpactedObjectSource {
+    IMS = 'ims',
+    Manual = 'manual',
+}
+
 export enum ServiceTicketType {
     PLANNED_WORK = 'planned work',
     INCIDENT = 'incident',
@@ -278,6 +318,9 @@ export interface ServiceTicketWithDetails extends ServiceTicketDefinition {
     end_date: string;
     last_update_time: string;
     type: ServiceTicketType;
+    impacted_object_source: ImpactedObjectSource;
+    product_type_selection: ProductTypeSelection | null;
+    impacted_product_tags: ProductTag[] | null;
     logs: ServiceTicketLog[];
     impacted_objects: ImpactedObject[];
     background_logs: BackgroundJobLog[];
@@ -381,6 +424,8 @@ export type ServiceTicketUserInput = {
     jira_ticket: JiraTicket;
     ticket_id: string;
     ticket_type: ServiceTicketType;
+    product_type_selection?: ProductTypeSelection;
+    impacted_product_tags?: ProductTag[];
 };
 
 export enum EmailType {
@@ -812,16 +857,6 @@ export enum PortMode {
     TAGGED = 'tagged',
     UNTAGGED = 'untagged',
     LINK_MEMBER = 'link_member',
-}
-
-export enum ProductTag {
-    MSC = 'MSC',
-    MSCNL = 'MSCNL',
-    IRBSP = 'IRBSP',
-    SP = 'SP',
-    SPNL = 'SPNL',
-    AGGSP = 'AGGSP',
-    AGGSPNL = 'AGGSPNL',
 }
 
 export interface ImsPort {

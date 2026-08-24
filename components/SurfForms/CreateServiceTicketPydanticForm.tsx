@@ -97,6 +97,10 @@ export function CreateServiceTicketPydanticForm({
                 jira_ticket_id: onSuccessData.jira_ticket.ticket_id,
                 title_nl: onSuccessData.jira_ticket.summary,
                 type: onSuccessData.ticket_type,
+                product_type_selection:
+                    onSuccessData.product_type_selection ?? null,
+                impacted_product_tags:
+                    onSuccessData.impacted_product_tags ?? null,
             };
             createTicket(ticket)
                 .unwrap()
