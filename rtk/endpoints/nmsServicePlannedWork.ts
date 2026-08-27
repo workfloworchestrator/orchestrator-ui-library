@@ -30,7 +30,7 @@ const cimNotificationFragment = `
 `;
 
 export const cimNotificationsSubscription = `
-query CimNotificationsSubscription($subscriptionId: String!) {
+query CimNotificationsSubscription($subscriptionId: UUID!) {
   notifications(filterBy: { subscriptionId: $subscriptionId }) {
     page {
       ...NotificationFields
