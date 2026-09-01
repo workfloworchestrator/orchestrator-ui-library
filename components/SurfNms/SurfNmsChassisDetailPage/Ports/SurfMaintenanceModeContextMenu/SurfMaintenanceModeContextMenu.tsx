@@ -13,7 +13,9 @@ import {
     ToastTypes,
     WfoRowContextMenu,
     WfoWrench,
+    WorkflowTarget,
     flattenArrayProps,
+    getActionItemsByTarget,
     toOptionalArrayEntry,
     useLazyGetSubscriptionActionsQuery,
     usePolicy,
@@ -101,8 +103,13 @@ export const SurfMaintenanceModeContextMenu: FC<
         });
     };
 
+    const modifyActions = getActionItemsByTarget(
+        WorkflowTarget.MODIFY,
+        subscriptionActions,
+    );
+
     const subscriptionMaintenanceAction: SubscriptionAction | undefined =
-        subscriptionActions?.MODIFY.find(
+        modifyActions.find(
             (action) =>
                 action.name ===
                 OrchestratorWorkflow.MODIFY_CORE_LINK_MAINTENANCE,
