@@ -11,6 +11,7 @@ import {
     getNmsMetricStyles,
 } from '@/components';
 import { NmsPortDetail } from '@/components';
+import { useGnmiWebsocketEnabled } from '@/contexts';
 
 import {
     PORT_TYPE_CAPABILITIES,
@@ -22,7 +23,7 @@ interface SurfNmsServiceRealtimeMetricsSectionProps {
     ports: NmsPortDetail[];
 }
 
-export const SurfNmsServiceRealtimeMetricsSection: FC<
+const SurfNmsServiceRealtimeMetricsSectionContent: FC<
     SurfNmsServiceRealtimeMetricsSectionProps
 > = ({ ports }) => {
     const t = useTranslations('nms.services.ports');
@@ -97,4 +98,14 @@ export const SurfNmsServiceRealtimeMetricsSection: FC<
             keyValues={keyValues}
         />
     );
+};
+
+export const SurfNmsServiceRealtimeMetricsSection: FC<
+    SurfNmsServiceRealtimeMetricsSectionProps
+> = (props) => {
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
+
+    return gnmiWebsocketEnabled ? (
+        <SurfNmsServiceRealtimeMetricsSectionContent {...props} />
+    ) : null;
 };

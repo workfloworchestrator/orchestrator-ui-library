@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfNmsTrafficBadgeGroup } from '@/components';
+import { useGnmiWebsocketEnabled } from '@/contexts';
 import { useStreamTraffic } from '@/rtk/endpoints/gnmiWebsocket';
 
 import { getSurfRealTimeSpeedStyles } from './styles';
@@ -13,7 +14,7 @@ interface SurfRealTimeSpeedProps {
     size?: 'xs' | 's' | 'm';
 }
 
-export const SurfRealTimeSpeed = ({
+const SurfRealTimeSpeedContent = ({
     subscriptionId,
     size = 'm',
 }: SurfRealTimeSpeedProps) => {
@@ -61,4 +62,12 @@ export const SurfRealTimeSpeed = ({
             />
         </div>
     );
+};
+
+export const SurfRealTimeSpeed = (props: SurfRealTimeSpeedProps) => {
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
+
+    return gnmiWebsocketEnabled ? (
+        <SurfRealTimeSpeedContent {...props} />
+    ) : null;
 };

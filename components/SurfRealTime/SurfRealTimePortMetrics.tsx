@@ -8,6 +8,7 @@ import {
     SurfNmsTrafficBadgeGroup,
 } from '@/components';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
+import { useGnmiWebsocketEnabled } from '@/contexts';
 import {
     useStreamPhysicalChannel,
     useStreamPortStatus,
@@ -30,7 +31,7 @@ interface SurfRealTimePortMetricsProps {
  * physical port, while traffic stays aggregated per subscription so multi-port
  * services keep showing their combined throughput.
  */
-export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = ({
+const SurfRealTimePortMetricsContent: FC<SurfRealTimePortMetricsProps> = ({
     subscriptionId,
     physicalPort,
     nodeId,
@@ -132,4 +133,14 @@ export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = ({
             />
         </EuiFlexGroup>
     );
+};
+
+export const SurfRealTimePortMetrics: FC<SurfRealTimePortMetricsProps> = (
+    props,
+) => {
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
+
+    return gnmiWebsocketEnabled ? (
+        <SurfRealTimePortMetricsContent {...props} />
+    ) : null;
 };

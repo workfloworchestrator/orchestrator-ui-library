@@ -15,6 +15,7 @@ import {
     getNmsMetricStyles,
 } from '@/components';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
+import { useGnmiWebsocketEnabled } from '@/contexts';
 import { NmsPortStatuses, NmsPortType } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
@@ -54,6 +55,7 @@ export const SurfNmsPortDetailFieldValues: FC<
 > = ({ selectedPort, statusesLoading, powerLoading, trafficLoading }) => {
     const t = useTranslations('nms.services.ports');
     const { metricRowStyle } = getNmsMetricStyles();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
 
     const {
         type,
@@ -70,7 +72,7 @@ export const SurfNmsPortDetailFieldValues: FC<
 
     const fieldValues: RenderableFieldValue[] = [];
 
-    if (metrics.has(PortMetricKind.STATUS)) {
+    if (gnmiWebsocketEnabled && metrics.has(PortMetricKind.STATUS)) {
         fieldValues.push({
             field: t('status'),
             value: (
@@ -86,7 +88,7 @@ export const SurfNmsPortDetailFieldValues: FC<
         });
     }
 
-    if (metrics.has(PortMetricKind.POWER)) {
+    if (gnmiWebsocketEnabled && metrics.has(PortMetricKind.POWER)) {
         fieldValues.push({
             field: t('power'),
             value: (
@@ -101,7 +103,7 @@ export const SurfNmsPortDetailFieldValues: FC<
         });
     }
 
-    if (metrics.has(PortMetricKind.TRAFFIC)) {
+    if (gnmiWebsocketEnabled && metrics.has(PortMetricKind.TRAFFIC)) {
         fieldValues.push({
             field: t('traffic'),
             value: (

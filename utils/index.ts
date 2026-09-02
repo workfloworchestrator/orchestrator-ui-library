@@ -1,4 +1,5 @@
 export * from './formatImsLocationId';
 export * from './getColorForState';
+export * from './gnmiWebsocket';
 export * from './listPageUtils';
 export * from './parseStringToEnum';

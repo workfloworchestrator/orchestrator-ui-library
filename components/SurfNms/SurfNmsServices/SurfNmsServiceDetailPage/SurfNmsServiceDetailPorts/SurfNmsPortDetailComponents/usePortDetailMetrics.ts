@@ -1,10 +1,8 @@
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
-import { PATH_METRICS_TRAFFIC } from '@/constants-surf';
-import { useGetSurfConfig } from '@/contexts';
 import {
-    useStreamMetricsQuery,
     useStreamPhysicalChannel,
     useStreamPortStatus,
+    useStreamTrafficByInterface,
 } from '@/rtk/endpoints/gnmiWebsocket';
 
 import type {
@@ -27,8 +25,6 @@ export type UsePortDetailMetricsResult = {
 export const usePortDetailMetrics = (
     ports: NmsPortDetail[],
 ): UsePortDetailMetricsResult => {
-    const { gnmiWebsocketUrl } = useGetSurfConfig();
-
     const nodeName = ports.find((port) => port.node)?.node ?? '';
 
     const interfacesSupporting = (
@@ -58,13 +54,11 @@ export const usePortDetailMetrics = (
         );
 
     const { data: trafficMetrics = [], isFetching: trafficFetching } =
-        useStreamMetricsQuery({
-            interfaces: trafficInterfaces,
-            portsAmount: trafficInterfaces.length,
-            chassisName: nodeName,
-            gnmiWebsocketUrl,
-            pathMetricType: PATH_METRICS_TRAFFIC,
-        });
+        useStreamTrafficByInterface(
+            trafficInterfaces,
+            trafficInterfaces.length,
+            nodeName,
+        );
 
     const portsWithStatuses = mergePortsWithStatus(
         ports,

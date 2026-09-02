@@ -10,8 +10,9 @@ import {
     PATH_METRICS_PORT_STATUS,
     PATH_METRICS_TRAFFIC,
 } from '@/constants-surf';
-import { useGetSurfConfig } from '@/contexts';
+import { useGetSurfConfig, useGnmiWebsocketEnabled } from '@/contexts';
 import { NmsServiceStatus } from '@/types';
+import { isGnmiWebsocketEnabled } from '@/utils';
 
 const PING_INTERVAL_MS = 30000;
 const NO_PONG_RECEIVED_TIMEOUT_MS = 35000;
@@ -46,18 +47,23 @@ export const useStreamPortStatus = (
     chassisName: string,
 ) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
     const pathMetricType = PATH_METRICS_PORT_STATUS;
-    return useStreamMetricsQuery({
-        interfaces,
-        portsAmount,
-        chassisName,
-        gnmiWebsocketUrl,
-        pathMetricType,
-    });
+    return useStreamMetricsQuery(
+        {
+            interfaces,
+            portsAmount,
+            chassisName,
+            gnmiWebsocketUrl,
+            pathMetricType,
+        },
+        { skip: !gnmiWebsocketEnabled },
+    );
 };
 
 export const useStreamTraffic = (subscriptionIds: string[], skip = false) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
     const pathMetricType = PATH_METRICS_TRAFFIC;
     const filteredSubscriptionIds = subscriptionIds.filter(Boolean);
 
@@ -70,7 +76,7 @@ export const useStreamTraffic = (subscriptionIds: string[], skip = false) => {
             pathMetricType,
             subscriptionIds: filteredSubscriptionIds,
         },
-        { skip },
+        { skip: skip || !gnmiWebsocketEnabled },
     );
 };
 
@@ -80,14 +86,18 @@ export const useStreamPhysicalChannel = (
     chassisName: string,
 ) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
     const pathMetricType = PATH_METRICS_PHYSICAL_CHANNEL;
-    return useStreamMetricsQuery({
-        interfaces,
-        portsAmount,
-        chassisName,
-        gnmiWebsocketUrl,
-        pathMetricType,
-    });
+    return useStreamMetricsQuery(
+        {
+            interfaces,
+            portsAmount,
+            chassisName,
+            gnmiWebsocketUrl,
+            pathMetricType,
+        },
+        { skip: !gnmiWebsocketEnabled },
+    );
 };
 
 export const useStreamTrafficByInterface = (
@@ -96,14 +106,18 @@ export const useStreamTrafficByInterface = (
     chassisName: string,
 ) => {
     const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
     const pathMetricType = PATH_METRICS_TRAFFIC;
-    return useStreamMetricsQuery({
-        interfaces,
-        portsAmount,
-        chassisName,
-        gnmiWebsocketUrl,
-        pathMetricType,
-    });
+    return useStreamMetricsQuery(
+        {
+            interfaces,
+            portsAmount,
+            chassisName,
+            gnmiWebsocketUrl,
+            pathMetricType,
+        },
+        { skip: !gnmiWebsocketEnabled },
+    );
 };
 
 export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
@@ -136,8 +150,7 @@ export const gnmiWebsocketApi = orchestratorApi.injectEndpoints({
                     subscriptionIds.length > 0;
 
                 if (
-                    !gnmiWebsocketUrl ||
-                    gnmiWebsocketUrl === 'DISABLED' ||
+                    !isGnmiWebsocketEnabled(gnmiWebsocketUrl) ||
                     (!useTrafficBySubscriptionIds &&
                         (!chassisName ||
                             interfaces.length === 0 ||

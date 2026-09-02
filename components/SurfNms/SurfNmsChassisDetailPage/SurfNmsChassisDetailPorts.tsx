@@ -25,12 +25,12 @@ import {
 } from '@/components';
 import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfAlarmBadgeBell';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
-import { PATH_METRICS_TRAFFIC, PORT_SPEED_VCG } from '@/constants-surf';
-import { useGetSurfConfig } from '@/contexts';
+import { PORT_SPEED_VCG } from '@/constants-surf';
+import { useGnmiWebsocketEnabled } from '@/contexts';
 import {
-    useStreamMetricsQuery,
     useStreamPhysicalChannel,
     useStreamPortStatus,
+    useStreamTrafficByInterface,
 } from '@/rtk/endpoints/gnmiWebsocket';
 import {
     NmsChassisPort,
@@ -58,7 +58,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const t = useTranslations('nms.chassis.detail.ports');
     const tCommon = useTranslations('common');
     const router = useRouter();
-    const { gnmiWebsocketUrl } = useGetSurfConfig();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
 
     const chassisName = useMemo(() => {
         if (!router.isReady) return '';
@@ -93,13 +93,11 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const powerLoading = shouldSubscribe && powerFetching;
 
     const { data: trafficMetrics = [], isFetching: trafficFetching } =
-        useStreamMetricsQuery({
-            interfaces: stableInterfaces,
-            portsAmount: portsCount,
-            chassisName: stableChassisName,
-            gnmiWebsocketUrl,
-            pathMetricType: PATH_METRICS_TRAFFIC,
-        });
+        useStreamTrafficByInterface(
+            stableInterfaces,
+            portsCount,
+            stableChassisName,
+        );
 
     const trafficLoading = shouldSubscribe && trafficFetching;
 
@@ -135,50 +133,49 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                 );
             },
         },
-        ...(gnmiWebsocketUrl &&
-            gnmiWebsocketUrl !== 'DISABLED' && {
-                status: {
-                    columnType: ColumnType.DATA,
-                    label: t('status'),
-                    width: '325px',
-                    isFilterable: false,
-                    isSortable: false,
-                    renderData: (
-                        {
-                            adminStatus,
-                            operationalStatus,
-                            txPower,
-                            rxPower,
-                            inTraffic,
-                            outTraffic,
-                        },
-                        row,
-                    ) => (
-                        <EuiFlexGroup gutterSize="xs" responsive={false}>
-                            <SurfNmsStatusBadgeGroup
-                                adminStatus={adminStatus}
-                                operationalStatus={operationalStatus}
-                                statusesLoading={statusesLoading}
-                            />
-                            <SurfNmsPowerBadgeGroup
-                                txPower={txPower}
-                                rxPower={rxPower}
-                                powerLoading={powerLoading}
-                                notApplicableMessage={
-                                    row.port.toLowerCase().startsWith('ae')
-                                        ? t('aggregationPortPowerNotApplicable')
-                                        : undefined
-                                }
-                            />
-                            <SurfNmsTrafficBadgeGroup
-                                inTraffic={inTraffic}
-                                outTraffic={outTraffic}
-                                trafficLoading={trafficLoading}
-                            />
-                        </EuiFlexGroup>
-                    ),
-                },
-            }),
+        ...(gnmiWebsocketEnabled && {
+            status: {
+                columnType: ColumnType.DATA,
+                label: t('status'),
+                width: '325px',
+                isFilterable: false,
+                isSortable: false,
+                renderData: (
+                    {
+                        adminStatus,
+                        operationalStatus,
+                        txPower,
+                        rxPower,
+                        inTraffic,
+                        outTraffic,
+                    },
+                    row,
+                ) => (
+                    <EuiFlexGroup gutterSize="xs" responsive={false}>
+                        <SurfNmsStatusBadgeGroup
+                            adminStatus={adminStatus}
+                            operationalStatus={operationalStatus}
+                            statusesLoading={statusesLoading}
+                        />
+                        <SurfNmsPowerBadgeGroup
+                            txPower={txPower}
+                            rxPower={rxPower}
+                            powerLoading={powerLoading}
+                            notApplicableMessage={
+                                row.port.toLowerCase().startsWith('ae')
+                                    ? t('aggregationPortPowerNotApplicable')
+                                    : undefined
+                            }
+                        />
+                        <SurfNmsTrafficBadgeGroup
+                            inTraffic={inTraffic}
+                            outTraffic={outTraffic}
+                            trafficLoading={trafficLoading}
+                        />
+                    </EuiFlexGroup>
+                ),
+            },
+        }),
         subscriptionId: {
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
@@ -251,8 +248,10 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             Partial<NmsPortTableColumns>
         >[] = portsWithStatuses.map((nmsPort) => ({
             port: nmsPort.port,
-            adminStatus: nmsPort.status.adminStatus,
-            operationalStatus: nmsPort.status.operationalStatus,
+            ...(gnmiWebsocketEnabled && {
+                adminStatus: nmsPort.status.adminStatus,
+                operationalStatus: nmsPort.status.operationalStatus,
+            }),
             subscriptionId: nmsPort.subscriptionId ?? '',
             description: nmsPort.description,
             speed: nmsPort.speed,
@@ -265,8 +264,9 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             'customer',
             'productType',
             'port',
-            'adminStatus',
-            'operationalStatus',
+            ...(gnmiWebsocketEnabled
+                ? ['adminStatus', 'operationalStatus']
+                : []),
             'subscriptionId',
             'description',
             'speed',

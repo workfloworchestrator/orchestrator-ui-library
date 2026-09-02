@@ -23,6 +23,7 @@ import {
     SurfNmsTrafficBadgeGroup,
 } from '@/components';
 import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
+import { useGnmiWebsocketEnabled } from '@/contexts';
 
 import { NmsNestedPortComponentType } from '../types';
 import { NmsPortDetail, SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
@@ -49,6 +50,7 @@ export const SurfNmsPortDetailPortCard = ({
 }: SurfNmsPortDetailPortCardProps) => {
     const t = useTranslations('nms.services.ports');
     const { theme, toSecondaryColor } = useOrchestratorTheme();
+    const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
 
     // Stream the per-interface metrics once here and share them with the tabs,
     // combining the ports' throughput for the header badge.
@@ -130,17 +132,18 @@ export const SurfNmsPortDetailPortCard = ({
                                 </EuiText>
                             </Link>
                             <EuiFlexGroup alignItems="center" gutterSize="s">
-                                {anyPortSupports(
-                                    ports,
-                                    PortMetricKind.TRAFFIC,
-                                ) && (
-                                    <SurfNmsTrafficBadgeGroup
-                                        inTraffic={inTraffic}
-                                        outTraffic={outTraffic}
-                                        trafficLoading={loading.traffic}
-                                        size="m"
-                                    />
-                                )}
+                                {gnmiWebsocketEnabled &&
+                                    anyPortSupports(
+                                        ports,
+                                        PortMetricKind.TRAFFIC,
+                                    ) && (
+                                        <SurfNmsTrafficBadgeGroup
+                                            inTraffic={inTraffic}
+                                            outTraffic={outTraffic}
+                                            trafficLoading={loading.traffic}
+                                            size="m"
+                                        />
+                                    )}
                                 <WfoFirstPartUUID UUID={portSubscriptionId} />
                             </EuiFlexGroup>
                         </EuiFlexItem>
