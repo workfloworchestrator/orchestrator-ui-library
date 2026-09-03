@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import {
     EuiButton,
     EuiButtonIcon,
-    EuiFlexGrid,
     EuiFlexGroup,
     EuiFlexItem,
     EuiLink,
@@ -18,7 +17,6 @@ import {
     toOptionalArrayEntry,
 } from '@orchestrator-ui/orchestrator-ui-components';
 import {
-    SubscriptionKeyValueBlock,
     ToastTypes,
     WfoBadge,
     WfoInformationModal,
@@ -31,6 +29,7 @@ import {
 
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import { SurfServiceTicketStatusBadge } from '@/components/SurfBadges/SurfServiceTicketStatusBadge';
+import { SurfTwoColumnKeyValueBlock } from '@/components/SurfKeyValueBlocks';
 import { SurfBackgroundJobLogs } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfBackgroundJobLogs';
 import { SurfImpactOverrideModal } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/SurfImpactOverrideModal';
 import { acceptImpactEnabledValues } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
@@ -112,7 +111,7 @@ export const SurfServiceTicketGeneral = ({
             });
     };
 
-    const subscriptionDetailBlockData: WfoKeyValueTableDataType[] = [
+    const keyValuesLeft: WfoKeyValueTableDataType[] = [
         {
             key: t('serviceTicketTitle'),
             value: serviceTicketDetail.title_nl,
@@ -141,27 +140,48 @@ export const SurfServiceTicketGeneral = ({
             key: t('type'),
             value: serviceTicketDetail.type,
         },
-        {
-            key: t('impactedObjectSource'),
-            value: serviceTicketDetail.impacted_object_source,
-        },
-        {
-            key: t('impactedServiceDomains'),
-            value:
-                serviceTicketDetail.product_type_selection?.impacted_services
-                    ?.map((domain) => tServiceDomains(domain))
-                    .join(', ') ?? '-',
-        },
-        {
-            key: t('impactedProductTags'),
-            value: serviceTicketDetail.impacted_product_tags?.join(', ') ?? '-',
-        },
-        {
-            key: t('expectedImpact'),
-            value:
-                serviceTicketDetail.product_type_selection?.expected_impact ??
-                '-',
-        },
+        ...toOptionalArrayEntry(
+            {
+                key: t('impactedObjectSource'),
+                value: serviceTicketDetail.impacted_object_source,
+            },
+            !!serviceTicketDetail.impacted_object_source,
+        ),
+        ...toOptionalArrayEntry(
+            {
+                key: t('impactedServiceDomains'),
+                value:
+                    serviceTicketDetail.product_type_selection?.impacted_services
+                        ?.map((domain) => tServiceDomains(domain))
+                        .join(', ') ?? '-',
+            },
+            !!(
+                serviceTicketDetail.product_type_selection?.impacted_services &&
+                serviceTicketDetail.product_type_selection.impacted_services
+                    .length > 0
+            ),
+        ),
+        ...toOptionalArrayEntry(
+            {
+                key: t('impactedProductTags'),
+                value:
+                    serviceTicketDetail.impacted_product_tags?.join(', ') ??
+                    '-',
+            },
+            !!(
+                serviceTicketDetail.impacted_product_tags &&
+                serviceTicketDetail.impacted_product_tags.length > 0
+            ),
+        ),
+        ...toOptionalArrayEntry(
+            {
+                key: t('expectedImpact'),
+                value:
+                    serviceTicketDetail.product_type_selection
+                        ?.expected_impact ?? '-',
+            },
+            !!serviceTicketDetail.product_type_selection?.expected_impact,
+        ),
         ...toOptionalArrayEntry(
             {
                 key: t('priority'),
@@ -171,58 +191,10 @@ export const SurfServiceTicketGeneral = ({
                 serviceTicketDetail.type === ServiceTicketType.MAJOR_DISRUPTION,
         ),
         {
-            key: t('startDate'),
-            value: serviceTicketDetail.start_date
-                ? formatDate(serviceTicketDetail.start_date)
-                : '-',
-        },
-        {
-            key: t('endDate'),
-            value: serviceTicketDetail.end_date
-                ? formatDate(serviceTicketDetail.end_date)
-                : '-',
-        },
-        {
-            key: t('openedBy'),
-            value: serviceTicketDetail.opened_by,
-        },
-        {
-            key: t('createDate'),
-            value: formatDate(serviceTicketDetail.create_date),
-        },
-        {
-            key: t('lastUpdateTime'),
-            value: formatDate(serviceTicketDetail.last_update_time),
-        },
-        {
             key: t('processState'),
             value: (
                 <SurfServiceTicketStatusBadge
                     serviceTicketState={serviceTicketDetail.process_state}
-                />
-            ),
-        },
-        {
-            key: t('activeBackgroundJobs'),
-            value: serviceTicketDetail.transition_action ? (
-                <WfoBadge
-                    textColor={theme.colors.successText}
-                    color={toSecondaryColor(theme.colors.success)}
-                >
-                    <EuiFlexGroup gutterSize={'s'} alignItems={'center'}>
-                        {serviceTicketDetail.transition_action}
-                        <EuiLoadingSpinner size="s" />
-                    </EuiFlexGroup>
-                </WfoBadge>
-            ) : (
-                '-'
-            ),
-        },
-        {
-            key: t('backgroundJobLogs'),
-            value: (
-                <SurfBackgroundJobLogs
-                    backgroundLogs={serviceTicketDetail.background_logs}
                 />
             ),
         },
@@ -259,10 +231,62 @@ export const SurfServiceTicketGeneral = ({
                             : toSecondaryColor(theme.colors.danger)
                     }
                 >
-                    <EuiText>
-                        <b>{customersToInform}</b>
+                    <EuiText css={{ fontWeight: theme.font.weight.semiBold }}>
+                        {customersToInform}
                     </EuiText>
                 </WfoBadge>
+            ),
+        },
+    ];
+
+    const keyValuesRight: WfoKeyValueTableDataType[] = [
+        {
+            key: t('startDate'),
+            value: serviceTicketDetail.start_date
+                ? formatDate(serviceTicketDetail.start_date)
+                : '-',
+        },
+        {
+            key: t('endDate'),
+            value: serviceTicketDetail.end_date
+                ? formatDate(serviceTicketDetail.end_date)
+                : '-',
+        },
+        {
+            key: t('openedBy'),
+            value: serviceTicketDetail.opened_by,
+        },
+        {
+            key: t('createDate'),
+            value: formatDate(serviceTicketDetail.create_date),
+        },
+        {
+            key: t('lastUpdateTime'),
+            value: formatDate(serviceTicketDetail.last_update_time),
+        },
+
+        {
+            key: t('activeBackgroundJobs'),
+            value: serviceTicketDetail.transition_action ? (
+                <WfoBadge
+                    textColor={theme.colors.successText}
+                    color={toSecondaryColor(theme.colors.success)}
+                >
+                    <EuiFlexGroup gutterSize={'s'} alignItems={'center'}>
+                        {serviceTicketDetail.transition_action}
+                        <EuiLoadingSpinner size="s" />
+                    </EuiFlexGroup>
+                </WfoBadge>
+            ) : (
+                '-'
+            ),
+        },
+        {
+            key: t('backgroundJobLogs'),
+            value: (
+                <SurfBackgroundJobLogs
+                    backgroundLogs={serviceTicketDetail.background_logs}
+                />
             ),
         },
     ];
@@ -270,14 +294,11 @@ export const SurfServiceTicketGeneral = ({
     return (
         cimSettings && (
             <>
-                <EuiFlexGrid direction={'row'}>
-                    <EuiFlexItem>
-                        <SubscriptionKeyValueBlock
-                            title={t('title')}
-                            keyValues={subscriptionDetailBlockData}
-                        />
-                    </EuiFlexItem>
-                </EuiFlexGrid>
+                <SurfTwoColumnKeyValueBlock
+                    title={t('title')}
+                    keyValuesLeft={keyValuesLeft}
+                    keyValuesRight={keyValuesRight}
+                />
                 {defaultSendingLevelModalIsOpen && (
                     <WfoInformationModal
                         title={t('defaultSendingLevelModalTitle')}
