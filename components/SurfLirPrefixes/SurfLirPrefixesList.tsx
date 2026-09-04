@@ -102,11 +102,11 @@ export const SurfLirPrefixesList = ({
     const lirPrefixColorMappings: ColorMappings<IpamState> = useMemo(() => {
         return {
             [theme.colors.success]: [IpamState.FREE],
-            [theme.colors.warning]: [IpamState.PLANNED],
+            [theme.colors.warning]: [IpamState.RESERVED],
             [theme.colors.primary]: [IpamState.ALLOCATED],
             [theme.colors.lightShade]: [
                 IpamState.EXPIRED,
-                IpamState.RESERVED,
+                IpamState.PLANNED,
                 IpamState.SUSPEND,
             ],
         };

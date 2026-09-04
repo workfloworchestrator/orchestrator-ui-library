@@ -39,7 +39,7 @@ export const SurfLirPrefixStateBadge: FC<SurfLirPrefixStateBadgeProps> = ({
                     badgeColor: toSecondaryColor(primary),
                     textColor: primaryText,
                 };
-            case IpamState.PLANNED:
+            case IpamState.RESERVED:
                 return {
                     badgeColor: toSecondaryColor(warning),
                     textColor: warningText,

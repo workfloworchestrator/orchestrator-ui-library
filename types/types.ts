@@ -915,4 +915,4 @@ export interface NodeSubscriptionOptionsResult {
 
 export type VlanRange = [number, number];
 
-export const ipamStates = ['Free', 'Allocated', null, 'Planned', null, null];
+export const ipamStates = ['Free', 'Allocated', null, null, 'Reserved', null];
