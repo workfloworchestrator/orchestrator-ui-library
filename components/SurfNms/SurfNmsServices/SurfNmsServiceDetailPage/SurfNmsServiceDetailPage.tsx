@@ -92,8 +92,13 @@ export const SurfNmsServiceDetailPage = () => {
         ),
     );
 
+    const yearBeforeDate = new Date();
+    yearBeforeDate.setFullYear(yearBeforeDate.getFullYear() - 1);
     const { data: plannedWorkData = [], isLoading: isPlannedWorkLoading } =
-        useGetPlannedWorkForServiceQuery({ subscriptionId: subscriptionId });
+        useGetPlannedWorkForServiceQuery({
+            subscriptionId: subscriptionId,
+            beginTimestamp: yearBeforeDate.toISOString(),
+        });
 
     const groupedPlannedWork = nmsPlannedWorkGroupMapper(plannedWorkData);
 
