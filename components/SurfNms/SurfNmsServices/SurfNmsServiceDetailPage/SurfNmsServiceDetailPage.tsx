@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useRouter } from 'next/router';
 import { StringParam, useQueryParam, withDefault } from 'use-query-params';
@@ -92,12 +92,15 @@ export const SurfNmsServiceDetailPage = () => {
         ),
     );
 
-    const yearBeforeDate = new Date();
-    yearBeforeDate.setFullYear(yearBeforeDate.getFullYear() - 1);
+    const [beginTimestamp] = useState(() => {
+        const yearBeforeDate = new Date();
+        yearBeforeDate.setFullYear(yearBeforeDate.getFullYear() - 1);
+        return yearBeforeDate.toISOString();
+    });
     const { data: plannedWorkData = [], isLoading: isPlannedWorkLoading } =
         useGetPlannedWorkForServiceQuery({
             subscriptionId: subscriptionId,
-            beginTimestamp: yearBeforeDate.toISOString(),
+            beginTimestamp,
         });
 
     const groupedPlannedWork = nmsPlannedWorkGroupMapper(plannedWorkData);
