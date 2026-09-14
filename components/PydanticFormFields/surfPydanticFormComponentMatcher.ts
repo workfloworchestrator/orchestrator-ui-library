@@ -12,6 +12,7 @@ import { SurfContactNameField } from '@/components/PydanticFormFields/Fields/Sur
 
 import {
     SurfAcceptField,
+    SurfBooleanToggleField,
     SurfCustomerSelect,
     SurfDropdownField,
     SurfFileUploadField,
@@ -299,6 +300,17 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             validator: zodValidationPresets.integer,
         };
 
+        const booleanToggle: PydanticComponentMatcher = {
+            id: 'booleanToggle',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfBooleanToggleField,
+            },
+            matcher: (field) => {
+                return field.type === PydanticFormFieldType.BOOLEAN;
+            },
+        };
+
         return [
             optGroupMatcher,
             customerSelectMatcher,
@@ -318,6 +330,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             ipPrefixMatcher,
             acceptField,
             asPrepend,
+            booleanToggle,
             ...wfoMatchers,
         ];
     };
