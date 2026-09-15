@@ -91,7 +91,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 variables,
             }),
             transformResponse: (response: NotificationsResponse) => {
-                return response.notifications.page;
+                return response?.notifications?.page;
             },
             extraOptions: {
                 apiName: ApiName.GRAPHQL_NMS_API,
@@ -103,7 +103,7 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 document: cimAllNotifications + cimNotificationFragment,
             }),
             transformResponse: (response: NotificationsResponse) => {
-                return response.notifications.page;
+                return response.notifications?.page;
             },
             extraOptions: {
                 apiName: ApiName.GRAPHQL_CIM,

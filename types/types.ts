@@ -601,9 +601,11 @@ export type NmsPortStatuses = {
     outTraffic?: number;
 };
 
-export enum NmsPortType {
-    SERVICE_PORT = 'service_port',
-    IRB = 'irb',
+export enum NmsPortDetailType {
+    SERVICE_PORT = 'SERVICE_PORT',
+    IRB_PORT = 'IRB_PORT',
+    IP_CONFIG = 'IP_CONFIG',
+    IP_PREFIXES = 'IP_PREFIXES',
 }
 
 export type NmsPortTableColumns = {

@@ -5,10 +5,8 @@ import {
     useStreamTrafficByInterface,
 } from '@/rtk/endpoints/gnmiWebsocket';
 
-import type {
-    NmsPortDetail,
-    NmsPortDetailWithStatus,
-} from './SurfNmsPortDetailTabs';
+import type { NmsPhysicalPortDetail } from '../types';
+import type { NmsPortDetailWithStatus } from './SurfNmsPortDetailTabs';
 import { PortMetricKind, supportsMetric } from './portTypeCapabilities';
 
 export type PortDetailMetricsLoading = {
@@ -23,7 +21,7 @@ export type UsePortDetailMetricsResult = {
 };
 
 export const usePortDetailMetrics = (
-    ports: NmsPortDetail[],
+    ports: NmsPhysicalPortDetail[],
 ): UsePortDetailMetricsResult => {
     const nodeName = ports.find((port) => port.node)?.node ?? '';
 
@@ -65,7 +63,7 @@ export const usePortDetailMetrics = (
         portStatuses,
         powerMetrics,
         trafficMetrics,
-        (port: NmsPortDetail) => port.physicalPort,
+        (port: NmsPhysicalPortDetail) => port.physicalPort,
     );
 
     return {

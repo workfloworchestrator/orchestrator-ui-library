@@ -1,4 +1,6 @@
-import { NmsPortType } from '@/types';
+import { NmsPortDetailType } from '@/types';
+
+import type { NmsPhysicalPortDetailType } from '../types';
 
 export enum PortMetricKind {
     STATUS = 'STATUS',
@@ -13,8 +15,11 @@ type PortTypeCapability = {
     fields: ReadonlySet<PortDetailField>;
 };
 
-export const PORT_TYPE_CAPABILITIES: Record<NmsPortType, PortTypeCapability> = {
-    [NmsPortType.SERVICE_PORT]: {
+export const PORT_TYPE_CAPABILITIES: Record<
+    NmsPhysicalPortDetailType,
+    PortTypeCapability
+> = {
+    [NmsPortDetailType.SERVICE_PORT]: {
         metrics: new Set<PortMetricKind>([
             PortMetricKind.STATUS,
             PortMetricKind.POWER,
@@ -27,18 +32,18 @@ export const PORT_TYPE_CAPABILITIES: Record<NmsPortType, PortTypeCapability> = {
             'patch',
         ]),
     },
-    [NmsPortType.IRB]: {
+    [NmsPortDetailType.IRB_PORT]: {
         metrics: new Set<PortMetricKind>([PortMetricKind.STATUS]),
         fields: new Set<PortDetailField>(),
     },
 };
 
 export const supportsMetric = (
-    portType: NmsPortType,
+    portType: NmsPhysicalPortDetailType,
     kind: PortMetricKind,
 ): boolean => PORT_TYPE_CAPABILITIES[portType].metrics.has(kind);
 
 export const anyPortSupports = (
-    ports: { type: NmsPortType }[],
+    ports: { type: NmsPhysicalPortDetailType }[],
     kind: PortMetricKind,
 ): boolean => ports.some((port) => supportsMetric(port.type, kind));

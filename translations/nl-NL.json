@@ -328,7 +328,12 @@
                 "physicalPort": "Fysieke poort",
                 "connector": "Connector",
                 "fiberType": "Fiber type",
-                "patch": "Patch"
+                "patch": "Patch",
+                "tabPort": "Poort {index}",
+                "tabIpConfig": "IP-configuratie",
+                "tabIpPrefixes": "IP-prefixes",
+                "yes": "Ja",
+                "no": "Nee"
             },
             "plannedWork": {
                 "upcoming": "Komend",

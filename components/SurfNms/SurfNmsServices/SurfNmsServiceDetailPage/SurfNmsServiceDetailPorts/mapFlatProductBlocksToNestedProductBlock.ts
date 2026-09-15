@@ -170,6 +170,80 @@ const getProductBlockInstanceValues = (
                 id: keyValuePairs['id'] as string,
                 name: keyValuePairs['name'] as string,
             };
+        case NmsProductBlockType.IPAM:
+            return {
+                type: NmsProductBlockType.IPAM,
+                ipamId: keyValuePairs['ipamId'] as string,
+                parent: keyValuePairs['parent'] as number,
+                parentLabel: keyValuePairs['parentLabel'] as string,
+                prefix: keyValuePairs['prefix'] as string,
+                state: keyValuePairs['state'] as number,
+                stateLabel: keyValuePairs['stateLabel'] as string,
+                version: keyValuePairs['version'] as number,
+                vrf: keyValuePairs['vrf'] as number,
+                vrfLabel: keyValuePairs['vrfLabel'] as string,
+            };
+        case NmsProductBlockType.IP_PREFIX:
+            return {
+                type: NmsProductBlockType.IP_PREFIX,
+                name: keyValuePairs['name'] as string,
+                subscriptionInstanceId: keyValuePairs[
+                    'subscriptionInstanceId'
+                ] as string,
+                ownerSubscriptionId: keyValuePairs[
+                    'ownerSubscriptionId'
+                ] as string,
+                label: keyValuePairs['label'] as string,
+                customerAggregate: keyValuePairs[
+                    'customerAggregate'
+                ] as boolean,
+                toInternet: keyValuePairs['toInternet'] as boolean,
+                planned: keyValuePairs['planned'] as boolean,
+                ipamPrefixId: keyValuePairs['ipamPrefixId'] as number,
+                parentPrefix: keyValuePairs['parentPrefix'] as string,
+                extraInformation: keyValuePairs['extraInformation'] as string,
+                writeToRipeDb: keyValuePairs['writeToRipeDb'] as boolean,
+                ddosAutoMitigation: keyValuePairs[
+                    'ddosAutoMitigation'
+                ] as boolean,
+                title: keyValuePairs['title'] as string,
+                prefix: keyValuePairs['prefix'] as string,
+                state: keyValuePairs['state'] as number,
+                stateLabel: keyValuePairs['stateLabel'] as string,
+                version: keyValuePairs['version'] as number,
+                vrf: keyValuePairs['vrf'] as number,
+                vrfLabel: keyValuePairs['vrfLabel'] as string,
+            };
+        case NmsProductBlockType.SAPSS:
+            return {
+                type: NmsProductBlockType.SAPSS,
+                name: keyValuePairs['name'] as string,
+                subscriptionInstanceId: keyValuePairs[
+                    'subscription_instance_id'
+                ] as string,
+                ownerSubscriptionId: keyValuePairs[
+                    'owner_subscription_id'
+                ] as string,
+                label: keyValuePairs['label'] as string,
+                customerIpv4Mtu: keyValuePairs['customer_ipv4_mtu'] as number,
+                customerIpv6Mtu: keyValuePairs['customer_ipv6_mtu'] as number,
+                bfd: keyValuePairs['bfd'] as boolean,
+                bfdMinimumInterval: keyValuePairs['bfd_minimum_interval'] as
+                    | string
+                    | null,
+                bfdMultiplier: keyValuePairs['bfd_multiplier'] as string | null,
+                bgpSessionPriority: keyValuePairs[
+                    'bgp_session_priority'
+                ] as string,
+                bgpHashAlgorithm: keyValuePairs['bgp_hash_algorithm'] as string,
+                bgpExportPolicy: keyValuePairs['bgp_export_policy'] as string,
+                bgpPassword: keyValuePairs['bgp_password'] as string,
+                ptpIpv4IpamId: keyValuePairs['ptp_ipv4_ipam_id'] as number,
+                ptpIpv6IpamId: keyValuePairs['ptp_ipv6_ipam_id'] as number,
+                enableRouting: keyValuePairs['enable_routing'] as boolean,
+                gracefulRestart: keyValuePairs['graceful_restart'] as boolean,
+                title: keyValuePairs['title'] as string,
+            };
         default:
             return {
                 type: NmsProductBlockType.UNKNOWN,

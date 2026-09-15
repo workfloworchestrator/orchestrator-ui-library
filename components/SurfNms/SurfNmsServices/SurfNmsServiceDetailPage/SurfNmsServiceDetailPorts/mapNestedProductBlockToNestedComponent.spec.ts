@@ -1,5 +1,5 @@
 // getLightPathPortComponents.test.ts
-import { NmsPortType } from '@/types';
+import { NmsPortDetailType } from '@/types';
 
 import {
     NotePad,
@@ -7,6 +7,8 @@ import {
 } from './mapNestedProductBlockToNestedComponent';
 import { NmsNestedPortComponent, NmsNestedPortComponentType } from './types';
 import {
+    NmsIpConfigDetail,
+    NmsIpPrefixesDetail,
     NmsNestedProductBlock,
     NmsProductBlockInstanceValues,
     NmsProductBlockType,
@@ -288,7 +290,7 @@ describe('getLightPathPortComponents', () => {
                 portMode: 'ACCESS',
                 ports: [
                     {
-                        type: NmsPortType.SERVICE_PORT,
+                        type: NmsPortDetailType.SERVICE_PORT,
                         id: 1,
                         node: 'NODE-1',
                         interface: 'IMS-IFACETYPE',
@@ -299,7 +301,7 @@ describe('getLightPathPortComponents', () => {
                         portSubscriptionId: 'PORTSUB1',
                     },
                     {
-                        type: NmsPortType.SERVICE_PORT,
+                        type: NmsPortDetailType.SERVICE_PORT,
                         id: 1,
                         node: 'NODE-1',
                         interface: 'IMS-IFACETYPE',
@@ -375,7 +377,7 @@ describe('getLightPathPortComponents', () => {
                 portMode: 'PORT-MODE',
                 ports: [
                     {
-                        type: NmsPortType.SERVICE_PORT,
+                        type: NmsPortDetailType.SERVICE_PORT,
                         id: 1,
                         node: 'NODE-A',
                         interface: 'IMS-IFACETYPE',
@@ -498,5 +500,233 @@ describe('getLightPathPortComponents', () => {
         expect(portContainer?.nestedComponents[0]?.type).toBe(
             NmsNestedPortComponentType.PORT_CARD,
         );
+    });
+    // ----------------------------------------------------------
+    // SAPSS block → fills ipConfig + ipPrefixes on the notepad, returns SKIP
+    // ----------------------------------------------------------
+    const createSapssBlock = (children: NmsNestedProductBlock[]) =>
+        createNestedProductBlock(NmsProductBlockType.SAPSS, children, {
+            type: NmsProductBlockType.SAPSS,
+            bfd: false,
+            bfdMinimumInterval: null,
+            bfdMultiplier: null,
+            bgpExportPolicy: 'default',
+            bgpHashAlgorithm: 'no',
+            bgpSessionPriority: 'primary',
+            customerIpv4Mtu: 1500,
+            customerIpv6Mtu: 1500,
+            enableRouting: true,
+            gracefulRestart: false,
+            ptpIpv4IpamId: 37,
+            ptpIpv6IpamId: 38,
+        });
+
+    const ipamBlock = (ipamId: string, prefix: string) =>
+        createNestedProductBlock(NmsProductBlockType.IPAM, [], {
+            type: NmsProductBlockType.IPAM,
+            ipamId,
+            prefix,
+            vrfLabel: 'INFRA VRF',
+            stateLabel: 'Ready',
+        });
+
+    const ipPrefixBlock = (prefix: string, ownerSubscriptionId: string) =>
+        createNestedProductBlock(NmsProductBlockType.IP_PREFIX, [], {
+            type: NmsProductBlockType.IP_PREFIX,
+            prefix,
+            title: `LIR ${prefix}`,
+            ownerSubscriptionId,
+            stateLabel: 'Ready',
+            vrfLabel: 'KLANT VRF',
+            customerAggregate: false,
+            toInternet: false,
+            ddosAutoMitigation: true,
+        });
+
+    const expectedIpConfig: NmsIpConfigDetail = {
+        type: NmsPortDetailType.IP_CONFIG,
+        bfd: false,
+        bfdMinimumInterval: null,
+        bfdMultiplier: null,
+        bgpExportPolicy: 'default',
+        bgpHashAlgorithm: 'no',
+        bgpSessionPriority: 'primary',
+        customerIpv4Mtu: 1500,
+        customerIpv6Mtu: 1500,
+        enableRouting: true,
+        gracefulRestart: false,
+        ptpIpv4Subnet: {
+            ipamId: '37',
+            prefix: '10.1.32.8/31',
+            vrfLabel: 'INFRA VRF',
+            stateLabel: 'Ready',
+        },
+        ptpIpv6Subnet: {
+            ipamId: '38',
+            prefix: 'fd00:0:102:0:10:1:32:8/127',
+            vrfLabel: 'INFRA VRF',
+            stateLabel: 'Ready',
+        },
+    };
+
+    const expectedIpPrefixes: NmsIpPrefixesDetail = {
+        type: NmsPortDetailType.IP_PREFIXES,
+        prefixes: [
+            {
+                prefix: '101.0.0.0/16',
+                title: 'LIR 101.0.0.0/16',
+                subscriptionId: 'LIRSUB1',
+                stateLabel: 'Ready',
+                vrfLabel: 'KLANT VRF',
+                customerAggregate: false,
+                toInternet: false,
+                ddosAutoMitigation: true,
+            },
+            {
+                prefix: '100.0.0.0/24',
+                title: 'LIR 100.0.0.0/24',
+                subscriptionId: 'LIRSUB2',
+                stateLabel: 'Ready',
+                vrfLabel: 'KLANT VRF',
+                customerAggregate: false,
+                toInternet: false,
+                ddosAutoMitigation: true,
+            },
+        ],
+    };
+
+    it('handles SAPSS block and fills ipConfig + ipPrefixes', () => {
+        const sapssBlock = createSapssBlock([
+            ipamBlock('37', '10.1.32.8/31'),
+            ipamBlock('38', 'fd00:0:102:0:10:1:32:8/127'),
+            ipPrefixBlock('101.0.0.0/16', 'LIRSUB1'),
+            ipPrefixBlock('100.0.0.0/24', 'LIRSUB2'),
+        ]);
+
+        const notePad: NotePad = {};
+        const result = getPortComponents(sapssBlock, notePad);
+
+        expect(result?.type).toBe(NmsNestedPortComponentType.SKIP);
+        expect(notePad.ipConfig).toEqual(expectedIpConfig);
+        expect(notePad.ipPrefixes).toEqual(expectedIpPrefixes);
+    });
+
+    it('omits PTP subnets and ipPrefixes when SAPSS has no IPAM or IP_PREFIX children', () => {
+        const notePad: NotePad = {};
+        getPortComponents(createSapssBlock([]), notePad);
+
+        expect(notePad.ipConfig?.ptpIpv4Subnet).toBeUndefined();
+        expect(notePad.ipConfig?.ptpIpv6Subnet).toBeUndefined();
+        expect(notePad.ipPrefixes).toBeUndefined();
+    });
+
+    // ----------------------------------------------------------
+    // PORT_CARD ports → physical ports first, then IP config and IP prefixes
+    // ----------------------------------------------------------
+    it('PORT card appends ipConfig and ipPrefixes from the notepad after the physical port', () => {
+        const portBlock = createNestedProductBlock(
+            NmsProductBlockType.PORT,
+            [],
+            {
+                type: NmsProductBlockType.PORT,
+                title: 'PORT-TITLE',
+                portMode: 'tagged',
+            },
+        );
+
+        (
+            getNestedProductBlockByAbsoluteTypePath as jest.Mock
+        ).mockImplementation((_, path) => {
+            if (path.includes(NmsProductBlockType.NODE)) {
+                return createNestedProductBlock(NmsProductBlockType.NODE, [], {
+                    type: NmsProductBlockType.NODE,
+                    name: 'NODE-A',
+                });
+            }
+            if (path.includes(NmsProductBlockType.IMS)) {
+                return createNestedProductBlock(NmsProductBlockType.IMS, [], {
+                    type: NmsProductBlockType.IMS,
+                    id: '1',
+                    port: 'IMS-PORT',
+                });
+            }
+        });
+
+        const result = getPortComponents(portBlock, {
+            portSubscriptionId: 'PORTCARDSUB1',
+            ipConfig: expectedIpConfig,
+            ipPrefixes: expectedIpPrefixes,
+        });
+
+        expect(result?.componentProps.type).toBe(
+            NmsNestedPortComponentType.PORT_CARD,
+        );
+        const ports =
+            result?.componentProps.type === NmsNestedPortComponentType.PORT_CARD
+                ? result.componentProps.ports
+                : [];
+        expect(ports.map((port) => port.type)).toEqual([
+            NmsPortDetailType.SERVICE_PORT,
+            NmsPortDetailType.IP_CONFIG,
+            NmsPortDetailType.IP_PREFIXES,
+        ]);
+        expect(ports[1]).toEqual(expectedIpConfig);
+        expect(ports[2]).toEqual(expectedIpPrefixes);
+    });
+
+    it('SAPSS details reach the PORT card through the SAP branch and not a sibling SAPSS', () => {
+        (getNestedProductBlockByAbsoluteTypePath as jest.Mock).mockReturnValue(
+            undefined,
+        );
+
+        const sapWithPort = (portSubscriptionId: string) =>
+            createNestedProductBlock(
+                NmsProductBlockType.SAP,
+                [
+                    createNestedProductBlock(NmsProductBlockType.PORT, [], {
+                        type: NmsProductBlockType.PORT,
+                        title: 'PORT-TITLE',
+                        portMode: 'tagged',
+                    }),
+                ],
+                {
+                    type: NmsProductBlockType.SAP,
+                    vlanrange: '99',
+                    portSubscriptionId,
+                },
+            );
+
+        const sapssA = createSapssBlock([
+            ipPrefixBlock('101.0.0.0/16', 'LIRSUB1'),
+            sapWithPort('PORTSUB-A'),
+        ]);
+        const sapssB = createSapssBlock([sapWithPort('PORTSUB-B')]);
+
+        const vcBlock = createNestedProductBlock(
+            NmsProductBlockType.VC,
+            [sapssA, sapssB],
+            { type: NmsProductBlockType.VC, title: 'VC-TITLE' },
+        );
+
+        const [skipA, skipB] =
+            getPortComponents(vcBlock, {})?.nestedComponents ?? [];
+        const cardA = skipA?.nestedComponents[1]?.nestedComponents[0];
+        const cardB = skipB?.nestedComponents[0]?.nestedComponents[0];
+
+        const portTypes = (card?: NmsNestedPortComponent) =>
+            card?.componentProps.type === NmsNestedPortComponentType.PORT_CARD
+                ? card.componentProps.ports.map((port) => port.type)
+                : [];
+
+        expect(portTypes(cardA)).toEqual([
+            NmsPortDetailType.SERVICE_PORT,
+            NmsPortDetailType.IP_CONFIG,
+            NmsPortDetailType.IP_PREFIXES,
+        ]);
+        // SAPSS B has no IP_PREFIX children, so only its own IP config follows.
+        expect(portTypes(cardB)).toEqual([
+            NmsPortDetailType.SERVICE_PORT,
+            NmsPortDetailType.IP_CONFIG,
+        ]);
     });
 });

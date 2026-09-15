@@ -22,10 +22,8 @@ import {
     SurfNmsServiceDetailPorts,
     SurfNmsServiceDetailTabs,
     SurfNmsServicesDetailPlannedWork,
-    SurfNmsServicesDetailPortsDEPRECATED,
     nmsPlannedWorkGroupMapper,
 } from '@/components';
-import { getPortDetails } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/mapNestedProductBlockToNestedComponent';
 import { useNmsNestedProductBlock } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/useNestedPortComponents';
 import { SurfRealTimePortMetrics } from '@/components/SurfRealTime/SurfRealTimePortMetrics';
 import { PATH_NMS_SERVICES } from '@/constants-surf';
@@ -33,27 +31,16 @@ import { useGetPlannedWorkForServiceQuery } from '@/rtk/endpoints/nmsServicePlan
 import { ProductTag } from '@/types';
 
 export const supportedProductTags: string[] = [
-    ProductTag.LP,
-    ProductTag.LR,
+    ProductTag.IPBGP,
+    ProductTag.IPS,
     ProductTag.L2VPN,
     ProductTag.L3VPN,
-    ProductTag.IPS,
-    ProductTag.IPBGP,
-    ProductTag.NSILP,
-];
-
-// These product tags show NMS data from the newer ports backend
-const betaPortTags: string[] = [
     ProductTag.LP,
     ProductTag.LR,
     ProductTag.NSILP,
-    ProductTag.L2VPN,
-    ProductTag.L3VPN,
-    ProductTag.IPS,
-    ProductTag.IPBGP,
-    ProductTag.SP,
-    ProductTag.SPNL,
 ];
+// TODO?: ProductTag.SP,
+// TODO?: ProductTag.SPNL,
 
 export const SurfNmsServiceDetailPage = () => {
     const router = useRouter();
@@ -62,25 +49,13 @@ export const SurfNmsServiceDetailPage = () => {
     const { data, isLoading, isError } = useGetSubscriptionDetailQuery({
         subscriptionId,
     });
-
-    const isBetaPortTag =
-        data?.subscription.product.tag &&
-        betaPortTags.includes(data.subscription.product.tag);
-
-    const { isLoading: isLoadingNms, nmsNestedProductBlock } =
-        useNmsNestedProductBlock(subscriptionId, !isBetaPortTag);
-    const portDetails = getPortDetails(nmsNestedProductBlock);
-    const portDetail = portDetails[0];
-    const isSinglePort = portDetails.length === 1;
-    // For beta port tags the port list is fetched asynchronously; until it
-    // resolves the port count is unknown. Flag this so the header metrics skip
-    // the subscription-aggregated traffic socket for what may be a single port.
-    const isPortInfoLoading =
-        (Boolean(isBetaPortTag) && !nmsNestedProductBlock) || isLoadingNms;
+    const productTag = data?.subscription.product.tag;
 
     const shouldShowPortTab =
-        data?.subscription.product.tag &&
-        supportedProductTags.includes(data.subscription.product.tag);
+        productTag && supportedProductTags.includes(productTag);
+
+    const { isLoading: isLoadingNms, nmsNestedProductBlock } =
+        useNmsNestedProductBlock(subscriptionId, !shouldShowPortTab);
 
     const [activeTab, setActiveTab] = useQueryParam(
         'activeTab',
@@ -144,11 +119,8 @@ export const SurfNmsServiceDetailPage = () => {
                                 subscriptionId={
                                     subscriptionDetail.subscriptionId
                                 }
-                                physicalPort={portDetail?.physicalPort}
-                                nodeId={portDetail?.node}
-                                isSinglePort={isSinglePort}
-                                isPortInfoLoading={isPortInfoLoading}
-                                size={'m'}
+                                isLoadingNms={isLoadingNms}
+                                nmsNestedProductBlock={nmsNestedProductBlock}
                             />
                         }
                     >
@@ -191,17 +163,12 @@ export const SurfNmsServiceDetailPage = () => {
                             isLoading={isPlannedWorkLoading}
                         />
                     )}
-                    {activeTab === ServiceDetailTab.PORTS &&
-                        (isBetaPortTag ? (
-                            <SurfNmsServiceDetailPorts
-                                nmsNestedProductBlock={nmsNestedProductBlock}
-                                isLoading={isLoadingNms}
-                            />
-                        ) : (
-                            <SurfNmsServicesDetailPortsDEPRECATED
-                                subscriptionId={subscriptionId}
-                            />
-                        ))}
+                    {activeTab === ServiceDetailTab.PORTS && (
+                        <SurfNmsServiceDetailPorts
+                            nmsNestedProductBlock={nmsNestedProductBlock}
+                            isLoading={isLoadingNms}
+                        />
+                    )}
                     {activeTab === ServiceDetailTab.WORKFLOWS && (
                         <WfoProcessesTimeline
                             subscriptionDetailProcesses={

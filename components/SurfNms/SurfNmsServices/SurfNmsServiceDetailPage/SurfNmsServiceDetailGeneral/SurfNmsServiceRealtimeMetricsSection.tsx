@@ -10,7 +10,7 @@ import {
     SurfNmsTrafficBadgeGroup,
     getNmsMetricStyles,
 } from '@/components';
-import { NmsPortDetail } from '@/components';
+import type { NmsPhysicalPortDetail } from '@/components';
 import { useGnmiWebsocketEnabled } from '@/contexts';
 
 import {
@@ -20,7 +20,7 @@ import {
 import { usePortDetailMetrics } from '../SurfNmsServiceDetailPorts/SurfNmsPortDetailComponents/usePortDetailMetrics';
 
 interface SurfNmsServiceRealtimeMetricsSectionProps {
-    ports: NmsPortDetail[];
+    ports: NmsPhysicalPortDetail[];
 }
 
 const SurfNmsServiceRealtimeMetricsSectionContent: FC<

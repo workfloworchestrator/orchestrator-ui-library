@@ -1,8 +1,17 @@
-import { NmsPortType, PortMode } from '@/types';
+import { NmsPortDetailType, PortMode } from '@/types';
 
-import { NmsPortDetail } from './SurfNmsPortDetailComponents/SurfNmsPortDetailTabs';
 import { NmsNestedPortComponentType, NmsProductBlockType } from './types';
-import type { NmsNestedPortComponent, NmsNestedProductBlock } from './types';
+import type {
+    NmsIpConfigDetail,
+    NmsIpPrefixesDetail,
+    NmsIrbPortDetail,
+    NmsNestedPortComponent,
+    NmsNestedProductBlock,
+    NmsPhysicalPortDetail,
+    NmsPortDetail,
+    NmsPtpSubnetDetail,
+    NmsServicePortDetail,
+} from './types';
 import {
     getNestedProductBlockByAbsoluteTypePath,
     getNestedProductBlocksByType,
@@ -15,12 +24,14 @@ export type NotePad = {
     portMode?: string;
     title?: string;
     porCardCreated?: boolean;
+    ipConfig?: NmsIpConfigDetail;
+    ipPrefixes?: NmsIpPrefixesDetail;
 };
 
 export const getServicePortDetail = (
     portDetailBlock: NmsNestedProductBlock | undefined,
     notePad?: NotePad,
-): NmsPortDetail | undefined => {
+): NmsServicePortDetail | undefined => {
     const imsBlock = portDetailBlock
         ? getNestedProductBlockByAbsoluteTypePath(portDetailBlock, [
               NmsProductBlockType.IMS,
@@ -47,7 +58,7 @@ export const getServicePortDetail = (
             : undefined;
 
     return {
-        type: NmsPortType.SERVICE_PORT,
+        type: NmsPortDetailType.SERVICE_PORT,
         id: imsData?.id ? parseInt(imsData.id, 10) : 0,
         node: nodeData?.name || '',
         interface: imsData?.ifaceType || '',
@@ -61,7 +72,7 @@ export const getServicePortDetail = (
 
 export const getIrbDetail = (
     portDetailBlock: NmsNestedProductBlock | undefined,
-): NmsPortDetail | undefined => {
+): NmsIrbPortDetail | undefined => {
     const irbDetails =
         portDetailBlock?.type === NmsProductBlockType.IRB &&
         portDetailBlock?.productBlockInstanceValues.type ===
@@ -84,7 +95,7 @@ export const getIrbDetail = (
 
     return (
         irbDetails && {
-            type: NmsPortType.IRB,
+            type: NmsPortDetailType.IRB_PORT,
             id: irbDetails.imsCircuitId,
             node: nodeData?.name || '',
             physicalPort: 'IRB',
@@ -96,7 +107,7 @@ export const getIrbDetail = (
 export const getPortDetails = (
     nmsNestedProductBlock: NmsNestedProductBlock | undefined,
     notePad?: NotePad,
-): NmsPortDetail[] => {
+): NmsServicePortDetail[] => {
     const portDetailBlocks = nmsNestedProductBlock
         ? getNestedProductBlocksByType(
               nmsNestedProductBlock,
@@ -112,6 +123,111 @@ export const getPortDetails = (
               .filter((portDetail) => portDetail !== undefined)
         : [];
 };
+
+const getPtpSubnetDetail = (
+    sapssBlock: NmsNestedProductBlock,
+    ipamId: number,
+): NmsPtpSubnetDetail | undefined => {
+    const ipamValues = sapssBlock.productBlocks
+        .map((productBlock) => productBlock.productBlockInstanceValues)
+        .find(
+            (values) =>
+                values.type === NmsProductBlockType.IPAM &&
+                values.ipamId === String(ipamId),
+        );
+
+    return ipamValues && ipamValues.type === NmsProductBlockType.IPAM
+        ? {
+              ipamId: ipamValues.ipamId,
+              prefix: ipamValues.prefix,
+              vrfLabel: ipamValues.vrfLabel,
+              stateLabel: ipamValues.stateLabel,
+          }
+        : undefined;
+};
+
+/*
+ * Builds the IP_CONFIG detail from a SAPSS block. The point-to-point subnets
+ * are looked up in the IPAM children of the SAPSS block by the ipam ids the
+ * SAPSS block refers to.
+ */
+export const getIpConfigDetail = (
+    sapssBlock: NmsNestedProductBlock,
+): NmsIpConfigDetail | undefined => {
+    const sapssValues =
+        sapssBlock.productBlockInstanceValues.type === NmsProductBlockType.SAPSS
+            ? sapssBlock.productBlockInstanceValues
+            : undefined;
+
+    if (!sapssValues) {
+        return undefined;
+    }
+
+    return {
+        type: NmsPortDetailType.IP_CONFIG,
+        bfd: sapssValues.bfd,
+        bfdMinimumInterval: sapssValues.bfdMinimumInterval,
+        bfdMultiplier: sapssValues.bfdMultiplier,
+        bgpExportPolicy: sapssValues.bgpExportPolicy,
+        bgpHashAlgorithm: sapssValues.bgpHashAlgorithm,
+        bgpSessionPriority: sapssValues.bgpSessionPriority,
+        customerIpv4Mtu: sapssValues.customerIpv4Mtu,
+        customerIpv6Mtu: sapssValues.customerIpv6Mtu,
+        enableRouting: sapssValues.enableRouting,
+        gracefulRestart: sapssValues.gracefulRestart,
+        ptpIpv4Subnet: getPtpSubnetDetail(
+            sapssBlock,
+            sapssValues.ptpIpv4IpamId,
+        ),
+        ptpIpv6Subnet: getPtpSubnetDetail(
+            sapssBlock,
+            sapssValues.ptpIpv6IpamId,
+        ),
+    };
+};
+
+/*
+ * Builds the IP_PREFIXES detail from the IP_PREFIX children of a SAPSS block.
+ * Returns undefined when the block has no prefixes so no empty tab is shown.
+ */
+export const getIpPrefixesDetail = (
+    sapssBlock: NmsNestedProductBlock,
+): NmsIpPrefixesDetail | undefined => {
+    const prefixes = sapssBlock.productBlocks.flatMap((productBlock) => {
+        const values = productBlock.productBlockInstanceValues;
+        return values.type === NmsProductBlockType.IP_PREFIX
+            ? [
+                  {
+                      prefix: values.prefix,
+                      title: values.title,
+                      subscriptionId: values.ownerSubscriptionId,
+                      stateLabel: values.stateLabel,
+                      vrfLabel: values.vrfLabel,
+                      customerAggregate: values.customerAggregate,
+                      toInternet: values.toInternet,
+                      ddosAutoMitigation: values.ddosAutoMitigation,
+                  },
+              ]
+            : [];
+    });
+
+    return prefixes.length > 0
+        ? { type: NmsPortDetailType.IP_PREFIXES, prefixes }
+        : undefined;
+};
+
+/*
+ * The ports shown on a port card: the physical ports first, followed by the
+ * IP config and IP prefixes collected from the SAPSS block above the card.
+ */
+const getPortCardPorts = (
+    physicalPorts: NmsPhysicalPortDetail[],
+    notePad: NotePad,
+): NmsPortDetail[] => [
+    ...physicalPorts,
+    ...(notePad.ipConfig ? [notePad.ipConfig] : []),
+    ...(notePad.ipPrefixes ? [notePad.ipPrefixes] : []),
+];
 
 const getProductInfo = (nmsNestedProductBlock?: NmsNestedProductBlock) => {
     const topLevelProductInfo = nmsNestedProductBlock?.productBlocks.find(
@@ -207,6 +323,13 @@ export const getPortComponents = (
                 nestedComponents: addNestedComponents(),
             };
 
+        case NmsProductBlockType.SAPSS: {
+            notePad.ipConfig = getIpConfigDetail(nmsNestedProductBlock);
+            notePad.ipPrefixes = getIpPrefixesDetail(nmsNestedProductBlock);
+
+            break;
+        }
+
         case NmsProductBlockType.SAP: {
             notePad.vlanRange =
                 nmsNestedProductBlock.productBlockInstanceValues.vlanrange;
@@ -233,7 +356,10 @@ export const getPortComponents = (
                     portMode:
                         nmsNestedProductBlock.productBlockInstanceValues
                             .portMode,
-                    ports: getPortDetails(nmsNestedProductBlock, notePad),
+                    ports: getPortCardPorts(
+                        getPortDetails(nmsNestedProductBlock, notePad),
+                        notePad,
+                    ),
                 },
                 nestedComponents: addNestedComponents(),
             };
@@ -259,7 +385,10 @@ export const getPortComponents = (
                         portMode:
                             nmsNestedProductBlock.productBlockInstanceValues
                                 .portMode,
-                        ports: portDetail ? [portDetail] : [],
+                        ports: getPortCardPorts(
+                            portDetail ? [portDetail] : [],
+                            notePad,
+                        ),
                     },
                     nestedComponents: addNestedComponents(),
                 };
@@ -282,7 +411,10 @@ export const getPortComponents = (
                         vlanRange: notePad.vlanRange || '',
                         abbreviation: notePad.customerAbbreviation || '',
                         portMode: PortMode.TAGGED, // IRB is always tagged
-                        ports: portDetail ? [portDetail] : [],
+                        ports: getPortCardPorts(
+                            portDetail ? [portDetail] : [],
+                            notePad,
+                        ),
                     },
                     nestedComponents: addNestedComponents(),
                 };

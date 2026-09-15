@@ -333,7 +333,12 @@
                 "physicalPort": "Physical port",
                 "connector": "Connector",
                 "fiberType": "Fiber type",
-                "patch": "Patch"
+                "patch": "Patch",
+                "tabPort": "Port {index}",
+                "tabIpConfig": "IP config",
+                "tabIpPrefixes": "IP prefixes",
+                "yes": "Yes",
+                "no": "No"
             },
             "plannedWork": {
                 "upcoming": "Upcoming",

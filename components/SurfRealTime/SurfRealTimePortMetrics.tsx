@@ -8,6 +8,8 @@ import {
     SurfNmsTrafficBadgeGroup,
 } from '@/components';
 import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
+import { getPortDetails } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/mapNestedProductBlockToNestedComponent';
+import type { NmsNestedProductBlock } from '@/components/SurfNms/SurfNmsServices/SurfNmsServiceDetailPage/SurfNmsServiceDetailPorts/types';
 import { useGnmiWebsocketEnabled } from '@/contexts';
 import {
     useStreamPhysicalChannel,
@@ -18,11 +20,8 @@ import {
 
 interface SurfRealTimePortMetricsProps {
     subscriptionId: string;
-    physicalPort?: string;
-    nodeId?: string;
-    isSinglePort?: boolean;
-    isPortInfoLoading?: boolean;
-    size?: 'xs' | 's' | 'm' | 'relative' | undefined;
+    isLoadingNms: boolean;
+    nmsNestedProductBlock: NmsNestedProductBlock | undefined;
 }
 
 /**
@@ -33,12 +32,15 @@ interface SurfRealTimePortMetricsProps {
  */
 const SurfRealTimePortMetricsContent: FC<SurfRealTimePortMetricsProps> = ({
     subscriptionId,
-    physicalPort,
-    nodeId,
-    isSinglePort = false,
-    isPortInfoLoading = false,
-    size = 'xs',
+    isLoadingNms,
+    nmsNestedProductBlock,
 }) => {
+    const portDetails = getPortDetails(nmsNestedProductBlock);
+    const isSinglePort = portDetails.length === 1;
+    const portDetail = portDetails[0];
+    const physicalPort = portDetail?.physicalPort;
+    const nodeId = portDetail?.node;
+
     const showPortMetrics = !!physicalPort && !!nodeId;
 
     const { data: portStatuses = [], isFetching: statusesFetching } =
@@ -66,7 +68,7 @@ const SurfRealTimePortMetricsContent: FC<SurfRealTimePortMetricsProps> = ({
     const {
         data: aggregatedTrafficMetrics = [],
         isFetching: aggregatedTrafficFetching,
-    } = useStreamTraffic([subscriptionId], isSinglePort || isPortInfoLoading);
+    } = useStreamTraffic([subscriptionId], isSinglePort || isLoadingNms);
 
     const [portWithStatus] = mergePortsWithStatus(
         [{ physicalPort: physicalPort ?? '' }],
@@ -101,7 +103,7 @@ const SurfRealTimePortMetricsContent: FC<SurfRealTimePortMetricsProps> = ({
     const outTraffic = isSinglePort ? (status?.outTraffic ?? 0) : speedOut;
     const trafficLoading = isSinglePort
         ? interfaceTrafficFetching
-        : aggregatedTrafficFetching || isPortInfoLoading;
+        : aggregatedTrafficFetching || isLoadingNms;
 
     return (
         <EuiFlexGroup
@@ -115,13 +117,13 @@ const SurfRealTimePortMetricsContent: FC<SurfRealTimePortMetricsProps> = ({
                         adminStatus={status?.adminStatus}
                         operationalStatus={status?.operationalStatus}
                         statusesLoading={statusesFetching}
-                        size={size}
+                        size={'m'}
                     />
                     <SurfNmsPowerBadgeGroup
                         txPower={status?.txPower}
                         rxPower={status?.rxPower}
                         powerLoading={powerFetching}
-                        size={size}
+                        size={'m'}
                     />
                 </>
             )}
@@ -129,7 +131,7 @@ const SurfRealTimePortMetricsContent: FC<SurfRealTimePortMetricsProps> = ({
                 inTraffic={inTraffic}
                 outTraffic={outTraffic}
                 trafficLoading={trafficLoading}
-                size={size}
+                size={'m'}
             />
         </EuiFlexGroup>
     );

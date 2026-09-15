@@ -16,32 +16,35 @@ import {
 } from '@/components';
 import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { useGnmiWebsocketEnabled } from '@/contexts';
-import { NmsPortStatuses, NmsPortType } from '@/types';
+import { NmsPortDetailType, NmsPortStatuses } from '@/types';
 
 import { getSurfNmsServicesPortStyles } from '../styles';
+import type { NmsPhysicalPortDetail, NmsPortDetail } from '../types';
+import { SurfNmsIpConfigFieldValues } from './SurfNmsIpConfigFieldValues';
+import { SurfNmsIpPrefixesList } from './SurfNmsIpPrefixesList';
 import { PORT_TYPE_CAPABILITIES, PortMetricKind } from './portTypeCapabilities';
 import { PortDetailMetricsLoading } from './usePortDetailMetrics';
 
-export type NmsPortDetail = {
-    type: NmsPortType;
-    id: number;
-    node: string;
-    physicalPort: string;
-    portSubscriptionId: string;
-    interface?: string;
-    connector?: string;
-    fiberType?: string;
-    patch?: string;
-};
-
-export type NmsPortDetailWithStatus = NmsPortDetail & {
+export type NmsPortDetailWithStatus = NmsPhysicalPortDetail & {
     status: NmsPortStatuses;
 };
 
 interface SurfNmsPortDetailTabsProps {
+    ports: NmsPortDetail[];
     portsWithStatuses: NmsPortDetailWithStatus[];
     loading: PortDetailMetricsLoading;
 }
+
+/*
+ * One tab per entry in the card's ports list. Physical ports are numbered in
+ * order; the IP config and IP prefixes entries get a fixed label. Realtime
+ * status is looked up per physical port by id.
+ */
+type PortDetailTab = {
+    key: string;
+    label: string;
+    portDetail: NmsPortDetail;
+};
 
 type SurfNmsPortDetailFieldValuesProps = {
     selectedPort: NmsPortDetailWithStatus;
@@ -57,16 +60,15 @@ export const SurfNmsPortDetailFieldValues: FC<
     const { metricRowStyle } = getNmsMetricStyles();
     const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
 
+    const { type, status, node, physicalPort } = selectedPort;
     const {
-        type,
-        status,
-        node,
         interface: portInterface,
-        physicalPort,
         connector,
         fiberType,
         patch,
-    } = selectedPort;
+    } = selectedPort.type === NmsPortDetailType.SERVICE_PORT
+        ? selectedPort
+        : {};
     const lowerCaseNode = node.toLowerCase();
     const { metrics, fields } = PORT_TYPE_CAPABILITIES[type];
 
@@ -144,46 +146,97 @@ export const SurfNmsPortDetailFieldValues: FC<
     return <SurfKeyValueProductBlockSection fieldValues={fieldValues} />;
 };
 
+const SurfNmsPortDetailTabContent: FC<{
+    portDetail: NmsPortDetail;
+    portsWithStatuses: NmsPortDetailWithStatus[];
+    loading: PortDetailMetricsLoading;
+}> = ({ portDetail, portsWithStatuses, loading }) => {
+    switch (portDetail.type) {
+        case NmsPortDetailType.IP_CONFIG:
+            return <SurfNmsIpConfigFieldValues ipConfig={portDetail} />;
+        case NmsPortDetailType.IP_PREFIXES:
+            return <SurfNmsIpPrefixesList ipPrefixes={portDetail} />;
+        default: {
+            const selectedPort = portsWithStatuses.find(
+                (port) => port.id === portDetail.id,
+            );
+            return selectedPort ? (
+                <SurfNmsPortDetailFieldValues
+                    selectedPort={selectedPort}
+                    statusesLoading={loading.status}
+                    powerLoading={loading.power}
+                    trafficLoading={loading.traffic}
+                />
+            ) : null;
+        }
+    }
+};
+
 export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
+    ports,
     portsWithStatuses,
     loading,
 }) => {
+    const t = useTranslations('nms.services.ports');
     const { euiTabStyle, euiPanelStyle, tabContainerStyle } =
         useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
 
-    const [selectedPortId, setSelectedPortId] = useState<number>(
-        portsWithStatuses.length ? portsWithStatuses[0].id : -1,
+    let physicalPortIndex = 0;
+    const tabs: PortDetailTab[] = ports.map((portDetail) => {
+        switch (portDetail.type) {
+            case NmsPortDetailType.IP_CONFIG:
+                return {
+                    key: 'ip-config',
+                    label: t('tabIpConfig'),
+                    portDetail,
+                };
+            case NmsPortDetailType.IP_PREFIXES:
+                return {
+                    key: 'ip-prefixes',
+                    label: t('tabIpPrefixes'),
+                    portDetail,
+                };
+            default:
+                physicalPortIndex += 1;
+                return {
+                    key: `port-${portDetail.id}`,
+                    label: t('tabPort', { index: physicalPortIndex }),
+                    portDetail,
+                };
+        }
+    });
+
+    const [selectedTabKey, setSelectedTabKey] = useState<string | undefined>(
+        tabs[0]?.key,
     );
 
-    const selectedPort = portsWithStatuses.find(
-        (port: NmsPortDetail) => port.id === selectedPortId,
-    );
+    const selectedTab =
+        tabs.find((tab) => tab.key === selectedTabKey) ?? tabs[0];
 
-    if (!selectedPort || selectedPortId === -1) {
+    if (!selectedTab) {
         return null;
     }
 
     return (
         <div css={tabContainerStyle}>
             <EuiTabs expand>
-                {portsWithStatuses.map((port: NmsPortDetail, index: number) => (
+                {tabs.map((tab) => (
                     <EuiTab
                         css={euiTabStyle}
-                        key={index}
-                        onClick={() => setSelectedPortId(port.id)}
-                        isSelected={port.id === selectedPortId}
+                        key={tab.key}
+                        onClick={() => setSelectedTabKey(tab.key)}
+                        isSelected={tab.key === selectedTab.key}
                     >
-                        {`Port ${index + 1}`}
+                        {tab.label}
                     </EuiTab>
                 ))}
             </EuiTabs>
             <EuiPanel hasShadow={false} css={euiPanelStyle}>
                 <EuiSpacer size="xs" />
-                <SurfNmsPortDetailFieldValues
-                    selectedPort={selectedPort}
-                    statusesLoading={loading.status}
-                    powerLoading={loading.power}
-                    trafficLoading={loading.traffic}
+                <SurfNmsPortDetailTabContent
+                    portDetail={selectedTab.portDetail}
+                    portsWithStatuses={portsWithStatuses}
+                    loading={loading}
                 />
             </EuiPanel>
         </div>

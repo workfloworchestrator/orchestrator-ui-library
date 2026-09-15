@@ -25,8 +25,9 @@ import {
 import { PATH_NMS_SERVICES, getCustomerDetailPath } from '@/constants-surf';
 import { useGnmiWebsocketEnabled } from '@/contexts';
 
-import { NmsNestedPortComponentType } from '../types';
-import { NmsPortDetail, SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
+import { NmsNestedPortComponentType, isPhysicalPortDetail } from '../types';
+import type { NmsPortDetail } from '../types';
+import { SurfNmsServicePortTabs } from './SurfNmsPortDetailTabs';
 import { PortMetricKind, anyPortSupports } from './portTypeCapabilities';
 import { usePortDetailMetrics } from './usePortDetailMetrics';
 
@@ -52,9 +53,13 @@ export const SurfNmsPortDetailPortCard = ({
     const { theme, toSecondaryColor } = useOrchestratorTheme();
     const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
 
+    // Only the physical ports carry realtime metrics; the IP config and IP
+    // prefix entries are static data derived from the SAPSS block.
+    const physicalPorts = ports.filter(isPhysicalPortDetail);
+
     // Stream the per-interface metrics once here and share them with the tabs,
     // combining the ports' throughput for the header badge.
-    const { portsWithStatuses, loading } = usePortDetailMetrics(ports);
+    const { portsWithStatuses, loading } = usePortDetailMetrics(physicalPorts);
 
     const { inTraffic, outTraffic } = portsWithStatuses.reduce(
         (totals, port) => ({
@@ -134,7 +139,7 @@ export const SurfNmsPortDetailPortCard = ({
                             <EuiFlexGroup alignItems="center" gutterSize="s">
                                 {gnmiWebsocketEnabled &&
                                     anyPortSupports(
-                                        ports,
+                                        physicalPorts,
                                         PortMetricKind.TRAFFIC,
                                     ) && (
                                         <SurfNmsTrafficBadgeGroup
@@ -155,6 +160,7 @@ export const SurfNmsPortDetailPortCard = ({
                 </div>
                 <EuiSpacer size="m" />
                 <SurfNmsServicePortTabs
+                    ports={ports}
                     portsWithStatuses={portsWithStatuses}
                     loading={loading}
                 />
