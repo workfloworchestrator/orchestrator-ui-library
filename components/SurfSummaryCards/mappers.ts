@@ -1,20 +1,10 @@
 import {
-    PATH_SUBSCRIPTIONS,
-    SubscriptionSummary,
     SummaryCardListItem,
     formatDate,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { NmsPlannedWork } from '@/rtk/endpoints/nmsServicePlannedWork';
-
-export const mapInMaintenanceCorelinksToSummaryCardListItem = (
-    subscription: SubscriptionSummary,
-): SummaryCardListItem => ({
-    title: subscription.description,
-    value: '',
-    url: `${PATH_SUBSCRIPTIONS}/${subscription.subscriptionId}`,
-});
 
 export const mapPlannedWorkToSummaryCardListItem = (
     plannedWork: NmsPlannedWork,

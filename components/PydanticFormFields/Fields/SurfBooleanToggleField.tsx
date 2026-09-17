@@ -8,14 +8,14 @@ export const SurfBooleanToggleField = ({
     value,
     onChange,
 }: PydanticFormControlledElementProps) => {
+    const [isToggled, setIsToggled] = useState<boolean>(value || false);
+
     useEffect(() => {
         const booleanValue: boolean = value || false;
         if (booleanValue !== isToggled) {
             setIsToggled(booleanValue);
         }
-    }, [value]);
-
-    const [isToggled, setIsToggled] = useState<boolean>(value || false);
+    }, [value, isToggled]);
 
     return (
         <EuiSwitch

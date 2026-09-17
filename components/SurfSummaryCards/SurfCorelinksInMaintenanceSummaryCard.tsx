@@ -3,63 +3,77 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 
 import {
-    GraphqlQueryVariables,
+    Filter,
     PATH_SUBSCRIPTIONS,
-    SortOrder,
-    Subscription,
+    SUBSCRIPTION_DESCRIPTION_COLUMN,
+    SUBSCRIPTION_ID_COLUMN,
+    SearchResult,
+    SummaryCardListItem,
     SummaryCardStatus,
     WfoQueryParams,
     WfoSubscriptionListTab,
     WfoSummaryCard,
+    getSubscriptionSummarySearchPayload,
     getUrlWithQueryParams,
     optionalArrayMapper,
-    useGetSubscriptionSummaryListQuery,
+    useSearchQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { mapInMaintenanceCorelinksToSummaryCardListItem } from '@/components/SurfSummaryCards/mappers';
+const MAINTENANCE_MODE_CEL = 'maintenance_mode == true';
+
+// Elasticsearch equivalent of `subscription.status == "active" && MAINTENANCE_MODE_CEL`.
+// This is what the subscriptions list page sends after the user lands there via the
+// card's button, so the count here matches the list.
+const activeCorelinksInMaintenanceFilter = {
+    bool: {
+        must: [
+            { term: { 'subscription.status': 'active' } },
+            { term: { maintenance_mode: true } },
+        ],
+    },
+} as unknown as Filter;
+
+const corelinksInMaintenanceSearchPayload = getSubscriptionSummarySearchPayload(
+    activeCorelinksInMaintenanceFilter,
+);
+
+// Unlike the library mapper, this one deliberately leaves the start date out.
+const mapSearchResultToSummaryCardListItem = (
+    result: SearchResult,
+): SummaryCardListItem => ({
+    title: String(
+        result.response_columns[SUBSCRIPTION_DESCRIPTION_COLUMN] ?? '',
+    ),
+    value: '',
+    url: `${PATH_SUBSCRIPTIONS}/${result.response_columns[SUBSCRIPTION_ID_COLUMN]}`,
+});
 
 export const SurfCorelinksInMaintenanceSummaryCard = () => {
     const t = useTranslations('startPage.corelinksInMaintenance');
 
-    const subscriptionQueryVariables: GraphqlQueryVariables<Subscription> = {
-        first: 5,
-        after: 0,
-        sortBy: {
-            field: 'startDate',
-            order: SortOrder.DESC,
-        },
-        filterBy: [
-            {
-                field: 'status',
-                value: 'Active',
-            },
-        ],
-        query: '"maintenance_mode true"',
-    };
-
-    const { data, isLoading, isFetching } = useGetSubscriptionSummaryListQuery(
-        subscriptionQueryVariables,
+    const { data, isLoading, isFetching } = useSearchQuery(
+        corelinksInMaintenanceSearchPayload,
     );
+    const totalItems = data?.cursor?.total_items;
 
-    if (!data?.pageInfo.totalItems) {
+    if (!totalItems) {
         return null;
     }
 
     const queryParams = {
-        [WfoQueryParams.SORT_BY]: 'field-startDate_order-DESC',
-        [WfoQueryParams.QUERY_STRING]: '"maintenance_mode true"',
+        [WfoQueryParams.FILTER_STRING]: MAINTENANCE_MODE_CEL,
         [WfoQueryParams.ACTIVE_TAB]: WfoSubscriptionListTab.ACTIVE,
     };
 
     return (
         <WfoSummaryCard
             headerTitle={t('headerTitle')}
-            headerValue={data?.pageInfo.totalItems ?? '-'}
+            headerValue={totalItems}
             headerStatus={SummaryCardStatus.Error}
             listTitle={t('listTitle')}
             listItems={optionalArrayMapper(
-                data?.subscriptions,
-                mapInMaintenanceCorelinksToSummaryCardListItem,
+                data?.data,
+                mapSearchResultToSummaryCardListItem,
             )}
             button={{
                 name: t('buttonText'),
