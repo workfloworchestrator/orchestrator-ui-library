@@ -36,7 +36,7 @@
                 "ticketDeleted": "Service ticket is succesvol verwijderd",
                 "failedToDeleteTicket": "Verwijderen van servicekaart mislukt.",
                 "error": "Error",
-                "success:": "Succes"
+                "success": "Succes"
             },
             "backgroundJobLogColumns": {
                 "date": "Datum",
