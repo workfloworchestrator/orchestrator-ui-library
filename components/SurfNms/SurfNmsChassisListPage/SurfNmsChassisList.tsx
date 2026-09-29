@@ -3,6 +3,7 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
+import { EuiFlexGroup, EuiFlexItem, EuiIcon, EuiToolTip } from '@elastic/eui';
 import {
     ColumnType,
     DEFAULT_PAGE_SIZES,
@@ -50,6 +51,33 @@ export type WfoNmsChassisListProps = {
     ) => void;
 };
 
+export const getChassisListQueryVariables = (
+    dataDisplayParams: DataDisplayParams<NmsChassisListItem>,
+    alwaysOnFilters?: FilterQuery<NmsChassisListItem>[],
+) => ({
+    first: dataDisplayParams.pageSize,
+    after: dataDisplayParams.pageIndex * dataDisplayParams.pageSize,
+    sortBy: graphQlNmsChassisSortMapper(dataDisplayParams.sortBy),
+    filterBy: graphQlNmsChassisFilterMapper(alwaysOnFilters),
+    query: dataDisplayParams.queryString || undefined,
+});
+
+const MaintenanceModeBadge = () => {
+    const t = useTranslations('nms.chassis');
+
+    return (
+        <EuiFlexItem grow={false}>
+            <EuiToolTip content={t('maintenanceMode.tooltip')}>
+                <EuiIcon
+                    type="warning"
+                    color="warning"
+                    aria-label={t('maintenanceMode.tooltip')}
+                />
+            </EuiToolTip>
+        </EuiFlexItem>
+    );
+};
+
 export const SurfNmsChassisList = ({
     alwaysOnFilters,
     dataDisplayParams,
@@ -60,13 +88,10 @@ export const SurfNmsChassisList = ({
 
     const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
 
-    const nodeListQueryVars = {
-        first: pageSize,
-        after: pageIndex * pageSize,
-        sortBy: graphQlNmsChassisSortMapper(sortBy),
-        filterBy: graphQlNmsChassisFilterMapper(alwaysOnFilters),
-        query: queryString || undefined,
-    };
+    const nodeListQueryVars = getChassisListQueryVariables(
+        dataDisplayParams,
+        alwaysOnFilters,
+    );
 
     const query = useGetChassisQuery(nodeListQueryVars);
     const { data: chassisData, isFetching } = query;
@@ -79,11 +104,14 @@ export const SurfNmsChassisList = ({
                 label: t('chassisName'),
                 width: '350px',
                 isSortable: true,
-                renderData: (chassisName) => {
+                renderData: (chassisName, row) => {
                     return (
-                        <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
-                            {chassisName}
-                        </Link>
+                        <EuiFlexGroup gutterSize="xs" alignItems="center">
+                            {row.maintenanceMode && <MaintenanceModeBadge />}
+                            <Link href={`${PATH_NMS_CHASSIS}/${chassisName}`}>
+                                {chassisName}
+                            </Link>
+                        </EuiFlexGroup>
                     );
                 },
             },

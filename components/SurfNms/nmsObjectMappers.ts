@@ -51,6 +51,7 @@ export const mapGraphQlSubscriptionsResultToChassisListItems = (
         status: subscription.status,
         subscriptionId: subscription.subscriptionId,
         note: subscription.note,
+        maintenanceMode: subscription.node.maintenanceMode ?? false,
     }));
 };
 

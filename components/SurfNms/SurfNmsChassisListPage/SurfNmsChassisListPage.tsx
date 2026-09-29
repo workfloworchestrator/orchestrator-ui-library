@@ -8,6 +8,7 @@ import {
     useStoredTableConfig,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfNmsChassisInMaintenanceModeList } from '@/components/SurfNms/SurfNmsChassisListPage/SurfNmsChassisInMaintenanceModeList';
 import { SurfNmsChassisList } from '@/components/SurfNms/SurfNmsChassisListPage/SurfNmsChassisList';
 import { SurfNmsPageLayout } from '@/components/SurfNms/SurfNmsPageLayout';
 import { NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY } from '@/constants-surf';
@@ -42,6 +43,7 @@ export const SurfNmsChassisListPage = () => {
 
     return (
         <SurfNmsPageLayout>
+            <SurfNmsChassisInMaintenanceModeList />
             <SurfNmsChassisList
                 defaultHiddenColumns={tableDefaults?.hiddenColumns}
                 localStorageKey={localStorageKey}

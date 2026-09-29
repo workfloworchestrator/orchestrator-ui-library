@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 
 import {
     WfoBadge,
+    snakeToHuman,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -26,7 +27,7 @@ export const SurfServiceTicketTypeBadge: FC<
             dangerText,
         } = theme.colors;
 
-        switch (serviceTicketType) {
+        switch (snakeToHuman(serviceTicketType).toLowerCase()) {
             case ServiceTicketType.PLANNED_WORK:
                 return {
                     badgeColor: toSecondaryColor(primary),

@@ -186,6 +186,10 @@
             "nodeRole": "Node Rol",
             "ipv4Loopback": " Loopback address (IPv4)",
             "softwareVersion": "Softwareversie",
+            "maintenanceMode": {
+                "title": "De volgende {count, plural, one {# node staat} other {# nodes staan}} in onderhoudsmodus",
+                "tooltip": "Dit chassis staat in onderhoudsmodus"
+            },
             "detail": {
                 "customers": {
                     "customer": "Klant"

@@ -191,6 +191,10 @@
             "nodeRole": "Node Role",
             "ipv4Loopback": " Loopback address (IPv4)",
             "softwareVersion": "Software version",
+            "maintenanceMode": {
+                "title": "The following {count, plural, one {# node is} other {# nodes are}} in maintenance mode",
+                "tooltip": "This chassis is in maintenance mode"
+            },
             "detail": {
                 "customers": {
                     "customer": "Customer"

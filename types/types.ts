@@ -570,6 +570,7 @@ export enum IpamState {
 export type NmsNodeChassis = {
     nsoDeviceId: string;
     nodeLocation: string;
+    maintenanceMode: boolean;
     chassis: {
         name: string;
         ports: NmsChassisPort[];
@@ -642,6 +643,13 @@ export type NmsChassisSubscription = {
     'description' | 'status' | 'subscriptionId' | 'note' | 'insync'
 >;
 
+export type NmsChassisInMaintenanceMode = Pick<
+    Subscription,
+    'description' | 'subscriptionId'
+> & {
+    node: NmsNodeChassis;
+};
+
 export type NmsChassisDetail = Pick<
     NmsChassisSubscription,
     'description' | 'subscriptionId' | 'status' | 'insync' | 'note'
@@ -652,6 +660,7 @@ export type NmsChassisListItem = {
     nsoDeviceId: string;
     location: string;
     nodeRole: string;
+    maintenanceMode: boolean;
 } & Pick<Subscription, 'description' | 'status' | 'subscriptionId' | 'note'> &
     Pick<GnmiChassisDetails, 'chassisType' | 'softwareVersion'>;
 

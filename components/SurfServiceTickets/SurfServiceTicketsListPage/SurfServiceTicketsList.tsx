@@ -123,7 +123,7 @@ export const SurfServiceTicketsList = ({
         ticketType: {
             columnType: ColumnType.DATA,
             label: t('type'),
-            width: '140px',
+            width: '155px',
             renderData: (value) => (
                 <SurfServiceTicketTypeBadge serviceTicketType={value} />
             ),

@@ -2,10 +2,14 @@ import {
     BaseGraphQlResult,
     GraphQlResultPage,
     GraphqlQueryVariables,
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import type { NmsChassisSubscription } from '@/types';
+import type {
+    NmsChassisInMaintenanceMode,
+    NmsChassisSubscription,
+} from '@/types';
 
 export const chassis = `
 query ChassisList (
@@ -30,6 +34,7 @@ query ChassisList (
         node {
           nsoDeviceId
           nodeLocation
+          maintenanceMode
         }
       }
       product {
@@ -42,6 +47,26 @@ query ChassisList (
       hasPreviousPage
       startCursor
       totalItems
+    }
+  }
+}
+`;
+
+export const chassisInMaintenanceMode = `
+query ChassisInMaintenanceMode {
+  subscriptions(
+    filterBy: [{field: "status", value: "active-disabled-initial-migrating-provisioning"}, {field: "product", value: "Node%"}]
+    first: ${NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS}
+    after: 0
+  ) {
+    page {
+      subscriptionId
+      description
+      ... on NodeSubscription {
+        node {
+          maintenanceMode
+        }
+      }
     }
   }
 }
@@ -79,7 +104,22 @@ const chassisApi = orchestratorApi.injectEndpoints({
                     : undefined;
             },
         }),
+        getChassisInMaintenanceMode: builder.query<
+            NmsChassisInMaintenanceMode[],
+            void
+        >({
+            query: () => ({
+                document: chassisInMaintenanceMode,
+            }),
+            transformResponse: (
+                response: NmsChassisResult<NmsChassisInMaintenanceMode>,
+            ): NmsChassisInMaintenanceMode[] =>
+                (response?.subscriptions?.page ?? []).filter(
+                    (subscription) => subscription.node?.maintenanceMode,
+                ),
+        }),
     }),
 });
 
-export const { useGetChassisQuery } = chassisApi;
+export const { useGetChassisQuery, useGetChassisInMaintenanceModeQuery } =
+    chassisApi;
