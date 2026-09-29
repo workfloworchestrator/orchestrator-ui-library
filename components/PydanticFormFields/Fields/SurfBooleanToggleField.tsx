@@ -7,6 +7,7 @@ import { EuiSwitch } from '@elastic/eui';
 export const SurfBooleanToggleField = ({
     value,
     onChange,
+    disabled,
 }: PydanticFormControlledElementProps) => {
     const [isToggled, setIsToggled] = useState<boolean>(value || false);
 
@@ -21,6 +22,7 @@ export const SurfBooleanToggleField = ({
         <EuiSwitch
             label=""
             checked={isToggled}
+            disabled={disabled}
             onChange={() => {
                 setIsToggled(!isToggled);
                 onChange(!isToggled);
