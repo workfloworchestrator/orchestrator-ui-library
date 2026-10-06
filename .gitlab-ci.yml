@@ -31,7 +31,7 @@ build app:
   script:
     - echo "Build application ($APP_NAME:$APP_VERSION)"
     - apt update && apt -y install jq
-    - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
+    - jq ".version = \"$APP_VERSION\"" package.json > package.json.tmp && mv package.json.tmp package.json
     # TODO - echo "const VERSION = ${APP_VERSION};" >> src/app/version.tsx
     - export NEXT_TELEMETRY_DISABLED=1
     # TODO Only build with sentry for real dev and production builds and sentry test builds
@@ -72,7 +72,7 @@ build image:
     - echo "Using application build $APP_NAME:$APP_VERSION (pre-built)"
     - echo "Build image ($CI_APPLICATION_REPOSITORY:$CI_APPLICATION_TAG)"
     - apk add jq
-    - cat package.json | jq ".version = \"$APP_VERSION\"" | tee package.json
+    - jq ".version = \"$APP_VERSION\"" package.json > package.json.tmp && mv package.json.tmp package.json
     - cat package.json
     - /build/build.sh
   variables:

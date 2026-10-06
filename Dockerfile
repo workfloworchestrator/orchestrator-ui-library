@@ -3,7 +3,7 @@
 # In CI it is set to ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/ (note the trailing slash).
 ARG IMAGE_PREFIX=
 
-FROM ${IMAGE_PREFIX}node:22-alpine AS builder
+FROM ${IMAGE_PREFIX}node:24-alpine AS builder
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG RANDOM_STRING_FORCE_REBUILD
 
