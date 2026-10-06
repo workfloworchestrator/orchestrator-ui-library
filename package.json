@@ -2,6 +2,7 @@
     "name": "wfo-ui-surf",
     "version": "8.0.0",
     "private": true,
+    "packageManager": "npm@11.21.0",
     "scripts": {
         "dev": "next dev -p 3001 -H localhost",
         "test": "jest --passWithNoTests",

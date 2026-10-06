@@ -49,7 +49,7 @@ RUN npm run build
 ####################################
 ### IMAGE FOR OKTETO - BASED ON LATEST PUBLISHED VERSION ON NPM
 
-FROM ${IMAGE_PREFIX}node:22-alpine AS full-app-build
+FROM ${IMAGE_PREFIX}node:24-alpine AS full-app-build
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --from=npm-build-stage /app/.next/standalone /app
@@ -65,7 +65,7 @@ CMD ["node", "server.js"]
 # NOTE this step only works in the Gitlab pipeline
 # It does not work in Okteto because the pre-built npm
 # artifacts are not available.
-FROM gcr.io/distroless/nodejs22-debian12 AS prod
+FROM gcr.io/distroless/nodejs24-debian12 AS prod
 
 LABEL maintainer="SURFnet Automation <automation-nw@surf.nl>"
 
