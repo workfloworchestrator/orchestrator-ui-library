@@ -6,5 +6,13 @@ ingress:
   extraWhitelistSourceRange:
     - 10.0.0.0/8
 
+gateway:
+  enabled: true
+  name: test-envoy-gateway
+  namespace: okteto
+  sectionName: https
+  extraWhitelistSourceRange:
+    - 10.0.0.0/8
+
 secret:
   source: manual

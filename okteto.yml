@@ -79,6 +79,7 @@ deploy:
         --set secret.secretName="${DEPLOY_NAME}"
         --set image.pullPolicy="Always"
         --set ingress.environmentUrl="${URL_P}.test.automation.surf.net"
+        --set gateway.environmentUrl="${URL_P}.test.automation.surf.net"
         --set healthChecks.enabled="false"
         --set env.ENVIRONMENT_NAME="${ENVIRONMENT_NAME:-Development}"
         --set env.ORCHESTRATOR_API_HOST="${ORCHESTRATOR_API_HOST:-$DEFAULT_BACKEND_URL}"
