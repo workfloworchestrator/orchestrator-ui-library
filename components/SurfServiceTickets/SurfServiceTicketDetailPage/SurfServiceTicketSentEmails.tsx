@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiCallOut, EuiSpacer, EuiText } from '@elastic/eui';
+import { EuiSpacer, EuiText } from '@elastic/eui';
+import { WfoCallOut } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfEmailList } from '@/components/SurfServiceTickets/SurfEmailList/SurfEmailList';
 import {
@@ -144,11 +145,11 @@ export const SurfServiceTicketSentEmails = ({
         return serviceTicketDetail.type ===
             ServiceTicketType.MAJOR_DISRUPTION ? (
             <>
-                <EuiCallOut
+                <WfoCallOut
                     title={t('majorDisruptionNotification')}
                     color="warning"
                     iconType="alert"
-                ></EuiCallOut>
+                ></WfoCallOut>
                 <EuiSpacer />
             </>
         ) : (
@@ -166,7 +167,7 @@ export const SurfServiceTicketSentEmails = ({
                 onTriggerExpandStepListItem={handleExpandStepListItem}
             ></SurfEmailList>
             {stepListItems.length === 0 && (
-                <EuiText color="subdued">
+                <EuiText size="m" color="subdued">
                     {t('noEmailsAvailableForThisServiceTicket')}
                 </EuiText>
             )}

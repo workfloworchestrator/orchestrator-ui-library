@@ -24,13 +24,18 @@ export const SurfNmsPortDetailContainer = ({
     } = useWithOrchestratorTheme(getSurfNmsServicesPortStyles);
 
     return (
-        <EuiPanel paddingSize="none" css={containerWrapperStyles}>
+        <EuiPanel
+            hasBorder={false}
+            paddingSize="none"
+            css={containerWrapperStyles}
+        >
             <EuiPanel
+                hasBorder={false}
                 css={containerWrapperTitleStyles}
                 paddingSize="s"
                 hasShadow={false}
             >
-                <EuiText>
+                <EuiText size="m">
                     <h4 css={containerTitleStyles}>{title}</h4>
                 </EuiText>
             </EuiPanel>

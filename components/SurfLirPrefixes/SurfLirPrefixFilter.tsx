@@ -82,7 +82,7 @@ export const SurfLirPrefixFilter = ({
         <>
             <EuiFlexGroup gutterSize="s" responsive={false}>
                 <EuiFlexItem>
-                    <EuiText>
+                    <EuiText size="m">
                         <h5>{label}</h5>
                     </EuiText>
                 </EuiFlexItem>

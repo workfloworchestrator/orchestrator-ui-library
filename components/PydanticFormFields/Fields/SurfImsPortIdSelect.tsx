@@ -194,7 +194,7 @@ export const SurfImsPortIdSelect: PydanticFormControlledElement = ({
         >
             <section>
                 {(!nodeValue && nodeSubscriptionId && (
-                    <EuiText>
+                    <EuiText size="m">
                         This Node subscription is missing. Please check the
                         nodes status: {nodeSubscriptionId}
                     </EuiText>

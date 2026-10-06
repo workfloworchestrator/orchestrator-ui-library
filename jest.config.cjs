@@ -35,4 +35,26 @@ const customJestConfig = {
     ],
 };
 
-module.exports = createJestConfig(customJestConfig);
+// next/jest only allows appending to transformIgnorePatterns, and Jest skips a
+// file if any pattern matches. So build one pattern that lets through both the
+// ESM-only deps from the shared base config and our own ESM-only dependencies.
+module.exports = async () => {
+    const config = await createJestConfig(customJestConfig)();
+
+    const esmDependencies = [
+        'next-intl',
+        'use-intl',
+        'intl-messageformat',
+        '@formatjs/.*',
+        '@apidevtools/json-schema-ref-parser',
+        '@orchestrator-ui/orchestrator-ui-components',
+        'uuid',
+    ];
+
+    config.transformIgnorePatterns = [
+        `/node_modules/(?!(${esmDependencies.join('|')})/)`,
+        '^.+\\.module\\.(css|sass|scss)$',
+    ];
+
+    return config;
+};

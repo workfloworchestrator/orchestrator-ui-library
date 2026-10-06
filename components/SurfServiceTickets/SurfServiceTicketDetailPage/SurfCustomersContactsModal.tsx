@@ -26,6 +26,7 @@ export const SurfCustomersContactsModal = ({
     return (
         <EuiModal onClose={handleClose}>
             <EuiText
+                size="m"
                 css={{ paddingTop: theme.size.l, paddingLeft: theme.size.l }}
             >
                 <b>{customerWithContacts.name}</b>
@@ -38,7 +39,7 @@ export const SurfCustomersContactsModal = ({
                         <>
                             <EuiFlexItem css={{ paddingLeft: theme.size.l }}>
                                 <EuiSpacer size={'m'} />
-                                <EuiText>
+                                <EuiText size="m">
                                     <b>{contact.name}</b>
                                 </EuiText>
                                 <EuiText

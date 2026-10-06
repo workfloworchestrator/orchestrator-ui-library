@@ -21,7 +21,7 @@ export const SurfNmsPlannedWorkSection: FC<SurfNmsPlannedWorkSectionProps> = ({
 }) => {
     return (
         <>
-            <EuiText>
+            <EuiText size="m">
                 <h4>{title}</h4>
             </EuiText>
             <EuiSpacer size="s" />
@@ -35,7 +35,9 @@ export const SurfNmsPlannedWorkSection: FC<SurfNmsPlannedWorkSectionProps> = ({
                         />
                     ))
                 ) : (
-                    <EuiText color={'subdued'}>{noWorkMessage}</EuiText>
+                    <EuiText size="m" color={'subdued'}>
+                        {noWorkMessage}
+                    </EuiText>
                 )}
             </EuiFlexGroup>
             <EuiSpacer size="l" />

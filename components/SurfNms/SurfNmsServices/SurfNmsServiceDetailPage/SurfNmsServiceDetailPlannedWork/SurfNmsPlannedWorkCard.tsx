@@ -98,7 +98,7 @@ export const SurfNmsPlannedWorkCard = ({
                     <CardAvatar period={period} plannedWork={plannedWork} />
                 </EuiFlexItem>
                 <EuiFlexItem grow={2}>
-                    <EuiText>
+                    <EuiText size="m">
                         <EuiFlexGroup alignItems="center" gutterSize="xs">
                             <b>{plannedWorkType}</b> -{' '}
                             <Link
@@ -109,7 +109,7 @@ export const SurfNmsPlannedWorkCard = ({
                             </Link>
                         </EuiFlexGroup>
                     </EuiText>
-                    <EuiText>
+                    <EuiText size="m">
                         <p>{plannedWork.titleEn}</p>
                     </EuiText>
                 </EuiFlexItem>
@@ -127,16 +127,18 @@ export const SurfNmsPlannedWorkCard = ({
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
                     <EuiFlexGroup alignItems="center" gutterSize="s">
-                        <EuiText css={{ minWidth: theme.base * 5.5 }}>
+                        <EuiText size="m" css={{ minWidth: theme.base * 5.5 }}>
                             <h5>{t('startTime')}:</h5>
                         </EuiText>
-                        <EuiText>{formatDate(plannedWork.startDate)}</EuiText>
+                        <EuiText size="m">
+                            {formatDate(plannedWork.startDate)}
+                        </EuiText>
                     </EuiFlexGroup>
                     <EuiFlexGroup alignItems="center" gutterSize="s">
-                        <EuiText css={{ minWidth: theme.base * 5.5 }}>
+                        <EuiText size="m" css={{ minWidth: theme.base * 5.5 }}>
                             <h5>{t('endTime')}:</h5>
                         </EuiText>
-                        <EuiText>
+                        <EuiText size="m">
                             {plannedWork.endDate
                                 ? formatDate(plannedWork.endDate)
                                 : '-'}

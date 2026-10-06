@@ -150,6 +150,7 @@ export const SurfNmsChassisGeneralPage = ({
             node: (
                 <>
                     <EuiText
+                        size="m"
                         grow={false}
                         css={{ fontWeight: theme.font.weight.semiBold }}
                     >

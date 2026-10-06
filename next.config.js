@@ -1,6 +1,20 @@
+const fs = require('fs');
+const path = require('path');
 const { withSentryConfig } = require('@sentry/nextjs');
 
+const monorepoRoot = path.join(__dirname, '..', '..');
+const isInLibraryMonorepo = fs.existsSync(
+    path.join(monorepoRoot, 'turbo.json'),
+);
+
 module.exports = {
+    // Only when running as apps/wfo-ui-surf inside orchestrator-ui-library:
+    // both apps are separate git repos inside that monorepo, so Turbopack
+    // would otherwise scope the workspace root to the app dir and fail to
+    // resolve next/ and the workspace-linked component library. Standalone,
+    // Next detects the root itself; forcing ../.. there would also shift
+    // the .next/standalone output layout.
+    ...(isInLibraryMonorepo && { turbopack: { root: monorepoRoot } }),
     reactStrictMode: false,
     output: 'standalone',
     serverExternalPackages: [
@@ -13,10 +27,7 @@ module.exports = {
         locales: ['en-GB', 'nl-NL'],
         defaultLocale: 'en-GB',
     },
-    transpilePackages: [
-        '@copilotkit/react-core',
-        '@orchestrator-ui/orchestrator-ui-components',
-    ],
+    transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
 };
 
 if (process.env.TRACING_ENABLED === '1') {

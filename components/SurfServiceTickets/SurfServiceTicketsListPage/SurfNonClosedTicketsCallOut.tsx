@@ -3,17 +3,12 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import {
-    EuiCallOut,
-    EuiFlexGroup,
-    EuiFlexItem,
-    EuiLink,
-    EuiSpacer,
-} from '@elastic/eui';
+import { EuiFlexGroup, EuiFlexItem, EuiLink, EuiSpacer } from '@elastic/eui';
 import {
     FilterQuery,
     GraphqlQueryVariables,
     NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+    WfoCallOut,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
@@ -60,7 +55,7 @@ export const SurfNonClosedTicketsCallOut = ({
         return (
             <>
                 <EuiSpacer size="s" />
-                <EuiCallOut
+                <WfoCallOut
                     title={t('nonClosedWarningTitle')}
                     color="danger"
                     iconType="alert"
@@ -83,7 +78,7 @@ export const SurfNonClosedTicketsCallOut = ({
                             );
                         })}
                     </EuiFlexGroup>
-                </EuiCallOut>
+                </WfoCallOut>
             </>
         );
     }

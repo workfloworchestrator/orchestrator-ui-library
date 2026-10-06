@@ -10,8 +10,8 @@ import { SurfSplitPrefix } from '@/components/PydanticFormFields';
 import { getCommonFormFieldStyles } from './styles';
 
 export enum IpVersion {
-    'IPv4',
-    'IPv6',
+    IPv4,
+    IPv6,
 }
 
 const IP_SUB_PREFIX_FORM_NAME = 'ip_sub_prefix';

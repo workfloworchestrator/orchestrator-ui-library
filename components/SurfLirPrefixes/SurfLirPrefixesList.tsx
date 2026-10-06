@@ -61,8 +61,7 @@ interface SurfLirPrefixesListProps {
     lirPrefixesLoading: boolean;
     alwaysOnFilters?: FilterQuery<IpPrefixSubscription>[];
     defaultHiddenColumns:
-        | TableColumnKeys<IpPrefixSubscriptionListItem>
-        | undefined;
+        TableColumnKeys<IpPrefixSubscriptionListItem> | undefined;
     localStorageKey: string;
     dataDisplayParams: DataDisplayParams<IpPrefixSubscriptionListItem>;
     setDataDisplayParam: <

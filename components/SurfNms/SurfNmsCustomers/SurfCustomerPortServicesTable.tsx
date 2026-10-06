@@ -69,15 +69,13 @@ export const SurfCustomerPortServicesTable: FC<
     };
 
     const portServicesWithStatus: NmsCustomerPortServicesColumns[] =
-        portServices.map(
-            (t): NmsCustomerPortServicesColumns => ({
-                vlanRange: t.vlanRange,
-                status: NmsServiceStatus.NOT_AVAILABLE,
-                subscriptionId: t.subscriptionId,
-                description: t.description,
-                customerDescriptions: t.customerDescriptions,
-            }),
-        );
+        portServices.map((t): NmsCustomerPortServicesColumns => ({
+            vlanRange: t.vlanRange,
+            status: NmsServiceStatus.NOT_AVAILABLE,
+            subscriptionId: t.subscriptionId,
+            description: t.description,
+            customerDescriptions: t.customerDescriptions,
+        }));
 
     return (
         <WfoInnerTable

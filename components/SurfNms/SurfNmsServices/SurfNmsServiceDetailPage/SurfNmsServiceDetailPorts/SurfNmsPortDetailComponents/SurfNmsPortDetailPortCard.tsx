@@ -132,7 +132,7 @@ export const SurfNmsPortDetailPortCard = ({
                             <Link
                                 href={`${PATH_NMS_SERVICES}/${portSubscriptionId}`}
                             >
-                                <EuiText>
+                                <EuiText size="m">
                                     <h4>{title}</h4>
                                 </EuiText>
                             </Link>

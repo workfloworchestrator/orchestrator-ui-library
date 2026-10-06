@@ -7,12 +7,12 @@ import {
     EuiFlexItem,
     EuiNotificationBadge,
     EuiTab,
-    EuiTabs,
 } from '@elastic/eui';
 import {
     WfoBell,
     WfoContactEnvelopeFill,
     WfoCubeSolid,
+    WfoTabs,
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -83,7 +83,7 @@ export const SurfServiceTicketDetailTabs = ({
     ];
 
     return (
-        <EuiTabs>
+        <WfoTabs>
             {tabs.map((tab, index) => (
                 <EuiTab
                     key={index}
@@ -95,6 +95,6 @@ export const SurfServiceTicketDetailTabs = ({
                     {t(tab.translationKey)}
                 </EuiTab>
             ))}
-        </EuiTabs>
+        </WfoTabs>
     );
 };

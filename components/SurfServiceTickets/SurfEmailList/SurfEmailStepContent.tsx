@@ -51,7 +51,7 @@ export const SurfEmailStepContent = ({
     ) => ({
         value: customerWithEmails,
         inputDisplay: (
-            <EuiText css={{ overflowX: 'hidden' }}>
+            <EuiText size="m" css={{ overflowX: 'hidden' }}>
                 {customerWithEmails.customer.customer_name}
             </EuiText>
         ),
@@ -71,6 +71,7 @@ export const SurfEmailStepContent = ({
 
         return (
             <EuiText
+                size="m"
                 onClick={() =>
                     setIsContactsModalOpen({
                         name:
@@ -100,7 +101,7 @@ export const SurfEmailStepContent = ({
                     grow={1}
                     css={{ minWidth: theme.breakpoint.s / 2 }}
                 >
-                    <EuiText>
+                    <EuiText size="m">
                         <b>{t('customer')}</b>
                     </EuiText>
                     <EuiSpacer size="s" />
@@ -109,10 +110,9 @@ export const SurfEmailStepContent = ({
                         options={customersWithEmails.map(mapEmailToOption)}
                         valueOfSelected={selectedCustomerWithEmails}
                         onChange={onChange}
-                        hasDividers={true}
                     />
                     <EuiSpacer />
-                    <EuiText>
+                    <EuiText size="m">
                         <b>{t('recipientsLabel')}</b>
                     </EuiText>
                     <EuiSpacer size="xs" />
@@ -123,6 +123,7 @@ export const SurfEmailStepContent = ({
                         (message, index) => (
                             <div key={index}>
                                 <EuiPanel
+                                    hasBorder={false}
                                     paddingSize={'none'}
                                     css={{
                                         height: theme.breakpoint.m,

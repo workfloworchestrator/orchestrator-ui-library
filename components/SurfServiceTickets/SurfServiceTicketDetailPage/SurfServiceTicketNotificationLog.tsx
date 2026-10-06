@@ -95,15 +95,15 @@ export const SurfServiceTicketNotificationLog = ({
                                 <h4>{log.log_type.toUpperCase()}</h4>
                             </EuiTitle>
                         )}
-                        <EuiText color="subdued">
+                        <EuiText size="m" color="subdued">
                             {formatDateCetWithUtc(log.entry_time)}
                         </EuiText>
                         <EuiSpacer size={'m'}></EuiSpacer>
-                        <EuiText>
+                        <EuiText size="m">
                             <b>{t('nl')}:</b> {log.update_nl}
                         </EuiText>
                         <EuiHorizontalRule margin={'xs'} />
-                        <EuiText>
+                        <EuiText size="m">
                             <b>{t('en')}:</b> {log.update_en}
                         </EuiText>
                     </EuiPanel>
@@ -117,7 +117,7 @@ export const SurfServiceTicketNotificationLog = ({
             <EuiSpacer />
             <EuiTimeline items={items} aria-label={'notification log'} />
             {items.length === 0 && (
-                <EuiText color="subdued">
+                <EuiText size="m" color="subdued">
                     {t('noLogsAvailableForThisServiceTicket')}
                 </EuiText>
             )}

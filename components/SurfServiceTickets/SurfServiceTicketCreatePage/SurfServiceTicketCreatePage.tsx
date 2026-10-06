@@ -25,7 +25,7 @@ export const SurfServiceTicketCreatePage = () => {
                 )}`}
             />
 
-            <EuiPanel>
+            <EuiPanel hasBorder={false}>
                 <CreateServiceTicketPydanticForm
                     formKey="create_ticket_form"
                     formId={cimTicketType}

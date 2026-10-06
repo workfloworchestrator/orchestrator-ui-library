@@ -82,7 +82,11 @@ export const useNestedRows = <T extends object>({
                 return (
                     <EuiButtonIcon
                         onClick={() => toggleExpandedRow(rowId.toString())}
-                        iconType={isExpanded ? 'arrowDown' : 'arrowRight'}
+                        iconType={
+                            isExpanded
+                                ? 'chevronSingleDown'
+                                : 'chevronSingleRight'
+                        }
                     />
                 );
             },

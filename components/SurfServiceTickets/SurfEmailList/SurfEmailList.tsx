@@ -93,7 +93,7 @@ export const SurfEmailList = React.forwardRef(
                 {Object.entries(groupedStepListItems).map(([key, value]) => {
                     return (
                         <div key={`step-${key}`}>
-                            <EuiText>
+                            <EuiText size="m">
                                 <b>{upperCaseFirstChar(key)}</b>
                             </EuiText>
                             <EuiSpacer size="s" />

@@ -136,7 +136,9 @@ export const SurfImpactTable = ({
                 return value.label ? (
                     <SurfImpactLevelBadge impactedObjectImpact={value.label} />
                 ) : (
-                    <EuiText color={theme.colors.darkShade}>-</EuiText>
+                    <EuiText size="m" color={theme.colors.darkShade}>
+                        -
+                    </EuiText>
                 );
             },
             isSortable: true,

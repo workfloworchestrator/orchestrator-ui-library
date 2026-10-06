@@ -32,6 +32,7 @@ export const SurfTwoColumnKeyValueBlock: React.FC<
                     <EuiFlexGroup justifyContent="spaceBetween">
                         <EuiFlexItem>
                             <EuiText
+                                size="m"
                                 grow={false}
                                 css={{
                                     fontWeight: theme.font.weight.semiBold,

@@ -3,9 +3,12 @@ import React, { FC, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-import { EuiPanel, EuiSpacer, EuiTab, EuiTabs } from '@elastic/eui';
+import { EuiPanel, EuiSpacer, EuiTab } from '@elastic/eui';
 import type { RenderableFieldValue } from '@orchestrator-ui/orchestrator-ui-components';
-import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    WfoTabs,
+    useWithOrchestratorTheme,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
     SurfKeyValueProductBlockSection,
@@ -219,7 +222,7 @@ export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
 
     return (
         <div css={tabContainerStyle}>
-            <EuiTabs expand>
+            <WfoTabs expand>
                 {tabs.map((tab) => (
                     <EuiTab
                         css={euiTabStyle}
@@ -230,8 +233,8 @@ export const SurfNmsServicePortTabs: FC<SurfNmsPortDetailTabsProps> = ({
                         {tab.label}
                     </EuiTab>
                 ))}
-            </EuiTabs>
-            <EuiPanel hasShadow={false} css={euiPanelStyle}>
+            </WfoTabs>
+            <EuiPanel hasBorder={false} hasShadow={false} css={euiPanelStyle}>
                 <EuiSpacer size="xs" />
                 <SurfNmsPortDetailTabContent
                     portDetail={selectedTab.portDetail}

@@ -11,8 +11,7 @@ import { PortMode, ProductTag } from '@/types';
 // NOTE: There might potentially (?) be more productBlockInstances with portMod but we get the last one here
 export const getPortMode = (
     productBlockInstances:
-        | ProductBlockInstance[]
-        | ProductBlockInstanceForDropdown[],
+        ProductBlockInstance[] | ProductBlockInstanceForDropdown[],
 ): PortMode | undefined => {
     return productBlockInstances?.reduce(
         (portMode: PortMode | undefined, productBlockInstance) => {

@@ -60,7 +60,10 @@ export const SurfEmailStep = React.forwardRef(
 
         return (
             <div ref={ref}>
-                <EuiPanel css={!hasStepContent && deletedEmailStyle}>
+                <EuiPanel
+                    hasBorder={false}
+                    css={!hasStepContent && deletedEmailStyle}
+                >
                     <EuiFlexGroup
                         css={getStepHeaderStyle(hasStepContent)}
                         onClick={() => hasStepContent && onToggleStepDetail()}
@@ -84,7 +87,10 @@ export const SurfEmailStep = React.forwardRef(
                         />
 
                         <EuiFlexItem grow={0}>
-                            <EuiText css={stepListContentBoldTextStyle}>
+                            <EuiText
+                                size="m"
+                                css={stepListContentBoldTextStyle}
+                            >
                                 {step.name && (
                                     <span css={stepListStepNameStyle}>
                                         {step.name}
@@ -97,7 +103,9 @@ export const SurfEmailStep = React.forwardRef(
                                     </span>
                                 )}
                             </EuiText>
-                            <EuiText color={'subdued'}>{sentOn}</EuiText>
+                            <EuiText size="m" color={'subdued'}>
+                                {sentOn}
+                            </EuiText>
                         </EuiFlexItem>
 
                         <EuiFlexGroup css={stepRowStyle}>
@@ -108,7 +116,10 @@ export const SurfEmailStep = React.forwardRef(
                                         css={stepHeaderRightStyle}
                                     >
                                         {hasStepContent && (
-                                            <EuiText css={stepDurationStyle}>
+                                            <EuiText
+                                                size="m"
+                                                css={stepDurationStyle}
+                                            >
                                                 {stepShowLabel}
                                             </EuiText>
                                         )}

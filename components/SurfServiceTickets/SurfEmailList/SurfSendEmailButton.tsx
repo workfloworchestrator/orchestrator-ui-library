@@ -50,7 +50,7 @@ export const SurfSendEmailButton = ({
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
                     {emailListItem.step.status && (
-                        <EuiText color={theme.colors.primaryText}>
+                        <EuiText size="m" color={theme.colors.primaryText}>
                             {t('sendNew')}{' '}
                             {emailListItem.step.status.toUpperCase()} email
                         </EuiText>

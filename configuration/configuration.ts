@@ -25,6 +25,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         ENABLE_AO_STACK_STATUS,
         AO_STACK_STATUS_URL,
         START_WORKFLOW_FILTERS,
+        PYDANTIC_FORMS_LEGACY_NULL_HANDLING,
     } = getEnvironmentVariables([
         'USE_THEME_TOGGLE',
         'ENVIRONMENT_NAME',
@@ -43,6 +44,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         'ENABLE_AO_STACK_STATUS',
         'AO_STACK_STATUS_URL',
         'START_WORKFLOW_FILTERS',
+        'PYDANTIC_FORMS_LEGACY_NULL_HANDLING',
     ]);
 
     const graphqlEndpointCore = `${ORCHESTRATOR_GRAPHQL_HOST}${ORCHESTRATOR_GRAPHQL_PATH}`;
@@ -70,6 +72,8 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         enableAoStackStatus: ENABLE_AO_STACK_STATUS?.toLowerCase() === 'true',
         aoStackStatusUrl: AO_STACK_STATUS_URL,
         startWorkflowFilters,
+        pydanticFormsLegacyNullHandling:
+            PYDANTIC_FORMS_LEGACY_NULL_HANDLING?.toLowerCase() === 'true',
     };
 };
 

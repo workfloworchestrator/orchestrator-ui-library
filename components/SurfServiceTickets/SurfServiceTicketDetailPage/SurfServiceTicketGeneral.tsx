@@ -231,7 +231,10 @@ export const SurfServiceTicketGeneral = ({
                             : toSecondaryColor(theme.colors.danger)
                     }
                 >
-                    <EuiText css={{ fontWeight: theme.font.weight.semiBold }}>
+                    <EuiText
+                        size="m"
+                        css={{ fontWeight: theme.font.weight.semiBold }}
+                    >
                         {customersToInform}
                     </EuiText>
                 </WfoBadge>
@@ -304,7 +307,7 @@ export const SurfServiceTicketGeneral = ({
                         title={t('defaultSendingLevelModalTitle')}
                         onClose={() => setDefaultSendingLevelModalIsOpen(false)}
                     >
-                        <EuiText>
+                        <EuiText size="m">
                             <p>{t('defaultSendingLevelModalText')}</p>
                         </EuiText>
                     </WfoInformationModal>
@@ -327,6 +330,7 @@ export const SurfServiceTicketGeneral = ({
                                         style={{ paddingRight: theme.size.xxl }}
                                     >
                                         <EuiText
+                                            size="m"
                                             grow={false}
                                             css={{
                                                 fontWeight:
@@ -365,6 +369,7 @@ export const SurfServiceTicketGeneral = ({
                                         style={{ paddingRight: theme.size.xxl }}
                                     >
                                         <EuiText
+                                            size="m"
                                             grow={false}
                                             css={{
                                                 fontWeight:

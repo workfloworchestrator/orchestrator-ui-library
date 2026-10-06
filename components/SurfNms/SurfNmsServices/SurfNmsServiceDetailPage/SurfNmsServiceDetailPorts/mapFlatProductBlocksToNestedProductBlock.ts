@@ -229,8 +229,7 @@ const getProductBlockInstanceValues = (
                 customerIpv6Mtu: keyValuePairs['customer_ipv6_mtu'] as number,
                 bfd: keyValuePairs['bfd'] as boolean,
                 bfdMinimumInterval: keyValuePairs['bfd_minimum_interval'] as
-                    | string
-                    | null,
+                    string | null,
                 bfdMultiplier: keyValuePairs['bfd_multiplier'] as string | null,
                 bgpSessionPriority: keyValuePairs[
                     'bgp_session_priority'

@@ -133,7 +133,7 @@ export const SurfImpactTableExpandedRow = ({
                         })
                     }
                 >
-                    <EuiText>
+                    <EuiText size="m">
                         <u>{value.length}</u>
                     </EuiText>
                 </EuiButtonEmpty>
@@ -246,7 +246,10 @@ export const SurfImpactTableExpandedRow = ({
                     <EuiPortal>
                         <EuiOverlayMask>
                             <EuiFocusTrap onClickOutside={handleCloseImsModal}>
-                                <EuiPanel css={{ marginInline: '10vw' }}>
+                                <EuiPanel
+                                    hasBorder={false}
+                                    css={{ marginInline: '10vw' }}
+                                >
                                     <EuiFlexGroup justifyContent="spaceBetween">
                                         <EuiText
                                             size="s"

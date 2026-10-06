@@ -1,7 +1,6 @@
 {
     "extends": "@orchestrator-ui/tsconfig/nextjs.json",
     "compilerOptions": {
-        "baseUrl": ".",
         "paths": {
             "@/*": ["./*"]
         },
@@ -11,13 +10,16 @@
             }
         ],
         "strictNullChecks": true,
+        "types": ["node", "jest"],
         "jsx": "preserve",
+        "jsxImportSource": "@emotion/react",
         "sourceMap": true,
         "skipLibCheck": true,
         "isolatedModules": true,
         "declaration": false,
         "declarationMap": false, // disables source maps for types
-        "diagnostics": false
+        "diagnostics": false,
+        "ignoreDeprecations": "6.0"
     },
     "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
     "exclude": ["node_modules", "smoke-tests"]

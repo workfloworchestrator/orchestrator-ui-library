@@ -55,7 +55,7 @@ export const SurfNmsCustomersList = () => {
         searchValue: string,
     ) => (
         <EuiFlexGroup gutterSize="s" alignItems="center">
-            <EuiText color={theme.colors.link}>
+            <EuiText size="m" color={theme.colors.link}>
                 <EuiHighlight search={searchValue}>
                     {`${option.shortcode ?? ''} - ${option.label}`}
                 </EuiHighlight>
@@ -72,6 +72,10 @@ export const SurfNmsCustomersList = () => {
             css={{ height: `${theme.base * 4}vh` }}
             listProps={{
                 rowHeight: theme.base * 3,
+                // EUI 122 renders a checkbox indicator for unselected options in
+                // multi-select EuiSelectables; EUI 113 rendered an `empty` icon,
+                // i.e. nothing visible.
+                showIcons: false,
             }}
             onChange={(_, __, selectedOption) => {
                 if (selectedOption.data?.shortcode) {
