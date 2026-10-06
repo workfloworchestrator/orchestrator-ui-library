@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { withSentryConfig } = require('@sentry/nextjs');
+const { withSentryConfig } = require('@sentry/nextjs/config');
 
 const monorepoRoot = path.join(__dirname, '..', '..');
 const isInLibraryMonorepo = fs.existsSync(
@@ -32,8 +32,11 @@ module.exports = {
 
 if (process.env.TRACING_ENABLED === '1') {
     module.exports = withSentryConfig(module.exports, {
-        release:
-            process.env.APP_VERSION ?? `no-version-${new Date().toISOString()}`,
+        release: {
+            name:
+                process.env.APP_VERSION ??
+                `no-version-${new Date().toISOString()}`,
+        },
         org: process.env.SENTRY_ORGANIZATION,
         project: process.env.SENTRY_PROJECT,
         silent: !process.env.CI,
@@ -41,10 +44,12 @@ if (process.env.TRACING_ENABLED === '1') {
             enabled: true,
         },
         tunnelRoute: '/monitoring',
-        disableLogger: true,
         widenClientFileUpload: true,
-        ignore: [],
-        dryRun: false,
+        webpack: {
+            treeshake: {
+                removeDebugLogging: true,
+            },
+        },
     });
 } else {
     console.warn('Tracing is DISABLED');
