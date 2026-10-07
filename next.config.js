@@ -27,7 +27,10 @@ module.exports = {
         locales: ['en-GB', 'nl-NL'],
         defaultLocale: 'en-GB',
     },
-    transpilePackages: ['@orchestrator-ui/orchestrator-ui-components'],
+    transpilePackages: [
+        '@orchestrator-ui/orchestrator-ui-components',
+        'pydantic-forms',
+    ],
 };
 
 if (process.env.TRACING_ENABLED === '1') {
