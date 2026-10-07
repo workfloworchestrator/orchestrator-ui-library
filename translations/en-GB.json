@@ -441,7 +441,8 @@
         "lirPrefixes": "LIR Prefixes",
         "chassis": "Chassis",
         "services": "Services",
-        "customers": "Customers"
+        "customers": "Customers",
+        "surfWireless": "SURFwireless"
     },
     "pydanticForms": {
         "contactPersonField": {
@@ -462,6 +463,87 @@
         "splitPrefix": {
             "loadingPrefixes": "Loading prefixes...",
             "selectPrefix": "Select prefix..."
+        }
+    },
+    "wireless": {
+        "title": "SURFwireless",
+        "customers": {
+            "searchAriaLabel": "SURFwireless customers search",
+            "sortAsc": "Sort A to Z",
+            "sortDesc": "Sort Z to A",
+            "notFoundTitle": "No SURFwireless customer found",
+            "notFoundBody": "No customer with a SURFwireless subscription matches \"{customerSlug}\".",
+            "backToCustomers": "Back to SURFwireless customers"
+        },
+        "locations": {
+            "location": "Location",
+            "description": "Description",
+            "subscriptionId": "Subscription ID",
+            "insync": "In sync"
+        },
+        "detail": {
+            "status": "Status",
+            "address": "Address",
+            "city": "City",
+            "locationRef": "Jira location ref",
+            "institute": "Institute",
+            "vendor": "Vendor",
+            "arubaSite": "Aruba site",
+            "imsLocationCode": "IMS location code",
+            "notes": "Notes",
+            "tabs": {
+                "jira": "Jira",
+                "aruba": "Aruba",
+                "comparison": "Comparison"
+            },
+            "jira": {
+                "name": "Name",
+                "key": "Jira key",
+                "serial": "Serial",
+                "model": "Model",
+                "brand": "Brand",
+                "ciStatus": "CI status",
+                "firmwareVersion": "Firmware",
+                "supplier": "Supplier",
+                "notConsulted": "Jira could not be queried for this location"
+            },
+            "aruba": {
+                "name": "Name",
+                "serial": "Serial",
+                "model": "Model",
+                "status": "Status",
+                "site": "Site",
+                "lastSeen": "Last seen",
+                "uptime": "Uptime",
+                "notConsulted": "No wireless controller was consulted for this location"
+            },
+            "subscriptionButton": "Subscription {subscriptionId}",
+            "searchSerial": "Search serial",
+            "comparison": {
+                "serial": "Serial",
+                "arubaName": "Aruba name",
+                "arubaStatus": "Aruba status",
+                "arubaSite": "Aruba site",
+                "jiraName": "Jira name",
+                "jiraKey": "Jira key",
+                "jiraCiStatus": "Jira CI status",
+                "matchStatus": "Match",
+                "onlyDifferences": "Only differences",
+                "notConsulted": "Jira and Aruba were not both consulted, so there is nothing to compare"
+            }
+        },
+        "cache": {
+            "flush": "Refresh from Aruba",
+            "flushSuccessTitle": "Aruba cache cleared",
+            "flushSuccessText": "The cached Aruba Central data was dropped; this page now shows live data.",
+            "flushErrorTitle": "Could not clear the Aruba cache",
+            "flushErrorText": "The backend could not clear the cache; the data shown may be up to 30 minutes old."
+        },
+        "unassigned": {
+            "link": "APs without a site",
+            "title": "APs without a site",
+            "explanation": "Aruba Central assigns these access points to no site, so they do not appear on any location page. Aruba drops the site of some offline APs; the Excel report matches them into a location by serial.",
+            "notConsulted": "Aruba Central was not consulted for this customer"
         }
     }
 }

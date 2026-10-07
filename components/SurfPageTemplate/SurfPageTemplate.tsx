@@ -27,6 +27,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getFirstHref } from '@/components/SurfPageTemplate/utils';
+import { useSurfWirelessAccess } from '@/components/SurfWireless/useSurfWirelessAccess';
 import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 import {
     PATH_LIR_PREFIXES,
@@ -35,6 +36,7 @@ import {
     PATH_NMS_CUSTOMERS,
     PATH_NMS_SERVICES,
     PATH_SERVICE_TICKETS,
+    PATH_WIRELESS,
 } from '@/constants-surf';
 
 const PATH_SEARCH = '/search';
@@ -53,6 +55,7 @@ const urlPolicyMap = new Map<string, PolicyResourceSurf>([
 export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
     const router = useRouter();
     const { isAllowed } = usePolicy();
+    const hasSurfWirelessAccess = useSurfWirelessAccess();
 
     const t = useTranslations('main');
 
@@ -316,6 +319,26 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
         },
     ].filter(({ href }) => menuItemIsAllowed(href, urlPolicyMap, isAllowed));
 
+    const wirelessMenuItems: EuiSideNavItemType<object>[] = [
+        {
+            name: 'SURFwireless',
+            id: 'surfwireless',
+            isSelected: router.pathname.startsWith(PATH_WIRELESS),
+            href: PATH_WIRELESS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_WIRELESS}
+                    translationString="surfWireless"
+                    isSelected={router.pathname.startsWith(PATH_WIRELESS)}
+                />
+            ),
+        },
+    ].filter(
+        ({ href }) =>
+            hasSurfWirelessAccess &&
+            menuItemIsAllowed(href, urlPolicyMap, isAllowed),
+    );
+
     const getMenuItems = (): EuiSideNavItemType<object>[] => [
         {
             name: t('start'),
@@ -333,6 +356,10 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
         ...toOptionalArrayEntries(
             [createSideNavDivider(), ...nmsMenuItems],
             nmsMenuItems.length > 0,
+        ),
+        ...toOptionalArrayEntries(
+            [createSideNavDivider(), ...wirelessMenuItems],
+            wirelessMenuItems.length > 0,
         ),
         ...toOptionalArrayEntries(
             [createSideNavDivider(), ...surfMenuItems],

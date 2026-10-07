@@ -436,7 +436,8 @@
         "lirPrefixes": "LIR-prefixes",
         "chassis": "Chassis",
         "services": "Services",
-        "customers": "Klanten"
+        "customers": "Klanten",
+        "surfWireless": "SURFwireless"
     },
     "pydanticForms": {
         "contactPersonField": {
@@ -457,6 +458,87 @@
         "splitPrefix": {
             "loadingPrefixes": "Prefixes laden...",
             "selectPrefix": "Selecteer een prefix..."
+        }
+    },
+    "wireless": {
+        "title": "SURFwireless",
+        "customers": {
+            "searchAriaLabel": "SURFwireless klanten zoeken",
+            "sortAsc": "Sorteer A tot Z",
+            "sortDesc": "Sorteer Z tot A",
+            "notFoundTitle": "Geen SURFwireless klant gevonden",
+            "notFoundBody": "Er is geen klant met een SURFwireless abonnement die past bij \"{customerSlug}\".",
+            "backToCustomers": "Terug naar SURFwireless klanten"
+        },
+        "locations": {
+            "location": "Locatie",
+            "description": "Omschrijving",
+            "subscriptionId": "Subscription ID",
+            "insync": "In sync"
+        },
+        "detail": {
+            "status": "Status",
+            "address": "Adres",
+            "city": "Plaats",
+            "locationRef": "Jira locatiecode",
+            "institute": "Instelling",
+            "vendor": "Leverancier",
+            "arubaSite": "Aruba site",
+            "imsLocationCode": "IMS locatiecode",
+            "notes": "Opmerkingen",
+            "tabs": {
+                "jira": "Jira",
+                "aruba": "Aruba",
+                "comparison": "Vergelijking"
+            },
+            "jira": {
+                "name": "Naam",
+                "key": "Jira key",
+                "serial": "Serienummer",
+                "model": "Model",
+                "brand": "Merk",
+                "ciStatus": "CI-status",
+                "firmwareVersion": "Firmware",
+                "supplier": "Leverancier",
+                "notConsulted": "Jira kon niet worden bevraagd voor deze locatie"
+            },
+            "aruba": {
+                "name": "Naam",
+                "serial": "Serienummer",
+                "model": "Model",
+                "status": "Status",
+                "site": "Site",
+                "lastSeen": "Laatst gezien",
+                "uptime": "Uptime",
+                "notConsulted": "Er is geen wireless controller geraadpleegd voor deze locatie"
+            },
+            "subscriptionButton": "Subscription {subscriptionId}",
+            "searchSerial": "Zoek serienummer",
+            "comparison": {
+                "serial": "Serienummer",
+                "arubaName": "Aruba naam",
+                "arubaStatus": "Aruba status",
+                "arubaSite": "Aruba site",
+                "jiraName": "Jira naam",
+                "jiraKey": "Jira key",
+                "jiraCiStatus": "Jira CI status",
+                "matchStatus": "Match",
+                "onlyDifferences": "Alleen verschillen",
+                "notConsulted": "Jira en Aruba zijn niet allebei geraadpleegd, er valt niets te vergelijken"
+            }
+        },
+        "cache": {
+            "flush": "Ververs vanuit Aruba",
+            "flushSuccessTitle": "Aruba cache geleegd",
+            "flushSuccessText": "De gecachte Aruba Central gegevens zijn verwijderd; deze pagina toont nu live gegevens.",
+            "flushErrorTitle": "Aruba cache kon niet geleegd worden",
+            "flushErrorText": "De backend kon de cache niet legen; de getoonde gegevens kunnen tot 30 minuten oud zijn."
+        },
+        "unassigned": {
+            "link": "AP's zonder site",
+            "title": "AP's zonder site",
+            "explanation": "Aruba Central koppelt deze access points aan geen enkele site, dus ze staan op geen locatiepagina. Aruba laat de site van sommige offline AP's vallen; het Excel-rapport koppelt ze via het serienummer aan een locatie.",
+            "notConsulted": "Aruba Central is voor deze klant niet geraadpleegd"
         }
     }
 }

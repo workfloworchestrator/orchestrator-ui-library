@@ -927,3 +927,124 @@ export interface NodeSubscriptionOptionsResult {
 export type VlanRange = [number, number];
 
 export const ipamStates = ['Free', 'Allocated', null, null, 'Reserved', null];
+
+/** SURFwireless */
+
+export enum WirelessLocationTab {
+    JIRA = 'jira',
+    ARUBA = 'aruba',
+    COMPARISON = 'comparison',
+}
+
+// Mirrors the backend's derive_status() in wireless_ap_comparison/model.py.
+export enum WirelessStatus {
+    OK = 'OK',
+    DIFFERENCES = 'DIFFERENCES',
+    MISMATCH = 'MISMATCH',
+    OFFLINE_APS = 'OFFLINE APS',
+    NO_ARUBA = 'NO ARUBA',
+    NO_ARUBA_SITE = 'NO ARUBA SITE',
+    NO_ARUBA_TENANT = 'NO ARUBA TENANT',
+    ERROR = 'ERROR',
+}
+
+export type WirelessLocationSummary = Pick<
+    Subscription,
+    'subscriptionId' | 'description' | 'insync'
+> & {
+    // Absent on a subscription that is not a SurfWirelessSubscription, which the inline fragment
+    // in the query cannot rule out at the type level.
+    wifiLocation?: {
+        locationName: string;
+        apVendorName: string;
+        managed: boolean;
+        jiraLocationId: string;
+    };
+};
+
+export type WirelessJiraLocation = {
+    jiraLocationId: string;
+    name: string;
+    address: string;
+    city: string;
+    locationRef: string;
+    institute: string;
+};
+
+export type WirelessArubaSite = {
+    id: string;
+    name: string;
+    address: string | null;
+    city: string | null;
+};
+
+export type WirelessJiraAccessPoint = {
+    key: string;
+    name: string;
+    model: string;
+    brand: string;
+    serial: string;
+    ciStatus: string;
+    firmwareVersion: string;
+    supplier: string;
+};
+
+export type WirelessArubaAccessPoint = {
+    serial: string;
+    name: string;
+    model: string;
+    status: string;
+    siteName: string;
+    lastSeenAt: string;
+    uptimeMillis: number | null;
+    isOnline: boolean;
+};
+
+// Mirrors merge_match_status() in the backend's wireless_ap_comparison/model.py.
+export enum WirelessMatchStatus {
+    OK = 'OK',
+    NAME_MISMATCH = 'NAME MISMATCH',
+    ARUBA_ONLY = 'ARUBA ONLY',
+    JIRA_ONLY = 'JIRA ONLY',
+}
+
+// One serial as Jira and Aruba each record it; the side that lacks it has empty fields.
+export type WirelessAccessPointComparison = {
+    serial: string;
+    arubaName: string;
+    arubaStatus: string;
+    arubaSite: string;
+    jiraName: string;
+    jiraKey: string;
+    jiraCiStatus: string;
+    matchStatus: WirelessMatchStatus;
+};
+
+export type WirelessLocation = {
+    subscriptionId: string;
+    description: string;
+    insync: boolean;
+    vendor: string;
+    managed: boolean;
+    imsLocationCode: string;
+    status: WirelessStatus;
+    notes: string[];
+    jiraLocation: WirelessJiraLocation | null;
+    matchedArubaSite: WirelessArubaSite | null;
+    // null and [] mean different things: null is "that system was not consulted", [] is
+    // "consulted, holds nothing here". Rendering them alike reports missing data as zero.
+    jiraAccessPoints: WirelessJiraAccessPoint[] | null;
+    arubaAccessPoints: WirelessArubaAccessPoint[] | null;
+    // null unless both sides were consulted.
+    comparison: WirelessAccessPointComparison[] | null;
+};
+
+export type WirelessUnassignedAccessPoints = {
+    // null when Aruba was not consulted (no tenant, Aruba Central unreachable); notes say why.
+    accessPoints: WirelessArubaAccessPoint[] | null;
+    notes: string[];
+};
+
+export enum WirelessCacheTags {
+    aruba = 'wirelessAruba',
+}

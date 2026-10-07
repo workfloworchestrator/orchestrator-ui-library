@@ -7,3 +7,8 @@ export * from './subscriptionMaintenanceMode';
 export * from './tickets';
 export * from './gnmi';
 export * from './surfSubscriptionDropdownOptions';
+export * from './wirelessCustomers';
+export * from './wirelessLocationsForCustomer';
+export * from './wirelessLocation';
+export * from './wirelessCache';
+export * from './wirelessUnassignedAccessPoints';

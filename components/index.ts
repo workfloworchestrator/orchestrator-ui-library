@@ -5,3 +5,4 @@ export * from './SurfBadges';
 export * from './SurfNms';
 export * from './SurfRealTime';
 export * from './SurfServiceTickets';
+export * from './SurfWireless';

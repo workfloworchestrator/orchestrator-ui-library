@@ -24,6 +24,7 @@ deploy:
           echo "DEFAULT_GNMI_WEBSOCKET_URL=DISABLED" >> $OKTETO_ENV
           echo "DEFAULT_GNMI_BACKEND_URL=https://${OKTETO_NAMESPACE}.test.automation.surf.net/stats" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://nwd-${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl" >> $OKTETO_ENV
           echo "DEFAULT_NMS_API_GRAPHQL_HOST=https://${OKTETO_NAMESPACE}.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_SECRET=${K8S_GROUP_OAUTH2_RESOURCE_SERVER_SECRET:-NotDefined}" >> $OKTETO_ENV
@@ -40,6 +41,7 @@ deploy:
           echo "DEFAULT_GNMI_WEBSOCKET_URL=DISABLED" >> $OKTETO_ENV
           echo "DEFAULT_GNMI_BACKEND_URL=https://api.dev.automation.surf.net/stats" >> $OKTETO_ENV
           echo "DEFAULT_NETWORK_DASHBOARD_BASE_URL=https://netwerkdashboard.dev.automation.surf.net" >> $OKTETO_ENV
+          echo "DEFAULT_JIRA_APPLICATION_URL=https://sd-jira-staging.surf.nl" >> $OKTETO_ENV
           echo "DEFAULT_NMS_API_GRAPHQL_HOST=https://api.dev.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_ID=orchestrator-client.test.automation.surf.net" >> $OKTETO_ENV
           echo "DEFAULT_OAUTH2_CLIENT_SECRET=${K8S_ORCHUI_OAUTH2_CLIENT_SECRET}" >> $OKTETO_ENV
@@ -98,6 +100,7 @@ deploy:
         --set env.SUPPORT_MENU_ITEM_URL="${SUPPORT_MENU_ITEM_URL:-https://confluence.ia.surf.nl/display/SURFNOC/Orchestrator/}"
         --set env.GRAPHQL_ENDPOINT_SURF="${GRAPHQL_ENDPOINT_SURF:-${DEFAULT_BACKEND_URL}/cim/graphql}"
         --set env.GRAFANA_BASE_URL="${GRAFANA_BASE_URL:-https://grafana.surf.net}"
+        --set env.JIRA_APPLICATION_URL="${JIRA_APPLICATION_URL:-$DEFAULT_JIRA_APPLICATION_URL}"
         --set env.NETWORK_DASHBOARD_BASE_URL="${NETWORK_DASHBOARD_BASE_URL:-$DEFAULT_NETWORK_DASHBOARD_BASE_URL}"
         --set env.NMS_API_GRAPHQL_HOST="${NMS_API_GRAPHQL_HOST:-$DEFAULT_NMS_API_GRAPHQL_HOST}"
         --set env.NMS_API_GRAPHQL_PATH="${NMS_API_GRAPHQL_PATH:-/nms/endpoint/private/graphql}"

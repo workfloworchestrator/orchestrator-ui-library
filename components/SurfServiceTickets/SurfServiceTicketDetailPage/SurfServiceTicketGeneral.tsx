@@ -42,6 +42,7 @@ import {
     ServiceTicketType,
     ServiceTicketWithDetails,
 } from '@/types';
+import { getJiraTicketUrl } from '@/utils';
 
 import { SurfImpactTable } from './SurfImpactTable';
 
@@ -122,7 +123,10 @@ export const SurfServiceTicketGeneral = ({
             value: (
                 <EuiLink
                     target="_blank"
-                    href={`${jiraAppBaseUrl}/${serviceTicketDetail.jira_ticket_id}`}
+                    href={getJiraTicketUrl(
+                        jiraAppBaseUrl,
+                        serviceTicketDetail.jira_ticket_id,
+                    )}
                 >
                     {serviceTicketDetail.jira_ticket_id}
                 </EuiLink>
