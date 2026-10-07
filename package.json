@@ -1,6 +1,6 @@
 {
     "name": "wfo-ui-surf",
-    "version": "8.0.0",
+    "version": "8.1.0",
     "private": true,
     "packageManager": "npm@11.21.0",
     "scripts": {
