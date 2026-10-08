@@ -1,6 +1,7 @@
 export enum PolicyResourceSurf {
     SERVICE_TICKETS = '/orchestrator/tickets/',
     NMS = '/orchestrator/nms/',
+    FIBERS = '/orchestrator/fibers/',
     LIR_PREFIXES = '/orchestrator/prefixes/',
     TASKS = '/orchestrator/tasks/',
     WORKFLOWS = '/orchestrator/workflows/',

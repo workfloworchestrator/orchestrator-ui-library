@@ -180,7 +180,29 @@
         "tabs": {
             "chassis": "Chassis",
             "services": "Services",
-            "customers": "Customers"
+            "customers": "Customers",
+            "fibers": "Fibers"
+        },
+        "fibers": {
+            "name": "Name",
+            "corelinks": "Corelinks",
+            "circuit": "Circuit",
+            "vendors": "Vendors",
+            "siteA": "Site A",
+            "siteB": "Site B",
+            "status": "Status",
+            "length": "Length (m)",
+            "search": "Search fibers",
+            "expand": "Expand",
+            "collapse": "Collapse",
+            "maintenanceMode": "Maintenance mode",
+            "noCircuits": "No fiber circuits found",
+            "noCorelinks": "No active corelinks found",
+            "corelinksError": "Could not load corelinks",
+            "circuitsError": "Could not load fiber circuits",
+            "retry": "Retry",
+            "planMaintenance": "Plan maintenance",
+            "notAuthorized": "You are not authorized to perform this action."
         },
         "chassis": {
             "chassisName": "Chassis Name",
@@ -442,7 +464,8 @@
         "chassis": "Chassis",
         "services": "Services",
         "customers": "Customers",
-        "surfWireless": "SURFwireless"
+        "surfWireless": "SURFwireless",
+        "fibers": "Fibers"
     },
     "pydanticForms": {
         "contactPersonField": {

@@ -20,7 +20,8 @@ export const SurfIpPrefixField: PydanticFormControlledElement = ({
     );
     const router = useRouter();
     const { prefix, prefixlen } = router.query;
-    const initialValue = prefix && prefixlen ? `${prefix}/${prefixlen}` : value;
+    const initialValue =
+        prefix && prefixlen && !value ? `${prefix}/${prefixlen}` : value;
 
     const [prefixValue, setPrefixValue] = useState<string>(initialValue ?? '');
 

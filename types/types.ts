@@ -486,6 +486,7 @@ export enum ApiName {
     CIM = 'cim',
     GRAPHQL_CIM = 'graphqlCim',
     GRAPHQL_NMS_API = 'graphqlNmsApi',
+    IMS = 'ims',
     GNMI = 'gnmi',
 }
 

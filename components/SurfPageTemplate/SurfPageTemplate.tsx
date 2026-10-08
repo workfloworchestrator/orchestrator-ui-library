@@ -34,6 +34,7 @@ import {
     PATH_NMS,
     PATH_NMS_CHASSIS,
     PATH_NMS_CUSTOMERS,
+    PATH_NMS_FIBERS,
     PATH_NMS_SERVICES,
     PATH_SERVICE_TICKETS,
     PATH_WIRELESS,
@@ -43,6 +44,7 @@ const PATH_SEARCH = '/search';
 
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
+    [PATH_NMS_FIBERS, PolicyResourceSurf.FIBERS],
     [PATH_NMS, PolicyResourceSurf.NMS],
     [PATH_LIR_PREFIXES, PolicyResourceSurf.LIR_PREFIXES],
     [PATH_TASKS, PolicyResourceSurf.TASKS],
@@ -314,6 +316,19 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_NMS_CUSTOMERS}
                     translationString="customers"
                     isSelected={router.pathname.startsWith(PATH_NMS_CUSTOMERS)}
+                />
+            ),
+        },
+        {
+            name: 'Fibers',
+            id: 'nms-fibers',
+            href: PATH_NMS_FIBERS,
+            isSelected: router.pathname === PATH_NMS_FIBERS,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_NMS_FIBERS}
+                    translationString="fibers"
+                    isSelected={router.pathname === PATH_NMS_FIBERS}
                 />
             ),
         },

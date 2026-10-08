@@ -1,6 +1,7 @@
 // URLs
 import {
     IPAM_ENDPOINT,
+    PATH_START_NEW_TASK,
     PATH_START_NEW_WORKFLOW,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -12,6 +13,7 @@ export const PATH_NMS = '/nms';
 export const PATH_NMS_CHASSIS = '/nms/chassis';
 export const PATH_NMS_SERVICES = '/nms/services';
 export const PATH_NMS_CUSTOMERS = '/nms/customers';
+export const PATH_NMS_FIBERS = '/nms/fibers';
 export const PATH_LIR_PREFIXES = '/lir-prefixes';
 export const PATH_WIRELESS = '/wireless';
 export const CIM_TICKETS_ENDPOINT = '/tickets';
@@ -31,6 +33,7 @@ export const ACTIVE_TICKETS_TABLE_LOCAL_STORAGE_KEY = 'activeTicketsTable';
 export const COMPLETED_TICKETS_TABLE_LOCAL_STORAGE_KEY =
     'completedTicketsTable';
 export const NMS_CHASSIS_TABLE_LOCAL_STORAGE_KEY = 'nmsChassisListTable';
+export const NMS_FIBERS_TABLE_LOCAL_STORAGE_KEY = 'nmsFibersListTable';
 export const NMS_SERVICES_TABLE_LOCAL_STORAGE_KEY = 'nmsServicesListTable';
 export const NMS_CUSTOMER_DETAIL_PORTS_LOCAL_STORAGE_KEY =
     'nmsCustomerDetailPortsTable';
@@ -43,6 +46,8 @@ export const LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER = 1000;
 export const IP_PREFIX_PRODUCT_TYPE = 'LIR_PREFIX';
 const CREATE_IP_LIR_PREFIX_PATH = 'create_ip_lir_prefix';
 export const LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX = `${PATH_START_NEW_WORKFLOW}/${CREATE_IP_LIR_PREFIX_PATH}?productId=`;
+const FIBER_PLANNED_WORK_TASK_PATH = 'task_fiber_planned_work';
+export const FIBER_PLANNED_WORK_TASK_OLO_CIRCUIT_ID = `${PATH_START_NEW_TASK}/${FIBER_PLANNED_WORK_TASK_PATH}?olo_circuit_id=`;
 
 // IPAM
 export const IPAM_BASE_PATH = '/surf/ipam';

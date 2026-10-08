@@ -8,11 +8,14 @@ import { EuiSpacer, EuiTab } from '@elastic/eui';
 import {
     WfoContentHeader,
     WfoTabs,
+    usePolicy,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 import {
     PATH_NMS_CHASSIS,
     PATH_NMS_CUSTOMERS,
+    PATH_NMS_FIBERS,
     PATH_NMS_SERVICES,
 } from '@/constants-surf';
 
@@ -25,6 +28,7 @@ interface NmsTab {
     id: number;
     translationKey: string;
     path: string;
+    policyResource?: PolicyResourceSurf;
 }
 
 export const nmsTabs: NmsTab[] = [
@@ -43,6 +47,12 @@ export const nmsTabs: NmsTab[] = [
         translationKey: 'customers',
         path: PATH_NMS_CUSTOMERS,
     },
+    {
+        id: 4,
+        translationKey: 'fibers',
+        path: PATH_NMS_FIBERS,
+        policyResource: PolicyResourceSurf.FIBERS,
+    },
 ];
 
 export const SurfNmsPageLayout = ({
@@ -50,6 +60,7 @@ export const SurfNmsPageLayout = ({
     tabs = nmsTabs,
 }: NmsLayoutProps) => {
     const router = useRouter();
+    const { isAllowed } = usePolicy();
     const t = useTranslations('nms');
     const currentPath = router.pathname;
 
@@ -58,15 +69,19 @@ export const SurfNmsPageLayout = ({
             <WfoContentHeader title={t('title')} />
 
             <WfoTabs>
-                {tabs.map(({ id, translationKey: name, path }) => (
-                    <EuiTab
-                        key={id}
-                        isSelected={path === currentPath}
-                        onClick={() => router.push(path)}
-                    >
-                        {t(`tabs.${name}`)}
-                    </EuiTab>
-                ))}
+                {tabs
+                    .filter(({ policyResource }) =>
+                        policyResource ? isAllowed(policyResource) : true,
+                    )
+                    .map(({ id, translationKey: name, path }) => (
+                        <EuiTab
+                            key={id}
+                            isSelected={path === currentPath}
+                            onClick={() => router.push(path)}
+                        >
+                            {t(`tabs.${name}`)}
+                        </EuiTab>
+                    ))}
             </WfoTabs>
             <EuiSpacer size="xxl" />
             {children}

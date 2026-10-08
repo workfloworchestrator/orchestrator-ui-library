@@ -30,6 +30,7 @@ import {
     getInitialOrchestratorConfig,
     getInitialSurfConfig,
 } from '@/configuration';
+import { getCustomApis } from '@/configuration/customApis';
 import {
     SurfConfigProvider,
     emptySurfConfig,
@@ -38,7 +39,7 @@ import { SurfErrorMonitoringProvider } from '@/contexts/SurfErrorMonitoringProvi
 import { startPageOverrides } from '@/pages/index';
 import { subscriptionDetailOverrides } from '@/pages/subscriptions/[subscriptionId]';
 import { TranslationsProvider } from '@/translations/translationsProvider';
-import { ApiName, SurfConfig } from '@/types';
+import { SurfConfig } from '@/types';
 
 import '../font/inter.css';
 
@@ -69,20 +70,7 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
         }
     }, [orchestratorConfig, surfConfig]);
 
-    const customApis = [
-        {
-            apiName: ApiName.CIM,
-            apiBaseUrl: surfLoadedConfig?.cimApiBaseUrl ?? '',
-        },
-        {
-            apiName: ApiName.GRAPHQL_CIM,
-            apiBaseUrl: surfLoadedConfig?.cimGraphqlEndpoint ?? '',
-        },
-        {
-            apiName: ApiName.GRAPHQL_NMS_API,
-            apiBaseUrl: surfLoadedConfig?.nmsApiGraphqlEndpoint ?? '',
-        },
-    ];
+    const customApis = getCustomApis(surfLoadedConfig);
 
     const orchestratorComponentOverride: OrchestratorComponentOverride = {
         subscriptionDetail: subscriptionDetailOverrides,

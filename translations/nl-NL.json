@@ -175,7 +175,29 @@
         "tabs": {
             "chassis": "Chassis",
             "services": "Services",
-            "customers": "Klanten"
+            "customers": "Klanten",
+            "fibers": "Glasvezels"
+        },
+        "fibers": {
+            "name": "Naam",
+            "corelinks": "Corelinks",
+            "circuit": "Circuit",
+            "vendors": "Leveranciers",
+            "siteA": "Locatie A",
+            "siteB": "Locatie B",
+            "status": "Status",
+            "length": "Lengte (m)",
+            "search": "Zoek glasvezels",
+            "expand": "Uitklappen",
+            "collapse": "Inklappen",
+            "maintenanceMode": "Onderhoudsmodus",
+            "noCircuits": "Geen glasvezelcircuits gevonden",
+            "noCorelinks": "Geen actieve corelinks gevonden",
+            "corelinksError": "Corelinks konden niet worden geladen",
+            "circuitsError": "Glasvezelcircuits konden niet worden geladen",
+            "retry": "Opnieuw proberen",
+            "planMaintenance": "Onderhoud plannen",
+            "notAuthorized": "U bent niet gemachtigd om deze actie uit te voeren."
         },
         "chassis": {
             "chassisName": "Chassisnaam",
@@ -437,7 +459,8 @@
         "chassis": "Chassis",
         "services": "Services",
         "customers": "Klanten",
-        "surfWireless": "SURFwireless"
+        "surfWireless": "SURFwireless",
+        "fibers": "Glasvezels"
     },
     "pydanticForms": {
         "contactPersonField": {
