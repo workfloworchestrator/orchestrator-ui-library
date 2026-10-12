@@ -15,6 +15,11 @@
             "newPlannedWorkTicket": "Nieuw planned work ticket",
             "newIncidentTicket": "Nieuw incident ticket",
             "newMajorDisruptionTicket": "Nieuw grote storing ticket",
+            "ticketTypes": {
+                "plannedWork": "planned work",
+                "incident": "incident",
+                "majorDisruption": "grote storing"
+            },
             "serviceTicketPageTitle": "Service tickets",
             "nonClosedWarningTitle": "Niet gesloten service tickets",
             "nonClosedWarningMessage": "Er zijn open service tickets waarvan de startdatum meer dan 24 uur in het verleden ligt.",

@@ -15,6 +15,11 @@
             "newPlannedWorkTicket": "New planned work ticket",
             "newIncidentTicket": "New incident ticket",
             "newMajorDisruptionTicket": "New grote storing ticket",
+            "ticketTypes": {
+                "plannedWork": "planned work",
+                "incident": "incident",
+                "majorDisruption": "grote storing"
+            },
             "serviceTicketPageTitle": "Service tickets",
             "nonClosedWarningTitle": "Non-closed service tickets",
             "nonClosedWarningMessage": "There are service tickets that are not closed with start date in past-24h.",
