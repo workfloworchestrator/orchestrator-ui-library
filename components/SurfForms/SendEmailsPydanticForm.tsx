@@ -19,6 +19,7 @@ import {
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfFormHeader } from '@/components/SurfForms/SurfFormHeader';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useCimFormMutation } from '@/rtk/endpoints/forms';
 import { useSendEmailMutation } from '@/rtk/endpoints/ticketDetail';
@@ -168,12 +169,15 @@ export function SendEmailsPydanticForm({
 
     const config = useGetPydanticFormsConfig(getCimFormProvider, Footer);
     return (
-        <PydanticForm
-            formKey={formKey}
-            formId={formId}
-            onCancel={handleCancel}
-            onSuccess={onSuccess}
-            config={config}
-        />
+        <>
+            <SurfFormHeader subtitleKey="sendEmail" />
+            <PydanticForm
+                formKey={formKey}
+                formId={formId}
+                onCancel={handleCancel}
+                onSuccess={onSuccess}
+                config={config}
+            />
+        </>
     );
 }

@@ -1,6 +1,10 @@
 {
     "cim": {
         "serviceTickets": {
+            "form": {
+                "openServiceTicket": "Please submit the form to open a service ticket",
+                "sendEmail": "Please submit the form to send an email"
+            },
             "jiraTicketId": "Jira ticket",
             "type": "Type",
             "priority": "Priority",

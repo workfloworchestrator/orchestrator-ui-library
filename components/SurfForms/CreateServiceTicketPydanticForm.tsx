@@ -13,6 +13,7 @@ import {
     useShowToastMessage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { SurfFormHeader } from '@/components/SurfForms/SurfFormHeader';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useCreateTicketMutation } from '@/rtk';
 import { useCimFormMutation } from '@/rtk/endpoints/forms';
@@ -127,12 +128,15 @@ export function CreateServiceTicketPydanticForm({
     const handleCancel = () => router.replace(PATH_SERVICE_TICKETS);
 
     return (
-        <PydanticForm
-            formKey={formKey}
-            formId={formId}
-            onCancel={handleCancel}
-            onSuccess={onSuccess}
-            config={config}
-        />
+        <>
+            <SurfFormHeader subtitleKey="openServiceTicket" />
+            <PydanticForm
+                formKey={formKey}
+                formId={formId}
+                onCancel={handleCancel}
+                onSuccess={onSuccess}
+                config={config}
+            />
+        </>
     );
 }
