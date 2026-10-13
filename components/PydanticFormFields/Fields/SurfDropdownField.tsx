@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -16,30 +16,35 @@ export const SurfDropdownField: PydanticFormControlledElement = ({
     const router = useRouter();
     const { options, id } = pydanticFormField;
     const placeholder = options ? t('searchPlaceholder') : t('noOptionsText');
+    const hasAppliedQueryValue = useRef(false);
 
-    // This allows an initial values being passed in through the url params
-    const queryValue = router.query[id];
-    const queryOption =
-        typeof queryValue === 'string'
-            ? options?.find((option) => String(option.value) === queryValue)
-            : undefined;
-
-    const [selectedValue, setSelectedValue] = useState(
-        value || queryOption?.value,
-    );
-
+    // This allows an initial value being passed in through the url params.
+    // It is applied once and only when the form has no value for this field yet.
     useEffect(() => {
-        onChange(selectedValue);
-    }, [onChange, selectedValue]);
+        if (hasAppliedQueryValue.current || !router.isReady) {
+            return;
+        }
+        hasAppliedQueryValue.current = true;
+
+        const queryValue = router.query[id];
+        const queryOption =
+            typeof queryValue === 'string'
+                ? options?.find((option) => String(option.value) === queryValue)
+                : undefined;
+
+        if (!value && queryOption) {
+            onChange(queryOption.value);
+        }
+    }, [id, onChange, options, router.isReady, router.query, value]);
 
     return (
         <WfoReactSelect
             options={options || []}
             placeholder={placeholder}
-            onChange={setSelectedValue}
+            onChange={onChange}
             id={id}
             disabled={disabled}
-            value={selectedValue}
+            value={value}
         />
     );
 };
