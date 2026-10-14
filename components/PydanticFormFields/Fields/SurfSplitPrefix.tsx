@@ -12,6 +12,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
+    IP_SUB_PREFIX_FORM_NAME,
     getMinOptionPrefixLength,
     getUsedPrefixMin,
 } from '@/components/PydanticFormFields';
@@ -23,7 +24,7 @@ import {
     getPrefixLengths,
     toLengthOptions,
 } from '@/components/PydanticFormFields/Fields/helper';
-import { useSubnetsQuery } from '@/rtk/endpoints/ipam';
+import { useFreeSubnetsQuery, useSubnetsQuery } from '@/rtk/endpoints/ipam';
 
 interface SurfSplitPrefixProps {
     id: string;
@@ -68,14 +69,27 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
 
     const [subnets, setSubnets] = useState<string[]>([]);
     const [desiredPrefixlen, setDesiredPrefixlen] = useState<number>();
-    const { data, isFetching } = useSubnetsQuery(
-        {
-            subnet: defaultSubnet,
-            netmask: defaultFormattedprefixLenFromSplit,
-            prefixLen: desiredPrefixlen,
-        },
-        { skip: !desiredPrefixlen },
-    );
+    // Sub prefixes can be split from a parent that already has allocations, so those need the (slower) free_subnets
+    // endpoint. Subnets of the selected free LIR prefix are free and the faster subnets endpoint can be used.
+    const useFreeSubnets = formName === IP_SUB_PREFIX_FORM_NAME;
+    const queryArgs = {
+        subnet: defaultSubnet,
+        netmask: defaultFormattedprefixLenFromSplit,
+        prefixLen: desiredPrefixlen,
+    };
+    const freeSubnetsQuery = useFreeSubnetsQuery(queryArgs, {
+        skip: !desiredPrefixlen || !useFreeSubnets,
+        refetchOnMountOrArgChange: true,
+    });
+    const subnetsQuery = useSubnetsQuery(queryArgs, {
+        skip: !desiredPrefixlen || useFreeSubnets,
+    });
+    const data = useFreeSubnets
+        ? freeSubnetsQuery.data
+        : subnetsQuery.data?.subnets;
+    const isFetching = useFreeSubnets
+        ? freeSubnetsQuery.isFetching
+        : subnetsQuery.isFetching;
 
     useEffect(() => {
         if (!desiredPrefixlen) {
@@ -86,7 +100,7 @@ export const SurfSplitPrefix: FC<SurfSplitPrefixProps> = ({
             setSubnets([]);
         }
         if (data) {
-            const filteredSubnets = data.subnets.filter(
+            const filteredSubnets = data.filter(
                 (x: string) =>
                     parseInt(x.split('/')[1], 10) === desiredPrefixlen,
             );

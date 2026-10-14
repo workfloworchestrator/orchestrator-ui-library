@@ -14,7 +14,7 @@ export enum IpVersion {
     IPv6,
 }
 
-const IP_SUB_PREFIX_FORM_NAME = 'ip_sub_prefix';
+export const IP_SUB_PREFIX_FORM_NAME = 'ip_sub_prefix';
 
 export function getUsedPrefixMin(
     netmask: number,
