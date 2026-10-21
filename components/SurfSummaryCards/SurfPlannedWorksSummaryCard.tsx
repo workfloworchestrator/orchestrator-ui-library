@@ -3,6 +3,7 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 
 import {
+    NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
     WfoActualWork,
     WfoSummaryCard,
     optionalArrayMapper,
@@ -10,7 +11,10 @@ import {
     useOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { nmsPlannedWorkGroupMapper } from '@/components';
+import {
+    ACTIVE_SERVICE_TICKET_FILTERS,
+    nmsPlannedWorkGroupMapper,
+} from '@/components';
 import { mapPlannedWorkToSummaryCardListItem } from '@/components/SurfSummaryCards/mappers';
 import { PATH_SERVICE_TICKETS } from '@/constants-surf';
 import { useGetAllPlannedWorksQuery } from '@/rtk/endpoints/nmsServicePlannedWork';
@@ -19,7 +23,11 @@ export const SurfPlannedWorksSummaryCard = () => {
     const t = useTranslations('startPage.plannedWorks');
     const { theme } = useOrchestratorTheme();
 
-    const { data, isLoading, isFetching } = useGetAllPlannedWorksQuery();
+    const { data, isLoading, isFetching } = useGetAllPlannedWorksQuery({
+        first: NUMBER_OF_ITEMS_REPRESENTING_ALL_ITEMS,
+        after: 0,
+        filterBy: ACTIVE_SERVICE_TICKET_FILTERS,
+    });
     const { actualWork, upcomingWork } = nmsPlannedWorkGroupMapper(data ?? []);
     const plannedWorkCount = actualWork.length + upcomingWork.length;
     const sortedPlannedWork = [...actualWork, ...upcomingWork].toSorted(

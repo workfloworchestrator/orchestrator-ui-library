@@ -1,10 +1,11 @@
 import {
     BaseGraphQlResult,
     BaseQueryTypes,
+    GraphqlQueryVariables,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-import { ApiName, Impact } from '@/types';
+import { ApiName, Impact, ServiceTicketListColumns } from '@/types';
 
 const cimNotificationFragment = `
   fragment NotificationFields on Notification {
@@ -40,8 +41,8 @@ query CimNotificationsSubscription($subscriptionId: UUID!, $beginTimestamp: Date
 `;
 
 export const cimAllNotifications = `
-query CimNotifications {
-  notifications {
+query CimNotifications($first: Int!, $after: Int!, $filterBy: [GraphqlFilter!]) {
+  notifications(first: $first, after: $after, filterBy: $filterBy) {
     page {
       ...NotificationFields
     }
@@ -98,9 +99,16 @@ const servicesPlannedWorkApi = orchestratorApi.injectEndpoints({
                 baseQueryType: BaseQueryTypes.graphql,
             },
         }),
-        getAllPlannedWorks: builder.query<NmsPlannedWork[], void>({
-            query: () => ({
+        getAllPlannedWorks: builder.query<
+            NmsPlannedWork[],
+            Pick<
+                GraphqlQueryVariables<ServiceTicketListColumns>,
+                'first' | 'after' | 'filterBy'
+            >
+        >({
+            query: (variables) => ({
                 document: cimAllNotifications + cimNotificationFragment,
+                variables,
             }),
             transformResponse: (response: NotificationsResponse) => {
                 return response.notifications?.page;
