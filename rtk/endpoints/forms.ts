@@ -1,3 +1,5 @@
+import Router from 'next/router';
+
 import {
     BaseQueryTypes,
     orchestratorApi,
@@ -5,9 +7,32 @@ import {
 
 import { CIM_FORMS_ENDPOINT } from '@/constants-surf';
 import { ApiName, EmailServiceTicketPayload } from '@/types';
+import { getStartProcessUserInputs } from '@/utils/startProcessUserInputs';
 
-const surfFormsApi = orchestratorApi.injectEndpoints({
+export const surfFormsApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
+        startProcess: build.mutation<
+            { id: string },
+            { workflowName: string; userInputs: object[] }
+        >({
+            query: ({ workflowName, userInputs }) => ({
+                url: `processes/${workflowName}`,
+                method: 'POST',
+                body: JSON.stringify(
+                    getStartProcessUserInputs(
+                        workflowName,
+                        userInputs,
+                        Router.router?.query.olo_circuit_id,
+                    ),
+                ),
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            }),
+            extraOptions: {
+                baseQueryType: BaseQueryTypes.fetch,
+            },
+        }),
         cimForm: build.mutation<
             EmailServiceTicketPayload,
             { formKey: string; userInputs: object[] }
@@ -26,6 +51,7 @@ const surfFormsApi = orchestratorApi.injectEndpoints({
             },
         }),
     }),
+    overrideExisting: true,
 });
 
 export const { useCimFormMutation } = surfFormsApi;

@@ -2,9 +2,12 @@ import React, { useEffect, useRef } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { PydanticFormControlledElement } from 'pydantic-forms';
+import type { PydanticFormControlledElement } from 'pydantic-forms';
 
 import { WfoReactSelect } from '@orchestrator-ui/orchestrator-ui-components';
+
+const hasValue = (value: unknown) =>
+    value !== undefined && value !== null && value !== '';
 
 export const SurfDropdownField: PydanticFormControlledElement = ({
     pydanticFormField,
@@ -15,33 +18,38 @@ export const SurfDropdownField: PydanticFormControlledElement = ({
     const t = useTranslations('pydanticForms.dropdownField');
     const router = useRouter();
     const { options, id } = pydanticFormField;
-    const placeholder = options ? t('searchPlaceholder') : t('noOptionsText');
-    const hasAppliedQueryValue = useRef(false);
+    const routeValue = router.query[id];
+    const hasDecidedPrefill = useRef(false);
 
-    // This allows an initial value being passed in through the url params.
-    // It is applied once and only when the form has no value for this field yet.
     useEffect(() => {
-        if (hasAppliedQueryValue.current || !router.isReady) {
+        if (hasDecidedPrefill.current || !router.isReady) {
             return;
         }
-        hasAppliedQueryValue.current = true;
-
-        const queryValue = router.query[id];
-        const queryOption =
-            typeof queryValue === 'string'
-                ? options?.find((option) => String(option.value) === queryValue)
-                : undefined;
-
-        if (!value && queryOption) {
-            onChange(queryOption.value);
+        if (hasValue(value) || disabled || typeof routeValue !== 'string') {
+            hasDecidedPrefill.current = true;
+            return;
         }
-    }, [id, onChange, options, router.isReady, router.query, value]);
+        if (!options) {
+            return;
+        }
+
+        hasDecidedPrefill.current = true;
+        const option = options.find(
+            (candidate) => String(candidate.value) === routeValue,
+        );
+        if (option) {
+            onChange(option.value);
+        }
+    }, [disabled, onChange, options, routeValue, router.isReady, value]);
 
     return (
         <WfoReactSelect
             options={options || []}
-            placeholder={placeholder}
-            onChange={onChange}
+            placeholder={options ? t('searchPlaceholder') : t('noOptionsText')}
+            onChange={(nextValue) => {
+                hasDecidedPrefill.current = true;
+                onChange(nextValue);
+            }}
             id={id}
             disabled={disabled}
             value={value}

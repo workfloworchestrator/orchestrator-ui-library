@@ -225,12 +225,12 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                 const { type, schema, format } = field;
                 const hasEnum = Array.isArray(schema?.enum);
                 const hasNestedEnum = Array.isArray(schema?.anyOf?.[0]?.enum);
-                return (
+                const supportsLocalOptions =
                     type === PydanticFormFieldType.STRING &&
                     (format as string) !== SurfFieldFormats.ACCEPT &&
                     (format as string) !== PydanticFormFieldFormat.RADIO &&
-                    (hasEnum || hasNestedEnum)
-                );
+                    (hasEnum || hasNestedEnum);
+                return supportsLocalOptions;
             },
         };
 

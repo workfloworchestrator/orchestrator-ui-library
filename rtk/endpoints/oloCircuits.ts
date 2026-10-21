@@ -1,14 +1,11 @@
 import {
     BaseGraphQlResult,
-    BaseQueryTypes,
     GraphQlResultPage,
     GraphqlQueryVariables,
     WfoGraphqlErrorsMeta,
     handleGraphqlMetaErrors,
     orchestratorApi,
 } from '@orchestrator-ui/orchestrator-ui-components';
-
-import { ApiName } from '@/types';
 
 export const imsOloCircuitList = `
 query ImsOloCircuitList(
@@ -118,10 +115,6 @@ const oloCircuitsApi = orchestratorApi.injectEndpoints({
                     circuits: response.imsOloCircuitList.page,
                     pageInfo: response.imsOloCircuitList.pageInfo || {},
                 };
-            },
-            extraOptions: {
-                baseQueryType: BaseQueryTypes.graphql,
-                apiName: ApiName.GRAPHQL_NMS_API,
             },
         }),
     }),

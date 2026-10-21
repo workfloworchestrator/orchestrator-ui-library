@@ -471,6 +471,11 @@
         "surfWireless": "SURFwireless",
         "fibers": "Glasvezels"
     },
+    "tasks": {
+        "fiberPlannedWork": {
+            "chooseAnotherFiber": "Kies een andere fiber"
+        }
+    },
     "pydanticForms": {
         "contactPersonField": {
             "selectPlaceholder": "Zoek en voeg contactpersoon toe...",

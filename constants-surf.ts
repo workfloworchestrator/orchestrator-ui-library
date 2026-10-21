@@ -46,7 +46,7 @@ export const LIR_PREFIX_START_DATE_FLOAT_MULTIPLIER = 1000;
 export const IP_PREFIX_PRODUCT_TYPE = 'LIR_PREFIX';
 const CREATE_IP_LIR_PREFIX_PATH = 'create_ip_lir_prefix';
 export const LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX = `${PATH_START_NEW_WORKFLOW}/${CREATE_IP_LIR_PREFIX_PATH}?productId=`;
-const FIBER_PLANNED_WORK_TASK_PATH = 'task_fiber_planned_work';
+export const FIBER_PLANNED_WORK_TASK_PATH = 'task_fiber_planned_work';
 export const FIBER_PLANNED_WORK_TASK_OLO_CIRCUIT_ID = `${PATH_START_NEW_TASK}/${FIBER_PLANNED_WORK_TASK_PATH}?olo_circuit_id=`;
 
 // IPAM

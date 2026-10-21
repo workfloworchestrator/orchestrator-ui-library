@@ -476,6 +476,11 @@
         "surfWireless": "SURFwireless",
         "fibers": "Fibers"
     },
+    "tasks": {
+        "fiberPlannedWork": {
+            "chooseAnotherFiber": "Choose another fiber"
+        }
+    },
     "pydanticForms": {
         "contactPersonField": {
             "selectPlaceholder": "Search and add contact person...",
