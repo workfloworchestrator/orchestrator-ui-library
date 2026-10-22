@@ -7,7 +7,7 @@ import {
     useLazyGetImsPortByImsPortQuery,
     useLazyGetImsServiceByImsServiceIdQuery,
 } from '@/rtk';
-import { NmsChassisPort, NmsPortStatuses, NmsServiceStatus } from '@/types';
+import { NmsPortStatuses, NmsServiceStatus } from '@/types';
 
 import { ImsEndpoint, PortResult, UseSurfRealTimePortsProps } from './types';
 
@@ -128,7 +128,7 @@ export const useSurfRealTimePorts = ({
         }
         fetchAllPortsFromEndpoints(endpoints)
             .then((results) => {
-                const allPorts: NmsChassisPort[] = results
+                const allPorts = results
                     .filter((result): result is PortResult => result != null)
                     .map((result) => {
                         const endpoint = endpoints.find(

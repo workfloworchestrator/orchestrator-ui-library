@@ -274,6 +274,10 @@
                     "rxPower": "Rx power",
                     "inTraffic": "In",
                     "outTraffic": "Out",
+                    "corelinkSubscriptionId": "Corelink Subscription ID",
+                    "servicesLoading": "Loading port services...",
+                    "servicesLoadError": "Could not load services for port {port}.",
+                    "retryServices": "Retry",
                     "aggregationPortPowerNotApplicable": "Rx/Tx data not applicable for aggregation ports",
                     "actionsContextMenu": {
                         "notAuthorized": "You are not authorized to perform this action.",

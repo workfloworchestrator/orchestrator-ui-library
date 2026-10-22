@@ -102,6 +102,10 @@ export const SurfChassisPortVlanRangesTable = ({
             getNestedRows: (row) => row.inUseBy,
         });
 
+    if (data && !isLoading && mappedData.length === 0) {
+        return null;
+    }
+
     return (
         <WfoInnerTable
             data={mappedData}

@@ -14,6 +14,9 @@ query PortsForChassis($chassisName: String!) {
     chassis(filter: {name: $chassisName}) {
         id
         ports {
+            rowId
+            rowKind
+            parentRowId
             subscriptionId
             speed
             portId

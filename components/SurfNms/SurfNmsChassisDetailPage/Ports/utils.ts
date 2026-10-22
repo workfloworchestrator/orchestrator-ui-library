@@ -16,6 +16,15 @@ const getTrafficScalarValue = (metric?: GnmiMessage): number | undefined => {
     return Number.isFinite(numValue) ? numValue : undefined;
 };
 
+export const normalizePortName = (name?: string): string => {
+    const normalized = (name ?? '').trim().toLowerCase();
+    const component = normalized.match(
+        /^fpc(\d+):pic(\d+):port(\d+)(?::xcvr\d+)?$/,
+    );
+    if (component) return `${component[1]}/${component[2]}/${component[3]}`;
+    return normalized.replace(/^(?:et|xe|ge|fe)-(?=\d+\/)/, '');
+};
+
 type PortWithStatus<T> = T & { status: NmsPortStatuses };
 
 export function mergePortsWithStatus<T>(
@@ -25,55 +34,46 @@ export function mergePortsWithStatus<T>(
     trafficMetrics: GnmiMessage[] = [],
     getPortKey: (port: T) => string,
 ): PortWithStatus<T>[] {
+    const statusesByInterface = new Map<string, NmsPortStatuses>();
+    const metricByInterface = (metrics: GnmiMessage[], component = false) => {
+        const result = new Map<string, Map<string, GnmiMessage>>();
+        metrics.forEach((metric) => {
+            const key = normalizePortName(
+                component ? metric.component : metric.interface,
+            );
+            if (!key) return;
+            const byType = result.get(key) ?? new Map<string, GnmiMessage>();
+            const previous = byType.get(metric.type);
+            if (!previous || metric.timestamp >= previous.timestamp) {
+                byType.set(metric.type, metric);
+            }
+            result.set(key, byType);
+        });
+        return result;
+    };
+    const statuses = metricByInterface(portStatuses);
+    const power = metricByInterface(powerMetrics, true);
+    const traffic = metricByInterface(trafficMetrics);
+
     return ports.map((port) => {
-        const portKeyLower = getPortKey(port).toLowerCase();
-        const matches = (value: string | undefined) =>
-            value?.toLowerCase().includes(portKeyLower) ?? false;
-
-        const filteredPortStatuses = portStatuses.filter((portStatus) =>
-            matches(portStatus.interface),
-        );
-        const filteredPowerMetrics = powerMetrics.filter((powerMetric) =>
-            matches(powerMetric.component),
-        );
-        const filteredTrafficMetrics = trafficMetrics.filter((trafficMetric) =>
-            matches(trafficMetric.interface),
-        );
-
-        const getByType = <T extends GnmiMessage>(
-            type: string,
-            filteredItems: T[],
-        ): T | undefined => {
-            return filteredItems.find((item) => item.type === type);
-        };
-
-        const latestAdminStatus = getByType(
-            'admin-status',
-            filteredPortStatuses,
-        );
-        const latestOperationalStatus = getByType(
-            'oper-status',
-            filteredPortStatuses,
-        );
-        const latestTxPower = getByType('tx', filteredPowerMetrics);
-        const latestRxPower = getByType('rx', filteredPowerMetrics);
-        const latestInTraffic = getByType('in-octets', filteredTrafficMetrics);
-        const latestOutTraffic = getByType(
-            'out-octets',
-            filteredTrafficMetrics,
-        );
-
-        return {
-            ...port,
-            status: {
-                adminStatus: latestAdminStatus?.value,
-                operationalStatus: latestOperationalStatus?.value,
-                txPower: getMetricNumberValue(latestTxPower),
-                rxPower: getMetricNumberValue(latestRxPower),
-                inTraffic: getTrafficScalarValue(latestInTraffic),
-                outTraffic: getTrafficScalarValue(latestOutTraffic),
-            },
-        };
+        const key = normalizePortName(getPortKey(port));
+        let status = statusesByInterface.get(key);
+        if (!status) {
+            status = {
+                adminStatus: statuses.get(key)?.get('admin-status')?.value,
+                operationalStatus: statuses.get(key)?.get('oper-status')?.value,
+                txPower: getMetricNumberValue(power.get(key)?.get('tx')),
+                rxPower: getMetricNumberValue(power.get(key)?.get('rx')),
+                inTraffic: getTrafficScalarValue(
+                    traffic.get(key)?.get('in-octets'),
+                ),
+                outTraffic: getTrafficScalarValue(
+                    traffic.get(key)?.get('out-octets'),
+                ),
+            };
+            statusesByInterface.set(key, status);
+        }
+        return { ...port, status };
     });
 }
 

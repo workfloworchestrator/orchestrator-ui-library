@@ -127,6 +127,8 @@ export const sortImpactTableColumns = (
 
 type PortTableColumns = NmsCustomerPortTableColumns | NmsPortTableColumns;
 
+export const SUBSCRIPTION_ID_FIELD: keyof PortTableColumns = 'subscriptionId';
+
 export const sortPortListItems = <T extends PortTableColumns>(
     data: T[],
     dataSorting: WfoDataSorting<T>,
@@ -135,6 +137,11 @@ export const sortPortListItems = <T extends PortTableColumns>(
         switch (dataSorting.field) {
             case PORT_FIELD:
                 return portComparator(a.port, b.port, dataSorting.sortOrder);
+            case SUBSCRIPTION_ID_FIELD:
+                return (
+                    defaultComparator(a, b, dataSorting) ||
+                    portComparator(a.port, b.port)
+                );
             default:
                 return defaultComparator(a, b, dataSorting);
         }

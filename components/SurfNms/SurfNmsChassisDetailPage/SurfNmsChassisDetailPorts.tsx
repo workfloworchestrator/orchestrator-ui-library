@@ -3,7 +3,13 @@ import React, { FC, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiButtonEmpty, EuiFlexGroup, EuiSpacer } from '@elastic/eui';
+import {
+    EuiButtonEmpty,
+    EuiCallOut,
+    EuiFlexGroup,
+    EuiSpacer,
+    EuiText,
+} from '@elastic/eui';
 import {
     ColumnType,
     SortOrder,
@@ -16,15 +22,19 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import {
-    ProductType,
     SurfNmsPowerBadgeGroup,
     SurfNmsStatusBadgeGroup,
     SurfNmsTrafficBadgeGroup,
+    WfoInnerTable,
     WfoNestedTable,
     mapNmsPortsToNmsPortTableListItems,
+    mapNmsSubscriptionToNmsVlanListItems,
 } from '@/components';
 import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfAlarmBadgeBell';
-import { mergePortsWithStatus } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
+import {
+    mergePortsWithStatus,
+    normalizePortName,
+} from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
 import { PORT_SPEED_VCG } from '@/constants-surf';
 import { useGnmiWebsocketEnabled } from '@/contexts';
 import {
@@ -32,12 +42,14 @@ import {
     useStreamPortStatus,
     useStreamTrafficByInterface,
 } from '@/rtk/endpoints/gnmiWebsocket';
+import { useVlansForPortSubscriptions } from '@/rtk/endpoints/vlanRangesForPort';
 import {
     NmsChassisPort,
+    NmsChassisPortRowKind,
     NmsPortTableColumns,
     ZabbixAlarmsColumns,
 } from '@/types';
-import { sortPortListItems } from '@/utils';
+import { SUBSCRIPTION_ID_FIELD, sortPortListItems } from '@/utils';
 
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
@@ -60,6 +72,25 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const router = useRouter();
     const gnmiWebsocketEnabled = useGnmiWebsocketEnabled();
 
+    const servicePortSubscriptionIds = useMemo(
+        () => [
+            ...new Set(
+                ports.flatMap((port) =>
+                    port.rowKind === NmsChassisPortRowKind.PORT &&
+                    port.subscriptionId
+                        ? [port.subscriptionId]
+                        : [],
+                ),
+            ),
+        ],
+        [ports],
+    );
+    const {
+        portVlans,
+        isLoading: servicesLoading,
+        retry,
+    } = useVlansForPortSubscriptions(servicePortSubscriptionIds);
+
     const chassisName = useMemo(() => {
         if (!router.isReady) return '';
         const value = router.query.chassisNameQuery;
@@ -67,11 +98,17 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     }, [router.isReady, router.query.chassisNameQuery]);
 
     const interfaces = useMemo(
-        () => (ports ?? []).map((port) => port.name),
+        () => [
+            ...new Set(
+                (ports ?? [])
+                    .map((port) => normalizePortName(port.name))
+                    .filter(Boolean),
+            ),
+        ],
         [ports],
     );
 
-    const portsCount = useMemo(() => ports.length, [ports]);
+    const portsCount = interfaces.length;
 
     const shouldSubscribe = router.isReady && !!chassisName && portsCount > 0;
 
@@ -104,7 +141,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<NmsPortTableColumns>
     >({
-        field: 'port',
+        field: SUBSCRIPTION_ID_FIELD,
         sortOrder: SortOrder.ASC,
     });
 
@@ -112,7 +149,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         port: {
             columnType: ColumnType.DATA,
             label: t('port'),
-            width: '60px',
+            width: '95px',
             isFilterable: false,
             isSortable: true,
         },
@@ -179,9 +216,13 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         subscriptionId: {
             columnType: ColumnType.DATA,
             label: t('subscriptionId'),
-            width: '105px',
+            width: '150px',
+            isSortable: true,
             renderData: (value) => value && <WfoFirstPartUUID UUID={value} />,
-            renderTooltip: (value) => value ?? '',
+            renderTooltip: (value, row) =>
+                row.rowKind === NmsChassisPortRowKind.CORELINK_MEMBER
+                    ? `${t('corelinkSubscriptionId')}: ${value ?? ''}`
+                    : (value ?? ''),
         },
         description: {
             columnType: ColumnType.DATA,
@@ -191,8 +232,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             isSortable: false,
             renderData: (value, record) => {
                 const isLinkMember =
-                    record.productType === ProductType.CORELINK &&
-                    record.speed !== PORT_SPEED_VCG;
+                    record.rowKind === NmsChassisPortRowKind.CORELINK_MEMBER;
                 return (
                     <SurfPortDescription
                         description={value}
@@ -243,6 +283,20 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
         (port) => port.port,
     );
 
+    const memberColumns: WfoTableColumnConfig<NmsPortTableColumns> = {
+        expandButton: {
+            columnType: ColumnType.CONTROL,
+            renderControl: () => null,
+        },
+        port: columns.port,
+        alarmSeverity: columns.alarmSeverity,
+        ...(gnmiWebsocketEnabled && { status: columns.status }),
+        subscriptionId: columns.subscriptionId,
+        description: columns.description,
+        speed: columns.speed,
+        patch: columns.patch,
+    };
+
     const startExport = () => {
         const portsStringified: StringifyObject<
             Partial<NmsPortTableColumns>
@@ -292,23 +346,96 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
             <EuiSpacer size="xs" />
 
+            {servicesLoading && (
+                <EuiText size="s" role="status">
+                    <p>{t('servicesLoading')}</p>
+                </EuiText>
+            )}
+            {portsWithStatuses
+                .filter(
+                    (row) =>
+                        row.rowKind === NmsChassisPortRowKind.PORT &&
+                        row.subscriptionId &&
+                        portVlans[row.subscriptionId]?.isError,
+                )
+                .map((row) => (
+                    <React.Fragment key={row.rowId}>
+                        <EuiCallOut
+                            color="danger"
+                            iconType="alert"
+                            title={t('servicesLoadError', { port: row.port })}
+                        >
+                            <EuiButtonEmpty
+                                onClick={() =>
+                                    row.subscriptionId &&
+                                    retry(row.subscriptionId)
+                                }
+                            >
+                                {t('retryServices')}
+                            </EuiButtonEmpty>
+                        </EuiCallOut>
+                        <EuiSpacer size="s" />
+                    </React.Fragment>
+                ))}
+
             <WfoNestedTable
                 data={portsWithStatuses}
                 columnConfig={columns}
-                canExpandPredicate={(row) => !!row.subscriptionId}
+                canExpandPredicate={(row) =>
+                    row.rowKind === NmsChassisPortRowKind.AGGREGATE
+                        ? portsWithStatuses.some(
+                              (member) => member.parentRowId === row.rowId,
+                          )
+                        : row.rowKind === NmsChassisPortRowKind.PORT &&
+                          !!row.subscriptionId &&
+                          mapNmsSubscriptionToNmsVlanListItems(
+                              portVlans[row.subscriptionId]?.data,
+                          ).length > 0
+                }
                 isLoading={isFetching}
-                uniqueRowId="port"
+                uniqueRowId="rowId"
                 dataSorting={[dataSorting]}
                 onUpdateDataSorting={(currentSort) => {
                     setDataSorting(currentSort);
                 }}
             >
                 {(row) =>
-                    row.subscriptionId && (
-                        <SurfChassisPortVlanRangesTable
-                            key={row.port}
-                            subscriptionId={row.subscriptionId}
+                    row.rowKind === NmsChassisPortRowKind.AGGREGATE ? (
+                        <WfoInnerTable
+                            data={portsWithStatuses.filter(
+                                (member) => member.parentRowId === row.rowId,
+                            )}
+                            columnConfig={{
+                                ...memberColumns,
+                                port: {
+                                    ...columns.port,
+                                    columnType: ColumnType.DATA,
+                                    label: t('port'),
+                                    isSortable: false,
+                                    renderTooltip: (value) => value,
+                                },
+                                description: {
+                                    ...columns.description,
+                                    columnType: ColumnType.DATA,
+                                    label: t('description'),
+                                    width: '100%',
+                                },
+                                subscriptionId: {
+                                    ...columns.subscriptionId,
+                                    columnType: ColumnType.DATA,
+                                    label: t('corelinkSubscriptionId'),
+                                    isSortable: false,
+                                },
+                            }}
+                            isLoading={isFetching}
                         />
+                    ) : (
+                        row.subscriptionId && (
+                            <SurfChassisPortVlanRangesTable
+                                key={row.rowId}
+                                subscriptionId={row.subscriptionId}
+                            />
+                        )
                     )
                 }
             </WfoNestedTable>

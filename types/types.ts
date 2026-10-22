@@ -579,7 +579,16 @@ export type NmsNodeChassis = {
     };
 };
 
+export enum NmsChassisPortRowKind {
+    AGGREGATE = 'AGGREGATE',
+    CORELINK_MEMBER = 'CORELINK_MEMBER',
+    PORT = 'PORT',
+}
+
 export type NmsChassisPort = {
+    rowId: string;
+    rowKind: NmsChassisPortRowKind;
+    parentRowId: string | null;
     subscriptionId: string | null;
     status: NmsPortStatuses;
     speed: string | null;
@@ -611,6 +620,9 @@ export enum NmsPortDetailType {
 }
 
 export type NmsPortTableColumns = {
+    rowId: string;
+    rowKind: NmsChassisPortRowKind;
+    parentRowId: string | null;
     subscriptionId: string | null;
     port: string;
     alarmSeverity?: string;

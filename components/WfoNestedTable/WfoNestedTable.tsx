@@ -56,7 +56,7 @@ export const WfoNestedTable = <T extends object>({
         const dataRow: T | undefined = data.find(
             (row) => row[uniqueRowId] === groupName,
         );
-        if (dataRow) {
+        if (dataRow && canExpandPredicate(dataRow)) {
             accumulator[groupName] = children(dataRow);
         }
 

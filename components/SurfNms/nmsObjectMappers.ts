@@ -59,6 +59,9 @@ export const mapNmsPortsToNmsPortTableListItems = (
     ports: NmsChassisPort[],
 ): NmsPortTableColumns[] =>
     ports.map((port) => ({
+        rowId: port.rowId,
+        rowKind: port.rowKind,
+        parentRowId: port.parentRowId,
         subscriptionId: port.subscriptionId,
         port: port.name ?? '',
         status: port.status ?? {
