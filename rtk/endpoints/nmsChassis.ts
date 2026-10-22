@@ -64,6 +64,7 @@ query ChassisInMaintenanceMode {
       description
       ... on NodeSubscription {
         node {
+          nsoDeviceId
           maintenanceMode
         }
       }

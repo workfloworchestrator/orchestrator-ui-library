@@ -4,8 +4,8 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import { EuiCallOut, EuiFlexGroup, EuiFlexItem, EuiSpacer } from '@elastic/eui';
-import { PATH_SUBSCRIPTIONS } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { PATH_NMS_CHASSIS } from '@/constants-surf';
 import { useGetChassisInMaintenanceModeQuery } from '@/rtk/endpoints/nmsChassis';
 
 export const SurfNmsChassisInMaintenanceModeList = () => {
@@ -27,10 +27,10 @@ export const SurfNmsChassisInMaintenanceModeList = () => {
             >
                 <EuiFlexGroup gutterSize="xs" direction="column">
                     {chassisInMaintenanceMode.map(
-                        ({ subscriptionId, description }) => (
+                        ({ subscriptionId, description, node }) => (
                             <EuiFlexItem grow={false} key={subscriptionId}>
                                 <Link
-                                    href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}
+                                    href={`${PATH_NMS_CHASSIS}/${node.nsoDeviceId}`}
                                 >
                                     {description}
                                 </Link>
