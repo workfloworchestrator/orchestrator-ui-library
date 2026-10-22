@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { useRouter } from 'next/router';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
@@ -25,8 +25,13 @@ export const SurfIpPrefixField: PydanticFormControlledElement = ({
 
     const [prefixValue, setPrefixValue] = useState<string>(initialValue ?? '');
 
+    const previousValueRef = useRef<string>(prefixValue);
+
     useEffect(() => {
-        onChange(prefixValue);
+        if (prefixValue !== previousValueRef.current) {
+            previousValueRef.current = prefixValue;
+            onChange(prefixValue);
+        }
     }, [onChange, prefixValue]);
 
     return (
