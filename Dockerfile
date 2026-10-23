@@ -65,7 +65,7 @@ CMD ["node", "server.js"]
 # NOTE this step only works in the Gitlab pipeline
 # It does not work in Okteto because the pre-built npm
 # artifacts are not available.
-FROM gcr.io/distroless/nodejs24-debian12 AS prod
+FROM gcr.io/distroless/nodejs24-debian13 AS prod
 
 LABEL maintainer="SURFnet Automation <automation-nw@surf.nl>"
 
