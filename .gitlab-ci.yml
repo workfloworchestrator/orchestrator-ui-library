@@ -8,6 +8,8 @@ stages:
 
 include:
   - project: netdev/automation/projects/build-container
+    file: gitlab-pipelines/base-workflow-rules.yml
+  - project: netdev/automation/projects/build-container
     file: gitlab-jobs/before_script-setup-docker.yml
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/pre-build-define-env-vars.yml
