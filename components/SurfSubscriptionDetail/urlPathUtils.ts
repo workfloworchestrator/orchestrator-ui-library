@@ -36,7 +36,7 @@ export const getGrafanaPath = (
         subscription.product.tag !== 'MSC'
     ) {
         if (subscription.product.productType === ProductType.NODE) {
-            return `d/000000020/?&var-Hostname=${nsoDeviceId}.dcn.surf.net`;
+            return `d/fejny1hlx7chsc/juniper-device-health-service-laag?var-DEVICE=${nsoDeviceId}.dcn.surf.net`;
         }
         return `d/aejnug1xf2yv4c/customer-traffic-per-subscription?orgId=1&from=now-24h&to=now&timezone=browser&var-SUBSCRIPTIONID=${subscription.subscriptionId}`;
     }
