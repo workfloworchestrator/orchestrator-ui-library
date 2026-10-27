@@ -19,7 +19,8 @@ import {
     useSearchQuery,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
-const MAINTENANCE_MODE_CEL = 'maintenance_mode == true';
+const MAINTENANCE_MODE_CEL =
+    'subscription.product.tag == "cl" && maintenance_mode == true';
 
 // Elasticsearch equivalent of `subscription.status == "active" && MAINTENANCE_MODE_CEL`.
 // This is what the subscriptions list page sends after the user lands there via the
@@ -28,6 +29,7 @@ const activeCorelinksInMaintenanceFilter = {
     bool: {
         must: [
             { term: { 'subscription.status': 'active' } },
+            { term: { 'subscription.product.tag': 'cl' } },
             { term: { maintenance_mode: true } },
         ],
     },
