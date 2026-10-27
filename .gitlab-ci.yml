@@ -7,6 +7,7 @@ stages:
   - deploy
 
 include:
+  - template: Jobs/SAST.gitlab-ci.yml
   - project: netdev/automation/projects/build-container
     file: gitlab-pipelines/base-workflow-rules.yml
   - project: netdev/automation/projects/build-container

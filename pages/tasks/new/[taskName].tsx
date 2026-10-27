@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { SWRConfig } from 'swr';
 
@@ -14,7 +12,6 @@ import { getSelectedOloCircuitId } from '@/utils/startProcessUserInputs';
 
 const StartTaskPage = () => {
     const router = useRouter();
-    const t = useTranslations('tasks.fiberPlannedWork');
     const { taskName, olo_circuit_id } = router.query;
 
     if (!router.isReady) {
@@ -30,13 +27,6 @@ const StartTaskPage = () => {
                     key={`${taskName}:${circuitId ?? ''}`}
                     value={{ provider: () => new Map() }}
                 >
-                    {circuitId !== undefined && (
-                        <p>
-                            <Link href={`/tasks/new/${taskName}`}>
-                                {t('chooseAnotherFiber')}
-                            </Link>
-                        </p>
-                    )}
                     <WfoStartProcessPage isTask={true} processName={taskName} />
                 </SWRConfig>
             );

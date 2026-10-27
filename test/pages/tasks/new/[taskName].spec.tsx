@@ -12,7 +12,6 @@ const mockRouter = {
 };
 
 jest.mock('next/router', () => ({ useRouter: () => mockRouter }));
-jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 jest.mock('../../../../rtk/endpoints/forms', () => ({}));
 jest.mock('@orchestrator-ui/orchestrator-ui-components', () => ({
     WfoStartProcessPage: function FormPage() {
@@ -48,25 +47,18 @@ describe('starting a fiber planned work task', () => {
     it('loads a fresh form when switching selected circuits or choosing another fiber', async () => {
         const { rerender } = render(<StartTaskPage />);
         await screen.findByText('Circuit 42');
+        expect(screen.queryByRole('link')).toBeNull();
 
         mockRouter.query.olo_circuit_id = '84';
         rerender(<StartTaskPage />);
 
         expect(screen.queryByText('Circuit 42')).toBeNull();
         await screen.findByText('Circuit 84');
-        expect(
-            screen
-                .getByRole('link', { name: 'chooseAnotherFiber' })
-                .getAttribute('href'),
-        ).toBe('/tasks/new/task_fiber_planned_work');
 
         delete mockRouter.query.olo_circuit_id;
         rerender(<StartTaskPage />);
 
         expect(screen.queryByText('Circuit 84')).toBeNull();
         await screen.findByText('Choose a circuit');
-        expect(
-            screen.queryByRole('link', { name: 'chooseAnotherFiber' }),
-        ).toBeNull();
     });
 });

@@ -480,11 +480,6 @@
         "surfWireless": "SURFwireless",
         "fibers": "Fibers"
     },
-    "tasks": {
-        "fiberPlannedWork": {
-            "chooseAnotherFiber": "Choose another fiber"
-        }
-    },
     "pydanticForms": {
         "contactPersonField": {
             "selectPlaceholder": "Search and add contact person...",
@@ -492,6 +487,7 @@
             "customOptionText": "as a new contact person"
         },
         "dropdownField": {
+            "changeSelection": "Change selection",
             "searchPlaceholder": "Search and select value...",
             "noOptionsText": "No options available"
         },
