@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import { useRouter } from 'next/router';
 import type { PydanticFormControlledElement } from 'pydantic-forms';
@@ -8,6 +8,9 @@ import {
     getFormFieldsBaseStyle,
     useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
+
+const isNonEmptyString = (param: unknown): param is string =>
+    typeof param === 'string' && param !== '';
 
 export const SurfIpPrefixField: PydanticFormControlledElement = ({
     onChange,
@@ -20,19 +23,23 @@ export const SurfIpPrefixField: PydanticFormControlledElement = ({
     );
     const router = useRouter();
     const { prefix, prefixlen } = router.query;
-    const initialValue =
-        prefix && prefixlen && !value ? `${prefix}/${prefixlen}` : value;
+    const hasUserEdited = useRef(false);
 
-    const [prefixValue, setPrefixValue] = useState<string>(initialValue ?? '');
-
-    const previousValueRef = useRef<string>(prefixValue);
-
+    // We need this useEffect to make sure its form knows about this data (since it comes from the
+    // browser, and was not initially provided to/by the form).
+    // This effect runs before the form's own mount effect, which resets the form to its initial values
+    // and wipes the prefill. Retrying while the value is empty (until the user edits) restores it.
+    //
+    // TODO: Check if we can put the URL value in the form's default values (then we don't need this hook)
     useEffect(() => {
-        if (prefixValue !== previousValueRef.current) {
-            previousValueRef.current = prefixValue;
-            onChange(prefixValue);
+        if (hasUserEdited.current || !router.isReady || value) {
+            return;
         }
-    }, [onChange, prefixValue]);
+
+        if (isNonEmptyString(prefix) && isNonEmptyString(prefixlen)) {
+            onChange(`${prefix}/${prefixlen}`);
+        }
+    }, [onChange, prefix, prefixlen, router.isReady, value]);
 
     return (
         <EuiFieldText
@@ -40,9 +47,10 @@ export const SurfIpPrefixField: PydanticFormControlledElement = ({
             css={formFieldBaseStyle}
             disabled={disabled}
             onChange={(e) => {
-                setPrefixValue(e.target.value);
+                hasUserEdited.current = true;
+                onChange(e.target.value || undefined);
             }}
-            value={prefixValue ?? ''}
+            value={value ?? ''}
             fullWidth
         />
     );
