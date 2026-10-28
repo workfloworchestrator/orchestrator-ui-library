@@ -83,3 +83,23 @@ export const getCommonFormFieldStyles = ({ theme }: WfoThemeHelpers) => {
         formRowStyle,
     };
 };
+
+export const SURF_FIELD_HELP_TEXT_CLASS = 'surfFieldHelpText';
+
+// Forms with help text reserve an extra line below every input to keep inputs aligned
+export const getSurfFieldHelpTextStyles = ({ theme }: WfoThemeHelpers) =>
+    css({
+        [`form:has(.${SURF_FIELD_HELP_TEXT_CLASS}) .euiFormRow`]: {
+            paddingBottom: `calc(${theme.base * 3}px + ${theme.size.xs})`,
+        },
+        [`.euiFormRow .${SURF_FIELD_HELP_TEXT_CLASS}`]: {
+            position: 'absolute',
+            insetInline: 0,
+            bottom: theme.base * 2,
+            paddingTop: theme.size.xs,
+            lineHeight: `${theme.base}px`,
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+        },
+    });

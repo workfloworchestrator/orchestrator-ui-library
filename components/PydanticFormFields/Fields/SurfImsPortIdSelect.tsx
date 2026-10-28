@@ -35,18 +35,11 @@ interface ImsPortIdProps {
 }
 
 const imsPortIdFieldStyling = css`
+    /* Same column gap as the pydantic-forms grid, so both selects are as wide as a half width field */
     section.node-port {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-
-        div.node-select {
-            width: 50%;
-        }
-        div.port-select {
-            width: 50%;
-            padding-left: 5px;
-        }
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1rem;
     }
 `;
 

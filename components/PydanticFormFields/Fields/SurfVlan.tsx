@@ -5,11 +5,17 @@ import type { PydanticFormControlledElement } from 'pydantic-forms';
 import { getFormFieldIdWithPath, useGetForm } from 'pydantic-forms';
 
 import { EuiFieldText, EuiText } from '@elastic/eui';
+import { Global } from '@emotion/react';
+import { useWithOrchestratorTheme } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useVlansByServicePortQuery } from '@/rtk/endpoints/formFields';
 
 import { useIsTaggedPort } from '../hooks/useIsTaggedPort';
 import { getUniformsProps } from './helper';
+import {
+    SURF_FIELD_HELP_TEXT_CLASS,
+    getSurfFieldHelpTextStyles,
+} from './styles';
 
 export type VlanRange = [number, number];
 
@@ -26,6 +32,7 @@ export const SurfVlan: PydanticFormControlledElement = ({
 }) => {
     const t = useTranslations();
     const reactHookForm = useGetForm();
+    const helpTextStyles = useWithOrchestratorTheme(getSurfFieldHelpTextStyles);
     const uniformProps = getUniformsProps<VlanProps>(pydanticFormField);
 
     const subscriptionFieldName =
@@ -103,8 +110,11 @@ export const SurfVlan: PydanticFormControlledElement = ({
         }
     };
 
+    const helpMessage = getHelpMessage();
+
     return (
         <>
+            <Global styles={helpTextStyles} />
             <EuiFieldText
                 data-testid={pydanticFormField.id}
                 isLoading={isFetching}
@@ -115,11 +125,15 @@ export const SurfVlan: PydanticFormControlledElement = ({
                 type="text"
                 value={value ?? ''}
             />
-            {
-                <EuiText size="xs" css={{ padding: '4px 2px' }}>
-                    {getHelpMessage()}
+            {helpMessage && (
+                <EuiText
+                    size="xs"
+                    className={SURF_FIELD_HELP_TEXT_CLASS}
+                    title={helpMessage}
+                >
+                    {helpMessage}
                 </EuiText>
-            }
+            )}
         </>
     );
 };
