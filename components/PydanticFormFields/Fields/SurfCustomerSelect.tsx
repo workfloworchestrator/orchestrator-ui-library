@@ -22,7 +22,9 @@ export const SurfCustomerSelect: PydanticFormControlledElement = ({
 
     const options = customerOptions
         ? customerOptions.map((customer) => ({
-              label: customer.fullname,
+              label: customer.shortcode
+                  ? `${customer.shortcode} - ${customer.fullname}`
+                  : customer.fullname,
               value: customer.customerId,
           }))
         : initialCustomerId
