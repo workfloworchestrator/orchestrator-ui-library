@@ -84,6 +84,35 @@ export const getCommonFormFieldStyles = ({ theme }: WfoThemeHelpers) => {
     };
 };
 
+export const getLabelListStyles = ({ theme }: WfoThemeHelpers) => {
+    const containerStyle = css({
+        border: `thin solid ${theme.colors.textSubdued}`,
+        padding: theme.size.m,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.size.xs,
+    });
+
+    const rowStyle = css({
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: theme.size.s,
+    });
+
+    const removedRowStyle = css({
+        '.euiText': {
+            textDecoration: 'line-through',
+        },
+    });
+
+    return {
+        containerStyle,
+        rowStyle,
+        removedRowStyle,
+    };
+};
+
 export const SURF_FIELD_HELP_TEXT_CLASS = 'surfFieldHelpText';
 
 // Forms with help text reserve an extra line below every input to keep inputs aligned

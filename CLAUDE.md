@@ -108,6 +108,54 @@ import { IpPrefixSubscription } from '@/types';
 - Enums and types: PascalCase
 - Constants: UPPER_SNAKE_CASE
 
+### Descriptive Variable and Function Names
+
+Name everything after the domain concept it represents. Do not use generic,
+short, or abbreviated names. A reader should know what a variable holds without
+looking at where it was assigned.
+
+**No abbreviations or single letters**, including in arrow-function callbacks:
+
+| Avoid                     | Use instead                               |
+| ------------------------- | ----------------------------------------- |
+| `kvp`                     | `keyValuePair`                            |
+| `pb`                      | `productBlock`                            |
+| `c`, `x`, `v`             | `customer`, `prefixLengthOffset`, `field` |
+| `obj`, `res`, `val`, `el` | the name of what it actually is           |
+| `idx`, `i` (non-loop)     | `portIndex`, `rowIndex`                   |
+
+**Avoid generic names when a specific one exists.** `item`, `data`, `value`,
+`list`, `result`, `object`, and `entry` are too vague on their own. Qualify them
+with the concept:
+
+- `items` → `listItems`; `.map((item) => …)` → `.map((listItem) => …)`
+- `data` → `subscriptionData`, `portStatusData`
+- `result` → `filteredCustomers`, `sortedPorts`
+
+Keep callback parameters consistent with the collection's name. For example,
+`ports.map((port) => …)`, `productBlocks.filter((productBlock) => …)`,
+`customers.find((customer) => …)`.
+
+**Function names start with a verb** that describes what they do. The codebase
+uses these prefixes:
+
+- `get*`: derive or look up a value (`getPortStatusColor`)
+- `map*`, `to*`, `transform*`: convert one shape to another
+  (`mapProductBlocksToPorts`, `toStringArray`)
+- `format*`: produce display strings
+- `render*`: return JSX inside a component (`renderListItem`)
+- `handle*`: event handlers defined in a component (`handleSubmit`)
+- `on*`: callback props passed into a component (`onChange`, `onRemove`)
+
+Name the object of the verb too: `removeListItem`, not `remove`;
+`restoreListItem`, not `restore`.
+
+**Booleans** use `is`, `has`, `should`, or `show` prefixes: `isRemoved`,
+`hasSubscriptions`, `shouldRefetch`, `showDetails`.
+
+Some older code still uses short names like `pb` and `c`. Don't copy them into
+new code. Rename them when you are already editing the surrounding lines.
+
 ### Component Patterns
 
 - Functional components with `FC<Props>` typing

@@ -20,6 +20,7 @@ import {
     SurfImsPortIdSelect,
     SurfIpNetworkField,
     SurfIpPrefixField,
+    SurfLabelList,
     SurfLocationSelect,
     SurfOptGroup,
     SurfRfoLabel,
@@ -300,6 +301,20 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             validator: zodValidationPresets.integer,
         };
 
+        const labelListMatcher: PydanticComponentMatcher = {
+            id: 'labelList',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfLabelList,
+            },
+            matcher: ({ type, arrayItem }) => {
+                return (
+                    type === PydanticFormFieldType.ARRAY &&
+                    arrayItem?.format === PydanticFormFieldFormat.LABEL
+                );
+            },
+        };
+
         const booleanToggle: PydanticComponentMatcher = {
             id: 'booleanToggle',
             ElementMatch: {
@@ -331,6 +346,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             acceptField,
             asPrepend,
             booleanToggle,
+            labelListMatcher,
             ...wfoMatchers,
         ];
     };

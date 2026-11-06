@@ -492,6 +492,11 @@
         "acceptField": {
             "accept": "Ik ga akkoord"
         },
+        "labelListField": {
+            "noItemsAvailable": "Geen items beschikbaar",
+            "remove": "{item} verwijderen",
+            "undoRemove": "Verwijderen van {item} ongedaan maken"
+        },
         "splitPrefix": {
             "loadingPrefixes": "Prefixes laden...",
             "selectPrefix": "Selecteer een prefix..."

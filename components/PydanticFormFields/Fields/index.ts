@@ -15,3 +15,4 @@ export * from './SurfIpNetworkField';
 export * from './SurfAcceptField';
 export * from './SurfContactEmailPhoneField';
 export * from './SurfBooleanToggleField';
+export * from './SurfLabelList';

@@ -497,6 +497,11 @@
         "acceptField": {
             "accept": "I accept"
         },
+        "labelListField": {
+            "noItemsAvailable": "No items available",
+            "remove": "Remove {item}",
+            "undoRemove": "Undo removing {item}"
+        },
         "splitPrefix": {
             "loadingPrefixes": "Loading prefixes...",
             "selectPrefix": "Select prefix..."

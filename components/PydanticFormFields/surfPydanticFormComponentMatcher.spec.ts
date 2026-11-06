@@ -1,4 +1,8 @@
-import { PydanticFormField, PydanticFormFieldType } from 'pydantic-forms';
+import {
+    PydanticFormField,
+    PydanticFormFieldFormat,
+    PydanticFormFieldType,
+} from 'pydantic-forms';
 
 import { surfPydanticFormComponentMatcherExtender } from './surfPydanticFormComponentMatcher';
 
@@ -36,6 +40,34 @@ describe('dropdown field matcher', () => {
         } as PydanticFormField;
 
         const matches = dropdownMatcher?.matcher(field);
+
+        expect(matches).toBe(false);
+    });
+});
+
+const labelListMatcher = surfPydanticFormComponentMatcherExtender([]).find(
+    ({ id }) => id === 'labelList',
+);
+
+describe('label list matcher', () => {
+    it('matches arrays of labels', () => {
+        const field = {
+            type: PydanticFormFieldType.ARRAY,
+            arrayItem: { format: PydanticFormFieldFormat.LABEL },
+        } as PydanticFormField;
+
+        const matches = labelListMatcher?.matcher(field);
+
+        expect(matches).toBe(true);
+    });
+
+    it('leaves arrays of other fields to the array matcher', () => {
+        const field = {
+            type: PydanticFormFieldType.ARRAY,
+            arrayItem: { format: PydanticFormFieldFormat.DEFAULT },
+        } as PydanticFormField;
+
+        const matches = labelListMatcher?.matcher(field);
 
         expect(matches).toBe(false);
     });
