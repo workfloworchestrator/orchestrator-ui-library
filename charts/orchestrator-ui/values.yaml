@@ -4,6 +4,14 @@
 
 replicaCount: 1
 
+podDisruptionBudget:
+  # This chart has no historic PodDisruptionBudget, so it is only rendered when enabled is true.
+  enabled: false
+  # Used unless maxUnavailable is set.
+  minAvailable: 1
+  # When set, rendered instead of minAvailable.
+  maxUnavailable: null
+
 image:
   repository: git.ia.surf.nl:5050/netdev/automation/projects/orchestrator-ui/main
   tag: latest
