@@ -40,8 +40,6 @@ import {
     PATH_WIRELESS,
 } from '@/constants-surf';
 
-const PATH_SEARCH = '/search';
-
 const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_SERVICE_TICKETS, PolicyResourceSurf.SERVICE_TICKETS],
     [PATH_NMS_FIBERS, PolicyResourceSurf.FIBERS],
@@ -262,19 +260,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_LIR_PREFIXES}
                     translationString="lirPrefixes"
                     isSelected={router.pathname === PATH_LIR_PREFIXES}
-                />
-            ),
-        },
-        {
-            name: 'Search',
-            id: 'ai-search',
-            isSelected: router.pathname === PATH_SEARCH,
-            href: PATH_SEARCH,
-            renderItem: () => (
-                <WfoMenuItemLink
-                    path={PATH_SEARCH}
-                    translationString="Search (Beta)"
-                    isSelected={router.pathname === PATH_SEARCH}
                 />
             ),
         },
