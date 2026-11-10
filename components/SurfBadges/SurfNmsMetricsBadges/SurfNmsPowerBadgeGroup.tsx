@@ -23,11 +23,8 @@ export const SurfNmsPowerBadgeGroup: FC<PowerBadgesProps> = ({
             <MetricBadgeWrapper size={size}>
                 <SurfNmsPowerBadge
                     power={rxPower}
-                    isLoading={
-                        !notApplicableMessage &&
-                        powerLoading &&
-                        rxPower === undefined
-                    }
+                    isLoading={powerLoading && rxPower === undefined}
+                    isNotApplicable={!!notApplicableMessage}
                     label={PowerLabel.RxPower}
                     customTooltipContent={notApplicableMessage}
                     size={size}
@@ -36,11 +33,8 @@ export const SurfNmsPowerBadgeGroup: FC<PowerBadgesProps> = ({
             <MetricBadgeWrapper size={size}>
                 <SurfNmsPowerBadge
                     power={txPower}
-                    isLoading={
-                        !notApplicableMessage &&
-                        powerLoading &&
-                        txPower === undefined
-                    }
+                    isLoading={powerLoading && txPower === undefined}
+                    isNotApplicable={!!notApplicableMessage}
                     label={PowerLabel.TxPower}
                     customTooltipContent={notApplicableMessage}
                     size={size}

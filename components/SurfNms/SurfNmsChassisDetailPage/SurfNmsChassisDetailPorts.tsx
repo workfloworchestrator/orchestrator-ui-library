@@ -32,6 +32,7 @@ import {
 } from '@/components';
 import { SurfAlarmBadgeBell } from '@/components/SurfNms/SurfNmsChassisDetailPage/Alarms/SurfAlarmBadgeBell';
 import {
+    isAggregationPort,
     mergePortsWithStatus,
     normalizePortName,
 } from '@/components/SurfNms/SurfNmsChassisDetailPage/Ports/utils';
@@ -120,10 +121,14 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
 
     const statusesLoading = shouldSubscribe && statusesFetching;
 
+    // Aggregation ports have no Rx/Tx, so it is not requested for them
+    const powerInterfaces = stableInterfaces.filter(
+        (portInterface) => !isAggregationPort(portInterface),
+    );
     const { data: powerMetrics = [], isFetching: powerFetching } =
         useStreamPhysicalChannel(
-            stableInterfaces,
-            portsCount,
+            powerInterfaces,
+            powerInterfaces.length,
             stableChassisName,
         );
 
@@ -199,7 +204,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
                             rxPower={rxPower}
                             powerLoading={powerLoading}
                             notApplicableMessage={
-                                row.port.toLowerCase().startsWith('ae')
+                                isAggregationPort(row.port)
                                     ? t('aggregationPortPowerNotApplicable')
                                     : undefined
                             }

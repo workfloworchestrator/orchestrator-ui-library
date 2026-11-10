@@ -1,7 +1,25 @@
 import type { GnmiMessage } from '@/rtk/endpoints/gnmiWebsocket';
 import { NmsServiceStatus } from '@/types';
 
-import { mergePortsWithStatus, normalizePortName } from './utils';
+import {
+    isAggregationPort,
+    mergePortsWithStatus,
+    normalizePortName,
+} from './utils';
+
+describe('isAggregationPort', () => {
+    it.each([
+        ['AE20', true],
+        ['ae0', true],
+        [' Ae21 ', true],
+        ['0/1/0', false],
+        ['et-0/1/0', false],
+        ['IRB', false],
+        ['', false],
+    ])('treats %p as aggregation port: %p', (portName, expected) => {
+        expect(isAggregationPort(portName)).toBe(expected);
+    });
+});
 
 describe('normalizePortName', () => {
     it.each([

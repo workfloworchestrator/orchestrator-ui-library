@@ -37,9 +37,31 @@ Object.assign(global, {
 });
 const { Headers, Response } = jest.requireActual('undici');
 
+const mockRouter: {
+    isReady: boolean;
+    query: Record<string, string>;
+    locale: string;
+} = { isReady: false, query: {}, locale: 'en-GB' };
 jest.mock('next/router', () => ({
-    useRouter: () => ({ isReady: false, query: {}, locale: 'en-GB' }),
+    useRouter: () => mockRouter,
 }));
+
+// Records which interfaces Rx/Tx power is requested for
+const mockPowerStreamInterfaces: string[][] = [];
+jest.mock('../../../rtk/endpoints/gnmiWebsocket', () => {
+    const actual = jest.requireActual<
+        typeof import('@/rtk/endpoints/gnmiWebsocket')
+    >('../../../rtk/endpoints/gnmiWebsocket');
+    return {
+        ...actual,
+        useStreamPhysicalChannel: (
+            ...args: Parameters<typeof actual.useStreamPhysicalChannel>
+        ) => {
+            mockPowerStreamInterfaces.push(args[0]);
+            return actual.useStreamPhysicalChannel(...args);
+        },
+    };
+});
 jest.mock('next-auth/react', () => ({ getSession: async () => null }));
 
 const messages = merge({}, libraryMessages, appMessages);
@@ -345,6 +367,34 @@ describe('chassis port expansion', () => {
             screen.queryByRole('button', { name: 'Expand' }),
         ).not.toBeInTheDocument();
         expect(screen.getAllByRole('table')).toHaveLength(1);
+        unmount();
+        store.dispatch(orchestratorApi.util.resetApiState());
+    });
+});
+
+describe('chassis port Rx/Tx streaming', () => {
+    beforeEach(() => {
+        global.Headers = Headers;
+        global.fetch = jest.fn().mockReturnValue(new Promise(() => {}));
+        mockRouter.isReady = true;
+        mockRouter.query = { chassisNameQuery: 'bd014a-jnx-01' };
+        mockPowerStreamInterfaces.length = 0;
+    });
+
+    afterEach(() => {
+        mockRouter.isReady = false;
+        mockRouter.query = {};
+    });
+
+    it('does not request Rx/Tx for aggregation ports', () => {
+        const { store, unmount } = renderPorts([
+            servicePort,
+            aggregate,
+            member,
+        ]);
+
+        expect(mockPowerStreamInterfaces).toContainEqual(['1/2/8', '1/2/9']);
+        expect(mockPowerStreamInterfaces.flat()).not.toContain('ae20');
         unmount();
         store.dispatch(orchestratorApi.util.resetApiState());
     });

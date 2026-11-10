@@ -25,6 +25,9 @@ export const normalizePortName = (name?: string): string => {
     return normalized.replace(/^(?:et|xe|ge|fe)-(?=\d+\/)/, '');
 };
 
+export const isAggregationPort = (portName: string): boolean =>
+    portName.trim().toLowerCase().startsWith('ae');
+
 type PortWithStatus<T> = T & { status: NmsPortStatuses };
 
 export function mergePortsWithStatus<T>(

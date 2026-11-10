@@ -31,6 +31,7 @@ export type SurfNmsPowerBadgeProps = {
     power?: number;
     size?: WfoBadgeProps['size'];
     isLoading?: boolean;
+    isNotApplicable?: boolean;
     label?: PowerLabel;
     customTooltipContent?: string;
 };
@@ -39,6 +40,7 @@ export const SurfNmsPowerBadge: FC<SurfNmsPowerBadgeProps> = ({
     power,
     size,
     isLoading,
+    isNotApplicable,
     label,
     customTooltipContent,
 }) => {
@@ -49,7 +51,8 @@ export const SurfNmsPowerBadge: FC<SurfNmsPowerBadgeProps> = ({
     const t = useTranslations('nms.chassis.detail.ports');
 
     const timeoutReached = useLoadingTimeout();
-    const spinnerVisible = (!power && !timeoutReached) || isLoading;
+    const spinnerVisible =
+        !isNotApplicable && ((!power && !timeoutReached) || isLoading);
 
     const isNA = power === undefined;
     const formattedPowerValue = formatPowerBadgeValue(power);
