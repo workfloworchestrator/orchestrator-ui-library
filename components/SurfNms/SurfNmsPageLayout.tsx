@@ -84,7 +84,17 @@ export const SurfNmsPageLayout = ({
                     ))}
             </WfoTabs>
             <EuiSpacer size="xxl" />
-            {children}
+            <div
+                css={{
+                    // Hide the search info icon next to the table search field. Remove when the
+                    // library drops the icon. Do not match on data-icon-type: EuiIcon only sets it
+                    // on the first (uncached) load, so it is missing after client-side navigation.
+                    '.euiFlexItem:has(.euiFieldSearch) + .euiFlexItem:has(> .euiButtonIcon)':
+                        { display: 'none' },
+                }}
+            >
+                {children}
+            </div>
         </>
     );
 };
