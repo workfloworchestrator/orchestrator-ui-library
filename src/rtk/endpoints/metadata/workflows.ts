@@ -1,7 +1,15 @@
 import { METADATA_WORKFLOWS_ENDPOINT } from '@/configuration';
 import { BaseQueryTypes, orchestratorApi } from '@/rtk';
 import {
+  GraphqlSearchEdge,
+  GraphqlSearchPayload,
+  GraphqlSearchResponse,
+  getSearchVariables,
+  toSelection,
+} from '@/rtk/graphqlSearch';
+import {
   BaseGraphQlResult,
+  CacheTagType,
   GraphqlQueryVariables,
   MetadataDescriptionParams,
   WorkflowDefinition,
@@ -61,6 +69,42 @@ query MetadataWorkflows(
 }
 `;
 
+// Selected next to the requested columns: workflowId identifies the row, and products is not a search path
+// (it is only requested when its column is visible)
+const getWorkflowNodeSelection = (fields: string[], includeProducts: boolean) =>
+  ['workflowId', ...(includeProducts ? ['products { tag }'] : []), ...fields.map(toSelection)].join('\n');
+
+export const getWorkflowListSearchQuery = (fields: string[], includeProducts: boolean) => `
+query MetadataWorkflowListSearch(
+    $first: Int!
+    $after: Int!
+    $search: ResourceSearchInput
+) {
+    workflows(
+        first: $first
+        after: $after
+        search: $search
+    ) {
+        searchEdges {
+            score
+            matchingFields {
+                text
+                path
+                highlightIndices
+            }
+            node {
+                ${getWorkflowNodeSelection(fields, includeProducts)}
+            }
+        }
+        pageInfo {
+            totalItems
+            hasNextPage
+        }
+        nextPageCursor
+    }
+}
+`;
+
 export type WorkflowsDescriptionQueryVariables = {
   workflowName: string;
 };
@@ -70,6 +114,18 @@ export type WorkflowsDescriptionResponse = Pick<WorkflowDefinition, 'name' | 'de
 export type WorkflowsResponse = {
   workflows: WorkflowDefinition[];
 } & BaseGraphQlResult;
+
+// Only the selected columns are present in a hit
+export type WorkflowSearchNode = Pick<WorkflowDefinition, 'workflowId'>
+  & Partial<Omit<WorkflowDefinition, 'workflowId' | 'products'>> & {
+    products?: Pick<WorkflowDefinition['products'][number], 'tag'>[];
+  };
+
+export type WorkflowSearchEdge = GraphqlSearchEdge<WorkflowSearchNode>;
+
+export type WorkflowListSearchResponse = GraphqlSearchResponse<WorkflowSearchNode>;
+
+export type WorkflowListSearchPayload = GraphqlSearchPayload & { includeProducts: boolean };
 
 const workflowsApi = orchestratorApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -91,6 +147,14 @@ const workflowsApi = orchestratorApi.injectEndpoints({
           pageInfo,
         };
       },
+    }),
+    getWorkflowListSearch: builder.query<WorkflowListSearchResponse, WorkflowListSearchPayload>({
+      query: (payload) => ({
+        document: getWorkflowListSearchQuery(payload.columns, payload.includeProducts),
+        variables: getSearchVariables(payload),
+      }),
+      transformResponse: ({ workflows }: { workflows: WorkflowListSearchResponse }) => workflows,
+      providesTags: [CacheTagType.scheduledTasks],
     }),
     getDescriptionForWorkflowName: builder.query<WorkflowsDescriptionResponse, WorkflowsDescriptionQueryVariables>({
       query: (variables) => ({
@@ -119,7 +183,12 @@ const workflowsApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const { useGetWorkflowsQuery, useLazyGetWorkflowsQuery, useGetDescriptionForWorkflowNameQuery } = workflowsApi;
+export const {
+  useGetWorkflowsQuery,
+  useLazyGetWorkflowsQuery,
+  useGetWorkflowListSearchQuery,
+  useGetDescriptionForWorkflowNameQuery,
+} = workflowsApi;
 
 const workflowsRestApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({
