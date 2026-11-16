@@ -1,10 +1,11 @@
-import React, { FC } from 'react';
+import React, { FC, useMemo } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import { EuiSideNavItemType } from '@elastic/eui';
 import {
+    OrchestratorConfigContext,
     PATH_METADATA,
     PATH_METADATA_PRODUCTS,
     PATH_METADATA_PRODUCT_BLOCKS,
@@ -23,6 +24,7 @@ import {
     createSideNavDivider,
     menuItemIsAllowed,
     toOptionalArrayEntries,
+    useGetOrchestratorConfig,
     usePolicy,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
@@ -393,9 +395,23 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
         ),
     ];
 
+    // WfoPageTemplate shows the agent chat popup to everyone once orchestratorAgentUrl is set, with no policy check
+    // of its own. Withholding the URL from people the policy doesn't grant the agent to is what hides it for them.
+    const orchestratorConfig = useGetOrchestratorConfig();
+    const mayUseAgentChat = isAllowed(PolicyResourceSurf.AGENT_CHAT);
+    const pageOrchestratorConfig = useMemo(
+        () =>
+            mayUseAgentChat
+                ? orchestratorConfig
+                : { ...orchestratorConfig, orchestratorAgentUrl: undefined },
+        [orchestratorConfig, mayUseAgentChat],
+    );
+
     return (
-        <WfoPageTemplate {...props} overrideMenuItems={getMenuItems}>
-            {props.children}
-        </WfoPageTemplate>
+        <OrchestratorConfigContext.Provider value={pageOrchestratorConfig}>
+            <WfoPageTemplate {...props} overrideMenuItems={getMenuItems}>
+                {props.children}
+            </WfoPageTemplate>
+        </OrchestratorConfigContext.Provider>
     );
 };

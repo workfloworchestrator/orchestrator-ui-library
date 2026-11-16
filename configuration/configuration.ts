@@ -27,6 +27,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         AO_STACK_STATUS_URL,
         START_WORKFLOW_FILTERS,
         PYDANTIC_FORMS_LEGACY_NULL_HANDLING,
+        ORCHESTRATOR_AGENT_URL,
     } = getEnvironmentVariables([
         'USE_THEME_TOGGLE',
         'ENVIRONMENT_NAME',
@@ -47,6 +48,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         'AO_STACK_STATUS_URL',
         'START_WORKFLOW_FILTERS',
         'PYDANTIC_FORMS_LEGACY_NULL_HANDLING',
+        'ORCHESTRATOR_AGENT_URL',
     ]);
 
     const graphqlEndpointCore = `${ORCHESTRATOR_GRAPHQL_HOST}${ORCHESTRATOR_GRAPHQL_PATH}`;
@@ -78,6 +80,8 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         startWorkflowFilters,
         pydanticFormsLegacyNullHandling:
             PYDANTIC_FORMS_LEGACY_NULL_HANDLING?.toLowerCase() === 'true',
+        // An empty value must not reach the library: any string there shows the agent chat popup.
+        orchestratorAgentUrl: ORCHESTRATOR_AGENT_URL?.trim() || undefined,
     };
 };
 

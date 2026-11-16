@@ -10,7 +10,14 @@ import {
     useWfoSession,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
 import { useGetSurfConfig } from '@/contexts';
+
+// Resources that stay closed when the policy cannot decide. Everything else falls back to allowed, but the agent
+// chat is meant for a few groups only, and a policy bundle that fails to load must not hand it to everyone.
+const DENIED_WITHOUT_POLICY: ReadonlySet<string> = new Set([
+    PolicyResourceSurf.AGENT_CHAT,
+]);
 
 export type WfoAuthWithPolicyProps = {
     children: ReactNode;
@@ -111,7 +118,7 @@ export const SurfAuthWithPolicy: FC<WfoAuthWithPolicyProps> = ({
 
         // By default the handler allows everything when session is null or when
         // the policy is not available (failed or not loaded)
-        return true;
+        return !DENIED_WITHOUT_POLICY.has(resource ?? routerPath);
     };
 
     if (

@@ -8,4 +8,5 @@ export enum PolicyResourceSurf {
     SUBSCRIPTIONS = '/orchestrator/subscriptions/',
     SETTINGS = '/orchestrator/settings/',
     METADATA = '/orchestrator/metadata/',
+    AGENT_CHAT = '/orchestrator/agent/',
 }
