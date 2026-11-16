@@ -2,35 +2,19 @@ import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import {
-    EuiButtonEmpty,
-    EuiButtonIcon,
-    EuiFlexGroup,
-    EuiFlexItem,
-    EuiFocusTrap,
-    EuiOverlayMask,
-    EuiPanel,
-    EuiPortal,
-    EuiText,
-    EuiToolTip,
-} from '@elastic/eui';
+import { EuiButtonEmpty, EuiText, EuiToolTip } from '@elastic/eui';
 import {
     ColumnType,
     WfoBadge,
     WfoCheckmarkCircleFill,
     WfoTableColumnConfig,
-    WfoViewList,
     WfoXCircleFill,
-    getWfoTableStyles,
     useOrchestratorTheme,
-    useWithOrchestratorTheme,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { SurfImpactLevelBadge } from '@/components/SurfBadges/SurfImpactLevelBadge';
 import { getImpactTableExpandedRowData } from '@/components/SurfServiceTickets/SurfServiceTicketDetailPage/utils';
-import { WfoTdFullWidth } from '@/components/WfoNestedTable';
 import { WfoInnerTable } from '@/components/WfoNestedTable/WfoInnerTable';
-import { getWfoNestedTableStyles } from '@/components/WfoNestedTable/styles';
 import { SERVICE_TICKET_POLLING_INTERVAL } from '@/constants-surf';
 import { useGetAppSettingsQuery } from '@/rtk/endpoints/appSettings';
 import { useGetTicketDetailQuery } from '@/rtk/endpoints/ticketDetail';
@@ -41,7 +25,6 @@ import {
 } from '@/types';
 
 import { SurfCustomersContactsModal } from './SurfCustomersContactsModal';
-import { SurfImsCircuitsTable } from './SurfImsCircuitsTable';
 
 interface WfoImpactTableExpandedRowProps {
     impactedObjectIndex: number;
@@ -56,15 +39,9 @@ export const SurfImpactTableExpandedRow = ({
         'cim.serviceTickets.detail.tabDetails.general.subscriptionImpactCustomerTable',
     );
     const { theme } = useOrchestratorTheme();
-    const { rowStyle, expandedRowStyle, cellStyle } =
-        useWithOrchestratorTheme(getWfoTableStyles);
-    const { firstColumnLeftMarginStyle } = useWithOrchestratorTheme(
-        getWfoNestedTableStyles,
-    );
 
     const [isContactsModalOpen, setIsContactsModalOpen] =
         useState<CustomerWithContacts>();
-    const [isImsModalOpen, setIsImsModalOpen] = useState<boolean | undefined>();
 
     const { data: cimSettings } = useGetAppSettingsQuery();
     const defaultSendingLevel = cimSettings
@@ -78,7 +55,6 @@ export const SurfImpactTableExpandedRow = ({
         { pollingInterval: SERVICE_TICKET_POLLING_INTERVAL },
     );
     const impactedObject = serviceTicket!.impacted_objects[impactedObjectIndex];
-    const imsCircuts = impactedObject.ims_circuits;
 
     const impactCustomerTableData = getImpactTableExpandedRowData(
         impactedObject,
@@ -199,29 +175,6 @@ export const SurfImpactTableExpandedRow = ({
         setIsContactsModalOpen(undefined);
     };
 
-    const handleCloseImsModal = () => {
-        setIsImsModalOpen(undefined);
-    };
-
-    const handleOpenImsModal = () => {
-        setIsImsModalOpen(true);
-    };
-
-    const ShowImsInformationButton = () => (
-        <EuiButtonEmpty size="s" onClick={handleOpenImsModal}>
-            <EuiFlexGroup gutterSize="s" alignItems="center">
-                <EuiFlexItem>
-                    <WfoViewList color={theme.colors.primary} />
-                </EuiFlexItem>
-                <EuiFlexItem>
-                    <EuiText size="s" color={theme.colors.primary}>
-                        <b>{t('showImsServiceInformation')}</b>
-                    </EuiText>
-                </EuiFlexItem>
-            </EuiFlexGroup>
-        </EuiButtonEmpty>
-    );
-
     return (
         cimSettings && (
             <>
@@ -229,55 +182,11 @@ export const SurfImpactTableExpandedRow = ({
                     data={impactCustomerTableData.expandedRowData}
                     columnConfig={columns}
                 />
-                <tr css={[rowStyle, expandedRowStyle]}>
-                    <WfoTdFullWidth
-                        css={[cellStyle, firstColumnLeftMarginStyle]}
-                    >
-                        <ShowImsInformationButton />
-                    </WfoTdFullWidth>
-                </tr>
                 {isContactsModalOpen && (
                     <SurfCustomersContactsModal
                         customerWithContacts={isContactsModalOpen}
                         handleClose={handleCloseContactsModal}
                     />
-                )}
-                {isImsModalOpen && (
-                    <EuiPortal>
-                        <EuiOverlayMask>
-                            <EuiFocusTrap onClickOutside={handleCloseImsModal}>
-                                <EuiPanel
-                                    hasBorder={false}
-                                    css={{ marginInline: '10vw' }}
-                                >
-                                    <EuiFlexGroup justifyContent="spaceBetween">
-                                        <EuiText
-                                            size="s"
-                                            css={{ marginLeft: theme.size.m }}
-                                        >
-                                            <b>
-                                                {t('imsInformationModalTitle')}
-                                            </b>
-                                        </EuiText>
-                                        <EuiButtonIcon
-                                            iconType="cross"
-                                            onClick={handleCloseImsModal}
-                                            onKeyDown={handleCloseImsModal}
-                                            color="text"
-                                            css={{
-                                                float: 'right',
-                                                marginBottom: theme.size.m,
-                                            }}
-                                            aria-label={t('close')}
-                                        />
-                                    </EuiFlexGroup>
-                                    <SurfImsCircuitsTable
-                                        imsCircuits={imsCircuts}
-                                    />
-                                </EuiPanel>
-                            </EuiFocusTrap>
-                        </EuiOverlayMask>
-                    </EuiPortal>
                 )}
             </>
         )
