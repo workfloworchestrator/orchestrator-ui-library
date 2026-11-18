@@ -9,28 +9,45 @@ ARG RANDOM_STRING_FORCE_REBUILD
 
 ####################################
 ### IMAGE FOR OKTETO - BASED ON SPECIFIC COMMIT IN ORCHESTRATOR-UI-LIBRARY
-### with commit-sha of ui-library as a build variable
-FROM builder AS dev
+### with commit-sha (or branch/tag) of ui-library as a build variable.
+### Same layout as use-local-orchestrator-ui-components.sh: the library is cloned
+### into ./orchestrator-ui-components and the app depends on it via file:
+FROM builder AS dev-build-stage
 
-RUN apk update && apk add git
+RUN apk add --no-cache git && corepack enable
 
-WORKDIR /usr/src/app
+WORKDIR /app
 ARG COMMIT_SHA
 
-RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.git \
-    && cd orchestrator-ui-library \
+RUN test -n "${COMMIT_SHA}" || (echo "Build arg COMMIT_SHA (library commit) is required" >&2 && exit 1)
+
+RUN git clone https://github.com/workfloworchestrator/orchestrator-ui-library.git orchestrator-ui-components \
+    && cd orchestrator-ui-components \
     && git checkout ${COMMIT_SHA} && git log -1
 
-WORKDIR /usr/src/app/orchestrator-ui-library
-COPY package.json package-lock.json ./apps/wfo-ui-surf/
-RUN npm ci
+# Build before installing in the app: pnpm links the files that exist at install time.
+RUN cd orchestrator-ui-components && pnpm install --frozen-lockfile && pnpm run build
 
-COPY . ./apps/wfo-ui-surf
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm pkg set "dependencies.@orchestrator-ui/orchestrator-ui-components=file:./orchestrator-ui-components" \
+    && pnpm install --no-frozen-lockfile
 
-RUN npm run build
+# .dockerignore excludes orchestrator-ui-components/, so the clone above is kept.
+# This restores the original package.json, which does not matter for the build.
+COPY . .
 
+RUN pnpm run build
+
+FROM ${IMAGE_PREFIX}node:24-alpine AS dev
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=dev-build-stage /app/.next/standalone /app
+COPY --from=dev-build-stage /app/.next/static /app/.next/static
+COPY --from=dev-build-stage /app/public /app/public
+
+WORKDIR /app
 EXPOSE 3000
-CMD cd apps/wfo-ui-surf && npm start
+CMD ["node", "server.js"]
 
 ####################################
 ### Okteto image - Builder

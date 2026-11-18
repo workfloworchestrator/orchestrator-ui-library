@@ -4,7 +4,7 @@ build:
     dockerfile: Dockerfile
     target: dev
     args:
-      COMMIT_SHA: ${COMMIT_UI_LIBRARY}
+      COMMIT_SHA: ${COMMIT_UI_LIBRARY:-main}
       RANDOM_STRING_FORCE_REBUILD: ${RANDOM_STRING_FORCE_REBUILD}
 
 deploy:
