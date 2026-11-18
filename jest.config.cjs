@@ -1,4 +1,3 @@
-const base = require('@orchestrator-ui/jest-config/jest-base.config.js');
 const nextJest = require('next/jest');
 
 const createJestConfig = nextJest({
@@ -9,8 +8,16 @@ const createJestConfig = nextJest({
 // The entry for "uuid" in the moduleNameMapper can be removed when EUI updates the dependency version to 9.0.0 or higher.
 // https://github.com/uuidjs/uuid/blob/main/CHANGELOG.md#900-2022-09-05
 const customJestConfig = {
-    ...base,
     displayName: 'Wfo-UI Tests',
+    resetMocks: true,
+    testEnvironment: 'jsdom',
+    transform: {
+        '^.+\\.tsx?$': 'babel-jest',
+        '^.+\\.jsx?$': 'babel-jest',
+    },
+    setupFilesAfterEnv: ['@testing-library/jest-dom'],
+    moduleDirectories: ['node_modules'],
+    moduleFileExtensions: ['js', 'jsx', 'json', 'ts', 'tsx'],
     moduleNameMapper: { '^uuid$': 'uuid' },
     collectCoverage: true,
     collectCoverageFrom: [
@@ -22,7 +29,12 @@ const customJestConfig = {
     ],
     coverageReporters: ['cobertura'],
     coverageDirectory: 'coverage/tests-chrome/',
-    testPathIgnorePatterns: ['smoke-tests/'],
+    testPathIgnorePatterns: [
+        '/node_modules/',
+        'smoke-tests/',
+        // Optional local checkout of the component library, see use-local-orchestrator-ui-components.sh
+        '<rootDir>/orchestrator-ui-components/',
+    ],
     reporters: [
         'default',
         [
@@ -36,12 +48,16 @@ const customJestConfig = {
 };
 
 // next/jest only allows appending to transformIgnorePatterns, and Jest skips a
-// file if any pattern matches. So build one pattern that lets through both the
-// ESM-only deps from the shared base config and our own ESM-only dependencies.
+// file if any pattern matches. So replace the list with one pattern that lets
+// through all dependencies that ship ESM-only builds and must be transformed to
+// CommonJS before Jest can require them.
 module.exports = async () => {
     const config = await createJestConfig(customJestConfig)();
 
     const esmDependencies = [
+        // pnpm stores packages in node_modules/.pnpm/<name>@<version>/node_modules/<name>. Let the
+        // pattern skip past .pnpm, so the package name after the last node_modules decides.
+        '\\.pnpm',
         'next-intl',
         'use-intl',
         'intl-messageformat',

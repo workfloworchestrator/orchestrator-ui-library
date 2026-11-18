@@ -1,24 +1,24 @@
 # SURF Readme v2.
 
-Current node version: `v21.6.1`
+Current node version: see `.nvmrc`
+
+The package manager is **pnpm** (the lockfile is `pnpm-lock.yaml`). The version is pinned in the
+`packageManager` field of `package.json`; run `corepack enable` to use it automatically.
 
 ## Smoke tests
 
 See [smoke-tests](docs/smoke-tests.md) documentation.
 
-## Updating library version in package-lock.json.
+## Updating the component library
 
-Since the version of dependency `@orchestrator-ui/orchestrator-ui-components` is `*` for proper usage in our Turborepo, we still need to update package-lock.json to make the build command build the app with the latest library version.
-After publishing a new version to npm, the current repository need to be manually updated.
-
-Note: the command below can only be executed when the app is not part of the monorepo setup.
+If there is a new version of `@orchestrator-ui/orchestrator-ui-components` updating to the latest version adds the
+new features and fixes automatically in most cases.
 
 ```bash
-npm update @orchestrator-ui/orchestrator-ui-components
-npm update @orchestrator-ui/eslint-config-custom
-npm update @orchestrator-ui/jest-config
-npm update @orchestrator-ui/tsconfig
+pnpm update @orchestrator-ui/orchestrator-ui-components
 ```
+
+Or use `./update-orchestrator-ui-components.sh`.
 
 ## Releasing to Development
 
@@ -52,9 +52,9 @@ git push --follow-tags
 
 Instructions to get started with development on orchestrator-ui.
 
-- Clone this repository and run `npm install`
+- Clone this repository and run `pnpm install`
 - Copy `.env.example` to `.env` and follow the instructions at the top of the file to configure it for the right environment
-- Run `npm run dev` to start the development server on port 3001
+- Run `pnpm dev` to start the development server on port 3001
 
 Key environment variable groups:
 
@@ -66,29 +66,33 @@ Key environment variable groups:
 | Auth             | `OAUTH2_ACTIVE`, `OAUTH2_CLIENT_ID/SECRET`, `OPA_PUBLIC_BUNDLE_URL` | Keycloak + OPA            |
 | Sentry           | `SENTRY_DSN_URL`, `SENTRY_ENVIRONMENT`                              | Error monitoring          |
 
-## Start development on the app and library
+## Developing with a local component library
 
-Instructions to get started with development on orchestrator-ui and orchestrator-ui-library at the same time.
-
-- Clone the https://github.com/workfloworchestrator/orchestrator-ui-library repository somewhere on your machine
-- From it's README, follow the "install and run" steps until the submodules have been initialized and updated, then stop and continue here
-
-Now we'll setup the orchestrator-ui as an app within the library.
-Commands are to be executed from the orchestrator-ui-library repository root, unless specified otherwise.
+By default the app installs the component library from npm. To work on the
+library and the app together, run:
 
 ```sh
-cd apps/
-git clone git@git.ia.surfsara.nl:netdev/automation/projects/orchestrator-ui.git wfo-ui-surf
-cp wfo-ui-surf/.env.example wfo-ui-surf/.env
-cd ..
-nvm use v21
-npm install
+./use-local-orchestrator-ui-components.sh
 ```
 
-- Read the instructions at the top of `apps/wfo-ui-surf/.env` to configure it for the right environment
-- Run `npm run dev:surf`
-- Navigate to http://localhost:3001 and wait for the initial compile to finish
-- If anything doesn't work, check your console for `wfo-ui:dev: Warning: Missing required environment variables:` warnings.
+This clones the [orchestrator-ui-library](https://github.com/workfloworchestrator/orchestrator-ui-library)
+into `./orchestrator-ui-components` when it is not
+there yet, builds it, and points the dependency in `package.json` to
+`file:./orchestrator-ui-components`. It then runs `pnpm run dev` inside
+`./orchestrator-ui-components` to rebuild the library on changes.
 
-Now you can, for example, edit library components in `./packages/orchestrator-ui-components/src/components` and see the effect in your browser.
-If the changes don't show, double check that `./apps/wfo-ui-surf/package.json` has `"@orchestrator-ui/orchestrator-ui-components": "*"` (and not a specific version pin).
+pnpm hardlinks the library into `node_modules`, and on Linux inotify does not
+report writes done through the other path of a hardlink. The script therefore
+runs `tsup --watch` with an `--onSuccess` command that replaces the files in the
+installed copy with fresh ones after every rebuild, so `next dev` notices it.
+
+Changes to the library are now picked up by your local app. Changes in the
+`orchestrator-ui-library` folder are pointed at the https://github.com/workfloworchestrator/orchestrator-ui-library/
+repository and can be offered as a pull request there.
+
+The changes to `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml`
+must not be committed. To go back to the npm release:
+
+```sh
+git checkout package.json pnpm-lock.yaml pnpm-workspace.yaml && pnpm install
+```

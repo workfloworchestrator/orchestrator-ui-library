@@ -34,17 +34,20 @@ CMD cd apps/wfo-ui-surf && npm start
 
 ####################################
 ### Okteto image - Builder
-# NOTE For Okteto (or other builds) we run npm build in Docker
+# NOTE For Okteto (or other builds) we run pnpm build in Docker
 FROM builder AS npm-build-stage
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# Use the pnpm version pinned in package.json's "packageManager" field
+RUN corepack enable
+
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
-RUN npm run build
+RUN pnpm run build
 
 ####################################
 ### IMAGE FOR OKTETO - BASED ON LATEST PUBLISHED VERSION ON NPM

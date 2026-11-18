@@ -23,6 +23,7 @@ dist/
 
 # debug
 npm-debug.log*
+pnpm-debug.log*
 
 # local env files
 .env
@@ -43,6 +44,7 @@ npm-debug.log*
 
 # typescript
 tsconfig.tsbuildinfo
+next-env.d.ts
 
 # Sentry Config File
 .env.sentry-build-plugin
@@ -50,3 +52,9 @@ tsconfig.tsbuildinfo
 # playwright artifacts
 **/playwright-report/
 **/test-results/
+
+# Local component library version
+/orchestrator-ui-components
+
+# pnpm store used as cache in the GitLab CI test job
+/.pnpm-store

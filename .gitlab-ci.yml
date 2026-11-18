@@ -17,8 +17,6 @@ include:
   - project: netdev/automation/projects/build-container
     file: gitlab-jobs/test-validate-chart.yml
   - project: netdev/automation/projects/build-container
-    file: gitlab-jobs/test-test-node-app.yml
-  - project: netdev/automation/projects/build-container
     file: gitlab-jobs/build-build-chart.yml
   - project: netdev/automation/projects/developer-toolkit
     file: templates/gitlab/trigger-okteto-build.yml
@@ -50,8 +48,10 @@ build app:
     - echo TRACING_ENABLED=\"$TRACING_ENABLED\"
     - echo CI=\"$CI\"
     # Build
-    - npm ci
-    - npm run build
+    # Use the pnpm version pinned in package.json's "packageManager" field
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm run build
   variables:
     APP_NAME: "${APP_NAME}"
     APP_VERSION: "${APP_VERSION}"
@@ -97,45 +97,25 @@ build image:
     - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_BRANCH == "cicd-dev"
 
-.smoke tests:
+# Replaces the shared build-container job gitlab-jobs/test-test-node-app.yml,
+# which runs `npm ci` and therefore needs a package-lock.json. This app uses pnpm.
+test app:
+  image: ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/node:24.21-slim
   stage: test
-  allow_failure: true
-  needs:
-    - job: "define build vars"
-      artifacts: true
-    - job: "build image"
-  image: mcr.microsoft.com/playwright:v1.49.1-noble
-  services:
-    - name: ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/docker:dind
-      alias: docker
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    PLAYWRIGHT_HTML_OPEN: never
-    SELENIUM_REMOTE_URL: http://docker:4444
-    BASE_URL: http://orchestrator-ui:3000
-    DOCKER_IMAGE: "${CI_APPLICATION_REPOSITORY}:${CI_APPLICATION_TAG}"
-  before_script:
-    - apt-get update && apt-get install -y docker.io curl
-    - mkdir -p ~/.docker/cli-plugins/
-    - curl -SL https://github.com/docker/compose/releases/download/v2.24.0/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
-    - chmod +x ~/.docker/cli-plugins/docker-compose
-    - docker compose version
-    - echo "$CI_JOB_TOKEN" | docker login "$CI_REGISTRY" -u gitlab-ci-token --password-stdin
-  script:
-    - cd smoke-tests
-    - echo "Run Docker compose with $DOCKER_IMAGE"
-    - docker compose -f docker-compose-ci.yml up -d
-    - npm install
-    - npx playwright install
-    - npx playwright test tests/ --workers=1 --reporter=html
-  artifacts:
-    when: always
+  needs: []
+  before_script: []
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
     paths:
-      - smoke-tests/playwright-report/         # HTML report
-      - smoke-tests/test-results/              # Traces, screenshots, videos
-    expire_in: 5 days
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
-    - if: $CI_COMMIT_TAG
-    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push"
-    - if: $CI_COMMIT_BRANCH == "cicd-dev"
+      - .pnpm-store
+  script:
+    # Use the pnpm version pinned in package.json's "packageManager" field
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+    - pnpm tsc
+    - pnpm lint
+    - pnpm prettier
+    - pnpm test

@@ -7,8 +7,9 @@ subscriptions, service tickets, workflows, tasks, and NMS (Network Management
 System) resources. Built on top of the open-source `orchestrator-ui-library`
 monorepo from workfloworchestrator.
 
-This repo is a standalone app but can also run as an app inside the
-`orchestrator-ui-library` Turborepo (cloned into `apps/wfo-ui-surf`).
+The component library comes from npm. For parallel development,
+`use-local-orchestrator-ui-components.sh` swaps in a local checkout of the
+library (see Library Integration).
 
 Source: GitLab at `git.ia.surfsara.nl:netdev/automation/projects/orchestrator-ui`
 
@@ -24,8 +25,8 @@ Source: GitLab at `git.ia.surfsara.nl:netdev/automation/projects/orchestrator-ui
 | Auth             | next-auth v4 + Open Policy Agent (OPA) WASM          |
 | i18n             | next-intl v3 (en-GB, nl-NL)                          |
 | Error monitoring | Sentry (`@sentry/nextjs`)                            |
-| Package manager  | npm                                                  |
-| Node version     | 22 (Dockerfile), 21.6.1 (README)                     |
+| Package manager  | pnpm (version pinned in `packageManager`)            |
+| Node version     | 24 (`.nvmrc`, Dockerfile)                            |
 
 ## Project Structure
 
@@ -62,17 +63,27 @@ font/                   Custom font files (Inter)
 ## Development Commands
 
 ```bash
-npm run dev             # Start dev server on port 3001
-npm run build           # Production build
-npm run start           # Run production build
-npm run tsc             # TypeScript type check (no emit)
-npm run lint            # ESLint
-npm run prettier        # Prettier check
-npm run prettier-fix    # Prettier auto-fix
-npm test                # Jest unit tests
+pnpm install            # Install dependencies (lockfile: pnpm-lock.yaml)
+pnpm dev                # Start dev server on port 3001
+pnpm build              # Production build
+pnpm start              # Run production build
+pnpm tsc                # TypeScript type check (no emit)
+pnpm lint               # ESLint
+pnpm prettier           # Prettier check
+pnpm prettier-fix       # Prettier auto-fix
+pnpm test               # Jest unit tests
 ```
 
-Pre-commit hook (Husky) runs in order: tsc -> lint -> prettier -> test.
+Pre-commit hook (Husky) runs in order: local-library check -> tsc -> lint ->
+prettier -> test.
+
+pnpm does not hoist transitive dependencies: every package that the code
+imports must be listed in `package.json`. Shared versions (`catalog:`) and
+overrides live in `pnpm-workspace.yaml`.
+
+ESLint, Jest and TypeScript configuration is local (`eslint.config.mjs`,
+`jest.config.cjs`, `tsconfig.json`); there are no `@orchestrator-ui/*` config
+packages.
 
 ## Code Conventions
 
@@ -242,9 +253,9 @@ areas (e.g., `lirPrefixes.*`, `nms.*`, `serviceTickets.*`, `common.*`).
 ### Unit Tests (Jest)
 
 - File pattern: `*.spec.ts` / `*.spec.tsx`
-- Config: `jest.config.cjs` (extends `@orchestrator-ui/jest-config`)
+- Config: `jest.config.cjs`
 - Coverage directories: `utils/`, `types/`, `pages/`, `configuration/`, `components/`
-- Run: `npm test`
+- Run: `pnpm test`
 
 ### E2E / Smoke Tests (Playwright)
 
@@ -276,21 +287,18 @@ Orchestration: Helm charts in `charts/`, Okteto for dev namespaces.
 
 ## Library Integration
 
-The app depends on `@orchestrator-ui/orchestrator-ui-components` (version `*`
-in package.json for Turborepo compatibility).
+The app depends on `@orchestrator-ui/orchestrator-ui-components`, pinned to a
+specific version in package.json.
 
-After the library publishes a new version to npm, update this app:
+After the library publishes a new version to npm, update this app with
+`./update-orchestrator-ui-components.sh`.
 
-```bash
-npm update @orchestrator-ui/orchestrator-ui-components
-npm update @orchestrator-ui/eslint-config-custom
-npm update @orchestrator-ui/jest-config
-npm update @orchestrator-ui/tsconfig
-```
-
-For parallel development with the library, clone this repo into the
-`apps/wfo-ui-surf` directory of the orchestrator-ui-library repo and run
-`npm run dev:surf` from the library root.
+For parallel development with the library, run
+`./use-local-orchestrator-ui-components.sh`. It clones the library into
+`./orchestrator-ui-components` (gitignored), points the dependency to
+`file:./orchestrator-ui-components` and runs the library in watch mode. The
+resulting changes to `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml`
+must not be committed (the pre-commit hook blocks this).
 
 ### Component Overrides
 
