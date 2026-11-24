@@ -4,6 +4,8 @@ import {
     PydanticFormFieldType,
 } from 'pydantic-forms';
 
+import { WfoMultiCheckboxField } from '@orchestrator-ui/orchestrator-ui-components';
+
 import { surfPydanticFormComponentMatcherExtender } from './surfPydanticFormComponentMatcher';
 
 const dropdownMatcher = surfPydanticFormComponentMatcherExtender([]).find(
@@ -70,5 +72,26 @@ describe('label list matcher', () => {
         const matches = labelListMatcher?.matcher(field);
 
         expect(matches).toBe(false);
+    });
+});
+
+describe('surfPydanticFormComponentMatcherExtender', () => {
+    it('renders a multiCheckbox array as checkboxes, also beyond five options', () => {
+        const options = Array.from({ length: 6 }, (_, i) => ({
+            value: `id-${i}`,
+            label: `port ${i}`,
+        }));
+        const field = {
+            id: 'link_members',
+            type: PydanticFormFieldType.ARRAY,
+            format: 'multiCheckbox',
+            arrayItem: { options },
+        } as unknown as PydanticFormField;
+
+        const match = surfPydanticFormComponentMatcherExtender([]).find(
+            ({ matcher }) => matcher(field),
+        );
+
+        expect(match?.ElementMatch.Element).toBe(WfoMultiCheckboxField);
     });
 });

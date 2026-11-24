@@ -6,6 +6,8 @@ import {
     zodValidationPresets,
 } from 'pydantic-forms';
 
+import { WfoMultiCheckboxField } from '@orchestrator-ui/orchestrator-ui-components';
+
 import { SurfAsPrependField } from '@/components/PydanticFormFields/Fields/SurfAsPrependField';
 import { SurfContactEmailPhoneField } from '@/components/PydanticFormFields/Fields/SurfContactEmailPhoneField';
 import { SurfContactNameField } from '@/components/PydanticFormFields/Fields/SurfContactNameField';
@@ -41,6 +43,8 @@ enum SurfFieldFormats {
     OPT_GROUP = 'optGroup',
     IPVANYNETWORK = 'ipvanynetwork',
     ACCEPT = 'accept',
+    MULTI_CHECKBOX = 'multiCheckbox',
+    LINK_MEMBERS = 'link_members',
 }
 
 export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender =
@@ -59,6 +63,23 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                     (format as string) === SurfFieldFormats.CUSTOMER_ID
                 );
             },
+        };
+
+        // The default matchers only render checkboxes for at most 5 options; this format forces them for any count.
+        const multiCheckboxMatcher: PydanticComponentMatcher = {
+            id: 'multiCheckbox',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: WfoMultiCheckboxField,
+            },
+            matcher: ({ type, format, id }) => {
+                return (
+                    type === PydanticFormFieldType.ARRAY &&
+                    (format as string) === SurfFieldFormats.MULTI_CHECKBOX &&
+                    id === SurfFieldFormats.LINK_MEMBERS
+                );
+            },
+            validator: zodValidationPresets.multiSelect,
         };
 
         const locationSelectMatcher: PydanticComponentMatcher = {
@@ -328,6 +349,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
 
         return [
             optGroupMatcher,
+            multiCheckboxMatcher,
             customerSelectMatcher,
             locationSelectMatcher,
             imsNodeSelectMatcher,
