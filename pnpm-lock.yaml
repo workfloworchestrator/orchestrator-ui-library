@@ -202,8 +202,8 @@ importers:
         specifier: ^1.2.0
         version: 1.10.0
       '@orchestrator-ui/orchestrator-ui-components':
-        specifier: 11.0.0
-        version: 11.0.0(48cffe54342d8aa307944a11dcb0c819)
+        specifier: 12.1.0
+        version: 12.1.0(fd8df6726f3cc128a978a1224bc64654)
       '@reduxjs/toolkit':
         specifier: ^2.9.0
         version: 2.14.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -1232,8 +1232,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@orchestrator-ui/orchestrator-ui-components@11.0.0':
-    resolution: {integrity: sha512-Bv88jd2wUIr1G+YRao0cL6p9sg0b44Y3iunM73P2BKw3gQpmDB52gZMAHW3GemLa3IBidwvyLhEW7+UQY57AQA==}
+  '@orchestrator-ui/orchestrator-ui-components@12.1.0':
+    resolution: {integrity: sha512-IzGj2jTHSRXOd5XEqUcWOaqFQ3fhprX4MlLwKh18t7C+z20q+40CQ7HNuSCioBTDuON7VJrd5tLKZGmcgtJ9jQ==}
     peerDependencies:
       '@elastic/eui': ^122.1.0
       next: ^16.0.0
@@ -6254,7 +6254,7 @@ snapshots:
       - supports-color
       - zod
 
-  '@orchestrator-ui/orchestrator-ui-components@11.0.0(48cffe54342d8aa307944a11dcb0c819)':
+  '@orchestrator-ui/orchestrator-ui-components@12.1.0(fd8df6726f3cc128a978a1224bc64654)':
     dependencies:
       '@elastic/eui': 122.1.0(@elastic/datemath@5.0.3(moment@2.31.0))(@elastic/eui-theme-borealis@8.1.0(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.13.5(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css': 11.13.5(supports-color@8.1.1)
@@ -6281,9 +6281,11 @@ snapshots:
       react-diff-view: 3.3.3(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
       react-draggable: 4.7.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-hook-form: 7.92.0(@types/react@18.3.31)(react@18.3.1)
       react-querybuilder: 8.27.0(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1)
       react-redux: 9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1)
       react-select: 5.10.2(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)
+      refractor: 3.6.0
       scroll-into-view: 1.16.2
       unidiff: 1.0.4
       use-query-params: 2.2.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6305,7 +6307,6 @@ snapshots:
       - jsonata
       - monaco-editor
       - nodemailer
-      - react-hook-form
       - react-is
       - react-router-dom
       - redux
