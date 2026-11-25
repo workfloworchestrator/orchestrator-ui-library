@@ -6,6 +6,7 @@ export * from './WfoTasksPage';
 export * from './WfoMetadataPageLayout';
 export * from './WfoScheduledTasksPage';
 export * from './productListExport';
+export * from './resourceTypeListExport';
 export * from './WfoScheduleTaskFormPage';
 export * from './WfoWorkflowDefinitionsList';
 export * from './workflowDefinitionListExport';
