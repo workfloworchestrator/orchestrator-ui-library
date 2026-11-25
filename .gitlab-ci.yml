@@ -64,6 +64,8 @@ build app:
       - .next/cache/**/*
       - .next/server/**/*
   rules:
+    - if: $RECURRING_TASK
+      when: never
     - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_TAG
     - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
@@ -92,6 +94,8 @@ build image:
   stage: build
   needs: ["define build vars", "build app"]
   rules:
+    - if: $RECURRING_TASK
+      when: never
     - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "web"
     - if: $CI_COMMIT_TAG
     - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
@@ -119,3 +123,32 @@ test app:
     - pnpm lint
     - pnpm prettier
     - pnpm test
+  rules:
+    - if: $RECURRING_TASK
+      when: never
+    - if: $CI_COMMIT_BRANCH || $CI_COMMIT_TAG
+
+# Creates a reminder issue for package updates on every scheduled run, unless the previous
+# reminder is still open.
+# Pipeline schedule (Build > Pipeline schedules):
+#   - Target branch: main
+#   - Interval: monthly, for example "0 7 7 * *" (the 7th at 07:00).
+#   - Variables: RECURRING_TASK=package-updates, which keeps the build and test jobs out of the
+#     pipeline, and SAST_DISABLED=true, which does the same for the SAST jobs.
+# RECURRING_ISSUE_TOKEN is a project access token with the api scope and the Reporter role, stored
+# as a masked and protected CI/CD variable. CI_JOB_TOKEN cannot create issues.
+create package update issue:
+  image: ${CI_DEPENDENCY_PROXY_SERVER}/netdev/automation/dependency_proxy/containers/alpine:3.22
+  stage: pre-build
+  needs: []
+  before_script: []
+  variables:
+    RECURRING_ISSUE_LABEL: "recurring::package-updates"
+    RECURRING_ISSUE_EXTRA_LABELS: "FE-board"
+    RECURRING_ISSUE_TITLE: "Package updates"
+    RECURRING_ISSUE_TEMPLATE: ".gitlab/issue_templates/Package-updates.md"
+  script:
+    - apk add --no-cache curl jq
+    - sh .gitlab/scripts/create-recurring-issue.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $RECURRING_TASK == "package-updates"

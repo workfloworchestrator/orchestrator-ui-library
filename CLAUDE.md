@@ -282,6 +282,8 @@ Development environment: Okteto (cloud-based dev namespaces).
 
 CI/CD: GitLab CI (`.gitlab-ci.yml`).
 Stages: pre-build -> build -> test -> request deployment -> update deployment -> deploy.
+A scheduled pipeline with `RECURRING_TASK=package-updates` runs only the
+`create package update issue` job, which opens a package update reminder issue. Local jobs skip pipelines that have `RECURRING_TASK` set.
 Container: Docker multi-stage build (node:22-alpine -> distroless).
 Orchestration: Helm charts in `charts/`, Okteto for dev namespaces.
 
