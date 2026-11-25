@@ -62,6 +62,7 @@ export const SurfEmailStep = React.forwardRef(
             <div ref={ref}>
                 <EuiPanel
                     hasBorder={false}
+                    hasShadow
                     css={!hasStepContent && deletedEmailStyle}
                 >
                     <EuiFlexGroup

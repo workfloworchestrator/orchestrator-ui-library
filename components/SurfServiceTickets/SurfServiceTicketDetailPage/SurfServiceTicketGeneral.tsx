@@ -360,6 +360,7 @@ export const SurfServiceTicketGeneral = ({
                         <EuiFlexGroup
                             justifyContent={'spaceBetween'}
                             alignItems={'center'}
+                            gutterSize="s"
                         >
                             <EuiFlexItem grow={7}>
                                 <EuiFlexGroup gutterSize={'s'}>
@@ -424,6 +425,7 @@ export const SurfServiceTicketGeneral = ({
                             </EuiFlexItem>
                             <EuiFlexItem grow={1}>
                                 <EuiButton
+                                    size={'s'}
                                     onClick={handleAcceptImpact}
                                     fill
                                     iconType={'check'}

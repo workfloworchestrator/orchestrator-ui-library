@@ -72,7 +72,7 @@ export const SurfServiceTicketDetailTabs = ({
             append: sentEmailsCount > 0 && (
                 <EuiNotificationBadge
                     css={{
-                        backgroundColor: theme.colors.primaryText,
+                        backgroundColor: theme.colors.textPrimary,
                         borderRadius: theme.size.s,
                     }}
                 >
