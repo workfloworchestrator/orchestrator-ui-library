@@ -481,6 +481,11 @@
         "fibers": "Fibers"
     },
     "pydanticForms": {
+        "contactPersonList": {
+            "addContactPerson": "Add contact person",
+            "contactPersonNumber": "Contact person {number}",
+            "selectCustomerFirst": "Select a customer first. Then you can pick a contact person."
+        },
         "contactPersonField": {
             "selectPlaceholder": "Search and add contact person...",
             "add": "Add",

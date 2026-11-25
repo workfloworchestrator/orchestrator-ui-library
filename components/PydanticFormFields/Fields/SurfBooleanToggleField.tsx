@@ -8,6 +8,7 @@ export const SurfBooleanToggleField = ({
     value,
     onChange,
     disabled,
+    pydanticFormField,
 }: PydanticFormControlledElementProps) => {
     const [isToggled, setIsToggled] = useState<boolean>(value || false);
 
@@ -21,6 +22,7 @@ export const SurfBooleanToggleField = ({
     return (
         <EuiSwitch
             label=""
+            aria-label={pydanticFormField.title}
             checked={isToggled}
             disabled={disabled}
             onChange={() => {

@@ -19,6 +19,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         WORKFLOW_INFORMATION_LINK_URL,
         SHOW_WORKFLOW_INFORMATION_LINK,
         SHOW_WORKFLOW_USER_GUIDE,
+        SHOW_BETA_WORKFLOW_LAYOUT_TOGGLE,
         EXPAND_WORKFLOW_USER_GUIDE_ON_START,
         OAUTH2_ACTIVE,
         ENABLE_SUPPORT_MENU_ITEM,
@@ -40,6 +41,7 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
         'WORKFLOW_INFORMATION_LINK_URL',
         'SHOW_WORKFLOW_INFORMATION_LINK',
         'SHOW_WORKFLOW_USER_GUIDE',
+        'SHOW_BETA_WORKFLOW_LAYOUT_TOGGLE',
         'EXPAND_WORKFLOW_USER_GUIDE_ON_START',
         'OAUTH2_ACTIVE',
         'ENABLE_SUPPORT_MENU_ITEM',
@@ -70,6 +72,8 @@ export const getInitialOrchestratorConfig = (): OrchestratorConfig => {
             SHOW_WORKFLOW_INFORMATION_LINK?.toLowerCase() === 'true',
         showWorkflowUserGuide:
             SHOW_WORKFLOW_USER_GUIDE?.toLowerCase() === 'true',
+        showBetaWorkflowLayoutToggle:
+            SHOW_BETA_WORKFLOW_LAYOUT_TOGGLE?.toLowerCase() === 'true',
         expandWorkflowUserGuideOnStart:
             EXPAND_WORKFLOW_USER_GUIDE_ON_START?.toLowerCase() === 'true',
         enableSupportMenuItem:

@@ -476,6 +476,11 @@
         "fibers": "Glasvezels"
     },
     "pydanticForms": {
+        "contactPersonList": {
+            "addContactPerson": "Contactpersoon toevoegen",
+            "contactPersonNumber": "Contactpersoon {number}",
+            "selectCustomerFirst": "Kies eerst een klant. Daarna kun je een contactpersoon kiezen."
+        },
         "contactPersonField": {
             "selectPlaceholder": "Zoek en voeg contactpersoon toe...",
             "add": "Voeg",

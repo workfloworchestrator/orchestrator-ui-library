@@ -100,6 +100,7 @@ env:
   USE_THEME_TOGGLE: "true"
   SHOW_WORKFLOW_INFORMATION_LINK: "true"
   SHOW_WORKFLOW_USER_GUIDE: "true"
+  SHOW_BETA_WORKFLOW_LAYOUT_TOGGLE: "false"
   WORKFLOW_INFORMATION_LINK_URL: "https://confluence.ia.surf.nl/display/SURFNOC/"
   NMS_API_GRAPHQL_PATH: "/nms/endpoint/private/graphql"
   RIPE_PROXY_PATH: "/ripe"

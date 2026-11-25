@@ -10,6 +10,10 @@ import { WfoMultiCheckboxField } from '@orchestrator-ui/orchestrator-ui-componen
 
 import { SurfAsPrependField } from '@/components/PydanticFormFields/Fields/SurfAsPrependField';
 import { SurfContactEmailPhoneField } from '@/components/PydanticFormFields/Fields/SurfContactEmailPhoneField';
+import {
+    SurfContactListField,
+    isContactListField,
+} from '@/components/PydanticFormFields/Fields/SurfContactListField';
 import { SurfContactNameField } from '@/components/PydanticFormFields/Fields/SurfContactNameField';
 
 import {
@@ -108,6 +112,17 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
                     (format as string) === SurfFieldFormats.IMS_NODE_ID
                 );
             },
+        };
+
+        const contactListMatcher: PydanticComponentMatcher = {
+            id: 'SurfContactListField',
+            ElementMatch: {
+                isControlledElement: true,
+                Element: SurfContactListField,
+            },
+            matcher: (field) =>
+                field.type === PydanticFormFieldType.ARRAY &&
+                isContactListField(field),
         };
 
         const contactPersonNameField: PydanticComponentMatcher = {
@@ -353,6 +368,7 @@ export const surfPydanticFormComponentMatcherExtender: ComponentMatcherExtender 
             customerSelectMatcher,
             locationSelectMatcher,
             imsNodeSelectMatcher,
+            contactListMatcher,
             contactPersonNameField,
             contactPersonEmailField,
             contactPersonPhoneField,

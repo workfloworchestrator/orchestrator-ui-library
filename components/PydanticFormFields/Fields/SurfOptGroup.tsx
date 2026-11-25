@@ -9,8 +9,6 @@ import {
 } from 'pydantic-forms';
 import type { PydanticFormElement } from 'pydantic-forms';
 
-import { EuiDescribedFormGroup } from '@elastic/eui';
-
 export const SurfOptGroup: PydanticFormElement = ({ pydanticFormField }) => {
     const t = useTranslations('pydanticForms.backendTranslations');
     const reactHookForm = useGetForm();
@@ -30,9 +28,13 @@ export const SurfOptGroup: PydanticFormElement = ({ pydanticFormField }) => {
         );
     });
 
+    // Same Row as the other fields (library or new layout), so label and description look identical
+    const Row = config.rowRenderer;
+    if (!Row) return null;
+
     return (
-        <EuiDescribedFormGroup
-            title={<span>{t(`${pydanticFormField.id}.title`)}</span>}
+        <Row
+            title={t(`${pydanticFormField.id}.title`)}
             description={t(`${pydanticFormField.id}.description`)}
             data-testid={pydanticFormField.id}
         >
@@ -40,6 +42,6 @@ export const SurfOptGroup: PydanticFormElement = ({ pydanticFormField }) => {
                 pydanticFormComponents={visibleComponents}
                 idPrefix={pydanticFormField.id}
             />
-        </EuiDescribedFormGroup>
+        </Row>
     );
 };
