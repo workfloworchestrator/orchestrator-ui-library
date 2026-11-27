@@ -431,7 +431,7 @@
         "parent": "Parent",
         "state": "State",
         "startDate": "Starttijd",
-        "createLirPrefix": "Maak",
+        "createLirPrefix": "LIR-subscription aanmaken",
         "freeIpPrefix": "Vrije ruimte - gegenereerd",
         "filterByPrefix": "Filter op prefix",
         "search": "Zoek",

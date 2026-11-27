@@ -436,7 +436,7 @@
         "parent": "Parent",
         "state": "State",
         "startDate": "Start date",
-        "createLirPrefix": "Create",
+        "createLirPrefix": "Create LIR subscription",
         "freeIpPrefix": "Free space - generated",
         "filterByPrefix": "Filter by prefix",
         "search": "Search",

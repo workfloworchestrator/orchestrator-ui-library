@@ -1,11 +1,12 @@
 import React, { useCallback, useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 import {
+    EuiContextMenuPanelDescriptor,
     EuiFieldSearch,
     EuiLink,
-    EuiLoadingSpinner,
     EuiSpacer,
     EuiText,
 } from '@elastic/eui';
@@ -22,6 +23,8 @@ import {
     WfoDataSorting,
     WfoDateTime,
     WfoFirstPartUUID,
+    WfoPlusCircleFill,
+    WfoRowContextMenu,
     WfoStatusColorField,
     WfoTable,
     WfoTableColumnConfig,
@@ -79,6 +82,7 @@ export const SurfLirPrefixesList = ({
     lirPrefixesLoading,
 }: SurfLirPrefixesListProps) => {
     const t = useTranslations('lirPrefixes');
+    const router = useRouter();
     const { theme } = useOrchestratorTheme();
     const { data: customers } = useGetCustomersWithSubscriptionCountQuery();
     const { data: workflowOptions, isFetching: workflowOptionsLoading } =
@@ -116,36 +120,35 @@ export const SurfLirPrefixesList = ({
         theme.colors.warning,
     ]);
 
-    const CreateOrViewLirPrefixLink = useCallback(
-        ({
-            subscriptionId,
-            ipPrefixSubscriptionListItem,
-        }: {
-            subscriptionId: string;
-            ipPrefixSubscriptionListItem: IpPrefixSubscriptionListItem;
-        }) => {
-            const { prefix, prefixLen } = ipPrefixSubscriptionListItem;
-            const network = prefix.label.split('/')[0];
+    const renderLirPrefixActions = useCallback(
+        (ipPrefixSubscriptionListItem: IpPrefixSubscriptionListItem) => {
+            const { prefix, prefixLen, subscriptionId } =
+                ipPrefixSubscriptionListItem;
 
-            if (!workflowOptionsLoading && subscriptionId) {
-                return (
-                    <EuiLink href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}>
-                        <WfoFirstPartUUID UUID={subscriptionId} />
-                    </EuiLink>
-                );
+            if (subscriptionId || workflowOptionsLoading) {
+                return null;
             }
-            return !workflowOptionsLoading && !subscriptionId ? (
-                <EuiLink
-                    href={`${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}`}
-                    target="_blank"
-                >
-                    <b>{t('createLirPrefix')}</b>
-                </EuiLink>
-            ) : (
-                <EuiLoadingSpinner />
-            );
+
+            const network = prefix.label.split('/')[0];
+            const createLirPrefixPanels: EuiContextMenuPanelDescriptor[] = [
+                {
+                    id: 0,
+                    items: [
+                        {
+                            name: t('createLirPrefix'),
+                            icon: <WfoPlusCircleFill width={16} height={16} />,
+                            onClick: () =>
+                                router.push(
+                                    `${LIR_PREFIX_WORKFLOW_FREE_IP_PREFIX}${ipPrefixProductId}&prefix=${network}&prefixlen=${prefixLen}`,
+                                ),
+                        },
+                    ],
+                },
+            ];
+
+            return <WfoRowContextMenu items={createLirPrefixPanels} />;
         },
-        [ipPrefixProductId, t, workflowOptionsLoading],
+        [ipPrefixProductId, router, t, workflowOptionsLoading],
     );
 
     const customerMap = useMemo(() => {
@@ -188,6 +191,11 @@ export const SurfLirPrefixesList = ({
                     />
                 ),
             },
+            actions: {
+                columnType: ColumnType.CONTROL,
+                width: '36px',
+                renderControl: renderLirPrefixActions,
+            },
             prefix: {
                 columnType: ColumnType.DATA,
                 label: t('prefix'),
@@ -229,14 +237,17 @@ export const SurfLirPrefixesList = ({
                 label: t('subscriptionId'),
                 width: '100px',
                 isSortable: true,
-                renderData: (value, ipPrefixSubscriptionListItem) => (
-                    <CreateOrViewLirPrefixLink
-                        subscriptionId={value}
-                        ipPrefixSubscriptionListItem={
-                            ipPrefixSubscriptionListItem
-                        }
-                    />
-                ),
+                renderData: (subscriptionId) =>
+                    subscriptionId ? (
+                        <EuiLink
+                            href={`${PATH_SUBSCRIPTIONS}/${subscriptionId}`}
+                        >
+                            <WfoFirstPartUUID UUID={subscriptionId} />
+                        </EuiLink>
+                    ) : (
+                        // A span, not plain text: plain text gets a tooltip that only repeats the "-"
+                        <span>-</span>
+                    ),
             },
             family: {
                 columnType: ColumnType.DATA,
@@ -266,12 +277,7 @@ export const SurfLirPrefixesList = ({
                 ),
             },
         }),
-        [
-            t,
-            lirPrefixColorMappings,
-            CustomerIdToName,
-            CreateOrViewLirPrefixLink,
-        ],
+        [t, lirPrefixColorMappings, CustomerIdToName, renderLirPrefixActions],
     );
 
     const mappedData = useMemo(

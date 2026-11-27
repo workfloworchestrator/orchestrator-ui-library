@@ -151,6 +151,17 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     });
 
     const columns: WfoTableColumnConfig<NmsPortTableColumns> = {
+        maintenanceModeContextMenu: {
+            columnType: ColumnType.CONTROL,
+            width: '80px',
+            renderControl: ({ subscriptionId, speed, isInMaintenanceMode }) => (
+                <SurfActionsTableCell
+                    subscriptionId={subscriptionId}
+                    speed={speed}
+                    isInMaintenanceMode={isInMaintenanceMode}
+                />
+            ),
+        },
         port: {
             columnType: ColumnType.DATA,
             label: t('port'),
@@ -260,17 +271,6 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
             width: '350px',
             isFilterable: false,
             isSortable: false,
-        },
-        maintenanceModeContextMenu: {
-            columnType: ColumnType.CONTROL,
-            width: '80px',
-            renderControl: ({ subscriptionId, speed, isInMaintenanceMode }) => (
-                <SurfActionsTableCell
-                    subscriptionId={subscriptionId}
-                    speed={speed}
-                    isInMaintenanceMode={isInMaintenanceMode}
-                />
-            ),
         },
     };
 

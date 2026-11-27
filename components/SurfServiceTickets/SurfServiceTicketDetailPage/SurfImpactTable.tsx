@@ -80,6 +80,29 @@ export const SurfImpactTable = ({
             ServiceTicketProcessState.OPEN_RELATED;
 
     const impactTableColumns: WfoTableColumnConfig<ImpactTableColumns> = {
+        ...toOptionalObjectProperty(
+            {
+                selectForImpactOverride: {
+                    columnType: ColumnType.CONTROL,
+                    label: t('selectForImpactOverride'),
+                    width: '15',
+                    renderControl: (row: ImpactTableColumns) => {
+                        const isChecked = selectedIds.has(row.subscriptionId);
+                        return (
+                            <EuiCheckbox
+                                checked={isChecked}
+                                id={`impact-override-${row.subscriptionId}`}
+                                aria-label={`${t('selectForImpactOverride')}: ${row.subscriptionDescription}`}
+                                onChange={() =>
+                                    toggleSelected(row.subscriptionId)
+                                }
+                            />
+                        );
+                    },
+                },
+            },
+            enableImpactOverride,
+        ),
         subscriptionDescription: {
             columnType: ColumnType.DATA,
             label: t('subscriptionTitle'),
@@ -143,28 +166,6 @@ export const SurfImpactTable = ({
             },
             isSortable: true,
         },
-        ...toOptionalObjectProperty(
-            {
-                selectForImpactOverride: {
-                    columnType: ColumnType.CONTROL,
-                    label: t('selectForImpactOverride'),
-                    width: '15',
-                    renderControl: (row: ImpactTableColumns) => {
-                        const isChecked = selectedIds.has(row.subscriptionId);
-                        return (
-                            <EuiCheckbox
-                                checked={isChecked}
-                                id={'abc'}
-                                onChange={() =>
-                                    toggleSelected(row.subscriptionId)
-                                }
-                            />
-                        );
-                    },
-                },
-            },
-            enableImpactOverride,
-        ),
     };
 
     const mappedData = mapImpactedObjectsToImpactTableColumns(

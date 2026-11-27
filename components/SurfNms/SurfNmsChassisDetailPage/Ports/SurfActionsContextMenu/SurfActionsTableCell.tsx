@@ -29,6 +29,13 @@ export const SurfActionsTableCell: FC<SurfActionsTableCellProps> = ({
 
     return (
         <div css={cellStyle}>
+            {subscriptionId && (
+                <SurfMaintenanceModeContextMenu
+                    subscriptionId={subscriptionId}
+                    isAllowedToToggleMaintenanceMode={speed === PORT_SPEED_VCG}
+                    isInMaintenanceMode={isInMaintenanceMode}
+                />
+            )}
             <WfoWrench
                 css={getMaintenanceIconStyle(
                     isInMaintenanceMode && speed === PORT_SPEED_VCG,
@@ -37,13 +44,6 @@ export const SurfActionsTableCell: FC<SurfActionsTableCellProps> = ({
                 height={16}
                 color={theme.colors.danger}
             />
-            {subscriptionId && (
-                <SurfMaintenanceModeContextMenu
-                    subscriptionId={subscriptionId}
-                    isAllowedToToggleMaintenanceMode={speed === PORT_SPEED_VCG}
-                    isInMaintenanceMode={isInMaintenanceMode}
-                />
-            )}
         </div>
     );
 };
