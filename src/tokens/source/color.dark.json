@@ -12,7 +12,11 @@
         "$value": "#98A8C3"
       },
       "link": {
+<<<<<<< HEAD
         "$value": "#58A7DC"
+=======
+        "$value": "#61A2FF"
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
       }
     },
     "border": {
@@ -47,12 +51,18 @@
       "$value": "#61A2FF"
     },
     "status": {
+<<<<<<< HEAD
       "onIcon": {
         "$value": "#FFFFFF"
       },
       "info": {
         "icon": {
           "$value": "#0077C8"
+=======
+      "info": {
+        "icon": {
+          "$value": "#61A2FF"
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
         },
         "surface": {
           "$value": "#223959"
@@ -62,16 +72,23 @@
         "icon": {
           "$value": "#FCD883"
         },
+<<<<<<< HEAD
         "onIcon": {
           "$value": "#111C2C"
         },
+=======
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
         "surface": {
           "$value": "#4A3A12"
         }
       },
       "danger": {
         "icon": {
+<<<<<<< HEAD
           "$value": "#FF4F46"
+=======
+          "$value": "#F6726A"
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
         },
         "surface": {
           "$value": "#562825"
@@ -79,7 +96,11 @@
       },
       "success": {
         "icon": {
+<<<<<<< HEAD
           "$value": "#13B054"
+=======
+          "$value": "#24C292"
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
         },
         "surface": {
           "$value": "#0D4433"

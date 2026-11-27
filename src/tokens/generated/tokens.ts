@@ -6,6 +6,7 @@ export const wfoTokens = {
   space150: 'var(--wfo-space-150)',
   space200: 'var(--wfo-space-200)',
   space300: 'var(--wfo-space-300)',
+<<<<<<< HEAD
   space400: 'var(--wfo-space-400)',
   space500: 'var(--wfo-space-500)',
   space600: 'var(--wfo-space-600)',
@@ -52,6 +53,14 @@ export const wfoTokens = {
   fontLineHeightHeadingLevel5: 'var(--wfo-font-line-height-heading-level-5)',
   fontLineHeightHeadingLevel6: 'var(--wfo-font-line-height-heading-level-6)',
   fontLineHeightDisplay: 'var(--wfo-font-line-height-display)',
+=======
+  radius100: 'var(--wfo-radius-100)',
+  fontFamilyBase: 'var(--wfo-font-family-base)',
+  fontLineHeightBase: 'var(--wfo-font-line-height-base)',
+  fontSize100: 'var(--wfo-font-size-100)',
+  fontSize200: 'var(--wfo-font-size-200)',
+  fontSize300: 'var(--wfo-font-size-300)',
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
   fontWeightSemiBold: 'var(--wfo-font-weight-semi-bold)',
   fontWeightBold: 'var(--wfo-font-weight-bold)',
   sizeIconTile: 'var(--wfo-size-icon-tile)',
@@ -75,11 +84,17 @@ export const wfoTokens = {
   colorActionDangerBackgroundHover: 'var(--wfo-color-action-danger-background-hover)',
   colorActionDangerText: 'var(--wfo-color-action-danger-text)',
   colorFocus: 'var(--wfo-color-focus)',
+<<<<<<< HEAD
   colorStatusOnIcon: 'var(--wfo-color-status-on-icon)',
   colorStatusInfoIcon: 'var(--wfo-color-status-info-icon)',
   colorStatusInfoSurface: 'var(--wfo-color-status-info-surface)',
   colorStatusWarningIcon: 'var(--wfo-color-status-warning-icon)',
   colorStatusWarningOnIcon: 'var(--wfo-color-status-warning-on-icon)',
+=======
+  colorStatusInfoIcon: 'var(--wfo-color-status-info-icon)',
+  colorStatusInfoSurface: 'var(--wfo-color-status-info-surface)',
+  colorStatusWarningIcon: 'var(--wfo-color-status-warning-icon)',
+>>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
   colorStatusWarningSurface: 'var(--wfo-color-status-warning-surface)',
   colorStatusDangerIcon: 'var(--wfo-color-status-danger-icon)',
   colorStatusDangerSurface: 'var(--wfo-color-status-danger-surface)',
