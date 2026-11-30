@@ -50,7 +50,7 @@ import {
     NmsPortTableColumns,
     ZabbixAlarmsColumns,
 } from '@/types';
-import { SUBSCRIPTION_ID_FIELD, sortPortListItems } from '@/utils';
+import { sortPortListItems } from '@/utils';
 
 import { SurfActionsTableCell, SurfPortDescription } from './Ports';
 import { SurfChassisPortVlanRangesTable } from './SurfChassisPortVlanRangesTable';
@@ -146,7 +146,7 @@ export const SurfNmsChassisDetailPorts: FC<SurfNmsChassisDetailPortsProps> = ({
     const [dataSorting, setDataSorting] = useState<
         WfoDataSorting<NmsPortTableColumns>
     >({
-        field: SUBSCRIPTION_ID_FIELD,
+        field: 'port',
         sortOrder: SortOrder.ASC,
     });
 
