@@ -57,8 +57,6 @@ Open PRs as **draft** and click _Ready for review_ once CI passes. That triggers
 
 ## Release and publish
 
-> > > > > > > 8170f08a (Change repo to only include and publish the orchestator-ui-components package)
-
 ### Preparing the release
 
 ```bash
