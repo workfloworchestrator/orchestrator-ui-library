@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { withMaxWidth } from '@/storybook/decorators';
 
-import { WfoLink } from '../../navigation/WfoLink';
+import { WfoLink } from '../WfoLink';
 import { WfoList, WfoListItem } from './WfoList';
 
 const meta: Meta<typeof WfoList> = {

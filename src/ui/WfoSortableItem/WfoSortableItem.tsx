@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 
 import { joinClassNames } from '@/utils/joinClassNames';
 
-import { SORTABLE_SETTLE_DURATION_MS, SORTABLE_SETTLE_EASING } from '../sortableMotion';
+import { SORTABLE_SETTLE_DURATION_MS, SORTABLE_SETTLE_EASING } from '../WfoSortableList/sortableMotion';
 import styles from './WfoSortableItem.module.css';
 
 export type WfoSortableItemProps = {

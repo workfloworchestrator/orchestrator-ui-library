@@ -4,7 +4,7 @@ import { Button } from '@base-ui/react/button';
 
 import { joinClassNames } from '@/utils/joinClassNames';
 
-import { WfoSpinner } from '../../feedback/WfoSpinner';
+import { WfoSpinner } from '../WfoSpinner';
 import styles from './WfoButton.module.css';
 
 export type WfoButtonVariant = 'primary' | 'secondary' | 'ghost';

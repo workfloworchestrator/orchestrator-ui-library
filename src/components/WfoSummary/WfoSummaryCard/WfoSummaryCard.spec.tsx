@@ -4,8 +4,9 @@ import { NextIntlClientProvider } from 'next-intl';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import { WfoSortableListContext } from '@/ui/WfoSortableList/sortableContext';
+
 import messages from '../../../messages/en-GB.json';
-import { WfoSortableListContext } from '../../../ui/dragAndDrop/sortableContext';
 import { SummaryCardStatus, WfoSummaryCard, WfoSummaryCardProps } from './WfoSummaryCard';
 import { WfoSummaryCardContext } from './WfoSummaryCardContext';
 

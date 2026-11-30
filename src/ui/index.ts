@@ -1,14 +1,14 @@
-// The design system. Storybook shows it under Design system. The folders group the parts in code only. No EUI, no Next.js, no app data: text comes in by props.
-export * from './actions/WfoButton';
-export * from './dataDisplay/WfoIconTile';
-export * from './dataDisplay/WfoList';
-export * from './dragAndDrop/WfoSortableItem';
-export * from './dragAndDrop/WfoSortableList';
-export * from './feedback/WfoSkeleton';
-export * from './feedback/WfoSpinner';
-export * from './layout/WfoCollapsible';
-export * from './layout/WfoGrid';
-export * from './layout/WfoPanel';
-export * from './navigation/WfoLink';
-export type { WfoSpace } from './layout/space';
+// The design system. Storybook shows it under Design system. One folder per part. No EUI, no Next.js, no app data: text comes in by props.
+export * from './WfoButton';
+export * from './WfoCollapsible';
+export * from './WfoGrid';
+export * from './WfoIconTile';
+export * from './WfoLink';
+export * from './WfoList';
+export * from './WfoPanel';
+export * from './WfoSkeleton';
+export * from './WfoSortableItem';
+export * from './WfoSortableList';
+export * from './WfoSpinner';
+export type { WfoSpace } from './space';
 export type { WfoStatusColor } from './statusColor';

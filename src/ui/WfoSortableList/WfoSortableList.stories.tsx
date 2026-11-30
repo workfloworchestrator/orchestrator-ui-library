@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import { WfoGrid } from '../../layout/WfoGrid';
-import { WfoPanel } from '../../layout/WfoPanel';
+import { WfoGrid } from '../WfoGrid';
+import { WfoPanel } from '../WfoPanel';
 import type { WfoSortableItemProps } from '../WfoSortableItem';
 import { WfoSortableItem } from '../WfoSortableItem';
 import { WfoSortableList } from './WfoSortableList';
