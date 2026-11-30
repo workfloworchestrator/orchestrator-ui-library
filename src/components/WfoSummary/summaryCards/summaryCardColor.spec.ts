@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { getSummaryCardColor, moreIsWorseCountColor } from './summaryCardColor';
 
 describe('getSummaryCardColor', () => {
@@ -6,6 +7,11 @@ describe('getSummaryCardColor', () => {
     expect(getSummaryCardColor('success', '-')).toBe('success');
   });
 
+=======
+import { getCountColor } from './getCountColor';
+
+describe('getCountColor', () => {
+>>>>>>> 20684c22 (Remove a leftover merge conflict line from the README)
   it.each([
     [3, 'danger'],
     ['3', 'danger'],
@@ -14,6 +20,7 @@ describe('getSummaryCardColor', () => {
     ['-', 'info'],
     ['', 'info'],
     [' ', 'info'],
+<<<<<<< HEAD
   ] as const)('gives count %p to a rule: %s', (count, expectedColor) =>
     expect(getSummaryCardColor(moreIsWorseCountColor, count)).toBe(expectedColor),
   );
@@ -24,4 +31,7 @@ describe('getSummaryCardColor', () => {
     expect(getSummaryCardColor(zeroIsGood, 0)).toBe('success');
     expect(getSummaryCardColor(zeroIsGood, 12)).toBe('info');
   });
+=======
+  ] as const)('count %p is %s', (count, expectedColor) => expect(getCountColor(count)).toBe(expectedColor));
+>>>>>>> 20684c22 (Remove a leftover merge conflict line from the README)
 });

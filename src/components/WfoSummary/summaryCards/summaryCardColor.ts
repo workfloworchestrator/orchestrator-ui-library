@@ -1,6 +1,7 @@
 import type { WfoStatusColor } from '@/ui';
 
 /**
+<<<<<<< HEAD
  * The color of a ready-made summary card: a fixed color, or a rule that gets the count,
  * for example `(count) => (count === 0 ? 'success' : 'danger')`.
  */
@@ -25,4 +26,13 @@ export const getSummaryCardColor = (color: SummaryCardColor, count: number | str
   if (typeof color !== 'function') return color;
   const knownCount = toCount(count);
   return knownCount === undefined ? 'info' : color(knownCount);
+=======
+ * For a count where more is worse, for example failed tasks: red above 0, green at 0.
+ * Blue while the count is unknown, for example '-' while it loads.
+ */
+export const getCountColor = (count: number | string): WfoStatusColor => {
+  const countAsNumber = Number(count);
+  if (String(count).trim() === '' || !Number.isFinite(countAsNumber)) return 'info';
+  return countAsNumber > 0 ? 'danger' : 'success';
+>>>>>>> 20684c22 (Remove a leftover merge conflict line from the README)
 };
