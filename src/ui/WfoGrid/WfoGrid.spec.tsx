@@ -65,6 +65,20 @@ describe('WfoGrid', () => {
       delete (global as { ResizeObserver?: unknown }).ResizeObserver;
     });
 
+    it('skips an item that shows nothing, so the visible items still fill row by row', () => {
+      const tilesWithEmptyItem = [tiles[0], <div key="empty" />, ...tiles.slice(1)];
+      const { container } = render(
+        <WfoGrid layout="masonry" maxColumns={3}>
+          {tilesWithEmptyItem}
+        </WfoGrid>,
+      );
+      const gridItems = [...(container.firstElementChild?.children ?? [])] as HTMLElement[];
+
+      // alpha, empty, beta, gamma, delta: the empty item takes no column of its own.
+      expect(gridItems.map((gridItem) => gridItem.style.gridColumn)).toEqual(['1', '1', '2', '3', '1']);
+      expect(gridItems[1].style.gridRow).toBe('1 / span 1');
+    });
+
     it('starts each item right below the item above it in its column', () => {
       const { container } = render(
         <WfoGrid layout="masonry" maxColumns={3}>

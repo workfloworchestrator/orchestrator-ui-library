@@ -105,7 +105,8 @@ const useMasonryItemSpans = (gridRef: RefObject<HTMLDivElement | null>, itemCoun
 
 /**
  * The items stay in their own order in the DOM (row by row), so the Tab order and screen readers follow what you see.
- * Item n goes to column n % columnCount. Each item starts right below the item above it in its column.
+ * Visible item n goes to column n % columnCount; an item that shows nothing is skipped.
+ * Each item starts right below the item above it in its column.
  */
 const MasonryGrid: FC<Omit<WfoGridProps, 'layout' | 'gap'> & { style: CSSProperties }> = ({
   children,
@@ -118,10 +119,17 @@ const MasonryGrid: FC<Omit<WfoGridProps, 'layout' | 'gap'> & { style: CSSPropert
   const itemSpans = useMasonryItemSpans(gridRef, gridItems.length);
 
   const nextFreeRowByColumn = Array.from({ length: columnCount }, () => 1);
+  // When nothing has a height yet (for example the grid is hidden), every item counts as visible.
+  const canSkipEmptyItems = itemSpans?.some((itemSpan) => itemSpan > 0) ?? false;
+  let visibleItemCount = 0;
   const getItemPlacement = (itemIndex: number): CSSProperties => {
-    const columnIndex = itemIndex % columnCount;
+    const itemSpan = itemSpans?.[itemIndex] ?? 0;
+    // An item that shows nothing (height 0) takes no column, so the visible items still fill row by row.
+    // It stays in the grid with no height, so the grid sees it when it gets content.
+    if (canSkipEmptyItems && itemSpan === 0) return { gridColumn: 1, gridRow: '1 / span 1' };
+    const columnIndex = visibleItemCount % columnCount;
+    visibleItemCount += 1;
     if (!itemSpans) return { gridColumn: columnIndex + 1 };
-    const itemSpan = itemSpans[itemIndex] ?? 0;
     const rowStart = nextFreeRowByColumn[columnIndex];
     nextFreeRowByColumn[columnIndex] += itemSpan;
     return { gridColumn: columnIndex + 1, gridRow: `${rowStart} / span ${Math.max(itemSpan, 1)}` };
