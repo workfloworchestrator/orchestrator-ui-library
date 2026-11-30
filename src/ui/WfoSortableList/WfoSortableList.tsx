@@ -121,10 +121,13 @@ export const WfoSortableList: FC<WfoSortableListProps> = ({
           }
         >
           {activeId ?
-            // A copy of the dragged item: screen readers and the keyboard skip it.
-            <div className={styles.overlay} aria-hidden="true" inert>
-              {renderOverlay(activeId)}
-            </div>
+            // A copy of the dragged item: screen readers and the keyboard skip it. It is always being dragged,
+            // also during the drop animation, so it keeps its drag look (for example a closed card) until it lands.
+            <WfoSortableListContext.Provider value={{ activeId, isDragActive: true }}>
+              <div className={styles.overlay} aria-hidden="true" inert>
+                {renderOverlay(activeId)}
+              </div>
+            </WfoSortableListContext.Provider>
           : null}
         </DragOverlay>
       </DndContext>
