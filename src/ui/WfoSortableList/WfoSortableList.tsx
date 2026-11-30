@@ -6,15 +6,15 @@ import {
   KeyboardSensor,
   MeasuringStrategy,
   PointerSensor,
-  closestCenter,
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
 import type { Announcements, DragEndEvent, DragStartEvent } from '@dnd-kit/core';
-import { SortableContext, rectSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
+import { SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 
 import styles from './WfoSortableList.module.css';
 import { moveSortableItem } from './moveSortableItem';
+import { closestVisibleCenter, visibleRectSortingStrategy } from './skipHiddenItems';
 import { WfoSortableListContext } from './sortableContext';
 import { SORTABLE_SETTLE_DURATION_MS, SORTABLE_SETTLE_EASING } from './sortableMotion';
 
@@ -101,7 +101,7 @@ export const WfoSortableList: FC<WfoSortableListProps> = ({
       <DndContext
         id={dndContextId}
         sensors={sensors}
-        collisionDetection={closestCenter}
+        collisionDetection={closestVisibleCenter}
         // Items can change size while dragging (for example when open items close). Measure again.
         measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
         onDragStart={handleDragStart}
@@ -112,7 +112,7 @@ export const WfoSortableList: FC<WfoSortableListProps> = ({
           ...(announcements && { announcements: toDndAnnouncements(announcements) }),
         }}
       >
-        <SortableContext items={itemIds} strategy={rectSortingStrategy}>
+        <SortableContext items={itemIds} strategy={visibleRectSortingStrategy}>
           {children}
         </SortableContext>
         <DragOverlay
