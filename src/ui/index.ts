@@ -2,6 +2,7 @@
 export * from './WfoButton';
 export * from './WfoCollapsible';
 export * from './WfoGrid';
+export * from './WfoHeading';
 export * from './WfoIconTile';
 export * from './WfoLink';
 export * from './WfoList';

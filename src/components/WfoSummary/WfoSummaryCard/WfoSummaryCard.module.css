@@ -18,15 +18,6 @@
   gap: var(--wfo-space-50);
 }
 
-.title {
-  margin: 0;
-  font-size: var(--wfo-font-size-heading-level-4);
-  font-weight: var(--wfo-font-weight-semi-bold);
-  line-height: var(--wfo-font-line-height-heading-level-4);
-  /* A title with a link gets the link color from WfoLink. */
-  color: var(--wfo-color-text-heading);
-}
-
 /*
  * At most 2 lines, then "…". On the link itself (not on the heading), so the focus ring of the link
  * is one box around both lines and the clipping does not cut it.
