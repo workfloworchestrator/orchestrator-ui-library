@@ -53,6 +53,8 @@ export type WfoSummaryCardProps = {
   isLoading?: boolean;
   /** Reload with data on screen: shows a small spinner next to the amount. */
   isFetching?: boolean;
+  /** Open at first, when the card is used on its own. Inside `WfoSummaryCards` the saved state decides. Default `true`. */
+  defaultExpanded?: boolean;
 };
 
 const defaultIconByColor = {
@@ -73,7 +75,7 @@ const getDeprecatedBadgeIcon = (headerBadge: WfoSummaryCardProps['headerBadge'])
   return BadgeIcon && typeof BadgeIcon !== 'string' ? <BadgeIcon /> : undefined;
 };
 
-/** One summary card: an amount with an icon, and a list that opens below it. Collapsed at first. */
+/** One summary card: an amount with an icon, and a list that opens below it. On its own it starts open (`defaultExpanded`). */
 export const WfoSummaryCard: FC<WfoSummaryCardProps> = ({
   headerTitle,
   headerValue,
@@ -82,6 +84,7 @@ export const WfoSummaryCard: FC<WfoSummaryCardProps> = ({
   button,
   isLoading = false,
   isFetching = false,
+  defaultExpanded = true,
   headerStatus,
   headerBadge,
   // After headerStatus and headerBadge: a default can only use the props above it.
@@ -95,7 +98,7 @@ export const WfoSummaryCard: FC<WfoSummaryCardProps> = ({
   const cardId = useId();
   const cardContext = useContext(WfoSummaryCardContext);
   const sortableList = useWfoSortableList();
-  const [isLocallyExpanded, setIsLocallyExpanded] = useState(false);
+  const [isLocallyExpanded, setIsLocallyExpanded] = useState(defaultExpanded);
   // All cards close while one is dragged, so every slot in the grid has the same height.
   const isExpanded = (cardContext?.isExpanded ?? isLocallyExpanded) && !sortableList?.isDragActive;
   const setExpanded = cardContext?.onExpandedChange ?? setIsLocallyExpanded;

@@ -70,8 +70,18 @@ describe('WfoSummaryCard', () => {
     expect(screen.getByTestId('badge-icon')).toBeInTheDocument();
   });
 
-  it('is collapsed at first and toggles with a click on the card or on the chevron', () => {
+  it('is open at first when used on its own, like the old card', () => {
     renderCard();
+
+    expect(screen.getByRole('button', { name: 'Details of Active workflows' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    expect(screen.getByText('Modify L2VPN')).toBeVisible();
+  });
+
+  it('starts collapsed with defaultExpanded false and toggles with a click on the card or on the chevron', () => {
+    renderCard({ defaultExpanded: false });
     const chevron = screen.getByRole('button', { name: 'Details of Active workflows' });
     expect(chevron).toHaveAttribute('aria-expanded', 'false');
 
@@ -84,7 +94,7 @@ describe('WfoSummaryCard', () => {
   });
 
   it('does not toggle when the title link is clicked', () => {
-    renderCard({ button: { name: 'Show all', url: '/workflows' } });
+    renderCard({ button: { name: 'Show all', url: '/workflows' }, defaultExpanded: false });
 
     fireEvent.click(screen.getByRole('link', { name: 'Active workflows' }));
 
@@ -102,7 +112,6 @@ describe('WfoSummaryCard', () => {
 
   it('lists the items when open, and a message when there are none', () => {
     renderCard({ listItems: [] });
-    fireEvent.click(screen.getByRole('heading', { level: 2 }));
 
     expect(screen.getByText('Nothing to show')).toBeVisible();
   });
