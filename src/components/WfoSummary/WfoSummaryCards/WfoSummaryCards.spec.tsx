@@ -122,6 +122,12 @@ describe('WfoSummaryCards', () => {
     expect(screen.getByRole('button', { name: 'Reorder Planned works' })).toBeInTheDocument();
   });
 
+  it('shows nothing, not even the toolbar, without cards', () => {
+    const { container } = renderWithMessages(<WfoSummaryCards>{[]}</WfoSummaryCards>);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('accepts a single card and skips empty entries', () => {
     const isShown = false;
     const { container } = renderWithMessages(

@@ -113,13 +113,15 @@ export const WfoSummaryCards: FC<WfoSummaryCardsProps> = ({
     onCancel: (cardId) => t('reorderCancelled', { title: getCardTitle(cardId) }),
   };
 
+  // No cards, for example when an app removes them all: no toolbar and no empty grid.
+  if (cards.length === 0) return null;
+
   return (
     <>
       <div className={styles.toolbar}>
         <WfoButton
           variant="ghost"
           size="small"
-          disabled={defaultCardOrder.length === 0}
           onClick={handleToggleAll}
           icon={
             isEveryCardExpanded ?
