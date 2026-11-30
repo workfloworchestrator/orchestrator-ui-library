@@ -2,7 +2,7 @@ import React, { FC, ReactNode } from 'react';
 
 import { joinClassNames } from '@/utils/joinClassNames';
 
-import type { WfoStatusColor } from '../../statusColor';
+import type { WfoStatusColor } from '../statusColor';
 import styles from './WfoIconTile.module.css';
 
 export type WfoIconTileProps = {

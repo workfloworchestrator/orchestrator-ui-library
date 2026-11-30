@@ -3,8 +3,8 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 import { WfoSortableItem } from '../WfoSortableItem';
-import { useWfoSortableList } from '../sortableContext';
 import { WfoSortableList } from './WfoSortableList';
+import { useWfoSortableList } from './sortableContext';
 
 const itemIds = ['first', 'second', 'third'];
 

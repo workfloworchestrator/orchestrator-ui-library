@@ -13,10 +13,10 @@ import {
 import type { Announcements, DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import { SortableContext, rectSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 
-import { WfoSortableListContext } from '../sortableContext';
-import { SORTABLE_SETTLE_DURATION_MS, SORTABLE_SETTLE_EASING } from '../sortableMotion';
 import styles from './WfoSortableList.module.css';
 import { moveSortableItem } from './moveSortableItem';
+import { WfoSortableListContext } from './sortableContext';
+import { SORTABLE_SETTLE_DURATION_MS, SORTABLE_SETTLE_EASING } from './sortableMotion';
 
 /** What screen readers hear while an item is dragged. Use the visible names of the items, not their ids. */
 export type WfoSortableListAnnouncements = {

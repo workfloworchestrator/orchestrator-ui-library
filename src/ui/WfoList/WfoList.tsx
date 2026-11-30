@@ -1,6 +1,6 @@
 import React, { Children, FC, ReactNode, useId } from 'react';
 
-import { WfoSkeleton } from '../../feedback/WfoSkeleton';
+import { WfoSkeleton } from '../WfoSkeleton';
 import styles from './WfoList.module.css';
 
 export type WfoListProps = {
