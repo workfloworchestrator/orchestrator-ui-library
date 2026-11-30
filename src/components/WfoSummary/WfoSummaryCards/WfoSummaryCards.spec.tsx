@@ -122,6 +122,36 @@ describe('WfoSummaryCards', () => {
     expect(screen.getByRole('button', { name: 'Reorder Planned works' })).toBeInTheDocument();
   });
 
+  it('shows every card when keys are missing, and logs an error in development', () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    renderWithMessages(
+      <WfoSummaryCards>
+        {/* No keys, on purpose. */}
+        {[1, 2, 3].map((cardNumber) => (
+          <WfoSummaryCard headerTitle={`Card ${cardNumber}`} headerValue={1} listTitle="List" listItems={[]} />
+        ))}
+      </WfoSummaryCards>,
+    );
+
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(3);
+    expect(consoleError).toHaveBeenCalledWith(expect.stringContaining('unique `key`'));
+    consoleError.mockRestore();
+  });
+
+  it('shows cards from a nested list, next to single cards', () => {
+    const extraCards = ['beta', 'gamma'].map((cardId) => (
+      <WfoSummaryCard key={cardId} headerTitle={`Card ${cardId}`} headerValue={1} listTitle="List" listItems={[]} />
+    ));
+    const { container } = renderWithMessages(
+      <WfoSummaryCards>
+        <WfoSummaryCard key="alpha" headerTitle="Card alpha" headerValue={1} listTitle="List" listItems={[]} />
+        {extraCards}
+      </WfoSummaryCards>,
+    );
+
+    expect(getCardIdsInPageOrder(container)).toEqual(['alpha', 'beta', 'gamma']);
+  });
+
   it('shows nothing, not even the toolbar, without cards', () => {
     const { container } = renderWithMessages(<WfoSummaryCards>{[]}</WfoSummaryCards>);
 
