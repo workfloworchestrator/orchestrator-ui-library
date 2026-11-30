@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -8,9 +8,9 @@ import { Filter } from '@/types';
 import { optionalArrayMapper } from '@/utils';
 import { WfoQueryParams, getUrlWithQueryParams } from '@/utils/getQueryParams';
 
-import { getCountColor } from './getCountColor';
 import { mapSubscriptionSearchResultToSummaryCardListItem } from './mappers';
 import { getSubscriptionSummarySearchPayload } from './searchPayloads';
+import { SummaryCardColorProps, getSummaryCardColor, moreIsWorseCountColor } from './summaryCardColor';
 
 const OUT_OF_SYNC_CEL =
   'subscription.insync == "false" && (subscription.status == "provisioning" || subscription.status == "active")';
@@ -32,7 +32,9 @@ const outOfSyncSubscriptionsFilter = {
 
 const outOfSyncSubscriptionsSearchPayload = getSubscriptionSummarySearchPayload(outOfSyncSubscriptionsFilter);
 
-export const WfoLatestOutOfSyncSubscriptionSummaryCard = () => {
+export const WfoLatestOutOfSyncSubscriptionSummaryCard: FC<SummaryCardColorProps> = ({
+  color = moreIsWorseCountColor,
+}) => {
   const t = useTranslations('startPage.outOfSyncSubscriptions');
 
   const { data, isFetching, isLoading } = useSearchQuery(outOfSyncSubscriptionsSearchPayload);
@@ -47,7 +49,7 @@ export const WfoLatestOutOfSyncSubscriptionSummaryCard = () => {
     <WfoSummaryCard
       headerTitle={t('headerTitle')}
       headerValue={outOfSyncSubscriptionCount}
-      color={getCountColor(outOfSyncSubscriptionCount)}
+      color={getSummaryCardColor(color, outOfSyncSubscriptionCount)}
       listTitle={t('listTitle')}
       listItems={optionalArrayMapper(data?.data, mapSubscriptionSearchResultToSummaryCardListItem)}
       button={{
