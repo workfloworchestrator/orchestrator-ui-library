@@ -3,6 +3,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { WfoPanel } from '../WfoPanel';
+import { wfoSpaces } from '../space';
 import { WfoGrid } from './WfoGrid';
 
 // Texts of different lengths give tiles of different heights, to show rows against masonry.
@@ -34,7 +35,7 @@ const meta: Meta<typeof WfoGrid> = {
       </WfoPanel>
     )),
   },
-  argTypes: { gap: { control: 'inline-radio', options: [0, 50, 100, 150, 200, 300] } },
+  argTypes: { gap: { control: 'inline-radio', options: wfoSpaces } },
 };
 export default meta;
 

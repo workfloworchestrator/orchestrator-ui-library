@@ -13,14 +13,14 @@
   gap: var(--wfo-space-50);
   min-height: 36px;
   padding: 0 var(--wfo-space-150);
-  border: 1px solid transparent;
-  border-radius: var(--wfo-radius-100);
+  border: var(--wfo-border-width-default) solid transparent;
+  border-radius: var(--wfo-radius-small);
   background: none;
   /* Buttons do not inherit the font by default. */
   font-family: inherit;
-  font-size: var(--wfo-font-size-100);
+  font-size: var(--wfo-font-size-body-default);
   font-weight: var(--wfo-font-weight-semi-bold);
-  line-height: var(--wfo-font-line-height-base);
+  line-height: var(--wfo-font-line-height-body-default);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -83,8 +83,8 @@
 }
 
 .root:focus-visible {
-  outline: 2px solid var(--wfo-color-focus);
-  outline-offset: 2px;
+  outline: var(--wfo-focus-outline-width) solid var(--wfo-color-focus);
+  outline-offset: var(--wfo-focus-outline-offset);
 }
 
 .icon {

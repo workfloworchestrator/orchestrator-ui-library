@@ -38,8 +38,8 @@
   width: var(--wfo-size-drag-handle-width);
   height: var(--wfo-size-drag-handle-height);
   padding: 0;
-  border: 1px solid var(--wfo-color-border-default);
-  border-radius: var(--wfo-radius-100);
+  border: var(--wfo-border-width-default) solid var(--wfo-color-border-default);
+  border-radius: var(--wfo-radius-small);
   background-color: var(--wfo-color-background-default);
   color: var(--wfo-color-text-subdued);
   cursor: grab;
@@ -51,8 +51,8 @@
 }
 
 .handle:focus-visible {
-  outline: 2px solid var(--wfo-color-focus);
-  outline-offset: 2px;
+  outline: var(--wfo-focus-outline-width) solid var(--wfo-color-focus);
+  outline-offset: var(--wfo-focus-outline-offset);
 }
 
 .root[data-handle-placement='edge'] .handle {

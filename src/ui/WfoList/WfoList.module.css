@@ -20,7 +20,7 @@
 
 .item + .item {
   padding-top: var(--wfo-space-150);
-  border-top: 1px solid var(--wfo-color-border-default);
+  border-top: var(--wfo-border-width-default) solid var(--wfo-color-border-default);
 }
 
 .secondary {

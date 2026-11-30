@@ -2,7 +2,7 @@
   display: inline-flex;
   padding: var(--wfo-space-50);
   border: 0;
-  border-radius: var(--wfo-radius-100);
+  border-radius: var(--wfo-radius-small);
   background: none;
   font-family: inherit;
   color: var(--wfo-color-text-subdued);
@@ -18,15 +18,15 @@
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--wfo-color-focus);
-  outline-offset: 2px;
+  outline: var(--wfo-focus-outline-width) solid var(--wfo-color-focus);
+  outline-offset: var(--wfo-focus-outline-offset);
 }
 
 .panel {
   max-height: var(--wfo-size-collapsible-panel-max-height);
   padding: var(--wfo-space-200);
   overflow-y: auto;
-  border-top: 1px solid var(--wfo-color-border-default);
+  border-top: var(--wfo-border-width-default) solid var(--wfo-color-border-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
