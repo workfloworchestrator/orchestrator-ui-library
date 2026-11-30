@@ -6,8 +6,8 @@ import { PATH_WORKFLOWS, WfoSummaryCard } from '@/components';
 import { useGetProcessListSummaryQuery } from '@/rtk';
 import { optionalArrayMapper } from '@/utils';
 
-import { mapProcessSummaryToSummaryCardListItem } from '../mappers';
-import { activeWorkflowsListSummaryQueryVariables } from '../queryVariables';
+import { mapProcessSummaryToSummaryCardListItem } from './mappers';
+import { activeWorkflowsListSummaryQueryVariables } from './queryVariables';
 
 export const WfoActiveWorkflowsSummaryCard = () => {
   const t = useTranslations('startPage.activeWorkflows');
