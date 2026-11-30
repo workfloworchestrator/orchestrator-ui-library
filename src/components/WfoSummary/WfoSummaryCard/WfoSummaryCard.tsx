@@ -8,6 +8,7 @@ import {
   WfoCollapsiblePanel,
   WfoCollapsibleRoot,
   WfoCollapsibleTrigger,
+  WfoHeading,
   WfoIconTile,
   WfoLink,
   WfoList,
@@ -121,13 +122,13 @@ export const WfoSummaryCard: FC<WfoSummaryCardProps> = ({
         <div className={styles.header} onClick={handleHeaderClick}>
           <WfoIconTile color={color}>{icon ?? <DefaultIcon width={36} height={36} color="currentColor" />}</WfoIconTile>
           <div className={styles.text}>
-            <h2 id={`${cardId}-title`} title={headerTitle} className={styles.title}>
+            <WfoHeading level={2} appearanceLevel={4} id={`${cardId}-title`} title={headerTitle}>
               {button ?
                 <WfoLink render={<Link href={button.url} />} className={styles.titleText}>
                   {headerTitle}
                 </WfoLink>
               : <span className={styles.titleText}>{headerTitle}</span>}
-            </h2>
+            </WfoHeading>
             <div className={styles.valueRow}>
               <span className={styles.value}>
                 {isLoading ?
