@@ -8,9 +8,9 @@ import { Filter } from '@/types';
 import { optionalArrayMapper } from '@/utils';
 import { WfoQueryParams, getUrlWithQueryParams } from '@/utils/getQueryParams';
 
-import { getCountColor } from '../getCountColor';
-import { mapSubscriptionSearchResultToSummaryCardListItem } from '../mappers';
-import { getSubscriptionSummarySearchPayload } from '../searchPayloads';
+import { getCountColor } from './getCountColor';
+import { mapSubscriptionSearchResultToSummaryCardListItem } from './mappers';
+import { getSubscriptionSummarySearchPayload } from './searchPayloads';
 
 const OUT_OF_SYNC_CEL =
   'subscription.insync == "false" && (subscription.status == "provisioning" || subscription.status == "active")';

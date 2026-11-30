@@ -3,12 +3,12 @@ import React, { FC } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { PATH_WORKFLOWS, WfoSummaryCard } from '@/components';
+import { WfoWorkflowsListTabType } from '@/pages/workflows/tabConfig';
 import { useGetProcessListSummaryQuery } from '@/rtk';
 import { WfoQueryParams, getUrlWithQueryParams, optionalArrayMapper } from '@/utils';
 
-import { WfoWorkflowsListTabType } from '../../workflows/tabConfig';
-import { mapProcessSummaryToSummaryCardListItem } from '../mappers';
-import { getMyWorkflowListSummaryQueryVariables } from '../queryVariables';
+import { mapProcessSummaryToSummaryCardListItem } from './mappers';
+import { getMyWorkflowListSummaryQueryVariables } from './queryVariables';
 
 export type WfoMyWorkflowsSummaryCardProps = {
   username: string;

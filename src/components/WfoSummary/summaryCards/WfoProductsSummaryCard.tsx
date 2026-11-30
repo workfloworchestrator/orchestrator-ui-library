@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { SummaryCardListItem, WfoSummaryCard } from '@/components';
 import { useGetProductsSummaryQuery } from '@/rtk';
 
-import { productsSummaryQueryVariables } from '../queryVariables';
+import { productsSummaryQueryVariables } from './queryVariables';
 
 export const WfoProductsSummaryCard = () => {
   const t = useTranslations('startPage.products');

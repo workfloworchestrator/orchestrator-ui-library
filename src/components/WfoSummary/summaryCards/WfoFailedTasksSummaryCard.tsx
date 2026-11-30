@@ -6,9 +6,9 @@ import { PATH_TASKS, WfoSummaryCard } from '@/components';
 import { useGetProcessListSummaryQuery } from '@/rtk';
 import { optionalArrayMapper } from '@/utils';
 
-import { getCountColor } from '../getCountColor';
-import { mapProcessSummaryToSummaryCardListItem } from '../mappers';
-import { taskListSummaryQueryVariables } from '../queryVariables';
+import { getCountColor } from './getCountColor';
+import { mapProcessSummaryToSummaryCardListItem } from './mappers';
+import { taskListSummaryQueryVariables } from './queryVariables';
 
 export const WfoFailedTasksSummaryCard = () => {
   const t = useTranslations('startPage.failedTasks');

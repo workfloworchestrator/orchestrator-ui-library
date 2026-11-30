@@ -7,8 +7,8 @@ import { useSearchQuery } from '@/rtk';
 import { Filter } from '@/types';
 import { optionalArrayMapper } from '@/utils';
 
-import { mapSubscriptionSearchResultToSummaryCardListItem } from '../mappers';
-import { getSubscriptionSummarySearchPayload } from '../searchPayloads';
+import { mapSubscriptionSearchResultToSummaryCardListItem } from './mappers';
+import { getSubscriptionSummarySearchPayload } from './searchPayloads';
 
 // Elasticsearch equivalent of the list page's default Active tab filter
 // (`subscription.status == "active"`), so the count on the card matches the list.

@@ -4,12 +4,6 @@ import { useTranslations } from 'next-intl';
 
 import { EuiPageHeader } from '@elastic/eui';
 
-import { WfoSummaryCards } from '@/components';
-import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
-import { PolicyResource } from '@/configuration';
-import { usePolicy, useWfoSession } from '@/hooks';
-import { toOptionalArrayEntry } from '@/utils';
-
 import {
   WfoActiveWorkflowsSummaryCard,
   WfoFailedTasksSummaryCard,
@@ -17,7 +11,13 @@ import {
   WfoLatestOutOfSyncSubscriptionSummaryCard,
   WfoMyWorkflowsSummaryCard,
   WfoProductsSummaryCard,
-} from './summaryCards';
+  WfoSummaryCards,
+} from '@/components';
+import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
+import { PolicyResource } from '@/configuration';
+import { usePolicy, useWfoSession } from '@/hooks';
+import { toOptionalArrayEntry } from '@/utils';
+
 import { useStartPageSummaryCardConfigurationOverride } from './useStartPageSummaryCardConfigurationOverride';
 
 export const WfoStartPage = () => {
