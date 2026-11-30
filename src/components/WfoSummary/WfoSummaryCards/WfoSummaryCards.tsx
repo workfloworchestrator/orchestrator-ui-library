@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, ReactNode, isValidElement, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { FC, ReactNode, isValidElement, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -12,8 +12,11 @@ import { areAllCardsExpanded, normalizeCardOrder, toggleAllCards } from './summa
 import { DEFAULT_SUMMARY_CARDS_STORAGE_KEY, useWfoSummaryCardPreferences } from './useWfoSummaryCardPreferences';
 
 export type WfoSummaryCardsProps = {
-  /** `WfoSummaryCard`s. Required: every card has a unique `key`. It identifies the card in the saved order. */
-  children: ReactElement | (ReactElement | false | null | undefined)[];
+  /**
+   * `WfoSummaryCard`s, also in nested lists, for example `<MyCard key="mine" />{defaultCards}`.
+   * Give every card a unique `key`: it identifies the card in the saved order.
+   */
+  children: ReactNode;
   /** Where the order and the open cards are saved in the browser. Give each `WfoSummaryCards` on a site its own key. */
   storageKey?: string;
 };
@@ -56,14 +59,18 @@ export const WfoSummaryCards: FC<WfoSummaryCardsProps> = ({
   const [cardTitles, setCardTitles] = useState<Record<string, string>>({});
 
   // Not Children.toArray: it rewrites the keys, and the keys are the ids in the saved order.
-  const cards = [children].flat().filter(isValidElement);
-  const cardsById = new Map(cards.map((card) => [String(card.key), card]));
-  const hasUniqueCardKeys = cards.every((card) => card.key !== null) && cardsById.size === cards.length;
+  const cards = [children].flat(Infinity).filter(isValidElement);
+  const cardKeys = cards.map((card) => card.key);
+  const hasUniqueCardKeys = cardKeys.every((cardKey) => cardKey !== null) && new Set(cardKeys).size === cards.length;
+  // Without unique keys every card still shows: the ids come from the position, only the saved order does not fit.
+  const cardsById = new Map(
+    cards.map((card, cardIndex) => [hasUniqueCardKeys ? String(card.key) : `summary-card-${cardIndex}`, card]),
+  );
 
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' && !hasUniqueCardKeys) {
       console.error(
-        '[@orchestrator-ui/orchestrator-ui-components] WfoSummaryCards: give every card a unique `key`, for example <WfoSummaryCard key="failedTasks" />. Without it, moving and opening cards does not work.',
+        '[@orchestrator-ui/orchestrator-ui-components] WfoSummaryCards: give every card a unique `key`, for example <WfoSummaryCard key="failedTasks" />. Without it, the saved order and open cards do not fit the cards.',
       );
     }
   }, [hasUniqueCardKeys]);
