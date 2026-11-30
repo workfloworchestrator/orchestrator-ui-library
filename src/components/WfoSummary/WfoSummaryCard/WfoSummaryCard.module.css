@@ -20,9 +20,9 @@
 
 .title {
   margin: 0;
-  font-size: var(--wfo-font-size-200);
+  font-size: var(--wfo-font-size-heading-level-4);
   font-weight: var(--wfo-font-weight-semi-bold);
-  line-height: 1.25;
+  line-height: var(--wfo-font-line-height-heading-level-4);
   /* A title with a link gets the link color from WfoLink. */
   color: var(--wfo-color-text-heading);
 }
@@ -47,9 +47,9 @@
 }
 
 .value {
-  font-size: var(--wfo-font-size-300);
+  font-size: var(--wfo-font-size-display);
   font-weight: var(--wfo-font-weight-bold);
-  line-height: 1.2;
+  line-height: var(--wfo-font-line-height-display);
   font-variant-numeric: tabular-nums;
   color: var(--wfo-color-text-heading);
 }

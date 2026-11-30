@@ -1,7 +1,7 @@
 /* The lifted copy of the dragged item. */
 .overlay {
   transform: scale(1.03);
-  border-radius: var(--wfo-radius-100);
+  border-radius: var(--wfo-radius-small);
   box-shadow: var(--wfo-shadow-lifted);
   cursor: grabbing;
 }

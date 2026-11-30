@@ -10,8 +10,8 @@
 
 body {
   font-family: var(--wfo-font-family-base);
-  font-size: var(--wfo-font-size-100);
-  line-height: var(--wfo-font-line-height-base);
+  font-size: var(--wfo-font-size-body-default);
+  line-height: var(--wfo-font-line-height-body-default);
   -webkit-font-smoothing: antialiased;
   background-color: var(--wfo-color-background-default);
   color: var(--wfo-color-text-default);

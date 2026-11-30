@@ -1,6 +1,5 @@
 {
   "space": {
-    "$type": "dimension",
     "50": {
       "$value": "4px"
     },
@@ -15,12 +14,62 @@
     },
     "300": {
       "$value": "24px"
-    }
+    },
+    "400": {
+      "$value": "32px"
+    },
+    "500": {
+      "$value": "40px"
+    },
+    "600": {
+      "$value": "48px"
+    },
+    "700": {
+      "$value": "56px"
+    },
+    "800": {
+      "$value": "64px"
+    },
+    "$type": "dimension",
+    "$description": "100 = 8px. Each step is its number / 100 x 8px."
   },
   "radius": {
     "$type": "dimension",
-    "100": {
+    "$description": "Named, not numbered: a design uses only a few.",
+    "none": {
+      "$value": "0"
+    },
+    "small": {
       "$value": "4px"
+    },
+    "medium": {
+      "$value": "8px"
+    },
+    "full": {
+      "$value": "9999px",
+      "$description": "Round ends, or a circle on a square."
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "default": {
+        "$value": "1px"
+      },
+      "strong": {
+        "$value": "2px"
+      }
+    }
+  },
+  "focus": {
+    "outline": {
+      "$type": "dimension",
+      "width": {
+        "$value": "2px"
+      },
+      "offset": {
+        "$value": "2px"
+      }
     }
   },
   "font": {
@@ -31,24 +80,121 @@
         "$description": "Same stack as EUI. Set on the page by the host (the app or Storybook); the parts inherit it."
       }
     },
-    "lineHeight": {
-      "$type": "number",
-      "base": {
-        "$value": 1.1429,
-        "$description": "16px at 14px, like EUI."
-      }
-    },
     "size": {
+      "xs": {
+        "$value": "0.75rem"
+      },
+      "sm": {
+        "$value": "0.875rem"
+      },
+      "md": {
+        "$value": "1rem"
+      },
+      "lg": {
+        "$value": "1.25rem"
+      },
+      "xl": {
+        "$value": "1.375rem"
+      },
+      "2xl": {
+        "$value": "1.75rem"
+      },
+      "body": {
+        "small": {
+          "$value": "{font.size.xs}"
+        },
+        "default": {
+          "$value": "{font.size.sm}"
+        },
+        "large": {
+          "$value": "{font.size.md}"
+        }
+      },
+      "heading": {
+        "level": {
+          "1": {
+            "$value": "{font.size.2xl}"
+          },
+          "2": {
+            "$value": "{font.size.xl}"
+          },
+          "3": {
+            "$value": "{font.size.lg}"
+          },
+          "4": {
+            "$value": "{font.size.md}"
+          },
+          "5": {
+            "$value": "{font.size.sm}"
+          },
+          "6": {
+            "$value": "{font.size.xs}"
+          }
+        }
+      },
+      "display": {
+        "$value": "{font.size.2xl}"
+      },
       "$type": "dimension",
-      "100": {
-        "$value": "14px"
+      "$description": "Base scale xs to 2xl (12, 14, 16, 20, 22, 28px) in rem, so text follows the browser text size. Components use the named sizes: body, heading.level, display."
+    },
+    "lineHeight": {
+      "xs": {
+        "$value": "1rem"
       },
-      "200": {
-        "$value": "16px"
+      "sm": {
+        "$value": "1.25rem"
       },
-      "300": {
-        "$value": "28px"
-      }
+      "md": {
+        "$value": "1.5rem"
+      },
+      "lg": {
+        "$value": "1.75rem"
+      },
+      "xl": {
+        "$value": "1.75rem"
+      },
+      "2xl": {
+        "$value": "2.25rem"
+      },
+      "body": {
+        "small": {
+          "$value": "{font.lineHeight.xs}"
+        },
+        "default": {
+          "$value": "{font.lineHeight.sm}"
+        },
+        "large": {
+          "$value": "{font.lineHeight.md}"
+        }
+      },
+      "heading": {
+        "level": {
+          "1": {
+            "$value": "{font.lineHeight.2xl}"
+          },
+          "2": {
+            "$value": "{font.lineHeight.xl}"
+          },
+          "3": {
+            "$value": "{font.lineHeight.lg}"
+          },
+          "4": {
+            "$value": "{font.lineHeight.md}"
+          },
+          "5": {
+            "$value": "{font.lineHeight.sm}"
+          },
+          "6": {
+            "$value": "{font.lineHeight.xs}"
+          }
+        }
+      },
+      "display": {
+        "$value": "{font.lineHeight.2xl}"
+      },
+      "$type": "dimension",
+      "$description": "One line height per font size, each a multiple of 4px (16, 20, 24, 28, 28, 36px)."
     },
     "weight": {
       "$type": "fontWeight",
