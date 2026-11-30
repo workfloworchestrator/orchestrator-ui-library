@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -9,6 +9,7 @@ import { optionalArrayMapper } from '@/utils';
 
 import { mapSubscriptionSearchResultToSummaryCardListItem } from './mappers';
 import { getSubscriptionSummarySearchPayload } from './searchPayloads';
+import { SummaryCardColorProps, getSummaryCardColor } from './summaryCardColor';
 
 // Elasticsearch equivalent of the list page's default Active tab filter
 // (`subscription.status == "active"`), so the count on the card matches the list.
@@ -20,16 +21,17 @@ const activeSubscriptionsFilter = {
 
 const activeSubscriptionsSearchPayload = getSubscriptionSummarySearchPayload(activeSubscriptionsFilter);
 
-export const WfoLatestActiveSubscriptionsSummaryCard = () => {
+export const WfoLatestActiveSubscriptionsSummaryCard: FC<SummaryCardColorProps> = ({ color = 'info' }) => {
   const t = useTranslations('startPage.activeSubscriptions');
 
   const { data, isFetching, isLoading } = useSearchQuery(activeSubscriptionsSearchPayload);
+  const activeSubscriptionCount = data?.cursor?.total_items ?? '-';
 
   return (
     <WfoSummaryCard
       headerTitle={t('headerTitle')}
-      headerValue={data?.cursor?.total_items ?? '-'}
-
+      headerValue={activeSubscriptionCount}
+      color={getSummaryCardColor(color, activeSubscriptionCount)}
       listTitle={t('listTitle')}
       listItems={optionalArrayMapper(data?.data, mapSubscriptionSearchResultToSummaryCardListItem)}
       button={{ name: t('buttonText'), url: PATH_SUBSCRIPTIONS }}

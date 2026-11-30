@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -8,8 +8,9 @@ import { optionalArrayMapper } from '@/utils';
 
 import { mapProcessSummaryToSummaryCardListItem } from './mappers';
 import { activeWorkflowsListSummaryQueryVariables } from './queryVariables';
+import { SummaryCardColorProps, getSummaryCardColor } from './summaryCardColor';
 
-export const WfoActiveWorkflowsSummaryCard = () => {
+export const WfoActiveWorkflowsSummaryCard: FC<SummaryCardColorProps> = ({ color = 'success' }) => {
   const t = useTranslations('startPage.activeWorkflows');
 
   const {
@@ -17,12 +18,13 @@ export const WfoActiveWorkflowsSummaryCard = () => {
     isFetching,
     isLoading,
   } = useGetProcessListSummaryQuery(activeWorkflowsListSummaryQueryVariables);
+  const activeWorkflowCount = activeWorkflowsSummaryResponse?.pageInfo.totalItems ?? '-';
 
   return (
     <WfoSummaryCard
       headerTitle={t('headerTitle')}
-      headerValue={activeWorkflowsSummaryResponse?.pageInfo.totalItems ?? '-'}
-
+      headerValue={activeWorkflowCount}
+      color={getSummaryCardColor(color, activeWorkflowCount)}
       listTitle={t('listTitle')}
       listItems={optionalArrayMapper(activeWorkflowsSummaryResponse?.processes, mapProcessSummaryToSummaryCardListItem)}
       button={{ name: t('buttonText'), url: PATH_WORKFLOWS }}

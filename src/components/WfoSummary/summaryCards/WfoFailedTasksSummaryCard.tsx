@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -6,11 +6,11 @@ import { PATH_TASKS, WfoSummaryCard } from '@/components';
 import { useGetProcessListSummaryQuery } from '@/rtk';
 import { optionalArrayMapper } from '@/utils';
 
-import { getCountColor } from './getCountColor';
 import { mapProcessSummaryToSummaryCardListItem } from './mappers';
 import { taskListSummaryQueryVariables } from './queryVariables';
+import { SummaryCardColorProps, getSummaryCardColor, moreIsWorseCountColor } from './summaryCardColor';
 
-export const WfoFailedTasksSummaryCard = () => {
+export const WfoFailedTasksSummaryCard: FC<SummaryCardColorProps> = ({ color = moreIsWorseCountColor }) => {
   const t = useTranslations('startPage.failedTasks');
 
   const {
@@ -24,7 +24,7 @@ export const WfoFailedTasksSummaryCard = () => {
     <WfoSummaryCard
       headerTitle={t('headerTitle')}
       headerValue={failedTaskCount}
-      color={getCountColor(failedTaskCount)}
+      color={getSummaryCardColor(color, failedTaskCount)}
       listTitle={t('listTitle')}
       listItems={optionalArrayMapper(failedTasksSummaryResponse?.processes, mapProcessSummaryToSummaryCardListItem)}
       button={{ name: t('buttonText'), url: PATH_TASKS }}

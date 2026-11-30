@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -6,8 +6,9 @@ import { SummaryCardListItem, WfoSummaryCard } from '@/components';
 import { useGetProductsSummaryQuery } from '@/rtk';
 
 import { productsSummaryQueryVariables } from './queryVariables';
+import { SummaryCardColorProps, getSummaryCardColor } from './summaryCardColor';
 
-export const WfoProductsSummaryCard = () => {
+export const WfoProductsSummaryCard: FC<SummaryCardColorProps> = ({ color = 'info' }) => {
   const t = useTranslations('startPage.products');
 
   const {
@@ -15,6 +16,7 @@ export const WfoProductsSummaryCard = () => {
     isFetching,
     isLoading,
   } = useGetProductsSummaryQuery(productsSummaryQueryVariables);
+  const productCount = productsSummaryResult?.pageInfo.totalItems ?? '-';
 
   const listItems: SummaryCardListItem[] =
     [...(productsSummaryResult?.products ?? [])]
@@ -39,8 +41,8 @@ export const WfoProductsSummaryCard = () => {
   return (
     <WfoSummaryCard
       headerTitle={t('headerTitle')}
-      headerValue={productsSummaryResult?.pageInfo.totalItems ?? '-'}
-
+      headerValue={productCount}
+      color={getSummaryCardColor(color, productCount)}
       listTitle={t('listTitle')}
       listItems={listItems}
       isLoading={isLoading}

@@ -9,12 +9,13 @@ import { WfoQueryParams, getUrlWithQueryParams, optionalArrayMapper } from '@/ut
 
 import { mapProcessSummaryToSummaryCardListItem } from './mappers';
 import { getMyWorkflowListSummaryQueryVariables } from './queryVariables';
+import { SummaryCardColorProps, getSummaryCardColor } from './summaryCardColor';
 
-export type WfoMyWorkflowsSummaryCardProps = {
+export type WfoMyWorkflowsSummaryCardProps = SummaryCardColorProps & {
   username: string;
 };
 
-export const WfoMyWorkflowsSummaryCard: FC<WfoMyWorkflowsSummaryCardProps> = ({ username }) => {
+export const WfoMyWorkflowsSummaryCard: FC<WfoMyWorkflowsSummaryCardProps> = ({ username, color = 'success' }) => {
   const t = useTranslations('startPage.myWorkflows');
 
   const {
@@ -22,6 +23,7 @@ export const WfoMyWorkflowsSummaryCard: FC<WfoMyWorkflowsSummaryCardProps> = ({ 
     isFetching,
     isLoading,
   } = useGetProcessListSummaryQuery(getMyWorkflowListSummaryQueryVariables(username));
+  const myWorkflowCount = myWorkflowsSummaryResponse?.pageInfo.totalItems ?? '-';
 
   const queryParams = {
     [WfoQueryParams.ACTIVE_TAB]: WfoWorkflowsListTabType.COMPLETED,
@@ -32,8 +34,8 @@ export const WfoMyWorkflowsSummaryCard: FC<WfoMyWorkflowsSummaryCardProps> = ({ 
   return (
     <WfoSummaryCard
       headerTitle={t('headerTitle')}
-      headerValue={myWorkflowsSummaryResponse?.pageInfo.totalItems ?? '-'}
-
+      headerValue={myWorkflowCount}
+      color={getSummaryCardColor(color, myWorkflowCount)}
       listTitle={t('listTitle')}
       listItems={optionalArrayMapper(myWorkflowsSummaryResponse?.processes, mapProcessSummaryToSummaryCardListItem)}
       button={{

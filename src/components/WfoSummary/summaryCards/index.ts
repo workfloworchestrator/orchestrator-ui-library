@@ -8,3 +8,4 @@ export * from './WfoMyWorkflowsSummaryCard';
 export * from './WfoProductsSummaryCard';
 export * from './mappers';
 export * from './searchPayloads';
+export type { SummaryCardColor, SummaryCardColorProps } from './summaryCardColor';
