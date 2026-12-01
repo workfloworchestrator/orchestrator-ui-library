@@ -44,6 +44,7 @@ import {
   MatchingField,
   ProductBlockDefinition,
   ProductLifecycleStatus,
+  QueryCombinator,
   ResultColumToPropertyMap,
   SortOrder,
 } from '@/types';
@@ -62,7 +63,7 @@ const STATUS_SEARCH_PATH = 'product_block.status';
 // A search without a filter returns nothing, so then the list filters on every lifecycle status
 // (like the tabs of the other search lists do). A filter the user committed is used as is.
 const buildAllStatusesRuleGroup = (): RuleGroupType => ({
-  combinator: 'or',
+  combinator: QueryCombinator.OR,
   rules: Object.values(ProductLifecycleStatus).map((status) => ({
     field: STATUS_SEARCH_PATH,
     operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq,

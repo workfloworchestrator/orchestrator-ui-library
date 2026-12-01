@@ -128,6 +128,7 @@
     "resourceTypes": {
       "description": "Resource type description",
       "resourceId": "ID",
+      "score": "Confidence",
       "type": "Resource type",
       "usedInProductBlocks": "Used in product blocks"
     },
@@ -191,6 +192,7 @@
       "openWorkflowTaskInfo": "open workflow/task information in a new tab",
       "product": "Product",
       "relatedSubscriptions": "Related subscriptions",
+      "subscription": "Subscription",
       "retry": "Retry",
       "retryTaskQuestion": "Are you sure you want to retry the {workflowName} task?",
       "retryWorkflowQuestion": "Are you sure you want to retry the {workflowName} workflow?",

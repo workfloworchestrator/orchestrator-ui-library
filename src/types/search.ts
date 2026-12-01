@@ -6,6 +6,7 @@ export enum EntityKind {
   WORKFLOW = 'WORKFLOW',
   PROCESS = 'PROCESS',
   PRODUCT_BLOCK = 'PRODUCT_BLOCK',
+  RESOURCE_TYPE = 'RESOURCE_TYPE',
 }
 
 export enum QueryCombinator {
@@ -137,18 +138,33 @@ export enum OperatorDescription {
   DOES_NOT_CONTAIN = 'does not contain',
 }
 
-export const OPERATOR_MAP: Record<string, OperatorDisplay> = {
-  eq: { symbol: '=', description: OperatorDescription.EQUALS },
-  neq: { symbol: '≠', description: OperatorDescription.NOT_EQUALS },
-  lt: { symbol: '<', description: OperatorDescription.LESS_THAN },
-  lte: { symbol: '≤', description: OperatorDescription.LESS_THAN_OR_EQUAL },
-  gt: { symbol: '>', description: OperatorDescription.GREATER_THAN },
-  gte: { symbol: '≥', description: OperatorDescription.GREATER_THAN_OR_EQUAL },
-  between: { symbol: '⟷', description: OperatorDescription.BETWEEN },
-  has_component: { symbol: '✓', description: OperatorDescription.HAS_COMPONENT },
-  not_has_component: { symbol: '✗', description: OperatorDescription.NOT_HAS_COMPONENT },
-  like: { symbol: '∋', description: OperatorDescription.CONTAINS },
-  not_regexp: { symbol: '∌', description: OperatorDescription.DOES_NOT_CONTAIN },
+/** Operator names as the search API reports them in the operators list of a path. */
+export enum SearchOperator {
+  EQUALS = 'eq',
+  NOT_EQUALS = 'neq',
+  LESS_THAN = 'lt',
+  LESS_THAN_OR_EQUAL = 'lte',
+  GREATER_THAN = 'gt',
+  GREATER_THAN_OR_EQUAL = 'gte',
+  BETWEEN = 'between',
+  HAS_COMPONENT = 'has_component',
+  NOT_HAS_COMPONENT = 'not_has_component',
+  LIKE = 'like',
+  NOT_REGEXP = 'not_regexp',
+}
+
+export const OPERATOR_MAP: Record<SearchOperator, OperatorDisplay> = {
+  [SearchOperator.EQUALS]: { symbol: '=', description: OperatorDescription.EQUALS },
+  [SearchOperator.NOT_EQUALS]: { symbol: '≠', description: OperatorDescription.NOT_EQUALS },
+  [SearchOperator.LESS_THAN]: { symbol: '<', description: OperatorDescription.LESS_THAN },
+  [SearchOperator.LESS_THAN_OR_EQUAL]: { symbol: '≤', description: OperatorDescription.LESS_THAN_OR_EQUAL },
+  [SearchOperator.GREATER_THAN]: { symbol: '>', description: OperatorDescription.GREATER_THAN },
+  [SearchOperator.GREATER_THAN_OR_EQUAL]: { symbol: '≥', description: OperatorDescription.GREATER_THAN_OR_EQUAL },
+  [SearchOperator.BETWEEN]: { symbol: '⟷', description: OperatorDescription.BETWEEN },
+  [SearchOperator.HAS_COMPONENT]: { symbol: '✓', description: OperatorDescription.HAS_COMPONENT },
+  [SearchOperator.NOT_HAS_COMPONENT]: { symbol: '✗', description: OperatorDescription.NOT_HAS_COMPONENT },
+  [SearchOperator.LIKE]: { symbol: '∋', description: OperatorDescription.CONTAINS },
+  [SearchOperator.NOT_REGEXP]: { symbol: '∌', description: OperatorDescription.DOES_NOT_CONTAIN },
 };
 
 type ActionType = 'select';

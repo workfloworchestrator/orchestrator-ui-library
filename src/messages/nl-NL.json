@@ -128,6 +128,7 @@
     "resourceTypes": {
       "description": "Resource type beschrijving",
       "resourceId": "ID",
+      "score": "Betrouwbaarheid",
       "type": "Resource type",
       "usedInProductBlocks": "Gebruikt in product blocks"
     },
@@ -191,6 +192,7 @@
       "openWorkflowTaskInfo": "open workflow-/taakinformatie op een nieuw tabblad",
       "product": "Product",
       "relatedSubscriptions": "Gerelateerde subscriptions",
+      "subscription": "Subscription",
       "retry": "Probeer opnieuw",
       "retryTaskQuestion": "Weet je zeker dat je de {workflowName} taak opnieuw wilt proberen?",
       "retryWorkflowQuestion": "Weet je zeker dat je de {workflowName} workflow opnieuw wilt proberen?",
