@@ -597,7 +597,10 @@ export const WfoStartProcessPageBeta = ({ processName, isTask = false }: WfoStar
   } = useGetDescriptionForWorkflowNameQuery({
     workflowName: processName,
   });
-  const pageTitle = workflowMetadata?.description || (isErrorWorkflowDescription && processName) || '';
+  const workflowTitle = workflowMetadata?.description || (isErrorWorkflowDescription && processName) || '';
+  // While loading: a skeleton (a span, inside the h1) the height of the title line, so nothing moves when the name comes in
+  const pageTitle =
+    isLoadingWorkflowDescription ? <EuiSkeletonRectangle width={320} height={36} borderRadius="s" /> : workflowTitle;
 
   const startProcessPayload = useMemo(
     () => getInitialProcessPayload({ productId, subscriptionId }),
@@ -609,7 +612,8 @@ export const WfoStartProcessPageBeta = ({ processName, isTask = false }: WfoStar
   const [hasPrevious, setHasPrevious] = useState(false);
   const [hasNext, setHasNext] = useState(false);
   const [pageFields, setPageFields] = useState<PageFields>({});
-  // TODO: the backend should say which page is the last; until then a summary page counts as the last one
+  // TODO: the backend should say which page is the last; until then a summary page counts as the last one.
+  // Tracked in a SURF GitLab ticket (orientation with the backend team on clearer forms).
   const isLastPage = !hasNext && isSummaryPage(pageFields);
   const shownKey = useRef<string | undefined>(undefined);
   // The page we just left with Back. pydantic-forms renders it once more (stale schema) after the previous
@@ -692,14 +696,7 @@ export const WfoStartProcessPageBeta = ({ processName, isTask = false }: WfoStar
         <WfoContentHeader
           title={
             <div>
-              <WfoTitleWithWebsocketBadge
-                title={
-                  isLoadingWorkflowDescription ?
-                    // A span (inside the h1); the height of the title line, so nothing moves when the name comes in
-                    <EuiSkeletonRectangle width={320} height={36} borderRadius="s" />
-                  : pageTitle
-                }
-              />
+              <WfoTitleWithWebsocketBadge title={pageTitle} />
               {subscriptionId && <SubscriptionInfoLine subscriptionId={subscriptionId} />}
             </div>
           }

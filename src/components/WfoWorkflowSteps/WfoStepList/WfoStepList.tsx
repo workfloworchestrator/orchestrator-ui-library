@@ -63,12 +63,14 @@ export const WfoStepList = React.forwardRef(
             return resolve(onTriggerExpandStepListItem(foundStepListItem));
           });
 
-          const target = stepReferences.current.get(stepId);
+          const targetStepReference = stepReferences.current.get(stepId);
 
-          if (target) {
-            const { top } = target.getBoundingClientRect();
+          if (targetStepReference) {
+            const { top } = targetStepReference.getBoundingClientRect();
             // A page with a taller sticky header sets --wfo-step-scroll-offset (px from the top of the screen)
-            const pageScrollOffset = parseFloat(getComputedStyle(target).getPropertyValue('--wfo-step-scroll-offset'));
+            const pageScrollOffset = parseFloat(
+              getComputedStyle(targetStepReference).getPropertyValue('--wfo-step-scroll-offset'),
+            );
             contentRef?.current?.scrollBy({
               top: top - (pageScrollOffset || scrollOffset),
               behavior: 'smooth',
