@@ -44,6 +44,7 @@ import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import {
   BadgeType,
   EntityKind,
+  QueryCombinator,
   ResultColumToPropertyMap,
   ScheduleFrequency,
   SortOrder,
@@ -82,11 +83,17 @@ const WORKFLOW_TARGETS = [
 const buildListRuleGroup = (isTask: boolean): RuleGroupType =>
   isTask ?
     {
-      combinator: 'and',
-      rules: [{ field: 'workflow.is_task', operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq, value: true }],
+      combinator: QueryCombinator.AND,
+      rules: [
+        {
+          field: 'workflow.is_task',
+          operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq,
+          value: true,
+        },
+      ],
     }
   : {
-      combinator: 'or',
+      combinator: QueryCombinator.OR,
       rules: WORKFLOW_TARGETS.map((target) => ({
         field: 'workflow.target',
         operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq,
@@ -97,7 +104,9 @@ const buildListRuleGroup = (isTask: boolean): RuleGroupType =>
 // The filter of the list and the filter the user committed, combined into one search filter
 const buildListAndUserFilters = (isTask: boolean, userRuleGroup?: RuleGroupType) => {
   const ruleGroups = [buildListRuleGroup(isTask), userRuleGroup].filter(Boolean) as RuleGroupType[];
-  return parseRuleGroupToFilters(ruleGroups.length === 1 ? ruleGroups[0] : { combinator: 'and', rules: ruleGroups });
+  return parseRuleGroupToFilters(
+    ruleGroups.length === 1 ? ruleGroups[0] : { combinator: QueryCombinator.AND, rules: ruleGroups },
+  );
 };
 
 const getItemsFromGraphqlResponse = (data: WorkflowListSearchResponse): ListItem[] =>
