@@ -109,6 +109,8 @@ opa:
   enabled: false
 
 secret:
+    # Name of the secret loaded as environment variables; defaults to <release name>-secret
+    name:
     source: secret-provider-class
 
 secretProviderClass:

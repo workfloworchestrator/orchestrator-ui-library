@@ -52,7 +52,7 @@ spec:
             - configMapRef:
                 name: {{ .Release.Name }}-configmap
             - secretRef:
-                name: {{ .Release.Name }}-secret
+                name: {{ .Values.secret.name | default (print .Release.Name "-secret") }}
           ports:
             - name: http
               containerPort: {{ .Values.service.internalPort }}

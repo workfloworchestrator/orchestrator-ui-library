@@ -15,4 +15,5 @@ gateway:
     - 10.0.0.0/8
 
 secret:
+  name: okteto-orchestrator-ui-secret
   source: manual
