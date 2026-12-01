@@ -11,6 +11,7 @@ import {
   PATH_SUBSCRIPTIONS,
   WfoInSyncField,
   WfoPopover,
+  useOptionalWfoMenu,
 } from '@/components';
 import { getActionItemsByTarget } from '@/components/WfoSubscription';
 import { WfoSubscriptionActionsMenuItem } from '@/components/WfoSubscription/WfoSubscriptionActions/WfoSubscriptionActionsMenuItem';
@@ -36,24 +37,28 @@ export type WfoSubscriptionActionsProps = {
   isLoading?: boolean;
   compactMode?: boolean;
   subscriptionPath?: string;
-  // Set when the actions are shown inside a table row's "..." menu: render only the items, the menu is the popover
-  onCloseMenu?: () => void;
 };
 
 export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   subscriptionId,
   isLoading,
-  compactMode = false,
+  compactMode: isCompactModeRequested = false,
   subscriptionPath = PATH_SUBSCRIPTIONS,
-  onCloseMenu,
 }) => {
   const t = useTranslations('subscriptions.detail.actions');
   const { theme } = useOrchestratorTheme();
 
+  // Inside a table row's "..." menu (WfoMenu) these are only the compact items: that menu is the popover.
+  // It stays open after an action starts, so the item can show the running process.
+  const menu = useOptionalWfoMenu();
+  const compactMode = isCompactModeRequested || menu !== undefined;
   const [isOwnPopoverOpen, setOwnPopover] = useState<boolean>(false);
-  // Inside a row menu the items only exist while that menu is open
-  const isPopoverOpen = onCloseMenu ? true : isOwnPopoverOpen;
-  const setPopover = (isOpen: boolean) => (onCloseMenu ? !isOpen && onCloseMenu() : setOwnPopover(isOpen));
+  const isPopoverOpen = menu ? true : isOwnPopoverOpen;
+  const setPopover = (isOpen: boolean) => {
+    if (!menu) {
+      setOwnPopover(isOpen);
+    }
+  };
   const router = useRouter();
   const disableQuery = isLoading || (!isPopoverOpen && compactMode);
   const { isAllowed } = usePolicy();
@@ -248,7 +253,7 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   const isMenuLoading =
     subscriptionActionsIsLoading || (compactMode && subscriptionDetailIsLoading) || isLoading || false;
 
-  if (onCloseMenu) {
+  if (menu) {
     return isMenuLoading ? <EuiLoadingSpinner /> : <MenuItemsList />;
   }
 
