@@ -24,8 +24,8 @@ type WfoProcessListDeltaModalProps = {
 export const WfoProcessListDeltaModal: FC<WfoProcessListDeltaModalProps> = ({ processId, onClose }) => {
   const t = useTranslations('processes.steps');
   const { loadingSpinnerStyle } = useWithOrchestratorTheme(getWfoProcessListDeltaStyles);
-  const { data, isFetching } = useGetRawProcessDetailQuery({ processId });
-  const { oldText, newText } = getSubscriptionDiffTexts(data);
+  const { data: rawProcessDetail, isFetching } = useGetRawProcessDetailQuery({ processId });
+  const { oldText, newText } = getSubscriptionDiffTexts(rawProcessDetail);
 
   return (
     <WfoInformationModal title={t('showDelta')} onClose={onClose} maxWidth={1300}>

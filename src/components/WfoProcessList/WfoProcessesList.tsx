@@ -36,7 +36,7 @@ import { parseDateToLocaleDateTimeString } from '@/utils';
 import { getQueryVariablesForExport } from '@/utils';
 import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload';
 
-import { useProcessListRowActions } from './WfoProcessListActions';
+import { WfoProcessListRowActions } from './WfoProcessListActions';
 import {
   graphQlProcessFilterMapper,
   graphQlProcessSortMapper,
@@ -114,8 +114,6 @@ export const WfoProcessesList = ({
   const { processes, pageInfo } = data || {};
 
   const processListItems = mapGraphQlProcessListResultToProcessListItems(processes || []);
-  const { getRowActions, rowActionsModal } = useProcessListRowActions();
-
   const defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem> = {
     workflowName: {
       columnType: ColumnType.DATA,
@@ -247,33 +245,30 @@ export const WfoProcessesList = ({
   );
 
   return (
-    <>
-      <WfoAdvancedTable<ProcessListItem>
-        queryString={queryString}
-        data={processListItems}
-        tableColumnConfig={tableConfig}
-        dataSorting={[dataSorting]}
-        pagination={pagination}
-        isLoading={isFetching}
-        error={mapRtkErrorToWfoError(error)}
-        defaultHiddenColumns={defaultHiddenColumns}
-        localStorageKey={localStorageKey}
-        detailModalTitle={'Details - Process'}
-        onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
-        onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
-        onExportData={csvDownloadHandler<ProcessListResponse, ProcessListExportItem>(
-          getProcessListForExport,
-          mapGraphQlProcessListExportResultToProcessListItems,
-          mapGraphQlProcessListResultToPageInfo,
-          Object.keys(tableColumns),
-          getCsvFileNameWithDate('Processes'),
-          showToastMessage,
-          tError,
-        )}
-        exportDataIsLoading={isFetchingCsv}
-        getRowActions={getRowActions}
-      />
-      {rowActionsModal}
-    </>
+    <WfoAdvancedTable<ProcessListItem>
+      queryString={queryString}
+      data={processListItems}
+      tableColumnConfig={tableConfig}
+      dataSorting={[dataSorting]}
+      pagination={pagination}
+      isLoading={isFetching}
+      error={mapRtkErrorToWfoError(error)}
+      defaultHiddenColumns={defaultHiddenColumns}
+      localStorageKey={localStorageKey}
+      detailModalTitle={'Details - Process'}
+      onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
+      onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
+      onExportData={csvDownloadHandler<ProcessListResponse, ProcessListExportItem>(
+        getProcessListForExport,
+        mapGraphQlProcessListExportResultToProcessListItems,
+        mapGraphQlProcessListResultToPageInfo,
+        Object.keys(tableColumns),
+        getCsvFileNameWithDate('Processes'),
+        showToastMessage,
+        tError,
+      )}
+      exportDataIsLoading={isFetchingCsv}
+      renderRowActions={(processListItem) => <WfoProcessListRowActions processListItem={processListItem} />}
+    />
   );
 };
