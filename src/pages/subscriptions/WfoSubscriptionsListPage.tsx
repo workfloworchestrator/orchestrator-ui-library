@@ -68,7 +68,7 @@ const getItemsFromGraphqlResponse = (
         endDate: parseDate(node.endDate),
         score: {
           score,
-          matchingFields: removeTabStatusMatchingFields(matchingFields, selectedTab, EntityKind.SUBSCRIPTION),
+          matchingFields: removeTabStatusMatchingFields(matchingFields, selectedTab),
         },
       }) as SubscriptionSearchListItem,
   );
