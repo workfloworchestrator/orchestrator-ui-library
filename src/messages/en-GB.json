@@ -134,6 +134,7 @@
     "scheduledTasks": {
       "addSchedule": "Schedule task",
       "ariaLabelDeleteButton": "Delete task schedule",
+      "deleteSchedule": "Delete schedule",
       "deleteConfirmationQuestion": "Confirm deleting this schedule task",
       "nextRuntime": "Next runtime",
       "schedule": "Schedule",

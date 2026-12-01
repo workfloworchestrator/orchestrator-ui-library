@@ -22,14 +22,14 @@ import {
   WfoProductBlockBadge,
 } from '@/components';
 import { getDataSortHandler, getQueryStringHandler } from '@/components';
-import { PATH_METADATA_ADD_SCHEDULE_TASK_FORM, WfoRowAction } from '@/components';
+import { PATH_METADATA_ADD_SCHEDULE_TASK_FORM, WfoMenuItem } from '@/components';
 import { WfoDateTime } from '@/components/WfoDateTime/WfoDateTime';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
 import { ColumnType, Pagination } from '@/components/WfoTable/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
-import { useDataDisplayParams, useOrchestratorTheme, useShowToastMessage, useStoredTableConfig } from '@/hooks';
+import { useDataDisplayParams, useShowToastMessage, useStoredTableConfig } from '@/hooks';
 import { WfoCogFill } from '@/icons';
 import { TasksResponse, useGetTasksQuery, useLazyGetTasksQuery, useUpdateWorkflowMutation } from '@/rtk';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
@@ -60,16 +60,6 @@ export type TaskListExportItem = Omit<TaskListItem, 'productTags' | 'scheduleFre
 export const WfoTasksPage = () => {
   const t = useTranslations('metadata.tasks');
   const router = useRouter();
-  const { theme } = useOrchestratorTheme();
-
-  const getRowActions = (taskListItem: TaskListItem): WfoRowAction[] => [
-    {
-      id: 'addSchedule',
-      label: t('addSchedule'),
-      icon: <WfoCogFill color={theme.colors.textPrimary} />,
-      onClick: () => router.push(`${PATH_METADATA_ADD_SCHEDULE_TASK_FORM}/?workflowId=${taskListItem.workflowId}`),
-    },
-  ];
   const tError = useTranslations('errors');
   const { showToastMessage } = useShowToastMessage();
 
@@ -249,7 +239,16 @@ export const WfoTasksPage = () => {
         error={mapRtkErrorToWfoError(error)}
         queryString={queryString}
         localStorageKey={METADATA_TASKS_TABLE_LOCAL_STORAGE_KEY}
-        getRowActions={getRowActions}
+        renderRowActions={(taskListItem) => (
+          <WfoMenuItem
+            icon={WfoCogFill}
+            onClick={() =>
+              router.push(`${PATH_METADATA_ADD_SCHEDULE_TASK_FORM}/?workflowId=${taskListItem.workflowId}`)
+            }
+          >
+            {t('addSchedule')}
+          </WfoMenuItem>
+        )}
         onExportData={csvDownloadHandler(
           getTasksForExport,
           mapToExportItems,

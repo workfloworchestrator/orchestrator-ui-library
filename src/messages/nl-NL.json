@@ -134,6 +134,7 @@
     "scheduledTasks": {
       "addSchedule": "Plan een taak",
       "ariaLabelDeleteButton": "Schedule verwijderen",
+      "deleteSchedule": "Schedule verwijderen",
       "deleteConfirmationQuestion": "Bevestig de verwijdering van het schedule",
       "nextRuntime": "Volgende uitvoer",
       "schedule": "Schedule",
