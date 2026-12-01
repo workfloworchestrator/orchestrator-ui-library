@@ -1,7 +1,7 @@
 import type { RuleGroupType } from 'react-querybuilder';
 import { formatQuery } from 'react-querybuilder/formatQuery';
 
-import { EntityKind, Filter, MatchingField, QueryCombinator, QueryOperator, SubscriptionStatus } from '@/types';
+import { Filter, MatchingField, QueryCombinator, QueryOperator, SubscriptionStatus } from '@/types';
 
 import { WfoFilterTab } from '../../components';
 
@@ -69,18 +69,8 @@ const buildSubscriptionStatusFilter = (tab: WfoSubscriptionListTab) => {
   };
 };
 
-/**
- * Search-API field path holding the status of each entity kind. Only the SUBSCRIPTION path is in
- * use; the others follow the same convention but should be verified against the backend paths
- * endpoint before relying on them.
- */
-const STATUS_FIELD_PATHS: Partial<Record<EntityKind, string>> = {
-  [EntityKind.SUBSCRIPTION]: 'subscription.status',
-  [EntityKind.PROCESS]: 'process.last_status',
-  [EntityKind.PRODUCT]: 'product.status',
-  [EntityKind.PRODUCT_BLOCK]: 'product_block.status',
-  [EntityKind.WORKFLOW]: 'workflow.status',
-};
+/** Search-API field path of the subscription status, used by the status tabs of the subscriptions list. */
+const SUBSCRIPTION_STATUS_FIELD_PATH = 'subscription.status';
 
 /**
  * The tab implicitly adds a status filter to the search (see addStatusFilterFromTab). The backend
@@ -91,14 +81,12 @@ const STATUS_FIELD_PATHS: Partial<Record<EntityKind, string>> = {
 export const removeTabStatusMatchingFields = (
   matchingFields: MatchingField[] | null | undefined,
   tab: WfoSubscriptionListTab,
-  entityKind: EntityKind,
 ): MatchingField[] => {
-  const statusFieldPath = STATUS_FIELD_PATHS[entityKind];
   const tabStatuses = getSubscriptionStatusesFromTab(tab);
   return (
     matchingFields?.filter((field) => {
       const isTabStatusMatch =
-        field.path === statusFieldPath
+        field.path === SUBSCRIPTION_STATUS_FIELD_PATH
         && tabStatuses.some((status) => status.toLowerCase() === field.text.toLowerCase());
       return !isTabStatusMatch;
     }) ?? []
