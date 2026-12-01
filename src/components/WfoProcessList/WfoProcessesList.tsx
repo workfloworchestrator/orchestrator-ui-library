@@ -37,7 +37,7 @@ import { getQueryVariablesForExport } from '@/utils';
 import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload';
 
 import { WfoProcessListActions, useIsProcessRetryAllowed } from './WfoProcessListActions';
-import { WfoProcessListDeltaPopover } from './WfoProcessListDeltaPopover';
+import { WfoProcessListDeltaPopover, hasProcessDelta } from './WfoProcessListDeltaPopover';
 import {
   graphQlProcessFilterMapper,
   graphQlProcessSortMapper,
@@ -116,8 +116,9 @@ export const WfoProcessesList = ({
 
   const isProcessRetryAllowed = useIsProcessRetryAllowed();
   const processListItems = mapGraphQlProcessListResultToProcessListItems(processes || []);
-  // Hide the whole actions column when no row on this page has an action
+  // Leave out an icon column when no row on this page uses it
   const hasRowActions = processListItems.some(isProcessRetryAllowed);
+  const hasRowDeltas = processListItems.some(hasProcessDelta);
 
   const defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem> = {
     ...(hasRowActions && {
@@ -125,6 +126,13 @@ export const WfoProcessesList = ({
         columnType: ColumnType.CONTROL as const,
         width: '36px',
         renderControl: (row: ProcessListItem) => <WfoProcessListActions processListItem={row} />,
+      },
+    }),
+    ...(hasRowDeltas && {
+      delta: {
+        columnType: ColumnType.CONTROL as const,
+        width: '36px',
+        renderControl: (row: ProcessListItem) => <WfoProcessListDeltaPopover processListItem={row} />,
       },
     }),
     workflowName: {
@@ -228,11 +236,6 @@ export const WfoProcessesList = ({
       renderDetails: parseDateToLocaleDateTimeString,
       clipboardText: parseDateToLocaleDateTimeString,
       renderTooltip: (value) => value.toString(),
-    },
-    delta: {
-      columnType: ColumnType.CONTROL,
-      width: '36px',
-      renderControl: (row) => <WfoProcessListDeltaPopover processListItem={row} />,
     },
   };
 

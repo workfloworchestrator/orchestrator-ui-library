@@ -17,6 +17,9 @@ interface WfoProcessListDeltaPopoverProps {
   processListItem: ProcessListItem;
 }
 
+// One rule for "does this row have a delta", shared by the popover and the list (to hide an empty column)
+export const hasProcessDelta = ({ workflowTarget }: ProcessListItem) => workflowTarget === WorkflowTarget.MODIFY;
+
 export const WfoProcessListDeltaPopover: FC<WfoProcessListDeltaPopoverProps> = ({ processListItem }) => {
   const { theme } = useOrchestratorTheme();
   const { popoverPanelStyle, deltaContentPanelStyle, loadingSpinnerStyle } = useWithOrchestratorTheme(
@@ -24,11 +27,11 @@ export const WfoProcessListDeltaPopover: FC<WfoProcessListDeltaPopoverProps> = (
   );
   const t = useTranslations('processes.steps');
   const [isPopoverOpen, setPopoverOpen] = useState(false);
-  const { processId, workflowTarget } = processListItem;
+  const { processId } = processListItem;
 
   const { data, isFetching } = useGetRawProcessDetailQuery({ processId }, { skip: !isPopoverOpen });
 
-  if (workflowTarget !== WorkflowTarget.MODIFY) {
+  if (!hasProcessDelta(processListItem)) {
     return null;
   }
 
