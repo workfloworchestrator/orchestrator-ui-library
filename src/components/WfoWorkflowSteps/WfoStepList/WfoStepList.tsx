@@ -63,12 +63,16 @@ export const WfoStepList = React.forwardRef(
             return resolve(onTriggerExpandStepListItem(foundStepListItem));
           });
 
-          const targetRect = stepReferences.current.get(stepId)?.getBoundingClientRect();
+          const targetStepReference = stepReferences.current.get(stepId);
 
-          if (targetRect) {
-            const { top } = targetRect;
+          if (targetStepReference) {
+            const { top } = targetStepReference.getBoundingClientRect();
+            // A page with a taller sticky header sets --wfo-step-scroll-offset (px from the top of the screen)
+            const pageScrollOffset = parseFloat(
+              getComputedStyle(targetStepReference).getPropertyValue('--wfo-step-scroll-offset'),
+            );
             contentRef?.current?.scrollBy({
-              top: top - scrollOffset,
+              top: top - (pageScrollOffset || scrollOffset),
               behavior: 'smooth',
             });
           }
