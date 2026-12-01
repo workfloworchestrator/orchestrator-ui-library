@@ -146,11 +146,6 @@ export const WfoSubscriptionsListPage = () => {
   });
 
   const tableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem> = {
-    actions: {
-      columnType: ColumnType.CONTROL,
-      width: '50px',
-      renderControl: (row) => <WfoSubscriptionActions compactMode={true} subscriptionId={row.subscriptionId} />,
-    },
     subscriptionId: {
       columnType: ColumnType.DATA,
       searchPath: 'subscription.subscription_id',
@@ -357,6 +352,14 @@ export const WfoSubscriptionsListPage = () => {
       />
       <EuiSpacer size="l" />
       <WfoStructuredSearchTable<SubscriptionSearchListItem>
+        getRowActions={(row) => [
+          {
+            id: 'subscriptionActions',
+            render: (closeMenu) => (
+              <WfoSubscriptionActions compactMode={true} subscriptionId={row.subscriptionId} onCloseMenu={closeMenu} />
+            ),
+          },
+        ]}
         entityKind={EntityKind.SUBSCRIPTION}
         renderRowDetails={renderRowDetails}
         data={subscriptionListItems}

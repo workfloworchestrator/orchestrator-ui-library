@@ -1,0 +1,39 @@
+import React, { FC } from 'react';
+
+import { useTranslations } from 'next-intl';
+
+import { EuiLoadingSpinner } from '@elastic/eui';
+
+import { ProcessListItem, WfoInformationModal } from '@/components';
+import WfoDiff, { getSubscriptionDiffTexts } from '@/components/WfoDiff/WfoDiff';
+import { useWithOrchestratorTheme } from '@/hooks';
+import { useGetRawProcessDetailQuery } from '@/rtk/endpoints/processDetail';
+import { WorkflowTarget } from '@/types';
+
+import { getWfoProcessListDeltaStyles } from './styles';
+
+// Only modify workflows change a subscription, so only they have a delta
+export const hasProcessDelta = ({ workflowTarget }: ProcessListItem) => workflowTarget === WorkflowTarget.MODIFY;
+
+type WfoProcessListDeltaModalProps = {
+  processId: string;
+  onClose: () => void;
+};
+
+// The subscription delta of one process, opened from the row's "..." menu
+export const WfoProcessListDeltaModal: FC<WfoProcessListDeltaModalProps> = ({ processId, onClose }) => {
+  const t = useTranslations('processes.steps');
+  const { loadingSpinnerStyle } = useWithOrchestratorTheme(getWfoProcessListDeltaStyles);
+  const { data, isFetching } = useGetRawProcessDetailQuery({ processId });
+  const { oldText, newText } = getSubscriptionDiffTexts(data);
+
+  return (
+    <WfoInformationModal title={t('showDelta')} onClose={onClose} maxWidth={1300}>
+      {isFetching ?
+        <div css={loadingSpinnerStyle}>
+          <EuiLoadingSpinner size="xl" />
+        </div>
+      : <WfoDiff oldText={oldText} newText={newText} syntax="javascript" />}
+    </WfoInformationModal>
+  );
+};

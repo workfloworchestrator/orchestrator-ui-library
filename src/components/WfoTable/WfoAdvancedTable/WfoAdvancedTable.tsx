@@ -21,12 +21,13 @@ import {
 } from '@/components';
 import { getRowDetailData } from '@/components/WfoTable/WfoAdvancedTable/getRowDetailData';
 import { useOrchestratorTheme } from '@/hooks';
+import { WfoArrowsExpand } from '@/icons';
 import { WfoGraphqlError } from '@/rtk';
 import { getDefaultTableConfig } from '@/utils';
 
-import { ColumnType, WfoTable, WfoTableProps } from '../WfoTable';
+import { WfoRowAction, getRowActionsColumn } from '../WfoRowActionsMenu';
+import { WfoTable, WfoTableProps } from '../WfoTable';
 import { updateQueryString } from '../WfoTableWithFilter/updateQueryString';
-import { WfoViewDetailsButton } from '../WfoViewDetailsButton';
 import { WfoAdvancedTableColumnConfig } from './types';
 
 export type WfoAdvancedTableProps<T extends object> = Omit<WfoTableProps<T>, 'columnConfig'> & {
@@ -42,6 +43,8 @@ export type WfoAdvancedTableProps<T extends object> = Omit<WfoTableProps<T>, 'co
   onExportData?: () => void;
   disableSearch?: boolean;
   extraButtons?: React.ReactNode;
+  // Actions for the row's "..." menu, after "View details"
+  getRowActions?: (row: T) => WfoRowAction[];
 };
 
 export const WfoAdvancedTable = <T extends object>({
@@ -57,6 +60,7 @@ export const WfoAdvancedTable = <T extends object>({
   onExportData,
   disableSearch = false,
   extraButtons,
+  getRowActions,
   ...tableProps
 }: WfoAdvancedTableProps<T>) => {
   const { theme } = useOrchestratorTheme();
@@ -73,16 +77,22 @@ export const WfoAdvancedTable = <T extends object>({
 
   const { pagination } = tableProps;
 
-  const detailsIconColumn: WfoAdvancedTableColumnConfig<T> = {
-    viewDetails: {
-      columnType: ColumnType.CONTROL,
-      width: '36px',
-      renderControl: (row) => <WfoViewDetailsButton onClick={() => setSelectedDataForDetailModal(row)} />,
-    },
-  };
+  const getAllRowActions = (row: T): WfoRowAction[] => [
+    ...(detailModal ?
+      [
+        {
+          id: 'viewDetails',
+          label: t('viewDetails'),
+          icon: <WfoArrowsExpand color={theme.colors.textPrimary} />,
+          onClick: () => setSelectedDataForDetailModal(row),
+        },
+      ]
+    : []),
+    ...(getRowActions?.(row) ?? []),
+  ];
 
   const tableColumnsWithControlColumns: WfoAdvancedTableColumnConfig<T> = {
-    ...(detailModal && detailsIconColumn),
+    ...((detailModal || getRowActions) && getRowActionsColumn(getAllRowActions)),
     ...tableColumnConfig,
   };
 

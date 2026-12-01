@@ -92,7 +92,7 @@ export const WfoTasksListPage = () => {
     }
   };
 
-  // Keep the default columns and their order (the list leaves out icon columns no row uses); only the name column links to the task
+  // Keep the default columns and their order; only the name column links to the task
   const handleOverrideTableColumns: (
     defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem>,
   ) => WfoAdvancedTableColumnConfig<ProcessListItem> = (defaultTableColumns) => ({

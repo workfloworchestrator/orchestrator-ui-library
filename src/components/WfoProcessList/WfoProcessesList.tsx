@@ -36,8 +36,7 @@ import { parseDateToLocaleDateTimeString } from '@/utils';
 import { getQueryVariablesForExport } from '@/utils';
 import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload';
 
-import { WfoProcessListActions, useIsProcessRetryAllowed } from './WfoProcessListActions';
-import { WfoProcessListDeltaPopover, hasProcessDelta } from './WfoProcessListDeltaPopover';
+import { useProcessListRowActions } from './WfoProcessListActions';
 import {
   graphQlProcessFilterMapper,
   graphQlProcessSortMapper,
@@ -114,27 +113,10 @@ export const WfoProcessesList = ({
 
   const { processes, pageInfo } = data || {};
 
-  const isProcessRetryAllowed = useIsProcessRetryAllowed();
   const processListItems = mapGraphQlProcessListResultToProcessListItems(processes || []);
-  // Leave out an icon column when no row on this page uses it
-  const hasRowActions = processListItems.some(isProcessRetryAllowed);
-  const hasRowDeltas = processListItems.some(hasProcessDelta);
+  const { getRowActions, rowActionsModal } = useProcessListRowActions();
 
   const defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem> = {
-    ...(hasRowActions && {
-      actions: {
-        columnType: ColumnType.CONTROL as const,
-        width: '36px',
-        renderControl: (row: ProcessListItem) => <WfoProcessListActions processListItem={row} />,
-      },
-    }),
-    ...(hasRowDeltas && {
-      delta: {
-        columnType: ColumnType.CONTROL as const,
-        width: '36px',
-        renderControl: (row: ProcessListItem) => <WfoProcessListDeltaPopover processListItem={row} />,
-      },
-    }),
     workflowName: {
       columnType: ColumnType.DATA,
       label: t('workflowName'),
@@ -265,29 +247,33 @@ export const WfoProcessesList = ({
   );
 
   return (
-    <WfoAdvancedTable<ProcessListItem>
-      queryString={queryString}
-      data={processListItems}
-      tableColumnConfig={tableConfig}
-      dataSorting={[dataSorting]}
-      pagination={pagination}
-      isLoading={isFetching}
-      error={mapRtkErrorToWfoError(error)}
-      defaultHiddenColumns={defaultHiddenColumns}
-      localStorageKey={localStorageKey}
-      detailModalTitle={'Details - Process'}
-      onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
-      onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
-      onExportData={csvDownloadHandler<ProcessListResponse, ProcessListExportItem>(
-        getProcessListForExport,
-        mapGraphQlProcessListExportResultToProcessListItems,
-        mapGraphQlProcessListResultToPageInfo,
-        Object.keys(tableColumns),
-        getCsvFileNameWithDate('Processes'),
-        showToastMessage,
-        tError,
-      )}
-      exportDataIsLoading={isFetchingCsv}
-    />
+    <>
+      <WfoAdvancedTable<ProcessListItem>
+        queryString={queryString}
+        data={processListItems}
+        tableColumnConfig={tableConfig}
+        dataSorting={[dataSorting]}
+        pagination={pagination}
+        isLoading={isFetching}
+        error={mapRtkErrorToWfoError(error)}
+        defaultHiddenColumns={defaultHiddenColumns}
+        localStorageKey={localStorageKey}
+        detailModalTitle={'Details - Process'}
+        onUpdateQueryString={getQueryStringHandler(setDataDisplayParam)}
+        onUpdateDataSorting={getDataSortHandler(setDataDisplayParam)}
+        onExportData={csvDownloadHandler<ProcessListResponse, ProcessListExportItem>(
+          getProcessListForExport,
+          mapGraphQlProcessListExportResultToProcessListItems,
+          mapGraphQlProcessListResultToPageInfo,
+          Object.keys(tableColumns),
+          getCsvFileNameWithDate('Processes'),
+          showToastMessage,
+          tError,
+        )}
+        exportDataIsLoading={isFetchingCsv}
+        getRowActions={getRowActions}
+      />
+      {rowActionsModal}
+    </>
   );
 };

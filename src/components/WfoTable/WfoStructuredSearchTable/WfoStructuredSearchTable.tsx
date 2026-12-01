@@ -24,13 +24,14 @@ import {
   WfoTableControlColumnConfigItem,
   WfoTableDataColumnConfigItem,
 } from '@/components/WfoTable/WfoTable';
-import { useWithOrchestratorTheme } from '@/hooks';
+import { useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
+import { WfoArrowsExpand } from '@/icons';
 import { WfoGraphqlError } from '@/rtk';
 import { EntityKind, RetrieverType } from '@/types';
 import { getDefaultTableConfig } from '@/utils';
 
-import { ColumnType, Pagination, WfoTable, WfoTableProps } from '../WfoTable';
-import { WfoViewDetailsButton } from '../WfoViewDetailsButton';
+import { WfoRowAction, getRowActionsColumn } from '../WfoRowActionsMenu';
+import { Pagination, WfoTable, WfoTableProps } from '../WfoTable';
 import { WfoBulkEditToolbar } from './WfoBulkEditToolbar';
 import { WfoFilterBuilder } from './WfoFilterBuilder';
 import { WfoRowDetails } from './WfoRowDetails';
@@ -118,6 +119,8 @@ export type WfoStructuredSearchTableProps<T extends object> = Omit<
   hasNextPage: boolean;
   bulkEditConfiguration?: WfoStructuredSearchTableBulkEditConfiguration<T>;
   entityKind: EntityKind;
+  // Actions for the row's "..." menu, after "View details"
+  getRowActions?: (row: T) => WfoRowAction[];
 };
 
 export const WfoStructuredSearchTable = <T extends object>({
@@ -159,11 +162,13 @@ export const WfoStructuredSearchTable = <T extends object>({
   hasNextPage,
   bulkEditConfiguration,
   entityKind,
+  getRowActions,
   data,
   isLoading,
   ...tableProps
 }: WfoStructuredSearchTableProps<T>) => {
   const { toggleButtonStyles, nextPageButtonStyle } = useWithOrchestratorTheme(getWfoStructuredSearchTableStyles);
+  const { theme } = useOrchestratorTheme();
   const [userHiddenColumns, setUserHiddenColumns] = useState<TableColumnKeys<T>>(defaultHiddenColumns);
   const hiddenColumns = [...userHiddenColumns, ...additionalHiddenColumns];
   const [isFilterBuilderVisible, setIsFilterBuilderVisible] = useState(false);
@@ -216,16 +221,18 @@ export const WfoStructuredSearchTable = <T extends object>({
   const tablePaginationStyle =
     isCursorPaginationMode ? { [getNextPageButtonSelector(loadedPageCount)]: nextPageButtonStyle } : undefined;
 
-  const detailsIconColumn: WfoStructuredSearchTableColumnConfig<T> = {
-    viewDetails: {
-      columnType: ColumnType.CONTROL,
-      width: '36px',
-      renderControl: (row) => <WfoViewDetailsButton onClick={() => setRowDetailModalData(row)} />,
+  const getAllRowActions = (row: T): WfoRowAction[] => [
+    {
+      id: 'viewDetails',
+      label: t('viewDetails'),
+      icon: <WfoArrowsExpand color={theme.colors.textPrimary} />,
+      onClick: () => setRowDetailModalData(row),
     },
-  };
+    ...(getRowActions?.(row) ?? []),
+  ];
 
   const tableColumnsWithControlColumns: WfoStructuredSearchTableColumnConfig<T> = {
-    ...detailsIconColumn,
+    ...getRowActionsColumn(getAllRowActions),
     ...tableColumnConfig,
   };
 

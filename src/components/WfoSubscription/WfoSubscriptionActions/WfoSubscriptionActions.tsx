@@ -36,6 +36,8 @@ export type WfoSubscriptionActionsProps = {
   isLoading?: boolean;
   compactMode?: boolean;
   subscriptionPath?: string;
+  // Set when the actions are shown inside a table row's "..." menu: render only the items, the menu is the popover
+  onCloseMenu?: () => void;
 };
 
 export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
@@ -43,11 +45,15 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   isLoading,
   compactMode = false,
   subscriptionPath = PATH_SUBSCRIPTIONS,
+  onCloseMenu,
 }) => {
   const t = useTranslations('subscriptions.detail.actions');
   const { theme } = useOrchestratorTheme();
 
-  const [isPopoverOpen, setPopover] = useState<boolean>(false);
+  const [isOwnPopoverOpen, setOwnPopover] = useState<boolean>(false);
+  // Inside a row menu the items only exist while that menu is open
+  const isPopoverOpen = onCloseMenu ? true : isOwnPopoverOpen;
+  const setPopover = (isOpen: boolean) => (onCloseMenu ? !isOpen && onCloseMenu() : setOwnPopover(isOpen));
   const router = useRouter();
   const disableQuery = isLoading || (!isPopoverOpen && compactMode);
   const { isAllowed } = usePolicy();
@@ -239,11 +245,17 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   );
 
   const MenuItemsList = () => (compactMode ? compactItems : fullItems);
+  const isMenuLoading =
+    subscriptionActionsIsLoading || (compactMode && subscriptionDetailIsLoading) || isLoading || false;
+
+  if (onCloseMenu) {
+    return isMenuLoading ? <EuiLoadingSpinner /> : <MenuItemsList />;
+  }
 
   return (
     <WfoPopover
       id={'subscriptionActionPopover'}
-      isLoading={subscriptionActionsIsLoading || (compactMode && subscriptionDetailIsLoading) || isLoading || false}
+      isLoading={isMenuLoading}
       button={button}
       PopoverContent={MenuItemsList}
       isPopoverOpen={isPopoverOpen}

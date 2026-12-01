@@ -9,6 +9,7 @@ export * from './WfoSortButtons';
 export * from './WfoFirstPartUUID';
 export * from './WfoInlineJson';
 export * from './WfoRowContextMenu';
+export * from './WfoRowActionsMenu';
 export * from './WfoAdvancedTable';
 export * from './WfoTable';
 export * from './WfoStructuredSearchTable';

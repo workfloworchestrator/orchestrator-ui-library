@@ -3,12 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiBadgeGroup, EuiButtonIcon, EuiContextMenuItem } from '@elastic/eui';
+import { EuiBadgeGroup } from '@elastic/eui';
 
 import {
   PATH_METADATA_PRODUCTS,
   WfoFirstPartUUID,
-  WfoPopover,
   WfoScheduledTasksBadgesContainer,
   WfoWorkflowTargetBadge,
   getPageIndexChangeHandler,
@@ -23,15 +22,15 @@ import {
   WfoProductBlockBadge,
 } from '@/components';
 import { getDataSortHandler, getQueryStringHandler } from '@/components';
-import { PATH_METADATA_ADD_SCHEDULE_TASK_FORM } from '@/components';
+import { PATH_METADATA_ADD_SCHEDULE_TASK_FORM, WfoRowAction } from '@/components';
 import { WfoDateTime } from '@/components/WfoDateTime/WfoDateTime';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
 import { ColumnType, Pagination } from '@/components/WfoTable/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
-import { useDataDisplayParams, useShowToastMessage, useStoredTableConfig } from '@/hooks';
-import { WfoDotsHorizontal } from '@/icons/WfoDotsHorizontal';
+import { useDataDisplayParams, useOrchestratorTheme, useShowToastMessage, useStoredTableConfig } from '@/hooks';
+import { WfoCogFill } from '@/icons';
 import { TasksResponse, useGetTasksQuery, useLazyGetTasksQuery, useUpdateWorkflowMutation } from '@/rtk';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import type { GraphqlQueryVariables, TaskDefinition } from '@/types';
@@ -58,54 +57,19 @@ export type TaskListExportItem = Omit<TaskListItem, 'productTags' | 'scheduleFre
   productTags: string;
 };
 
-interface ScheduleTaskPopoverMenuProps {
-  workflowId: string;
-}
-
-const ScheduleTaskPopoverMenu = ({ workflowId }: ScheduleTaskPopoverMenuProps) => {
-  const [isPopoverOpen, setIsPopoverOpen] = useState<boolean>(false);
-  const button = (
-    <EuiButtonIcon
-      iconType={() => <WfoDotsHorizontal />}
-      onClick={() => setIsPopoverOpen(!isPopoverOpen)}
-      aria-label="Schedule task popover menu"
-      isLoading={false}
-    />
-  );
-
-  return (
-    <WfoPopover
-      id="schedule-task-popover-menu"
-      isLoading={false}
-      PopoverContent={() => <SetScheduleButton workflowId={workflowId} closePopover={() => setIsPopoverOpen(false)} />}
-      button={button}
-      isPopoverOpen={isPopoverOpen}
-      closePopover={() => setIsPopoverOpen(false)}
-    />
-  );
-};
-
-const SetScheduleButton = ({ workflowId, closePopover }: { workflowId: string; closePopover: () => void }) => {
-  const t = useTranslations('metadata.tasks');
-  const router = useRouter();
-  return (
-    <EuiContextMenuItem
-      icon="gear"
-      css={{
-        whiteSpace: 'nowrap',
-      }}
-      onClick={() => {
-        closePopover();
-        router.push(`${PATH_METADATA_ADD_SCHEDULE_TASK_FORM}/?workflowId=${workflowId}`);
-      }}
-    >
-      {t('addSchedule')}
-    </EuiContextMenuItem>
-  );
-};
-
 export const WfoTasksPage = () => {
   const t = useTranslations('metadata.tasks');
+  const router = useRouter();
+  const { theme } = useOrchestratorTheme();
+
+  const getRowActions = (taskListItem: TaskListItem): WfoRowAction[] => [
+    {
+      id: 'addSchedule',
+      label: t('addSchedule'),
+      icon: <WfoCogFill color={theme.colors.textPrimary} />,
+      onClick: () => router.push(`${PATH_METADATA_ADD_SCHEDULE_TASK_FORM}/?workflowId=${taskListItem.workflowId}`),
+    },
+  ];
   const tError = useTranslations('errors');
   const { showToastMessage } = useShowToastMessage();
 
@@ -223,11 +187,6 @@ export const WfoTasksPage = () => {
       clipboardText: parseIsoString(parseDateToLocaleDateTimeString),
       renderTooltip: parseIsoString(parseDateToLocaleDateTimeString),
     },
-    addSchedule: {
-      columnType: ColumnType.CONTROL,
-      width: '80px',
-      renderControl: (taskListItem) => <ScheduleTaskPopoverMenu workflowId={taskListItem.workflowId} />,
-    },
   };
 
   const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
@@ -290,6 +249,7 @@ export const WfoTasksPage = () => {
         error={mapRtkErrorToWfoError(error)}
         queryString={queryString}
         localStorageKey={METADATA_TASKS_TABLE_LOCAL_STORAGE_KEY}
+        getRowActions={getRowActions}
         onExportData={csvDownloadHandler(
           getTasksForExport,
           mapToExportItems,

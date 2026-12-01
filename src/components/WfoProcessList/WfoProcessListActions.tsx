@@ -2,26 +2,19 @@ import React, { FC, useContext, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiButtonIcon, EuiContextMenuItem } from '@elastic/eui';
-
-import { WfoPopover } from '@/components';
+import { WfoRowAction, WfoRowActionsMenu } from '@/components';
 import { PolicyResource } from '@/configuration/policy-resources';
 import { ConfirmationDialogContext } from '@/contexts';
-import { useCheckEngineStatus, useOrchestratorTheme, usePolicy, useWithOrchestratorTheme } from '@/hooks';
-import { WfoRefresh } from '@/icons';
-import { WfoDotsHorizontal } from '@/icons/WfoDotsHorizontal';
+import { useCheckEngineStatus, useOrchestratorTheme, usePolicy } from '@/hooks';
+import { WfoCode, WfoRefresh } from '@/icons';
 import { useRetryProcessMutation } from '@/rtk/endpoints/processDetail';
 import { ProcessRetryableStatuses } from '@/types';
 import { listIncludesStatus } from '@/utils';
 
+import { WfoProcessListDeltaModal, hasProcessDelta } from './WfoProcessListDeltaModal';
 import type { ProcessListItem } from './WfoProcessesList';
-import { getProcessActionStyles } from './styles';
 
-interface WfoProcessListActionsProps {
-  processListItem: ProcessListItem;
-}
-
-// One rule for "can this row be retried", shared by the row menu and the list (to hide an empty column)
+// One rule for "can this row be retried"
 export const useIsProcessRetryAllowed = () => {
   const { isAllowed } = usePolicy();
 
@@ -31,66 +24,80 @@ export const useIsProcessRetryAllowed = () => {
     && listIncludesStatus(ProcessRetryableStatuses, lastStatus);
 };
 
-export const WfoProcessListActions: FC<WfoProcessListActionsProps> = ({ processListItem }) => {
+// The retry item for a row's "..." menu, or nothing when the row cannot be retried
+export const useProcessRetryAction = () => {
   const t = useTranslations('processes.detail');
   const { theme } = useOrchestratorTheme();
-  const { linkMenuItemStyle, iconStyle } = useWithOrchestratorTheme(getProcessActionStyles);
   const { showConfirmDialog } = useContext(ConfirmationDialogContext);
   const { isEngineRunningNow } = useCheckEngineStatus();
   const isProcessRetryAllowed = useIsProcessRetryAllowed();
   const [retryProcess] = useRetryProcessMutation();
-  const [isPopoverOpen, setPopover] = useState<boolean>(false);
 
-  const { processId, workflowName, isTask } = processListItem;
-
-  if (!isProcessRetryAllowed(processListItem)) {
-    return null;
-  }
-
-  const handleRetryClick = async () => {
-    setPopover(false);
-
-    if (!(await isEngineRunningNow())) {
-      return;
+  return (processListItem: ProcessListItem): WfoRowAction | undefined => {
+    if (!isProcessRetryAllowed(processListItem)) {
+      return undefined;
     }
 
-    showConfirmDialog({
-      question: t(isTask ? 'retryTaskQuestion' : 'retryWorkflowQuestion', { workflowName }),
-      onConfirm: () => retryProcess({ processId }),
-    });
+    const { processId, workflowName, isTask } = processListItem;
+
+    return {
+      id: 'retry',
+      label: t('retry'),
+      icon: <WfoRefresh color={theme.colors.textPrimary} />,
+      onClick: async () => {
+        if (!(await isEngineRunningNow())) {
+          return;
+        }
+
+        showConfirmDialog({
+          question: t(isTask ? 'retryTaskQuestion' : 'retryWorkflowQuestion', { workflowName }),
+          onConfirm: () => retryProcess({ processId }),
+        });
+      },
+    };
+  };
+};
+
+// All actions of a workflow or task row: the menu items, and the delta modal they can open
+export const useProcessListRowActions = () => {
+  const t = useTranslations('processes.steps');
+  const { theme } = useOrchestratorTheme();
+  const getRetryAction = useProcessRetryAction();
+  const [deltaProcessId, setDeltaProcessId] = useState<string>();
+
+  const getRowActions = (processListItem: ProcessListItem): WfoRowAction[] => {
+    const retryAction = getRetryAction(processListItem);
+    const deltaAction: WfoRowAction | undefined =
+      hasProcessDelta(processListItem) ?
+        {
+          id: 'delta',
+          label: t('showDelta'),
+          icon: <WfoCode color={theme.colors.textPrimary} />,
+          onClick: () => setDeltaProcessId(processListItem.processId),
+        }
+      : undefined;
+
+    return [retryAction, deltaAction].filter((rowAction): rowAction is WfoRowAction => rowAction !== undefined);
   };
 
-  const button = (
-    <EuiButtonIcon
-      iconType={() => <WfoDotsHorizontal color={theme.colors.textDisabled} />}
-      onClick={() => setPopover(!isPopoverOpen)}
-      aria-label="Row context menu"
-    />
+  const rowActionsModal = deltaProcessId && (
+    <WfoProcessListDeltaModal processId={deltaProcessId} onClose={() => setDeltaProcessId(undefined)} />
   );
 
-  const MenuItemsList = () => (
-    <div css={linkMenuItemStyle} onClick={handleRetryClick}>
-      <EuiContextMenuItem
-        icon={
-          <div css={iconStyle}>
-            <WfoRefresh color={theme.colors.link} />
-          </div>
-        }
-        css={{ whiteSpace: 'nowrap' }}
-      >
-        {t('retry')}
-      </EuiContextMenuItem>
-    </div>
-  );
+  return { getRowActions, rowActionsModal };
+};
 
-  return (
-    <WfoPopover
-      id={`processActionPopover-${processId}`}
-      isLoading={false}
-      button={button}
-      PopoverContent={MenuItemsList}
-      isPopoverOpen={isPopoverOpen}
-      closePopover={() => setPopover(false)}
-    />
-  );
+type WfoProcessListActionsProps = {
+  processListItem: ProcessListItem;
+};
+
+/**
+ * @deprecated Tables now have one "..." menu. Pass `getRowActions` from `useProcessListRowActions`
+ * to `WfoAdvancedTable` instead.
+ */
+export const WfoProcessListActions: FC<WfoProcessListActionsProps> = ({ processListItem }) => {
+  const getRetryAction = useProcessRetryAction();
+  const retryAction = getRetryAction(processListItem);
+
+  return <WfoRowActionsMenu actions={retryAction ? [retryAction] : []} />;
 };
