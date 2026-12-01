@@ -5,6 +5,7 @@ export * from './WfoWorkflowsPage';
 export * from './WfoTasksPage';
 export * from './WfoMetadataPageLayout';
 export * from './WfoScheduledTasksPage';
-export * from './workflowListObjectMapper';
 export * from './productListExport';
 export * from './WfoScheduleTaskFormPage';
+export * from './WfoWorkflowDefinitionsList';
+export * from './workflowDefinitionListExport';
