@@ -14,6 +14,7 @@ import {
   WfoInformationModal,
   WfoKeyValueTable,
   WfoKeyValueTableDataType,
+  WfoMenuModalHost,
   WfoSearchField,
   clearTableConfigFromLocalStorage,
   getTableSettingsColumns,
@@ -21,11 +22,10 @@ import {
 } from '@/components';
 import { getRowDetailData } from '@/components/WfoTable/WfoAdvancedTable/getRowDetailData';
 import { useOrchestratorTheme } from '@/hooks';
-import { WfoArrowsExpand } from '@/icons';
 import { WfoGraphqlError } from '@/rtk';
 import { getDefaultTableConfig } from '@/utils';
 
-import { WfoRowAction, getRowActionsColumn } from '../WfoRowActionsMenu';
+import { getRowActionsColumn } from '../WfoRowActionsColumn';
 import { WfoTable, WfoTableProps } from '../WfoTable';
 import { updateQueryString } from '../WfoTableWithFilter/updateQueryString';
 import { WfoAdvancedTableColumnConfig } from './types';
@@ -43,8 +43,8 @@ export type WfoAdvancedTableProps<T extends object> = Omit<WfoTableProps<T>, 'co
   onExportData?: () => void;
   disableSearch?: boolean;
   extraButtons?: React.ReactNode;
-  // Actions for the row's "..." menu, after "View details"
-  getRowActions?: (row: T) => WfoRowAction[];
+  // Items for the row's "..." menu (WfoMenuItem, WfoMenuSeparator), after "View details"
+  renderRowActions?: (row: T) => React.ReactNode;
 };
 
 export const WfoAdvancedTable = <T extends object>({
@@ -60,7 +60,7 @@ export const WfoAdvancedTable = <T extends object>({
   onExportData,
   disableSearch = false,
   extraButtons,
-  getRowActions,
+  renderRowActions,
   ...tableProps
 }: WfoAdvancedTableProps<T>) => {
   const { theme } = useOrchestratorTheme();
@@ -77,22 +77,12 @@ export const WfoAdvancedTable = <T extends object>({
 
   const { pagination } = tableProps;
 
-  const getAllRowActions = (row: T): WfoRowAction[] => [
-    ...(detailModal ?
-      [
-        {
-          id: 'viewDetails',
-          label: t('viewDetails'),
-          icon: <WfoArrowsExpand color={theme.colors.textPrimary} />,
-          onClick: () => setSelectedDataForDetailModal(row),
-        },
-      ]
-    : []),
-    ...(getRowActions?.(row) ?? []),
-  ];
-
   const tableColumnsWithControlColumns: WfoAdvancedTableColumnConfig<T> = {
-    ...((detailModal || getRowActions) && getRowActionsColumn(getAllRowActions)),
+    ...((detailModal || renderRowActions)
+      && getRowActionsColumn({
+        onViewDetails: detailModal ? setSelectedDataForDetailModal : undefined,
+        renderRowActions,
+      })),
     ...tableColumnConfig,
   };
 
@@ -125,7 +115,8 @@ export const WfoAdvancedTable = <T extends object>({
   };
 
   return (
-    <>
+    // Modals opened from a row's "..." menu stay open while the rows refresh
+    <WfoMenuModalHost>
       <EuiFlexGroup alignItems="center">
         <EuiFlexItem>
           {!disableSearch && <WfoSearchField queryString={queryString} onUpdateQueryString={onUpdateQueryString} />}
@@ -171,6 +162,6 @@ export const WfoAdvancedTable = <T extends object>({
           <WfoKeyValueTable keyValues={rowDetailData} showCopyToClipboardIcon />
         </WfoInformationModal>
       )}
-    </>
+    </WfoMenuModalHost>
   );
 };

@@ -13,7 +13,7 @@ type WfoViewDetailsButtonProps = {
 };
 
 /**
- * @deprecated Tables now show "View details" as the first item of the row's "..." menu (`WfoRowActionsMenu`).
+ * @deprecated Tables now show "View details" as the first item of the row's "..." menu (`WfoMenu`).
  */
 export const WfoViewDetailsButton: FC<WfoViewDetailsButtonProps> = ({ onClick }) => {
   const { theme } = useOrchestratorTheme();

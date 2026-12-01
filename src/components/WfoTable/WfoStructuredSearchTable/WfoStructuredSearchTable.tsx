@@ -15,6 +15,7 @@ import {
   WfoDataSorting,
   WfoErrorWithMessage,
   WfoInformationModal,
+  WfoMenuModalHost,
   clearTableConfigFromLocalStorage,
   getTableSettingsColumns,
   setTableConfigToLocalStorage,
@@ -24,13 +25,12 @@ import {
   WfoTableControlColumnConfigItem,
   WfoTableDataColumnConfigItem,
 } from '@/components/WfoTable/WfoTable';
-import { useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
-import { WfoArrowsExpand } from '@/icons';
+import { useWithOrchestratorTheme } from '@/hooks';
 import { WfoGraphqlError } from '@/rtk';
 import { EntityKind, RetrieverType } from '@/types';
 import { getDefaultTableConfig } from '@/utils';
 
-import { WfoRowAction, getRowActionsColumn } from '../WfoRowActionsMenu';
+import { getRowActionsColumn } from '../WfoRowActionsColumn';
 import { Pagination, WfoTable, WfoTableProps } from '../WfoTable';
 import { WfoBulkEditToolbar } from './WfoBulkEditToolbar';
 import { WfoFilterBuilder } from './WfoFilterBuilder';
@@ -119,8 +119,8 @@ export type WfoStructuredSearchTableProps<T extends object> = Omit<
   hasNextPage: boolean;
   bulkEditConfiguration?: WfoStructuredSearchTableBulkEditConfiguration<T>;
   entityKind: EntityKind;
-  // Actions for the row's "..." menu, after "View details"
-  getRowActions?: (row: T) => WfoRowAction[];
+  // Items for the row's "..." menu (WfoMenuItem, WfoMenuSeparator), after "View details"
+  renderRowActions?: (row: T) => React.ReactNode;
 };
 
 export const WfoStructuredSearchTable = <T extends object>({
@@ -162,13 +162,12 @@ export const WfoStructuredSearchTable = <T extends object>({
   hasNextPage,
   bulkEditConfiguration,
   entityKind,
-  getRowActions,
+  renderRowActions,
   data,
   isLoading,
   ...tableProps
 }: WfoStructuredSearchTableProps<T>) => {
   const { toggleButtonStyles, nextPageButtonStyle } = useWithOrchestratorTheme(getWfoStructuredSearchTableStyles);
-  const { theme } = useOrchestratorTheme();
   const [userHiddenColumns, setUserHiddenColumns] = useState<TableColumnKeys<T>>(defaultHiddenColumns);
   const hiddenColumns = [...userHiddenColumns, ...additionalHiddenColumns];
   const [isFilterBuilderVisible, setIsFilterBuilderVisible] = useState(false);
@@ -221,18 +220,8 @@ export const WfoStructuredSearchTable = <T extends object>({
   const tablePaginationStyle =
     isCursorPaginationMode ? { [getNextPageButtonSelector(loadedPageCount)]: nextPageButtonStyle } : undefined;
 
-  const getAllRowActions = (row: T): WfoRowAction[] => [
-    {
-      id: 'viewDetails',
-      label: t('viewDetails'),
-      icon: <WfoArrowsExpand color={theme.colors.textPrimary} />,
-      onClick: () => setRowDetailModalData(row),
-    },
-    ...(getRowActions?.(row) ?? []),
-  ];
-
   const tableColumnsWithControlColumns: WfoStructuredSearchTableColumnConfig<T> = {
-    ...getRowActionsColumn(getAllRowActions),
+    ...getRowActionsColumn({ onViewDetails: setRowDetailModalData, renderRowActions }),
     ...tableColumnConfig,
   };
 
@@ -289,7 +278,8 @@ export const WfoStructuredSearchTable = <T extends object>({
   };
 
   return (
-    <>
+    // Modals opened from a row's "..." menu stay open while the rows refresh
+    <WfoMenuModalHost>
       <EuiFlexGroup alignItems="center" gutterSize="s">
         {!isFilterBuilderVisible && (
           <EuiFlexItem grow={false}>
@@ -388,6 +378,6 @@ export const WfoStructuredSearchTable = <T extends object>({
           {rowDetailContent}
         </WfoInformationModal>
       )}
-    </>
+    </WfoMenuModalHost>
   );
 };
