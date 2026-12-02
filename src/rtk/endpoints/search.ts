@@ -42,6 +42,7 @@ const ENDPOINT_PATHS: Record<EntityKind, string> = {
   RESOURCE_TYPE: 'resource_types',
   WORKFLOW: 'workflows',
   SUBSCRIPTION: 'subscriptions',
+  SCHEDULE: 'schedules',
 };
 
 const getEndpointPath = (entityType: EntityKind): string => ENDPOINT_PATHS[entityType] || ENDPOINT_PATHS.SUBSCRIPTION;

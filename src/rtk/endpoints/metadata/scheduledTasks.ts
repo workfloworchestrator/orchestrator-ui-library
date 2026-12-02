@@ -2,43 +2,63 @@ import { METADATA_SCHEDULES_ENDPOINT } from '@/configuration/constants';
 import { orchestratorApi } from '@/rtk';
 import { BaseQueryTypes } from '@/rtk';
 import {
-  BaseGraphQlResult,
-  CacheTagType,
-  GraphqlQueryVariables,
-  ScheduledTaskDefinition,
-  ScheduledTasksDefinitionsResult,
-} from '@/types';
+  GraphqlSearchEdge,
+  GraphqlSearchPayload,
+  GraphqlSearchResponse,
+  getSearchVariables,
+} from '@/rtk/graphqlSearch';
+import { CacheTagType, ScheduledTaskDefinition } from '@/types';
 
-export const scheduledTasks = `
-    query ScheduledTasks(
+export const getScheduledTasksNodeSelection = (fields: string[], includeSubscription: boolean) =>
+  [
+    'id',
+    'workflowId',
+    'formInputs',
+    ...(includeSubscription ? ['subscriptionId', 'subscriptionDescription'] : []),
+    ...fields,
+  ].join('\n');
+
+export const getScheduledTasksSearchQuery = (fields: string[], includeSubscription: boolean) =>
+  `query ScheduledTasksSearch(
         $first: Int!
         $after: Int!
-        $sortBy: [GraphqlSort!]
+        $search: ResourceSearchInput
     ) {
-        scheduledTasks(first: $first, after: $after, sortBy: $sortBy) {
-            page {
-                id
-                name
-                nextRunTime
-                trigger
-                workflowId
+        scheduledTasks(first: $first, after: $after, search: $search) {
+            searchEdges {
+                score
+                matchingFields {
+                    text
+                    path
+                    highlightIndices
+                }
+                node {
+                    ${getScheduledTasksNodeSelection(fields, includeSubscription)}
+                }
             }
-                pageInfo {
-                endCursor
-                hasNextPage
-                hasPreviousPage
-                startCursor
+            pageInfo {
                 totalItems
-                sortFields
-                filterFields
+                hasNextPage
             }
+            nextPageCursor
         }
     }
-`;
+  `;
 
-export type ScheduledTasksResponse = {
-  schedules: ScheduledTaskDefinition[];
-} & BaseGraphQlResult;
+// Only the selected columns are present in a hit
+export type ScheduledTaskSearchNode = Pick<ScheduledTaskDefinition, 'id'> & Partial<ScheduledTaskDefinition>;
+
+export type ScheduledTaskSearchEdge = GraphqlSearchEdge<ScheduledTaskSearchNode>;
+
+export type ScheduledTasksSearchResponse = GraphqlSearchResponse<ScheduledTaskSearchNode>;
+
+type ScheduledTasksSearchResult = {
+  scheduledTasks: ScheduledTasksSearchResponse;
+};
+
+export type ScheduledTasksSearchPayload = GraphqlSearchPayload & {
+  includeSubscription: boolean;
+};
 
 /*
 https://apscheduler.readthedocs.io/en/3.x/modules/triggers/interval.html#module-apscheduler.triggers.interval
@@ -65,7 +85,7 @@ export type InterValKwargs = {
 https://apscheduler.readthedocs.io/en/3.x/modules/triggers/date.html#module-apscheduler.triggers.date
 Possible Parameters:
 run_date (datetime|str) – the date/time to run the job at
-timezone (datetime.tzinfo|str) – time zone for run_date if it doesn’t have one already
+timezone (datetime.tzinfo|str) – time zone to use for run_date if it doesn’t have one already
 */
 export type DateKwargs = {
   run_date: string;
@@ -115,19 +135,13 @@ export type ScheduledTaskPostPayload = {
 
 const scheduledTasksApi = orchestratorApi.injectEndpoints({
   endpoints: (builder) => ({
-    getScheduledTasks: builder.query<ScheduledTasksResponse, GraphqlQueryVariables<ScheduledTaskDefinition>>({
-      query: (variables) => ({
-        document: scheduledTasks,
-        variables,
+    getScheduledTasksSearch: builder.query<ScheduledTasksSearchResponse, ScheduledTasksSearchPayload>({
+      query: (payload) => ({
+        document: getScheduledTasksSearchQuery(payload.columns, payload.includeSubscription),
+        variables: getSearchVariables(payload),
       }),
-      transformResponse: (response: ScheduledTasksDefinitionsResult): ScheduledTasksResponse => {
-        const schedules = response.scheduledTasks.page || [];
-        const pageInfo = response.scheduledTasks.pageInfo || {};
-        return {
-          schedules,
-          pageInfo,
-        };
-      },
+      transformResponse: ({ scheduledTasks }: ScheduledTasksSearchResult): ScheduledTasksSearchResponse =>
+        scheduledTasks,
       providesTags: [CacheTagType.scheduledTasks],
     }),
     deleteScheduledTask: builder.mutation<unknown, { workflowId: string; scheduleId: string }>({
@@ -167,9 +181,5 @@ const scheduledTasksApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const {
-  useGetScheduledTasksQuery,
-  useLazyGetScheduledTasksQuery,
-  useDeleteScheduledTaskMutation,
-  useCreateScheduledTaskMutation,
-} = scheduledTasksApi;
+export const { useGetScheduledTasksSearchQuery, useDeleteScheduledTaskMutation, useCreateScheduledTaskMutation } =
+  scheduledTasksApi;

@@ -12,7 +12,6 @@ export * from './useWfoErrorMonitoring';
 export * from './useWfoSession';
 export * from './useGetOrchestratorConfig';
 export * from './useGetSchedulesForWorkflow';
-export * from './useGetWorkflowNameById';
 export * from './usePathAutoComplete';
 export * from './useGetPydanticFormsConfig';
 export * from './useLanguageCode';
