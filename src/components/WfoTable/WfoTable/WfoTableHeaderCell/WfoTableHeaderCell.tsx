@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useRef, useState } from 'react';
 
 import { EuiHorizontalRule, EuiPopover, EuiText, useGeneratedHtmlId } from '@elastic/eui';
 
@@ -44,6 +44,7 @@ export const WfoTableHeaderCell: FC<WfoTableHeaderCellProps> = ({
   });
 
   const [isPopoverOpen, setPopover] = useState(false);
+  const popoverPanelRef = useRef<HTMLElement | null>(null);
   const handleButtonClick = () => setPopover(!isPopoverOpen);
   const closePopover = () => setPopover(false);
 
@@ -66,13 +67,18 @@ export const WfoTableHeaderCell: FC<WfoTableHeaderCellProps> = ({
       <EuiPopover
         className={HEADER_CELL_TITLE_BUTTON_CLASS}
         css={getTitleButtonStyle(sortOrder)}
-        initialFocus={`.euiPanel .euiFieldSearch.${fieldName}`}
+        initialFocus={
+          isToggleFilter ? undefined : () => popoverPanelRef.current!.querySelector('input[type="search"]')!
+        }
         id={smallContextMenuPopoverId}
         button={<WfoHeaderCellContentButton />}
         isOpen={isPopoverOpen}
         closePopover={closePopover}
         panelPaddingSize="none"
         anchorPosition="downLeft"
+        panelRef={(panel) => {
+          popoverPanelRef.current = panel;
+        }}
       >
         <WfoPopoverHeader />
         <EuiHorizontalRule margin="none" />
