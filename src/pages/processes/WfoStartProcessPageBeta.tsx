@@ -601,16 +601,17 @@ export const WfoStartProcessPageBeta = ({ processName, isTask = false }: WfoStar
   });
   const workflowTitle = workflowMetadata?.description || (isErrorWorkflowDescription && processName) || '';
   // The same request as the subscription line under the title (it shares the cached result)
-  const {
-    data: subscriptionDetail,
-    isFetching: isFetchingSubscriptionDetail,
-    isError: isErrorSubscriptionDetail,
-  } = useGetSubscriptionDetailQuery({ subscriptionId: subscriptionId || '' }, { skip: !subscriptionId });
+  const { data: subscriptionDetail, isError: isErrorSubscriptionDetail } = useGetSubscriptionDetailQuery(
+    { subscriptionId: subscriptionId || '' },
+    { skip: !subscriptionId },
+  );
   useWfoAgentStartForm({
     isTask,
-    workflowName: workflowMetadata?.name,
-    subscriptionId: subscriptionDetail?.subscription.subscriptionId,
-    isSubscriptionSettled: !isFetchingSubscriptionDetail && !isErrorSubscriptionDetail,
+    workflowName: processName,
+    loadedWorkflowName: workflowMetadata?.name,
+    subscriptionId,
+    loadedSubscriptionId: subscriptionDetail?.subscription.subscriptionId,
+    hasError: isErrorSubscriptionDetail,
   });
   // While loading: a skeleton (a span, inside the h1) the height of the title line, so nothing moves when the name comes in
   const pageTitle =

@@ -328,7 +328,7 @@ export const WfoProductBlocksPage = () => {
     filters: buildFilters(committedRuleGroup),
     cursor,
   });
-  const { data, error, isFetching } = useGetProductBlockListSearchQuery({
+  const { data, currentData, error, isFetching } = useGetProductBlockListSearchQuery({
     ...searchPayload,
     includeResourceTypes: !hiddenColumns.includes('resourceTypes'),
     includeDependsOn: !hiddenColumns.includes('dependsOn'),
@@ -355,12 +355,13 @@ export const WfoProductBlocksPage = () => {
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The rows on screen, in display order: the rows the table gets
+  // The rows on screen, in display order: the rows the table gets. Only from `currentData`, the result for the
+  // current tab and page: while another tab or page loads, `data` still holds the previous rows.
   useWfoAgentPage(
     buildWfoAgentListPage({
       page: 'metadata',
       visible:
-        data && !isSearchBlocked && !error ?
+        currentData && !isSearchBlocked && !error ?
           [{ kind: 'PRODUCT_BLOCK', ids: productBlockListItems.map(({ productBlockId }) => productBlockId) }]
         : undefined,
       filtered: !!(committedQueryString || committedFilterString),

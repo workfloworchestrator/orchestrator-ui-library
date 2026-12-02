@@ -2,6 +2,7 @@ import {
   WFO_PAGE_CONTEXT_DESCRIPTION,
   WfoAgentPage,
   buildWfoAgentListPage,
+  isSameId,
   isWfoAgentUuid,
   toWfoPageContext,
 } from './pageContext';
@@ -224,6 +225,75 @@ describe('buildWfoAgentListPage', () => {
       pageSize: undefined,
       totalItems: undefined,
     });
+  });
+});
+
+describe('buildWfoAgentListPage caps', () => {
+  const idsOf = (page: WfoAgentPage) => page.visible?.map(({ kind, ids }) => [kind, ids.length]);
+
+  it('sends the first 100 rows of a page with more (a page size over 100), not nothing', () => {
+    const page = buildWfoAgentListPage({
+      page: 'subscriptions',
+      visible: [{ kind: 'SUBSCRIPTION', ids: uuids(150) }],
+      pageSize: 150,
+    });
+    expect(page.visible).toEqual([{ kind: 'SUBSCRIPTION', ids: uuids(100) }]);
+    expect(wireValue(page).visible).toEqual([{ kind: 'SUBSCRIPTION', ids: uuids(100) }]);
+  });
+
+  it('keeps 200 IDs in total, in order, and leaves out a kind past the cap', () => {
+    const page = buildWfoAgentListPage({
+      page: 'metadata',
+      visible: [
+        { kind: 'PRODUCT', ids: uuids(120) },
+        { kind: 'PRODUCT_BLOCK', ids: uuids(80, 200) },
+        { kind: 'RESOURCE_TYPE', ids: uuids(50, 300) },
+        { kind: 'WORKFLOW', ids: uuids(5, 400) },
+      ],
+    });
+    expect(idsOf(page)).toEqual([
+      ['PRODUCT', 100],
+      ['PRODUCT_BLOCK', 80],
+      ['RESOURCE_TYPE', 20],
+    ]);
+    expect(toWfoPageContext(page)).toHaveLength(1);
+  });
+
+  it('keeps a kind that has no rows', () => {
+    const page = buildWfoAgentListPage({ page: 'metadata', visible: [{ kind: 'SCHEDULE', ids: [] }] });
+    expect(page.visible).toEqual([{ kind: 'SCHEDULE', ids: [] }]);
+  });
+
+  it('cuts only: an invalid ID or kind within the cap still drops the whole page', () => {
+    expect(
+      toWfoPageContext(
+        buildWfoAgentListPage({
+          page: 'workflows',
+          visible: [{ kind: 'PROCESS', ids: ['not-a-uuid', ...uuids(150)] }],
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      toWfoPageContext(
+        buildWfoAgentListPage({
+          page: 'workflows',
+          visible: [{ kind: 'process' as never, ids: uuids(150) }],
+        }),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('isSameId', () => {
+  it.each<[string | undefined, string | undefined, boolean]>([
+    [UUID_1, UUID_1, true],
+    [UUID_1, UUID_1.toUpperCase(), true],
+    [UUID_1, UUID_2, false],
+    [undefined, UUID_1, false],
+    [UUID_1, undefined, false],
+    [undefined, undefined, false],
+  ])('%p is %p: %p', (loaded, requested, expected) => {
+    expect(isSameId(loaded, requested)).toBe(expected);
   });
 });
 

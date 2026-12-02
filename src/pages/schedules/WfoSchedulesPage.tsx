@@ -171,16 +171,17 @@ export const WfoSchedulesPage = () => {
     sortBy: sortBy,
     query: queryString || undefined,
   };
-  const { data, isFetching, error } = useGetScheduledTasksQuery(graphqlQueryVariables);
+  const { data, currentData, isFetching, error } = useGetScheduledTasksQuery(graphqlQueryVariables);
   const [getSchedulesTrigger, { isFetching: isFetchingCsv }] = useLazyGetScheduledTasksQuery();
   const getSchedulesForExport = () => getSchedulesTrigger(getQueryVariablesForExport(graphqlQueryVariables)).unwrap();
 
   const { totalItems, sortFields, filterFields } = data?.pageInfo ?? {};
 
+  // Only from `currentData`: while another page loads, `data` still holds the previous rows
   useWfoAgentPage(
     buildWfoAgentListPage({
       page: 'metadata',
-      visible: data && !error ? getVisibleSchedules(data.schedules) : undefined,
+      visible: currentData && !error ? getVisibleSchedules(currentData.schedules) : undefined,
       filtered: !!queryString,
       pageIndex,
       pageSize,

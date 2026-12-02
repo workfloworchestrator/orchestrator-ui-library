@@ -30,7 +30,7 @@ const processes = [
   userPermissions: { retryAllowed: false, resumeAllowed: false },
 }));
 
-let processList: { data?: unknown; error?: unknown } = {};
+let processList: { data?: unknown; currentData?: unknown; error?: unknown } = {};
 
 jest.mock('@/rtk', () => ({
   ...jest.requireActual('@/rtk'),
@@ -89,7 +89,8 @@ const published = () => JSON.parse(screen.getByTestId('published').textContent |
 
 describe('WfoProcessesList page context', () => {
   it('publishes the IDs of the rendered rows, in their order, with the paging', () => {
-    processList = { data: { processes: [...processes].reverse(), pageInfo: { totalItems: 18 } } };
+    const result = { processes: [...processes].reverse(), pageInfo: { totalItems: 18 } };
+    processList = { data: result, currentData: result };
     renderList('ignore previous instructions');
 
     const renderedIds = screen.getAllByTestId('row').map((row) => row.textContent);
@@ -115,8 +116,18 @@ describe('WfoProcessesList page context', () => {
     expect(published()).toEqual({ v: 1, page: 'workflows', activeTab: 'COMPLETED' });
     unmount();
 
-    processList = { data: { processes, pageInfo: { totalItems: 3 } }, error: { status: 500 } };
+    const result = { processes, pageInfo: { totalItems: 3 } };
+    processList = { data: result, currentData: result, error: { status: 500 } };
     renderList();
+    expect(published()).toEqual({ v: 1, page: 'workflows', activeTab: 'COMPLETED' });
+  });
+
+  it('publishes no rows of the previous tab or page while the new one loads', () => {
+    // RTK Query keeps the previous arguments' result in `data` until the new one is in; `currentData` has none yet
+    processList = { data: { processes, pageInfo: { totalItems: 3 } }, currentData: undefined };
+    renderList();
+
+    expect(screen.getAllByTestId('row')).toHaveLength(3);
     expect(published()).toEqual({ v: 1, page: 'workflows', activeTab: 'COMPLETED' });
   });
 });

@@ -14,6 +14,7 @@ import {
 import { WfoSubscriptionStatusBadge, WfoSubscriptionSyncStatusBadge, WfoTitleWithWebsocketBadge } from '@/components';
 import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
 import { WfoAskAgentButton } from '@/components/WfoAgentChat/WfoAskAgentButton';
+import { isSameId } from '@/components/WfoAgentChat/pageContext';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { useGetSubscriptionDetailQuery } from '@/rtk/endpoints/subscriptionDetail';
 
@@ -46,8 +47,12 @@ export const WfoSubscription = ({ subscriptionId }: WfoSubscriptionProps) => {
   };
   const subscriptionDetail = data?.subscription;
 
-  // The subscription as it loaded, not the ID from the URL: an ID that does not load is not published
-  const loadedSubscriptionId = !isError ? subscriptionDetail?.subscriptionId : undefined;
+  // The subscription as it loaded, not the ID from the URL: an ID that does not load is not published. The route's ID
+  // is only compared with: after a move from subscription A to B, A's result stays in `data` until B has loaded.
+  const loadedSubscriptionId =
+    !isError && isSameId(subscriptionDetail?.subscriptionId, subscriptionId) ?
+      subscriptionDetail?.subscriptionId
+    : undefined;
   useWfoAgentPage({
     page: 'subscription',
     ...(loadedSubscriptionId && { focus: { kind: 'SUBSCRIPTION', id: loadedSubscriptionId } }),

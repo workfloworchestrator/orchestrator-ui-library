@@ -103,8 +103,9 @@ export const useWfoAgentPageState = (): WfoAgentPageState => useContext(WfoAgent
 
 /**
  * Tells the agent which page the person is looking at, while the calling component is mounted. Pass only values
- * the page loaded and shows (see `WfoAgentPage`), never anything read from the URL; `undefined` publishes nothing.
- * Outside a `WfoAgentPageProvider`, or with `orchestratorAgentPageContext: false`, nothing is published.
+ * the page loaded and shows (see `WfoAgentPage`), never anything read from the URL. `undefined` publishes nothing,
+ * and takes back what this component published before. Outside a `WfoAgentPageProvider`, or with
+ * `orchestratorAgentPageContext: false`, nothing is published.
  */
 export const useWfoAgentPage = (page: WfoAgentPage | undefined): void => {
   const { publish, unpublish } = useContext(WfoAgentPagePublisherContext);
@@ -113,8 +114,11 @@ export const useWfoAgentPage = (page: WfoAgentPage | undefined): void => {
   const content = page ? JSON.stringify(page) : undefined;
 
   useEffect(() => {
-    publish(owner, content ? (JSON.parse(content) as WfoAgentPage) : undefined);
-  }, [publish, owner, content]);
+    // `undefined` takes back only what this component published, never the page another component (such as the page
+    // around it) published
+    if (content) publish(owner, JSON.parse(content) as WfoAgentPage);
+    else unpublish(owner);
+  }, [publish, unpublish, owner, content]);
 
   useEffect(() => () => unpublish(owner), [unpublish, owner]);
 };

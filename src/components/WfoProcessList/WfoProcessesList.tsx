@@ -115,7 +115,7 @@ export const WfoProcessesList = ({
     query: queryString || undefined,
   };
 
-  const { data, isFetching, error } = useGetProcessListQuery(processListQueryVars);
+  const { data, currentData, isFetching, error } = useGetProcessListQuery(processListQueryVars);
 
   const [getProcessListTrigger, { isFetching: isFetchingCsv }] = useLazyGetProcessListQuery();
 
@@ -123,13 +123,16 @@ export const WfoProcessesList = ({
 
   const processListItems = mapGraphQlProcessListResultToProcessListItems(processes || []);
 
-  // The processes on screen, in display order: the rows the table gets
+  // The processes on screen, in display order: the rows the table gets. Only from `currentData`, the result for the
+  // current tab and page: while another tab or page loads, `data` still holds the previous rows.
   useWfoAgentPage(
     agentPage
       && buildWfoAgentListPage({
         ...agentPage,
         visible:
-          data && !error ? [{ kind: 'PROCESS', ids: processListItems.map(({ processId }) => processId) }] : undefined,
+          currentData && !error ?
+            [{ kind: 'PROCESS', ids: processListItems.map(({ processId }) => processId) }]
+          : undefined,
         filtered: !!queryString,
         pageIndex,
         pageSize,

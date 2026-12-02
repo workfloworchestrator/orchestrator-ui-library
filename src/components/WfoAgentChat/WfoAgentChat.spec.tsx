@@ -178,4 +178,28 @@ describe('WfoAgentChat', () => {
     expect(chatProps?.ask).toBeUndefined();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
+
+  it("leaves the page's context alone when another component publishes nothing", () => {
+    config.orchestratorAgentUrl = '/agui/';
+    const Other = ({ page }: { page?: WfoAgentPage }) => {
+      useWfoAgentPage(page);
+      return null;
+    };
+    const renderTree = (otherPage?: WfoAgentPage) => (
+      <WfoAgentPageProvider>
+        <PublishingPage page={subscriptionPage} />
+        <Other page={otherPage} />
+        <WfoAgentChat />
+      </WfoAgentPageProvider>
+    );
+
+    const { rerender } = render(renderTree(undefined));
+    expect(chatProps?.context).toEqual(toWfoPageContext(subscriptionPage));
+
+    // What a component published itself it takes back with undefined
+    rerender(renderTree(startFormPage));
+    expect(chatProps?.context).toEqual(toWfoPageContext(startFormPage));
+    rerender(renderTree(undefined));
+    expect(chatProps?.context).toEqual([]);
+  });
 });
