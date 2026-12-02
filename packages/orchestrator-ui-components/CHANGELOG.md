@@ -1,5 +1,12 @@
 # @orchestrator-ui/orchestrator-ui-components
 
+## 9.0.2
+
+### Patch Changes
+
+- 4587b1e: Remove customer_name and customer_abbreviation from resultColumToPropertyMap
+  - this is a backport, use the previous patch if you have the search on them and want to keep it.
+
 ## 9.0.1
 
 ### Patch Changes
