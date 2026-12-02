@@ -4,6 +4,7 @@ import type { EuiThemeColorMode } from '@elastic/eui';
 import { EuiPageTemplate, EuiSideNavItemType, EuiThemeProvider } from '@elastic/eui';
 
 import { WfoAgentChat, WfoBreadcrumbs, WfoPageHeader, WfoSidebar } from '@/components';
+import { WfoAgentPageProvider } from '@/components/WfoAgentChat/WfoAgentPageContext';
 import { useColorModePreference, useWithOrchestratorTheme } from '@/hooks';
 import { wfoThemeModifications } from '@/theme';
 import { ColorModes } from '@/types';
@@ -49,8 +50,9 @@ const WfoPageTemplateContent: FC<
   const [isSideMenuVisible, setIsSideMenuVisible] = useState(true);
   const headerRowRef = useRef<HTMLDivElement>(null);
 
+  // The page publishes what it shows (useWfoAgentPage) and the agent's chat reads it: both inside the provider
   return (
-    <>
+    <WfoAgentPageProvider>
       <WfoPageHeader
         getAppLogo={getAppLogo}
         navigationHeight={NAVIGATION_HEIGHT}
@@ -80,6 +82,6 @@ const WfoPageTemplateContent: FC<
         </ContentContextProvider>
       </EuiPageTemplate>
       <WfoAgentChat />
-    </>
+    </WfoAgentPageProvider>
   );
 };

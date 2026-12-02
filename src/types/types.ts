@@ -653,6 +653,12 @@ export type OrchestratorConfig = {
    * a proxy on the page's origin). When set, the agent's chat popup is shown on every page.
    */
   orchestratorAgentUrl?: string;
+  /**
+   * Tells the agent which page the person is looking at (the page kind, the IDs of the entities shown, the paging;
+   * never a URL or filter text) and shows the "ask the agent" buttons and chat chips. Default: on. Set it to false
+   * when an app routes its pages differently: nothing is published or sent then, and the chat itself still works.
+   */
+  orchestratorAgentPageContext?: boolean;
 };
 
 export enum ColorModes {

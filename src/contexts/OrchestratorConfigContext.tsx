@@ -23,6 +23,7 @@ export const emptyOrchestratorConfig: OrchestratorConfig = {
   aoStackStatusUrl: '',
   startWorkflowFilters: undefined,
   pydanticFormsLegacyNullHandling: false,
+  orchestratorAgentPageContext: true,
 };
 
 export const OrchestratorConfigContext = createContext<OrchestratorConfig>(emptyOrchestratorConfig);

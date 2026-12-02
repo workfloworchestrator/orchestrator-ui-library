@@ -20,6 +20,7 @@ import {
   getTableSettingsColumns,
   setTableConfigToLocalStorage,
 } from '@/components';
+import { WfoAskAgentButton } from '@/components/WfoAgentChat/WfoAskAgentButton';
 import {
   WfoTableControlColumnConfig,
   WfoTableControlColumnConfigItem,
@@ -121,6 +122,8 @@ export type WfoStructuredSearchTableProps<T extends object> = Omit<
   entityKind: EntityKind;
   // Items for the row's "..." menu (WfoMenuItem, WfoMenuSeparator), after "View details"
   renderRowActions?: (row: T) => React.ReactNode;
+  /** Shows the "ask the agent" button next to the search field: for a page's main list, not a table in a detail tab. */
+  showAskAgent?: boolean;
 };
 
 export const WfoStructuredSearchTable = <T extends object>({
@@ -163,6 +166,7 @@ export const WfoStructuredSearchTable = <T extends object>({
   bulkEditConfiguration,
   entityKind,
   renderRowActions,
+  showAskAgent = false,
   data,
   isLoading,
   ...tableProps
@@ -304,6 +308,7 @@ export const WfoStructuredSearchTable = <T extends object>({
           onSearchQueryString={onSearchQueryString}
           onShowInformation={() => setShowInformationModal(true)}
         />
+        {showAskAgent && <WfoAskAgentButton isFlexItem />}
         <EuiFlexItem grow={false}>
           <WfoStructuredSearchTableOptionsMenu
             onShowTableSettings={() => setShowTableSettingsModal(true)}

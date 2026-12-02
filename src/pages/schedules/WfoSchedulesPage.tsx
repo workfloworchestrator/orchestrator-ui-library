@@ -22,6 +22,8 @@ import {
   getQueryStringHandler,
 } from '@/components';
 import { PATH_SCHEDULES_NEW } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { WfoAgentVisible, buildWfoAgentListPage, isWfoAgentUuid } from '@/components/WfoAgentChat/pageContext';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
@@ -47,6 +49,18 @@ import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload'
 const TASK_NAME_FIELD: keyof ScheduledTaskDefinition = 'name';
 
 type ScheduledTasksDefinitionExportItem = ScheduledTaskDefinition;
+
+// A schedule made through the API has a UUID; a schedule only in code (an APScheduler job) does not, so its task goes
+const getVisibleSchedules = (schedules: ScheduledTaskDefinition[]): WfoAgentVisible[] => {
+  const scheduleIds = schedules.filter(({ id }) => isWfoAgentUuid(id)).map(({ id }) => id);
+  const workflowIds = schedules
+    .filter(({ id, workflowId }) => !isWfoAgentUuid(id) && isWfoAgentUuid(workflowId))
+    .map(({ workflowId }) => workflowId);
+  return [
+    { kind: 'SCHEDULE', ids: scheduleIds },
+    ...(workflowIds.length > 0 ? [{ kind: 'WORKFLOW' as const, ids: [...new Set(workflowIds)] }] : []),
+  ];
+};
 
 const WfoWorkflowNameById = ({ workflowId }: { workflowId: string }) => {
   const { workflowName } = useGetWorkflowNameById(workflowId);
@@ -163,6 +177,17 @@ export const WfoSchedulesPage = () => {
 
   const { totalItems, sortFields, filterFields } = data?.pageInfo ?? {};
 
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible: data && !error ? getVisibleSchedules(data.schedules) : undefined,
+      filtered: !!queryString,
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
+
   const pagination: Pagination = {
     pageSize: pageSize,
     pageIndex: pageIndex,
@@ -208,6 +233,7 @@ export const WfoSchedulesPage = () => {
         )}
         exportDataIsLoading={isFetchingCsv}
         disableSearch={true}
+        showAskAgent
         extraButtons={
           <EuiButton
             onClick={() => {

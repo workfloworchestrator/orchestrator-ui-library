@@ -1,4 +1,12 @@
 {
+  "agent": {
+    "askAboutPage": "Help me with what's on this page.",
+    "askAboutPageButton": "Ask the agent",
+    "askAboutPageChip": "Ask about this page",
+    "fillForm": "Help me fill in this form.",
+    "fillFormButton": "Fill with agent",
+    "fillFormChip": "Fill this form"
+  },
   "common": {
     "advancedNestedSearch": "Advanced nested search",
     "applyFilter": "Apply filter",

@@ -1,4 +1,12 @@
 {
+  "agent": {
+    "askAboutPage": "Help me met wat er op deze pagina staat.",
+    "askAboutPageButton": "Vraag de agent",
+    "askAboutPageChip": "Vraag over deze pagina",
+    "fillForm": "Help me dit formulier in te vullen.",
+    "fillFormButton": "Invullen met agent",
+    "fillFormChip": "Vul dit formulier in"
+  },
   "common": {
     "advancedNestedSearch": "Geavanceerd genest zoeken",
     "applyFilter": "Pas filter toe",

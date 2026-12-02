@@ -14,6 +14,8 @@ import {
   WfoProductBlockBadge,
   WfoProductStatusBadge,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
@@ -353,6 +355,21 @@ export const WfoProductBlocksPage = () => {
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
+  // The rows on screen, in display order: the rows the table gets
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible:
+        data && !isSearchBlocked && !error ?
+          [{ kind: 'PRODUCT_BLOCK', ids: productBlockListItems.map(({ productBlockId }) => productBlockId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
+
   // The old export: the search export has no paths for the nested resourceTypes and dependsOn lists.
   // The collection query can only apply the text search, so a committed filter is not applied to its rows.
   const { exportData, isExporting } = useProductBlockListExport(
@@ -387,6 +404,7 @@ export const WfoProductBlocksPage = () => {
     <WfoMetadataPageLayout>
       <WfoStructuredSearchTable<ProductBlockListItem>
         entityKind={EntityKind.PRODUCT_BLOCK}
+        showAskAgent
         renderRowDetails={renderRowDetails}
         data={productBlockListItems}
         error={mapRtkErrorToWfoError(error)}
