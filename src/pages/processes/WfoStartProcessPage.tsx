@@ -77,7 +77,6 @@ const WfoStartProcessPageCurrent = ({ processName, isTask = false }: WfoStartPro
   const {
     data: subscriptionDetail,
     isLoading: isLoadingSubscriptionDetail,
-    isFetching: isFetchingSubscriptionDetail,
     isError: isErrorSubscriptionDetail,
   } = useGetSubscriptionDetailQuery(
     {
@@ -118,9 +117,11 @@ const WfoStartProcessPageCurrent = ({ processName, isTask = false }: WfoStartPro
 
   useWfoAgentStartForm({
     isTask,
-    workflowName: workflowMetadata?.name,
-    subscriptionId: subscriptionDetail?.subscription.subscriptionId,
-    isSubscriptionSettled: !isFetchingSubscriptionDetail && !hasError && !isError,
+    workflowName: processName,
+    loadedWorkflowName: workflowMetadata?.name,
+    subscriptionId,
+    loadedSubscriptionId: subscriptionDetail?.subscription.subscriptionId,
+    hasError: hasError || isError,
   });
 
   const processDetail: Partial<ProcessDetail> = {

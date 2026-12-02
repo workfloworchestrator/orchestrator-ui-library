@@ -329,7 +329,7 @@ export const WfoSchedulesPage = () => {
     }),
     includeSubscription: !hiddenColumns.includes('subscriptionId'),
   };
-  const { data, error, isFetching } = useGetScheduledTasksSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching } = useGetScheduledTasksSearchQuery(searchPayload);
 
   const scheduledTaskListItems = data && !isSearchBlocked ? getItemsFromGraphqlResponse(data) : [];
 
@@ -353,11 +353,12 @@ export const WfoSchedulesPage = () => {
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The schedules on screen, in display order: the rows the table gets
+  // The schedules on screen, in display order: the rows the table gets. Only from `currentData`, the result for the
+  // current page: while another page loads, `data` still holds the previous rows.
   useWfoAgentPage(
     buildWfoAgentListPage({
       page: 'metadata',
-      visible: data && !isSearchBlocked && !error ? getVisibleSchedules(scheduledTaskListItems) : undefined,
+      visible: currentData && !isSearchBlocked && !error ? getVisibleSchedules(scheduledTaskListItems) : undefined,
       filtered: !!(committedQueryString || committedFilterString),
       pageIndex,
       pageSize,

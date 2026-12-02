@@ -184,7 +184,10 @@ export const toWfoPageContext = (page: WfoAgentPage | null | undefined): AgentCo
 export type WfoAgentListPageInput = {
   page: WfoAgentPageKind;
   activeTab?: WfoAgentTab;
-  /** The rows on screen, per kind and in display order; `undefined` until they have loaded (or on an error). */
+  /**
+   * The rows on screen, per kind and in display order; `undefined` until they have loaded (or on an error). Cut to
+   * the first 100 per kind and 200 in total.
+   */
   visible?: WfoAgentVisible[];
   filtered?: boolean;
   pageIndex?: number;
@@ -192,6 +195,19 @@ export type WfoAgentListPageInput = {
   pageSize?: number;
   /** Only sent when it is a number: a cursor-paged search can give `false`. */
   totalItems?: number | false;
+};
+
+/**
+ * The first IDs within the caps (100 per kind, 200 in total), in display order, for a page that shows more rows
+ * (a page size over 100). A kind whose IDs all fall past the total cap is left out. Nothing is validated here.
+ */
+const capVisible = (visible: WfoAgentVisible[]): WfoAgentVisible[] => {
+  let remaining = WFO_PAGE_MAX_IDS_TOTAL;
+  return visible.flatMap(({ kind, ids }) => {
+    const shown = ids.slice(0, Math.min(WFO_PAGE_MAX_IDS_PER_KIND, remaining));
+    remaining -= shown.length;
+    return shown.length > 0 || ids.length === 0 ? [{ kind, ids: shown }] : [];
+  });
 };
 
 /** A list page: only its kind and tab until the rows have loaded, then the rows' IDs and the paging. */
@@ -208,7 +224,7 @@ export const buildWfoAgentListPage = ({
   return {
     page,
     activeTab,
-    visible,
+    visible: capVisible(visible),
     filtered: !!filtered,
     pageIndex,
     pageSize: pageSize ? pageSize : undefined,
@@ -219,3 +235,10 @@ export const buildWfoAgentListPage = ({
 /** Whether a value is a UUID as the agent accepts it, e.g. to tell a schedule's UUID from an APScheduler job ID. */
 export const isWfoAgentUuid = (value: unknown): value is string =>
   typeof value === 'string' && UUID_PATTERN.test(value);
+
+/**
+ * Whether a loaded entity is the one asked for (IDs compared case-insensitively). Pages compare the loaded entity's ID
+ * with the ID they asked for and publish only the loaded one: a previous entity's result can still be on hand.
+ */
+export const isSameId = (loadedId: string | undefined, requestedId: string | undefined): boolean =>
+  !!loadedId && !!requestedId && loadedId.toLowerCase() === requestedId.toLowerCase();

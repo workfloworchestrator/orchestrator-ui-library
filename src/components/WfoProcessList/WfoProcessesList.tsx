@@ -385,7 +385,7 @@ export const WfoProcessesList = ({
     includeSubscriptions: !hiddenColumns.includes('subscriptions'),
   };
 
-  const { data, error, isFetching } = useGetProcessListSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching } = useGetProcessListSearchQuery(searchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -408,13 +408,14 @@ export const WfoProcessesList = ({
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The processes on screen, in display order: the rows the table gets
+  // The processes on screen, in display order: the rows the table gets. Only from `currentData`, the result for the
+  // current tab and page: while another tab or page loads, `data` still holds the previous rows.
   useWfoAgentPage(
     agentPage
       && buildWfoAgentListPage({
         ...agentPage,
         visible:
-          data && !isSearchBlocked && !error ?
+          currentData && !isSearchBlocked && !error ?
             [{ kind: 'PROCESS', ids: processListItems.map(({ processId }) => processId) }]
           : undefined,
         filtered: !!(committedQueryString || committedFilterString),
