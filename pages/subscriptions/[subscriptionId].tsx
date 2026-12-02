@@ -34,20 +34,6 @@ export const subscriptionDetailOverrides: OrchestratorComponentOverride['subscri
             nodeIpv4IpamId: ipamRenderFunction(IpamResourceType.ADDRESS),
 
             // IPAM - Prefix
-            customerPtpIpv4IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
-            customerPtpIpv4PrimaryIpamId: ipamRenderFunction(
-                IpamResourceType.PREFIX,
-            ),
-            customerPtpIpv4SecondaryIpamIds: ipamRenderFunction(
-                IpamResourceType.PREFIX,
-            ),
-            customerPtpIpv6IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
-            customerPtpIpv6PrimaryIpamId: ipamRenderFunction(
-                IpamResourceType.PREFIX,
-            ),
-            customerPtpIpv6SecondaryIpamIds: ipamRenderFunction(
-                IpamResourceType.PREFIX,
-            ),
             ipamPrefixId: ipamRenderFunction(IpamResourceType.PREFIX),
             ptpIpv4IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
             ptpIpv6IpamId: ipamRenderFunction(IpamResourceType.PREFIX),
