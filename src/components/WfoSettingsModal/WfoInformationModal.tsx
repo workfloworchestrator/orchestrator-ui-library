@@ -11,6 +11,7 @@ import {
 } from '@elastic/eui';
 
 export type WfoInformationModalProps = {
+  // An empty title leaves out the header, for content that brings its own heading
   title: string;
   onClose: () => void;
   children: ReactNode;
@@ -20,11 +21,15 @@ export type WfoInformationModalProps = {
 export const WfoInformationModal: FC<WfoInformationModalProps> = ({ title, onClose, children, maxWidth }) => {
   return (
     <EuiModal onClose={onClose} maxWidth={maxWidth}>
-      <EuiModalHeader>
-        <EuiModalHeaderTitle size="xs">{title}</EuiModalHeaderTitle>
-      </EuiModalHeader>
+      {title && (
+        <>
+          <EuiModalHeader>
+            <EuiModalHeaderTitle size="xs">{title}</EuiModalHeaderTitle>
+          </EuiModalHeader>
 
-      <EuiSpacer size="s" />
+          <EuiSpacer size="s" />
+        </>
+      )}
 
       <EuiModalBody>{children}</EuiModalBody>
 

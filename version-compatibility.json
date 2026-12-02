@@ -2,7 +2,7 @@
   {
     "orchestratorUiVersion": "13.0.0",
     "minimumOrchestratorCoreVersion": "5.7.0",
-    "changes": "Backend doesn't correctly update the process index, so WfoProcessesList data would not correctly update for active status"
+    "changes": "Backend doesn't correctly update the process index, so WfoProcessesList data would not correctly update for active status and ScheduledTasksSearch exposes workflowName on schedule nodes for the scheduled task list."
   },
   {
     "orchestratorUiVersion": "10.3.0",

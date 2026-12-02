@@ -1,56 +1,138 @@
 import React, { FC, useContext, useEffect, useState } from 'react';
+import type { RuleGroupType } from 'react-querybuilder';
 
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 import { EuiButton, EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 
 import {
-  WfoDataSorting,
+  METADATA_SCHEDULES_LOCAL_STORAGE_KEY,
+  PATH_SCHEDULES_NEW,
+  StoredTableConfig,
+  WfoFirstPartUUID,
+  WfoFormInputsPopover,
   WfoMenuItem,
   WfoProductBlockBadge,
   WfoScheduledTasksBadges,
-  getPageIndexChangeHandler,
-  getPageSizeChangeHandler,
 } from '@/components';
-import {
-  DEFAULT_PAGE_SIZE,
-  DEFAULT_PAGE_SIZES,
-  METADATA_SCHEDULES_LOCAL_STORAGE_KEY,
-  StoredTableConfig,
-  getDataSortHandler,
-  getQueryStringHandler,
-} from '@/components';
-import { PATH_SCHEDULES_NEW } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
-import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
-import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
-import { ColumnType, Pagination } from '@/components/WfoTable/WfoTable';
+import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
+import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
+import {
+  TableColumnKeys,
+  WfoStructuredSearchTable,
+  WfoStructuredSearchTableColumnConfig,
+  useSearchExport,
+  useStructuredSearchState,
+} from '@/components/WfoTable';
+import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import {
+  SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
+  buildRowDetailsSearchPayload,
+  getSearchPathToPropertyMap,
+  parseRuleGroupToFilters,
+} from '@/components/WfoTable/WfoStructuredSearchTable/utils';
+import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { ConfirmationDialogContext } from '@/contexts';
-import { useDataDisplayParams, useGetWorkflowNameById, useShowToastMessage, useStoredTableConfig } from '@/hooks';
+import { useShowToastMessage, useStoredTableConfig } from '@/hooks';
 import { WfoTrash } from '@/icons';
-import {
-  ScheduledTasksResponse,
-  useDeleteScheduledTaskMutation,
-  useGetScheduledTasksQuery,
-  useLazyGetScheduledTasksQuery,
-} from '@/rtk';
+import { useDeleteScheduledTaskMutation, useGetScheduledTasksSearchQuery } from '@/rtk';
+import type { ScheduledTasksSearchResponse } from '@/rtk/endpoints/metadata/scheduledTasks';
+import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
-import { BadgeType, ToastTypes } from '@/types';
-import type { GraphqlQueryVariables, ScheduledTaskDefinition } from '@/types';
-import { SortOrder } from '@/types';
-import { formatDate } from '@/utils';
-import { getQueryVariablesForExport, parseDateToLocaleDateTimeString, parseIsoString } from '@/utils';
-import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload';
+import {
+  BadgeType,
+  EntityKind,
+  MatchingField,
+  QueryCombinator,
+  ResultColumToPropertyMap,
+  ScheduledTaskDefinition,
+  SearchOperator,
+  SortOrder,
+  ToastTypes,
+} from '@/types';
+import { formatDate, parseDateToLocaleDateTimeString, parseIsoString } from '@/utils';
 
-const TASK_NAME_FIELD: keyof ScheduledTaskDefinition = 'name';
+type ScheduledTaskListItem = ScheduledTaskDefinition & {
+  score?: SearchScore;
+};
 
-type ScheduledTasksDefinitionExportItem = ScheduledTaskDefinition;
+const SCHEDULE_ID_SEARCH_PATH = 'schedule.schedule_id';
 
-const WfoWorkflowNameById = ({ workflowId }: { workflowId: string }) => {
-  const { workflowName } = useGetWorkflowNameById(workflowId);
-  return workflowName ? <WfoProductBlockBadge badgeType={BadgeType.TASK}>{workflowName}</WfoProductBlockBadge> : '';
+const buildMatchAllRuleGroup = (): RuleGroupType => ({
+  combinator: QueryCombinator.AND,
+  rules: [
+    {
+      field: SCHEDULE_ID_SEARCH_PATH,
+      operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP[SearchOperator.HAS_COMPONENT],
+      value: '',
+    },
+  ],
+});
+
+const buildFilters = (userRuleGroup?: RuleGroupType) => {
+  const hasUserRules = !!userRuleGroup && userRuleGroup.rules.length > 0;
+  const ruleGroup =
+    hasUserRules ?
+      { combinator: QueryCombinator.AND, rules: [buildMatchAllRuleGroup(), userRuleGroup] }
+    : buildMatchAllRuleGroup();
+  return parseRuleGroupToFilters(ruleGroup);
+};
+
+const removeMatchAllFieldMatches = (matchingFields: MatchingField[]) =>
+  matchingFields.filter(({ path }) => path !== SCHEDULE_ID_SEARCH_PATH);
+
+const ALWAYS_REQUESTED_PROPERTIES: (keyof ScheduledTaskListItem)[] = ['id'];
+
+const getItemsFromGraphqlResponse = (data: ScheduledTasksSearchResponse): ScheduledTaskListItem[] =>
+  data.searchEdges.map(
+    ({ score, matchingFields, node }) =>
+      ({
+        ...node,
+        score: { score, matchingFields: removeMatchAllFieldMatches(matchingFields) },
+      }) as ScheduledTaskListItem,
+  );
+
+type WfoScheduledTaskRowDetailsProps = {
+  row: ScheduledTaskListItem;
+  searchPathToProperty: ResultColumToPropertyMap<ScheduledTaskListItem>;
+  tableColumnConfig: WfoStructuredSearchTableColumnConfig<ScheduledTaskListItem>;
+};
+
+// The table request leaves out the hidden columns, so the details modal loads all columns of the schedule
+const WfoScheduledTaskRowDetails = ({
+  row,
+  searchPathToProperty,
+  tableColumnConfig,
+}: WfoScheduledTaskRowDetailsProps) => {
+  const { data, isFetching, error } = useGetScheduledTasksSearchQuery(
+    {
+      ...buildRowDetailsSearchPayload(searchPathToProperty, 'id', row.id),
+      includeSubscription: true,
+    },
+    { refetchOnMountOrArgChange: true },
+  );
+
+  const detailRow = data && getItemsFromGraphqlResponse(data)[0];
+
+  return (
+    <WfoRowDetails
+      row={detailRow}
+      isLoading={isFetching}
+      error={mapRtkErrorToWfoError(error)}
+      tableColumnConfig={tableColumnConfig}
+    />
+  );
+};
+
+const ScheduleTaskButton = () => {
+  const t = useTranslations('schedules');
+  const router = useRouter();
+
+  return <EuiButton onClick={() => router.push(PATH_SCHEDULES_NEW)}>{t('addSchedule')}</EuiButton>;
 };
 
 type WfoDeleteScheduleMenuItemProps = {
@@ -87,46 +169,104 @@ const WfoDeleteScheduleMenuItem: FC<WfoDeleteScheduleMenuItemProps> = ({ schedul
 
 export const WfoSchedulesPage = () => {
   const t = useTranslations('schedules');
-  const tError = useTranslations('errors');
-  const { showToastMessage } = useShowToastMessage();
-  const router = useRouter();
-  const [tableDefaults, setTableDefaults] = useState<StoredTableConfig<ScheduledTaskDefinition>>();
-  const getStoredTableConfig = useStoredTableConfig<ScheduledTaskDefinition>(METADATA_SCHEDULES_LOCAL_STORAGE_KEY);
+  const [tableDefaults, setTableDefaults] = useState<StoredTableConfig<ScheduledTaskListItem>>();
 
-  useEffect(() => {
-    const storedConfig = getStoredTableConfig();
+  const getStoredTableConfig = useStoredTableConfig<ScheduledTaskListItem>(METADATA_SCHEDULES_LOCAL_STORAGE_KEY);
 
-    if (storedConfig) {
-      setTableDefaults(storedConfig);
-    }
-  }, [getStoredTableConfig]);
-
-  const { dataDisplayParams, setDataDisplayParam } = useDataDisplayParams<ScheduledTaskDefinition>({
-    // TODO: Improvement: A default pageSize value is set to avoid a graphql error when the query is executed
-    // the fist time before the useEffect has populated the tableDefaults. Better is to create a way for
-    // the query to wait for the values to be available
-    // https://github.com/workfloworchestrator/orchestrator-ui/issues/261
-    pageSize: tableDefaults?.selectedPageSize || DEFAULT_PAGE_SIZE,
-    sortBy: {
-      field: TASK_NAME_FIELD,
-      order: SortOrder.ASC,
-    },
+  const {
+    committedQueryString,
+    committedFilterString,
+    retrieverType,
+    dataSorting,
+    pageSize,
+    cursor,
+    isSearchBlocked,
+    queryString,
+    filterString,
+    queryBuilderRuleGroup,
+    isValidFilterString,
+    hiddenColumns,
+    setHiddenColumns,
+    initPageSize,
+    onChangeQueryString,
+    onSearchQueryString,
+    handleApplyFilter,
+    onUpdateRetrieverType,
+    onUpdateQueryBuilder,
+    onUpdateFilterString,
+    onUpdateDataSorting,
+    onUpdatePageSize,
+    pageIndex,
+    loadedPageCount,
+    showPage,
+    onShowNextPage,
+    committedRuleGroup,
+  } = useStructuredSearchState<ScheduledTaskListItem>({
+    defaultSorting: { field: 'name', sortOrder: SortOrder.ASC },
   });
 
-  const tableColumns: WfoAdvancedTableColumnConfig<ScheduledTaskDefinition> = {
-    workflowId: {
+  const defaultTableColumns: WfoStructuredSearchTableColumnConfig<ScheduledTaskListItem> = {
+    score: {
       columnType: ColumnType.DATA,
+      label: t('score'),
+      width: '100px',
+      excludeFromDetails: true,
+      renderData: (value) => (
+        <WfoConfidenceScore
+          score={value?.score}
+          fullyConfident={committedFilterString !== '' && committedQueryString === ''}
+        />
+      ),
+      renderTooltip: (value) => <WfoMatchingFields matchingFields={value?.matchingFields} />,
+    },
+    id: {
+      columnType: ColumnType.DATA,
+      searchPath: SCHEDULE_ID_SEARCH_PATH,
+      label: t('id'),
+      width: '90px',
+      renderData: (value) => <WfoFirstPartUUID UUID={value} />,
+      renderDetails: (value) => value,
+      renderTooltip: (value) => value,
+    },
+    workflowName: {
+      columnType: ColumnType.DATA,
+      searchPath: 'schedule.workflow_name',
       label: t('task'),
-      width: '180px',
-      renderData: (workflowId) => <WfoWorkflowNameById workflowId={workflowId} />,
+      width: '200px',
+      renderData: (workflowName) => (
+        <WfoProductBlockBadge badgeType={BadgeType.TASK}>{workflowName}</WfoProductBlockBadge>
+      ),
     },
     name: {
       columnType: ColumnType.DATA,
+      searchPath: 'schedule.name',
       label: t('taskDescription'),
-      width: '700px',
+      width: '500px',
+    },
+    subscriptionId: {
+      columnType: ColumnType.DATA,
+      searchPath: 'schedule.subscription_id',
+      label: t('subscription'),
+      width: '400px',
+      renderData: (_, { subscriptionId, subscriptionDescription }) =>
+        subscriptionId ?
+          <Link
+            href={`/subscriptions/${subscriptionId}`}
+            css={{
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {subscriptionDescription}
+          </Link>
+        : '',
+      renderDetails: (_, { subscriptionId }) => subscriptionId,
+      renderTooltip: (_, { subscriptionId }) => subscriptionId,
+      clipboardText: (_, { subscriptionId }) => subscriptionId ?? '',
     },
     nextRunTime: {
       columnType: ColumnType.DATA,
+      searchPath: 'schedule.next_run_time',
       label: t('nextRuntime'),
       width: '180px',
       renderData: (date) => formatDate(date),
@@ -136,9 +276,9 @@ export const WfoSchedulesPage = () => {
     },
     trigger: {
       columnType: ColumnType.DATA,
+      searchPath: 'schedule.trigger',
       label: t('schedule'),
       width: '255px',
-      isSortable: false,
       renderData: (trigger) => (
         <EuiFlexGroup gutterSize="s" justifyContent="flexStart" alignItems="center">
           <EuiFlexItem grow={0}>
@@ -150,73 +290,125 @@ export const WfoSchedulesPage = () => {
     },
   };
 
-  const { pageSize, pageIndex, sortBy, queryString } = dataDisplayParams;
-  const graphqlQueryVariables: GraphqlQueryVariables<ScheduledTaskDefinition> = {
-    first: pageSize,
-    after: pageIndex * pageSize,
-    sortBy: sortBy,
-    query: queryString || undefined,
-  };
-  const { data, isFetching, error } = useGetScheduledTasksQuery(graphqlQueryVariables);
-  const [getSchedulesTrigger, { isFetching: isFetchingCsv }] = useLazyGetScheduledTasksQuery();
-  const getSchedulesForExport = () => getSchedulesTrigger(getQueryVariablesForExport(graphqlQueryVariables)).unwrap();
+  const searchPathToProperty = getSearchPathToPropertyMap<ScheduledTaskListItem>(defaultTableColumns);
 
-  const { totalItems, sortFields, filterFields } = data?.pageInfo ?? {};
+  // The search payload is derived entirely from the committed search state, which lives in the URL
+  const searchPayload = {
+    ...buildGraphqlSearchPayload<ScheduledTaskListItem>({
+      searchPathToProperty,
+      alwaysRequestedProperties: ALWAYS_REQUESTED_PROPERTIES,
+      hiddenColumns,
+      dataSorting,
+      query: committedQueryString,
+      pageSize,
+      pageIndex,
+      retrieverType,
+      filters: buildFilters(committedRuleGroup),
+      cursor,
+    }),
+    includeSubscription: !hiddenColumns.includes('subscriptionId'),
+  };
+  const { data, error, isFetching } = useGetScheduledTasksSearchQuery(searchPayload);
 
-  const pagination: Pagination = {
-    pageSize: pageSize,
-    pageIndex: pageIndex,
-    pageSizeOptions: DEFAULT_PAGE_SIZES,
-    totalItemCount: totalItems ? totalItems : 0,
-    onChangePage: getPageIndexChangeHandler(setDataDisplayParam),
-    onChangeItemsPerPage: getPageSizeChangeHandler(setDataDisplayParam),
+  const scheduledTaskListItems = data && !isSearchBlocked ? getItemsFromGraphqlResponse(data) : [];
+
+  useEffect(() => {
+    const storedConfig = getStoredTableConfig();
+    if (storedConfig) {
+      setTableDefaults(storedConfig);
+      initPageSize(storedConfig.selectedPageSize);
+    }
+  }, [getStoredTableConfig, initPageSize]);
+
+  const sortableAndFilterableFieldNames = [...searchPathToProperty.values()].map(String);
+  const isSortingAllowed = queryString === '';
+  const tableConfig = mapSortableAndFilterableValuesToTableColumnConfig<ScheduledTaskListItem>(
+    defaultTableColumns,
+    isSortingAllowed ? sortableAndFilterableFieldNames : [],
+    sortableAndFilterableFieldNames,
+  );
+
+  const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
+  const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
+  const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  const { exportData, isExporting } = useSearchExport<ScheduledTaskListItem>({
+    entityKind: EntityKind.SCHEDULE,
+    searchPathToProperty,
+    tableColumnConfig: defaultTableColumns,
+    fileName: 'Schedules',
+  });
+
+  const onShowNextPageFromCursor = () => {
+    if (!isFetching) {
+      onShowNextPage(nextPageCursor);
+    }
   };
 
-  const dataSorting: WfoDataSorting<ScheduledTaskDefinition> = {
-    field: sortBy?.field ?? TASK_NAME_FIELD,
-    sortOrder: sortBy?.order ?? SortOrder.ASC,
-  };
+  // only show 'score' when there is an active query or filter, and it is not configurable by the user
+  const additionalHiddenColumns: TableColumnKeys<ScheduledTaskListItem> =
+    committedQueryString || committedFilterString ? [] : ['score'];
+  const nonEditableColumns: TableColumnKeys<ScheduledTaskListItem> = ['score'];
 
-  const mapToExportItems = ({ schedules }: ScheduledTasksResponse): ScheduledTasksDefinitionExportItem[] => {
-    return schedules;
-  };
+  const renderRowDetails = (row: ScheduledTaskListItem) => (
+    <WfoScheduledTaskRowDetails
+      row={row}
+      searchPathToProperty={searchPathToProperty}
+      tableColumnConfig={defaultTableColumns}
+    />
+  );
 
   return (
     <>
-      <WfoContentHeader title={t('title')} />
-      <WfoAdvancedTable
-        data={data?.schedules ?? []}
-        tableColumnConfig={mapSortableAndFilterableValuesToTableColumnConfig(tableColumns, sortFields, filterFields)}
-        dataSorting={[dataSorting]}
-        defaultHiddenColumns={tableDefaults?.hiddenColumns}
-        onUpdateDataSorting={getDataSortHandler<ScheduledTaskDefinition>(setDataDisplayParam)}
-        onUpdateQueryString={getQueryStringHandler<ScheduledTaskDefinition>(setDataDisplayParam)}
-        pagination={pagination}
-        isLoading={isFetching}
+      <WfoContentHeader title={t('title')}>
+        <ScheduleTaskButton />
+      </WfoContentHeader>
+      <WfoStructuredSearchTable<ScheduledTaskListItem>
+        entityKind={EntityKind.SCHEDULE}
+        detailModalTitle={t('detailsTitle')}
+        renderRowDetails={renderRowDetails}
+        data={scheduledTaskListItems}
         error={mapRtkErrorToWfoError(error)}
-        queryString={queryString}
+        rowExpandingConfiguration={undefined}
+        defaultHiddenColumns={tableDefaults?.hiddenColumns}
+        additionalHiddenColumns={additionalHiddenColumns}
+        onHiddenColumnsChange={setHiddenColumns}
+        nonEditableColumns={nonEditableColumns}
+        defaultAdvancedNestedSearch={tableDefaults?.advancedNestedSearch}
+        filterString={filterString}
+        handleSearch={handleApplyFilter}
+        isLoading={isFetching}
+        dataSorting={[dataSorting]}
+        isValidFilterString={isValidFilterString}
         localStorageKey={METADATA_SCHEDULES_LOCAL_STORAGE_KEY}
-        renderRowActions={(scheduledTask) => <WfoDeleteScheduleMenuItem scheduledTask={scheduledTask} />}
-        onExportData={csvDownloadHandler(
-          getSchedulesForExport,
-          mapToExportItems,
-          (data) => data?.pageInfo || {},
-          Object.keys(tableColumns),
-          getCsvFileNameWithDate('Schedules'),
-          showToastMessage,
-          tError,
+        renderRowActions={(scheduledTask) => (
+          <>
+            <WfoFormInputsPopover formInputs={scheduledTask.formInputs} />
+            <WfoDeleteScheduleMenuItem scheduledTask={scheduledTask} />
+          </>
         )}
-        exportDataIsLoading={isFetchingCsv}
-        disableSearch={true}
-        extraButtons={
-          <EuiButton
-            onClick={() => {
-              router.push(PATH_SCHEDULES_NEW);
-            }}
-          >
-            {t('addSchedule')}
-          </EuiButton>
-        }
+        onUpdateFilterString={onUpdateFilterString}
+        onUpdateQueryBuilder={onUpdateQueryBuilder}
+        onChangeQueryString={onChangeQueryString}
+        onSearchQueryString={onSearchQueryString}
+        pageIndex={pageIndex}
+        onChangePage={showPage}
+        onShowNextPage={onShowNextPageFromCursor}
+        paginationMode={committedQueryString ? 'cursor' : 'offset'}
+        loadedPageCount={loadedPageCount}
+        onUpdateRetrieverType={onUpdateRetrieverType}
+        queryBuilderRuleGroup={queryBuilderRuleGroup}
+        queryString={queryString}
+        retrieverType={retrieverType}
+        tableColumnConfig={tableConfig}
+        getColumnSearchFieldName={(field) => getSearchPath(searchPathToProperty, field)}
+        pageSize={pageSize}
+        onUpdateDataSorting={onUpdateDataSorting}
+        setPageSize={onUpdatePageSize}
+        totalItems={totalItems}
+        hasNextPage={hasNextPage}
+        onExportData={() => exportData(searchPayload)}
+        exportDataIsLoading={isExporting}
       />
     </>
   );
