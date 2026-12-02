@@ -104,7 +104,15 @@ const WfoSubscriptionRowDetails = ({
   );
 };
 
-export const WfoSubscriptionsListPage = () => {
+export type WfoSubscriptionsListPageProps = {
+  getTableColumnConfig?: (
+    defaultTableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem>,
+  ) => WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem>;
+};
+
+export const WfoSubscriptionsListPage = ({
+  getTableColumnConfig = (defaultTableColumnConfig) => defaultTableColumnConfig,
+}: WfoSubscriptionsListPageProps) => {
   const t = useTranslations('subscriptions.index');
   const tDetail = useTranslations('subscriptions.detail');
   const [activeTab, setActiveTab] = useQueryParam('activeTab', withDefault(StringParam, WfoSubscriptionListTab.ACTIVE));
@@ -145,7 +153,7 @@ export const WfoSubscriptionsListPage = () => {
     searchKeyScope: [selectedTab],
   });
 
-  const tableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem> = {
+  const defaultTableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem> = {
     actions: {
       columnType: ColumnType.CONTROL,
       width: '50px',
@@ -265,6 +273,7 @@ export const WfoSubscriptionsListPage = () => {
     },
   };
 
+  const tableColumnConfig = getTableColumnConfig(defaultTableColumnConfig);
   const searchPathToProperty = getSearchPathToPropertyMap<SubscriptionSearchListItem>(tableColumnConfig);
 
   // The search payload is derived entirely from the committed search state, which lives in the URL
