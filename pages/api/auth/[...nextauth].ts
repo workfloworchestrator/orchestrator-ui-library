@@ -9,8 +9,16 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 type WfoJwt = JWT & {
-    idToken: string;
+    idToken?: string;
+    accessToken?: string;
+    accessTokenExpiresAt?: number;
 };
+
+// SURF does not use refresh tokens. An access token this close to its expiry counts as expired: the client
+// signs in again, and with an active Keycloak login the user is back on the same page without a password.
+const ACCESS_TOKEN_EXPIRY_MARGIN_IN_SECONDS = 30;
+
+const getCurrentTimeInSeconds = () => Math.floor(Date.now() / 1000);
 
 const {
     OAUTH2_ACTIVE,
@@ -77,6 +85,7 @@ export const authOptions: AuthOptions = {
             // The "account" is only available right after signing in -- adding useful data to the token
             if (account) {
                 token.accessToken = account.access_token;
+                token.accessTokenExpiresAt = account.expires_at;
                 token.profile = profile;
                 token.idToken = account.id_token;
             }
@@ -84,10 +93,25 @@ export const authOptions: AuthOptions = {
         },
         async session({ session, token }: { session: WfoSession; token: JWT }) {
             // Assign data to the session to be available in the client through the useSession hook
+            const wfoToken = token as WfoJwt;
             session.profile = token.profile as WfoUserProfile | undefined;
-            session.accessToken = token.accessToken
-                ? String(token.accessToken)
-                : '';
+            session.accessTokenExpiresAt = wfoToken.accessTokenExpiresAt;
+
+            // The provider may not return an expiry. Then we cannot tell that the token is expired, so we keep it.
+            const isExpired =
+                !!wfoToken.accessTokenExpiresAt &&
+                getCurrentTimeInSeconds() >=
+                    wfoToken.accessTokenExpiresAt -
+                        ACCESS_TOKEN_EXPIRY_MARGIN_IN_SECONDS;
+            // The error tells the client to sign in again. An empty access token stops the client from calling the
+            // API with a token that fails, because every failed call would sign the user out.
+            if (isExpired) {
+                session.error = 'AccessTokenExpired';
+            }
+            session.accessToken =
+                wfoToken.accessToken && !isExpired
+                    ? String(wfoToken.accessToken)
+                    : '';
 
             return session;
         },
@@ -106,7 +130,9 @@ export const authOptions: AuthOptions = {
 
             // Signing out at the issuer
             const logOutUrl = new URL(end_session_endpoint);
-            logOutUrl.searchParams.set('id_token_hint', wfoToken.idToken);
+            if (wfoToken.idToken) {
+                logOutUrl.searchParams.set('id_token_hint', wfoToken.idToken);
+            }
             await fetch(logOutUrl);
         },
     },
