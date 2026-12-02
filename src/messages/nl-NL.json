@@ -79,7 +79,6 @@
     "metadataProductblocks": "Product blocks",
     "metadataProducts": "Products",
     "metadataResourceTypes": "Resource types",
-    "metadataScheduledTasks": "Schedules",
     "metadataTasks": "Taken",
     "metadataWorkflows": "Workflows",
     "minimumOrchestratorCoreVersion": "Minimale versie van orchestrator-core",
@@ -88,6 +87,7 @@
     "processStatusBadge": "{count, plural, one {# {type}} other {# {type}s}}",
     "resetToDefault": "Reset naar standaard",
     "savePreferences": "Voorkeuren opslaan",
+    "schedules": "Schedules",
     "settings": "Settings",
     "start": "Start",
     "subscriptions": "Subscriptions",
@@ -130,20 +130,10 @@
       "type": "Resource type",
       "usedInProductBlocks": "Gebruikt in product blocks"
     },
-    "scheduledTasks": {
-      "addSchedule": "Plan een taak",
-      "ariaLabelDeleteButton": "Schedule verwijderen",
-      "deleteConfirmationQuestion": "Bevestig de verwijdering van het schedule",
-      "nextRuntime": "Volgende uitvoer",
-      "schedule": "Schedule",
-      "task": "Taak",
-      "taskDescription": "Taak beschrijving"
-    },
     "tabs": {
       "productBlocks": "Product blocks",
       "products": "Producten",
       "resourceTypes": "Resource types",
-      "scheduledTasks": "Schedules",
       "tasks": "Taken",
       "workflows": "Workflows"
     },
@@ -357,6 +347,16 @@
         "vlansInUseError": "VLAN range {vlans} is al in gebruik door geslecteerde service port"
       }
     }
+  },
+  "schedules": {
+    "addSchedule": "Plan een taak",
+    "ariaLabelDeleteButton": "Schedule verwijderen",
+    "deleteConfirmationQuestion": "Bevestig de verwijdering van het schedule",
+    "nextRuntime": "Volgende uitvoer",
+    "schedule": "Schedule",
+    "task": "Taak",
+    "taskDescription": "Taak beschrijving",
+    "title": "Schedules"
   },
   "search": {
     "page": {

@@ -7,8 +7,8 @@ import { useRouter } from 'next/router';
 import { EuiBadgeGroup, EuiButtonIcon, EuiContextMenuItem } from '@elastic/eui';
 
 import {
-  PATH_METADATA_ADD_SCHEDULE_TASK_FORM,
   PATH_METADATA_PRODUCTS,
+  PATH_SCHEDULES_NEW,
   StoredTableConfig,
   WfoDateTime,
   WfoFirstPartUUID,
@@ -179,7 +179,7 @@ const SetScheduleButton = ({ workflowId, closePopover }: { workflowId: string; c
       }}
       onClick={() => {
         closePopover();
-        router.push(`${PATH_METADATA_ADD_SCHEDULE_TASK_FORM}/?workflowId=${workflowId}`);
+        router.push(`${PATH_SCHEDULES_NEW}?workflowId=${workflowId}`);
       }}
     >
       {t('addSchedule')}

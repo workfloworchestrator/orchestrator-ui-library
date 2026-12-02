@@ -21,7 +21,8 @@ import {
   getDataSortHandler,
   getQueryStringHandler,
 } from '@/components';
-import { PATH_METADATA_ADD_SCHEDULE_TASK_FORM } from '@/components';
+import { PATH_SCHEDULES_NEW } from '@/components';
+import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
 import { ColumnType, Pagination } from '@/components/WfoTable/WfoTable';
@@ -48,8 +49,6 @@ import { formatDate } from '@/utils';
 import { getQueryVariablesForExport, parseDateToLocaleDateTimeString, parseIsoString } from '@/utils';
 import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload';
 
-import { WfoMetadataPageLayout } from './WfoMetadataPageLayout';
-
 const TASK_NAME_FIELD: keyof ScheduledTaskDefinition = 'name';
 
 type ScheduledTasksDefinitionExportItem = ScheduledTaskDefinition;
@@ -59,8 +58,8 @@ const WfoWorkflowNameById = ({ workflowId }: { workflowId: string }) => {
   return workflowName ? <WfoProductBlockBadge badgeType={BadgeType.TASK}>{workflowName}</WfoProductBlockBadge> : '';
 };
 
-export const WfoScheduledTasksPage = () => {
-  const t = useTranslations('metadata.scheduledTasks');
+export const WfoSchedulesPage = () => {
+  const t = useTranslations('schedules');
   const tError = useTranslations('errors');
   const { theme } = useOrchestratorTheme();
   const { showToastMessage } = useShowToastMessage();
@@ -180,7 +179,8 @@ export const WfoScheduledTasksPage = () => {
   };
 
   return (
-    <WfoMetadataPageLayout>
+    <>
+      <WfoContentHeader title={t('title')} />
       <WfoAdvancedTable
         data={data?.schedules ?? []}
         tableColumnConfig={mapSortableAndFilterableValuesToTableColumnConfig(tableColumns, sortFields, filterFields)}
@@ -207,13 +207,13 @@ export const WfoScheduledTasksPage = () => {
         extraButtons={
           <EuiButton
             onClick={() => {
-              router.push(PATH_METADATA_ADD_SCHEDULE_TASK_FORM);
+              router.push(PATH_SCHEDULES_NEW);
             }}
           >
             {t('addSchedule')}
           </EuiButton>
         }
       />
-    </WfoMetadataPageLayout>
+    </>
   );
 };
