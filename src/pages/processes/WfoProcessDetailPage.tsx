@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 
 import { TimelineItem, WfoError, WfoLoading, WfoStepListRef, WfoWorkflowStepList } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
 import { useGetDescriptionForWorkflowNameQuery, useGetProcessDetailQuery } from '@/rtk';
 import { Step } from '@/types';
 import { getProductNamesFromProcess } from '@/utils';
@@ -25,6 +26,13 @@ export const WfoProcessDetailPage = ({ processId }: WfoProcessDetailPageProps) =
     processId,
   });
   const processDetail = data?.processes[0];
+
+  // Published once the process has loaded: only then is it known to be a workflow or a task (and to exist)
+  useWfoAgentPage(
+    processDetail && !isError ?
+      { page: processDetail.isTask ? 'task' : 'workflow', focus: { kind: 'PROCESS', id: processDetail.processId } }
+    : undefined,
+  );
 
   const { data: workflowMetadata, isError: isErrorWorkflowDescription } = useGetDescriptionForWorkflowNameQuery(
     {

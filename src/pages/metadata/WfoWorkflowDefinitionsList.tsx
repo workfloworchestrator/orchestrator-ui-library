@@ -17,6 +17,8 @@ import {
   WfoScheduledTasksBadgesContainer,
   WfoWorkflowTargetBadge,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
@@ -343,6 +345,21 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
+  // The rows on screen, in display order: the rows the table gets
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible:
+        data && !isSearchBlocked && !error ?
+          [{ kind: 'WORKFLOW', ids: items.map(({ workflowId }) => workflowId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
+
   const [getWorkflowListSearchTrigger] = useLazyGetWorkflowListSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<ListItem, WorkflowListSearchPayload, WorkflowSearchNode>({
     searchPayload,
@@ -372,6 +389,7 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
     <WfoMetadataPageLayout>
       <WfoStructuredSearchTable<ListItem>
         entityKind={EntityKind.WORKFLOW}
+        showAskAgent
         detailModalTitle={isTask ? 'Details - Task' : 'Details - Workflow'}
         renderRowDetails={renderRowDetails}
         renderRowActions={

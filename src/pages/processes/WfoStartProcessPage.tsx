@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { EuiFlexGroup, EuiFlexItem, EuiHorizontalRule, EuiPanel, EuiText } from '@elastic/eui';
 
 import { WfoError, WfoPageWithUserGuide } from '@/components';
+import { WfoAskAgentButton } from '@/components/WfoAgentChat/WfoAskAgentButton';
 import { WfoPydanticForm } from '@/components/WfoPydanticForm';
 import { WfoStepStatusIcon } from '@/components/WfoWorkflowSteps';
 import { getWorkflowStepsStyles } from '@/components/WfoWorkflowSteps/styles';
@@ -18,6 +19,7 @@ import { ProcessDetail, ProcessStatus, StepStatus } from '@/types';
 import { WfoProcessDetail } from './WfoProcessDetail';
 import { WfoStartProcessPageBeta } from './WfoStartProcessPageBeta';
 import { WfoLayoutPreviewToggle, useNewUiPreview } from './layoutPreview';
+import { useWfoAgentStartForm } from './useWfoAgentStartForm';
 
 type PreselectedInput = {
   prefix?: string;
@@ -75,6 +77,7 @@ const WfoStartProcessPageCurrent = ({ processName, isTask = false }: WfoStartPro
   const {
     data: subscriptionDetail,
     isLoading: isLoadingSubscriptionDetail,
+    isFetching: isFetchingSubscriptionDetail,
     isError: isErrorSubscriptionDetail,
   } = useGetSubscriptionDetailQuery(
     {
@@ -112,6 +115,13 @@ const WfoStartProcessPageCurrent = ({ processName, isTask = false }: WfoStartPro
       setHasError(true);
     }
   }
+
+  useWfoAgentStartForm({
+    isTask,
+    workflowName: workflowMetadata?.name,
+    subscriptionId: subscriptionDetail?.subscription.subscriptionId,
+    isSubscriptionSettled: !isFetchingSubscriptionDetail && !hasError && !isError,
+  });
 
   const processDetail: Partial<ProcessDetail> = {
     lastStatus: ProcessStatus.CREATE,
@@ -152,6 +162,8 @@ const WfoStartProcessPageCurrent = ({ processName, isTask = false }: WfoStartPro
               </EuiText>
               <EuiText size="m">{t(isTask ? 'submitTaskFormLabel' : 'submitWorkflowFormLabel')}</EuiText>
             </EuiFlexItem>
+            <EuiFlexItem />
+            <WfoAskAgentButton textKey="fillForm" isFlexItem />
           </EuiFlexGroup>
           <EuiHorizontalRule />
           {(hasError && <WfoError />) || (

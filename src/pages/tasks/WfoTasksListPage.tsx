@@ -137,6 +137,7 @@ export const WfoTasksListPage = ({
         statuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.statuses ?? []}
         excludeStatuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.excludeStatuses}
         bulkEditConfiguration={bulkEditConfiguration}
+        agentPage={{ page: 'tasks', activeTab: selectedTasksListTab }}
       />
     </>
   );

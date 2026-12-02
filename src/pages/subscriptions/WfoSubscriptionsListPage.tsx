@@ -33,6 +33,8 @@ import {
   subscriptionListTabs,
   useStructuredSearchState,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
@@ -322,6 +324,22 @@ export const WfoSubscriptionsListPage = ({
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
+  // The rows on screen, in display order: the rows the table gets
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'subscriptions',
+      activeTab: selectedTab,
+      visible:
+        data && !isSearchBlocked && !error ?
+          [{ kind: 'SUBSCRIPTION', ids: subscriptionListItems.map(({ subscriptionId }) => subscriptionId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
+
   const [getSubscriptionListSearchTrigger] = useLazyGetSubscriptionListSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<
     SubscriptionSearchListItem,
@@ -377,6 +395,7 @@ export const WfoSubscriptionsListPage = ({
           </>
         )}
         entityKind={EntityKind.SUBSCRIPTION}
+        showAskAgent
         renderRowDetails={renderRowDetails}
         data={subscriptionListItems}
         error={mapRtkErrorToWfoError(error)}
