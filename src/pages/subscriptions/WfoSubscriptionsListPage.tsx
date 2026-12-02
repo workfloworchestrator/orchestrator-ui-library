@@ -210,12 +210,10 @@ export const WfoSubscriptionsListPage = () => {
     },
     'customer.fullname': {
       columnType: ColumnType.DATA,
-      searchPath: 'subscription.customer_name',
       label: t('customerFullname'),
     },
     'customer.shortcode': {
       columnType: ColumnType.DATA,
-      searchPath: 'subscription.customer_abbreviation',
       label: t('customerShortcode'),
       width: '150px',
     },
