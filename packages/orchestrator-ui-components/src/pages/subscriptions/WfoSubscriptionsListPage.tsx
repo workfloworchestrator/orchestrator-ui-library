@@ -112,8 +112,6 @@ const resultColumToPropertyMap: ResultColumToPropertyMap<SubscriptionListItem> =
   ['subscription.insync', 'insync'],
   ['subscription.product.name', 'productName'],
   ['subscription.product.tag', 'tag'],
-  ['subscription.customer_name', 'customerFullname'],
-  ['subscription.customer_abbreviation', 'customerShortcode'],
   ['subscription.start_date', 'startDate'],
   ['subscription.end_date', 'endDate'],
   ['subscription.note', 'note'],
