@@ -137,8 +137,13 @@
       "ariaLabelDeleteButton": "Schedule verwijderen",
       "deleteSchedule": "Schedule verwijderen",
       "deleteConfirmationQuestion": "Bevestig de verwijdering van het schedule",
+      "detailsTitle": "Details - Schedule",
+      "id": "ID",
       "nextRuntime": "Volgende uitvoer",
       "schedule": "Schedule",
+      "score": "Betrouwbaarheid",
+      "showFormInputs": "Toon formulier invoer",
+      "subscription": "Subscription",
       "task": "Taak",
       "taskDescription": "Taak beschrijving"
     },

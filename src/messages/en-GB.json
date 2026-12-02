@@ -137,8 +137,13 @@
       "ariaLabelDeleteButton": "Delete task schedule",
       "deleteSchedule": "Delete schedule",
       "deleteConfirmationQuestion": "Confirm deleting this schedule task",
+      "detailsTitle": "Details - Schedule",
+      "id": "ID",
       "nextRuntime": "Next runtime",
       "schedule": "Schedule",
+      "score": "Confidence",
+      "showFormInputs": "Show form inputs",
+      "subscription": "Subscription",
       "task": "Task",
       "taskDescription": "Task description"
     },

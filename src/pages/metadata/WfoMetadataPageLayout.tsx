@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -12,6 +12,8 @@ import { WfoTabs } from '@/components/WfoTabs';
 interface MetadataLayoutProps {
   children: ReactNode;
   tabs?: MetaDataTab[];
+  // Rendered at the right of the page title, e.g. the button to add a schedule
+  extraHeaderContent?: ReactElement;
 }
 
 export interface MetaDataTab {
@@ -53,14 +55,14 @@ export const metaDataTabs: MetaDataTab[] = [
   },
 ];
 
-export const WfoMetadataPageLayout = ({ children, tabs = metaDataTabs }: MetadataLayoutProps) => {
+export const WfoMetadataPageLayout = ({ children, tabs = metaDataTabs, extraHeaderContent }: MetadataLayoutProps) => {
   const router = useRouter();
   const t = useTranslations('metadata');
   const currentPath = router.pathname;
 
   return (
     <>
-      <WfoContentHeader title={t('title')} />
+      <WfoContentHeader title={t('title')}>{extraHeaderContent}</WfoContentHeader>
 
       <WfoTabs>
         {tabs.map(({ id, translationKey: name, path }) => (

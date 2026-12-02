@@ -7,6 +7,7 @@ export enum EntityKind {
   PROCESS = 'PROCESS',
   PRODUCT_BLOCK = 'PRODUCT_BLOCK',
   RESOURCE_TYPE = 'RESOURCE_TYPE',
+  SCHEDULE = 'SCHEDULE',
 }
 
 export enum QueryCombinator {

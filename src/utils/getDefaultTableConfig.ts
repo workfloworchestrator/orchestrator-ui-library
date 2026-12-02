@@ -7,6 +7,7 @@ import {
   METADATA_PRODUCT_BLOCKS_TABLE_LOCAL_STORAGE_KEY,
   METADATA_PRODUCT_TABLE_LOCAL_STORAGE_KEY,
   METADATA_RESOURCE_TYPES_TABLE_LOCAL_STORAGE_KEY,
+  METADATA_SCHEDULES_LOCAL_STORAGE_KEY,
   METADATA_TASKS_TABLE_LOCAL_STORAGE_KEY,
   METADATA_WORKFLOWS_TABLE_LOCAL_STORAGE_KEY,
   SUBSCRIPTIONS_TABLE_LOCAL_STORAGE_KEY,
@@ -14,7 +15,13 @@ import {
 import type { StoredTableConfig } from '@/components';
 import { ProcessListItem } from '@/components';
 import { SubscriptionSearchListItem } from '@/components/WfoSubscriptionsList';
-import { ProductBlockDefinition, ProductDefinition, ResourceTypeDefinition, WorkflowDefinition } from '@/types';
+import {
+  ProductBlockDefinition,
+  ProductDefinition,
+  ResourceTypeDefinition,
+  ScheduledTaskDefinition,
+  WorkflowDefinition,
+} from '@/types';
 
 function getTableConfig<T>(
   hiddenColumns: (keyof T)[] = [],
@@ -52,6 +59,10 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
     case METADATA_TASKS_TABLE_LOCAL_STORAGE_KEY: {
       const taskColumns: (keyof WorkflowDefinition)[] = ['workflowId', 'createdAt'];
       return getTableConfig<T>(taskColumns as (keyof T)[]);
+    }
+    case METADATA_SCHEDULES_LOCAL_STORAGE_KEY: {
+      const scheduleColumns: (keyof ScheduledTaskDefinition)[] = ['id'];
+      return getTableConfig<T>(scheduleColumns as (keyof T)[]);
     }
     case ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY: {
       const activeProcessColumns: (keyof ProcessListItem)[] = [

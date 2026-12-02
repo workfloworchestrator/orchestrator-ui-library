@@ -304,12 +304,19 @@ export interface TaskDefinition {
   createdAt: string;
 }
 
+export type State = Record<string, unknown>;
+
+// A schedule as the search index and the scheduledTasks resolver report it
 export interface ScheduledTaskDefinition {
   id: string;
   name: string;
   nextRunTime: string;
   trigger: string;
   workflowId: string;
+  workflowName: string;
+  subscriptionId: string | null;
+  subscriptionDescription: string | null;
+  formInputs: State[];
 }
 
 //// Utility types
