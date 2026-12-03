@@ -81,6 +81,7 @@ export const WfoRelatedSubscriptions = ({
     subscriptionId: {
       columnType: ColumnType.DATA,
       label: t('id'),
+      width: '95px',
       renderData: (value) => <WfoFirstPartUUID UUID={value} />,
       renderTooltip: (value) => value,
     },
