@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { FC, useContext, useEffect, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -6,8 +6,8 @@ import { useRouter } from 'next/router';
 import { EuiButton, EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 
 import {
-  WfoButtonWithConfirm,
   WfoDataSorting,
+  WfoMenuItem,
   WfoProductBlockBadge,
   WfoScheduledTasksBadges,
   getPageIndexChangeHandler,
@@ -26,13 +26,8 @@ import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
 import { ColumnType, Pagination } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
-import {
-  useDataDisplayParams,
-  useGetWorkflowNameById,
-  useOrchestratorTheme,
-  useShowToastMessage,
-  useStoredTableConfig,
-} from '@/hooks';
+import { ConfirmationDialogContext } from '@/contexts';
+import { useDataDisplayParams, useGetWorkflowNameById, useShowToastMessage, useStoredTableConfig } from '@/hooks';
 import { WfoTrash } from '@/icons';
 import {
   ScheduledTasksResponse,
@@ -59,20 +54,45 @@ const WfoWorkflowNameById = ({ workflowId }: { workflowId: string }) => {
   return workflowName ? <WfoProductBlockBadge badgeType={BadgeType.TASK}>{workflowName}</WfoProductBlockBadge> : '';
 };
 
+type WfoDeleteScheduleMenuItemProps = {
+  scheduledTask: ScheduledTaskDefinition;
+};
+
+const WfoDeleteScheduleMenuItem: FC<WfoDeleteScheduleMenuItemProps> = ({ scheduledTask }) => {
+  const t = useTranslations('metadata.scheduledTasks');
+  const tError = useTranslations('errors');
+  const { showConfirmDialog } = useContext(ConfirmationDialogContext);
+  const { showToastMessage } = useShowToastMessage();
+  const [deleteScheduledTask] = useDeleteScheduledTaskMutation();
+
+  const deleteSchedule = () =>
+    deleteScheduledTask({ workflowId: scheduledTask.workflowId, scheduleId: scheduledTask.id })
+      .unwrap()
+      .catch((error) => {
+        showToastMessage(ToastTypes.ERROR, '', tError('failedDeletingScheduledTask'));
+        console.error('Failed to delete scheduled task.', error);
+      });
+
+  const handleDeleteClick = () =>
+    showConfirmDialog({
+      question: t('deleteConfirmationQuestion'),
+      onConfirm: deleteSchedule,
+    });
+
+  return (
+    <WfoMenuItem icon={WfoTrash} onClick={handleDeleteClick}>
+      {t('deleteSchedule')}
+    </WfoMenuItem>
+  );
+};
+
 export const WfoScheduledTasksPage = () => {
   const t = useTranslations('metadata.scheduledTasks');
   const tError = useTranslations('errors');
-  const { theme } = useOrchestratorTheme();
   const { showToastMessage } = useShowToastMessage();
   const router = useRouter();
   const [tableDefaults, setTableDefaults] = useState<StoredTableConfig<ScheduledTaskDefinition>>();
-  const [deleteScheduledTask, mutationState] = useDeleteScheduledTaskMutation();
   const getStoredTableConfig = useStoredTableConfig<ScheduledTaskDefinition>(METADATA_SCHEDULES_LOCAL_STORAGE_KEY);
-
-  if (mutationState.isError) {
-    showToastMessage(ToastTypes.ERROR, '', tError('failedDeletingScheduledTask'));
-    console.error('Failed to delete scheduled task.', mutationState.error);
-  }
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -95,23 +115,6 @@ export const WfoScheduledTasksPage = () => {
   });
 
   const tableColumns: WfoAdvancedTableColumnConfig<ScheduledTaskDefinition> = {
-    deleteSchedule: {
-      columnType: ColumnType.CONTROL,
-      width: '36px',
-      renderControl: (taskListItem) => (
-        <WfoButtonWithConfirm
-          question={t('deleteConfirmationQuestion')}
-          onConfirm={() => {
-            deleteScheduledTask({
-              workflowId: taskListItem.workflowId,
-              scheduleId: taskListItem.id,
-            });
-          }}
-          iconType={() => <WfoTrash width={20} height={20} color={theme.colors.textDisabled} />}
-          ariaLabel={t('ariaLabelDeleteButton')}
-        />
-      ),
-    },
     workflowId: {
       columnType: ColumnType.DATA,
       label: t('task'),
@@ -193,6 +196,7 @@ export const WfoScheduledTasksPage = () => {
         error={mapRtkErrorToWfoError(error)}
         queryString={queryString}
         localStorageKey={METADATA_SCHEDULES_LOCAL_STORAGE_KEY}
+        renderRowActions={(scheduledTask) => <WfoDeleteScheduleMenuItem scheduledTask={scheduledTask} />}
         onExportData={csvDownloadHandler(
           getSchedulesForExport,
           mapToExportItems,

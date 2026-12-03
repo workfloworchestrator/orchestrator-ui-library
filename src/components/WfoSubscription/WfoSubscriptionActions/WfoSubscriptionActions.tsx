@@ -11,6 +11,7 @@ import {
   PATH_SUBSCRIPTIONS,
   WfoInSyncField,
   WfoPopover,
+  useOptionalWfoMenu,
 } from '@/components';
 import { getActionItemsByTarget } from '@/components/WfoSubscription';
 import { WfoSubscriptionActionsMenuItem } from '@/components/WfoSubscription/WfoSubscriptionActions/WfoSubscriptionActionsMenuItem';
@@ -41,13 +42,23 @@ export type WfoSubscriptionActionsProps = {
 export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   subscriptionId,
   isLoading,
-  compactMode = false,
+  compactMode: isCompactModeRequested = false,
   subscriptionPath = PATH_SUBSCRIPTIONS,
 }) => {
   const t = useTranslations('subscriptions.detail.actions');
   const { theme } = useOrchestratorTheme();
 
-  const [isPopoverOpen, setPopover] = useState<boolean>(false);
+  // Inside a table row's "..." menu (WfoMenu) these are only the compact items: that menu is the popover.
+  // It stays open after an action starts, so the item can show the running process.
+  const menu = useOptionalWfoMenu();
+  const compactMode = isCompactModeRequested || menu !== undefined;
+  const [isOwnPopoverOpen, setOwnPopover] = useState<boolean>(false);
+  const isPopoverOpen = menu ? true : isOwnPopoverOpen;
+  const setPopover = (isOpen: boolean) => {
+    if (!menu) {
+      setOwnPopover(isOpen);
+    }
+  };
   const router = useRouter();
   const disableQuery = isLoading || (!isPopoverOpen && compactMode);
   const { isAllowed } = usePolicy();
@@ -239,11 +250,17 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   );
 
   const MenuItemsList = () => (compactMode ? compactItems : fullItems);
+  const isMenuLoading =
+    subscriptionActionsIsLoading || (compactMode && subscriptionDetailIsLoading) || isLoading || false;
+
+  if (menu) {
+    return isMenuLoading ? <EuiLoadingSpinner /> : <MenuItemsList />;
+  }
 
   return (
     <WfoPopover
       id={'subscriptionActionPopover'}
-      isLoading={subscriptionActionsIsLoading || (compactMode && subscriptionDetailIsLoading) || isLoading || false}
+      isLoading={isMenuLoading}
       button={button}
       PopoverContent={MenuItemsList}
       isPopoverOpen={isPopoverOpen}

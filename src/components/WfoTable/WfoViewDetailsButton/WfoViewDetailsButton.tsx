@@ -12,7 +12,9 @@ type WfoViewDetailsButtonProps = {
   onClick: () => void;
 };
 
-// The same "show all columns in detail view" button for every table
+/**
+ * @deprecated Tables now show "View details" as the first item of the row's "..." menu (`WfoMenu`).
+ */
 export const WfoViewDetailsButton: FC<WfoViewDetailsButtonProps> = ({ onClick }) => {
   const { theme } = useOrchestratorTheme();
   const t = useTranslations('common');

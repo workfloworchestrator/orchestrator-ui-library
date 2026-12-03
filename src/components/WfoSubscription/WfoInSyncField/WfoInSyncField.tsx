@@ -32,6 +32,7 @@ export const WfoInSyncField = ({ subscriptionDetail, compactMode = false, setPop
   const { theme } = useOrchestratorTheme();
   const {
     clickableStyle,
+    contextMenuItemStyle,
     linkMenuItemStyle,
     disabledTextStyle,
     disabledIconStyle,
@@ -157,7 +158,7 @@ export const WfoInSyncField = ({ subscriptionDetail, compactMode = false, setPop
       <div css={[allowInSyncButton && clickableStyle, linkMenuItemStyle]}>
         <EuiToolTip position="top" content={!allowInSyncButton && <InSyncDetails />}>
           <EuiContextMenuItem
-            css={!allowInSyncButton && disabledTextStyle}
+            css={[contextMenuItemStyle, !allowInSyncButton && disabledTextStyle]}
             icon={<InSyncCompactMenuIcon />}
             onClick={confirmSetInSync}
             disabled={!allowInSyncButton}

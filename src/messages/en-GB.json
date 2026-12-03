@@ -34,6 +34,8 @@
     "selectAll": "Select all",
     "selectRow": "Select row",
     "showAllColumnsInDetailView": "Show all columns in detail view",
+    "viewDetails": "View details",
+    "rowActions": "Row actions",
     "tableSettings": "Table settings",
     "totalRecords": "{total} records",
     "unauthorizedPage": "You are not authorized to see this page",
@@ -133,6 +135,7 @@
     "scheduledTasks": {
       "addSchedule": "Schedule task",
       "ariaLabelDeleteButton": "Delete task schedule",
+      "deleteSchedule": "Delete schedule",
       "deleteConfirmationQuestion": "Confirm deleting this schedule task",
       "nextRuntime": "Next runtime",
       "schedule": "Schedule",

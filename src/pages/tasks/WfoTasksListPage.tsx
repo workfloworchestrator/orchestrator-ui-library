@@ -18,9 +18,8 @@ import {
   WfoStartTaskButtonComboBox,
 } from '@/components';
 import { PATH_TASKS } from '@/components';
-import { ProcessListItem, WfoProcessListActions, WfoProcessesList, WfoTitleWithWebsocketBadge } from '@/components';
+import { ProcessListItem, WfoProcessesList, WfoTitleWithWebsocketBadge } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
-import { toSortedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
 import { PolicyResource } from '@/configuration/policy-resources';
 import { ConfirmationDialogContext } from '@/contexts';
@@ -93,36 +92,16 @@ export const WfoTasksListPage = () => {
     }
   };
 
-  // Changing the order of the keys, resulting in an updated column order in the table
+  // Keep the default columns and their order; only the name column links to the task
   const handleOverrideTableColumns: (
     defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem>,
   ) => WfoAdvancedTableColumnConfig<ProcessListItem> = (defaultTableColumns) => ({
-    actions: {
-      columnType: ColumnType.CONTROL,
-      width: '50px',
-      renderControl: (row) => <WfoProcessListActions processListItem={row} />,
-    },
+    ...defaultTableColumns,
     workflowName: {
       columnType: ColumnType.DATA,
       label: t('taskName'),
       renderData: (value, { processId }) => <Link href={`${PATH_TASKS}/${processId}`}>{value}</Link>,
     },
-    ...toSortedTableColumnConfig(defaultTableColumns, [
-      'lastStep',
-      'lastStatus',
-      'workflowTarget',
-      'tag',
-      'productName',
-      'customer',
-      'customerAbbreviation',
-      'note',
-      'subscriptions',
-      'createdBy',
-      'assignee',
-      'processId',
-      'startedAt',
-      'lastModifiedAt',
-    ]),
   });
 
   return (

@@ -23,6 +23,7 @@ import {
   WfoInlineJson,
   WfoInsyncIcon,
   WfoJsonCodeBlock,
+  WfoMenuSeparator,
   WfoStructuredSearchTable,
   WfoStructuredSearchTableColumnConfig,
   WfoSubscriptionActions,
@@ -154,11 +155,6 @@ export const WfoSubscriptionsListPage = ({
   });
 
   const defaultTableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem> = {
-    actions: {
-      columnType: ColumnType.CONTROL,
-      width: '50px',
-      renderControl: (row) => <WfoSubscriptionActions compactMode={true} subscriptionId={row.subscriptionId} />,
-    },
     subscriptionId: {
       columnType: ColumnType.DATA,
       searchPath: 'subscription.subscription_id',
@@ -364,6 +360,12 @@ export const WfoSubscriptionsListPage = ({
       />
       <EuiSpacer size="l" />
       <WfoStructuredSearchTable<SubscriptionSearchListItem>
+        renderRowActions={(subscriptionListItem) => (
+          <>
+            <WfoMenuSeparator />
+            <WfoSubscriptionActions subscriptionId={subscriptionListItem.subscriptionId} />
+          </>
+        )}
         entityKind={EntityKind.SUBSCRIPTION}
         renderRowDetails={renderRowDetails}
         data={subscriptionListItems}
