@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { WfoAgentChat } from './WfoAgentChat';
-import { WfoAgentPageProvider, useWfoAgentPage } from './WfoAgentPageContext';
+import { WfoAgentAsk, WfoAgentPageProvider, useWfoAgentPage } from './WfoAgentPageContext';
 import { WfoAskAgentButton } from './WfoAskAgentButton';
 import { WfoAgentPage, toWfoPageContext } from './pageContext';
 
@@ -27,7 +27,7 @@ type ChatProps = {
   theme?: string;
   colors?: { accent?: string; mark?: string };
   context?: { description: string; value: string }[];
-  ask?: { id: string; text: string; newChat?: boolean };
+  ask?: WfoAgentAsk;
   actions?: { id: string; label: string; text: string }[];
 };
 // The props the popup got last
@@ -147,7 +147,12 @@ describe('WfoAgentChat', () => {
 
     act(() => fireEvent.click(screen.getByRole('button', { name: 'askAboutPageButton' })));
     const firstAsk = chatProps?.ask;
-    expect(firstAsk).toEqual({ id: expect.any(String), text: 'askAboutPage', newChat: true });
+    expect(firstAsk).toEqual({
+      id: expect.any(String),
+      text: 'askAboutPage',
+      newChat: true,
+      context: toWfoPageContext(subscriptionPage),
+    });
 
     act(() => fireEvent.click(screen.getByRole('button', { name: 'askAboutPageButton' })));
     expect(chatProps?.ask?.id).not.toBe(firstAsk?.id);
@@ -155,11 +160,26 @@ describe('WfoAgentChat', () => {
 
   it('offers to fill an open start form, with a button and a chip', () => {
     config.orchestratorAgentUrl = '/agui/';
-    renderWithPage(startFormPage);
+    const { rerender } = renderWithPage(startFormPage);
     expect(chatProps?.actions?.map(({ id }) => id)).toEqual(['askAboutPage', 'fillForm']);
 
     act(() => fireEvent.click(screen.getByRole('button', { name: 'fillFormButton' })));
-    expect(chatProps?.ask).toEqual({ id: expect.any(String), text: 'fillForm', newChat: true });
+    expect(chatProps?.ask).toEqual({
+      id: expect.any(String),
+      text: 'fillForm',
+      newChat: true,
+      context: toWfoPageContext(startFormPage),
+    });
+
+    const nextForm: WfoAgentPage = { page: 'new_workflow', form: { workflow: 'create_note' } };
+    rerender(
+      <WfoAgentPageProvider>
+        <PublishingPage page={nextForm} />
+        <WfoAgentChat />
+      </WfoAgentPageProvider>,
+    );
+    expect(chatProps?.context).toEqual(toWfoPageContext(nextForm));
+    expect(chatProps?.ask?.context).toEqual(toWfoPageContext(startFormPage));
   });
 
   it('shows no buttons without an agent', () => {
