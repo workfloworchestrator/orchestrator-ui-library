@@ -188,7 +188,7 @@ export const WfoProductsPage = () => {
       columnType: ColumnType.DATA,
       searchPath: 'product.product_id',
       label: t('id'),
-      width: '90px',
+      width: '95px',
       renderData: (value) => <WfoFirstPartUUID UUID={value} />,
       renderDetails: (value) => value,
       renderTooltip: (value) => value,

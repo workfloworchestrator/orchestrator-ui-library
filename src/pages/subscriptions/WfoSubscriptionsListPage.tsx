@@ -159,7 +159,7 @@ export const WfoSubscriptionsListPage = ({
       columnType: ColumnType.DATA,
       searchPath: 'subscription.subscription_id',
       label: t('id'),
-      width: '100px',
+      width: '95px',
       renderData: (value) => <WfoFirstPartUUID UUID={value} />,
       renderDetails: (value) => value,
       renderTooltip: (value) => value,

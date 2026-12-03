@@ -152,7 +152,7 @@ export const WfoResourceTypesPage = () => {
       columnType: ColumnType.DATA,
       searchPath: RESOURCE_TYPE_ID_SEARCH_PATH,
       label: t('resourceId'),
-      width: '90px',
+      width: '95px',
       renderData: (value) => <WfoFirstPartUUID UUID={value} />,
       renderDetails: (value) => value,
       renderTooltip: (value) => value,
