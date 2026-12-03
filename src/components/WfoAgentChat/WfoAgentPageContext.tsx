@@ -23,6 +23,7 @@ export type WfoAgentAsk = {
   id: string;
   text: string;
   newChat?: boolean;
+  context?: AgentContext[];
 };
 
 /** The questions a page can ask: each a translation in the `agent` namespace, never text built from page data. */
@@ -80,15 +81,16 @@ export const WfoAgentPageProvider: FC<WfoAgentPageProviderProps> = ({ children }
     [],
   );
 
+  const page = isEnabled ? published?.page : undefined;
+  const context = useMemo(() => toWfoPageContext(page), [page]);
   const askAgent = useCallback(
-    (textKey: WfoAgentAskKey) => setAsk({ id: newAskId(), text: t(textKey), newChat: true }),
-    [t],
+    (textKey: WfoAgentAskKey) => setAsk({ id: newAskId(), text: t(textKey), newChat: true, context }),
+    [context, t],
   );
 
-  const page = isEnabled ? published?.page : undefined;
   const state = useMemo<WfoAgentPageState>(
-    () => ({ isEnabled, page, context: toWfoPageContext(page), ask: isEnabled ? ask : undefined, askAgent }),
-    [isEnabled, page, ask, askAgent],
+    () => ({ isEnabled, page, context, ask: isEnabled ? ask : undefined, askAgent }),
+    [isEnabled, page, context, ask, askAgent],
   );
 
   return (
