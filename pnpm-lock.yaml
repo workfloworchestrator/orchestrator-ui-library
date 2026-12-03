@@ -202,8 +202,8 @@ importers:
         specifier: ^1.2.0
         version: 1.10.0
       '@orchestrator-ui/orchestrator-ui-components':
-        specifier: 12.1.0
-        version: 12.1.0(fd8df6726f3cc128a978a1224bc64654)
+        specifier: 12.2.0
+        version: 12.2.0(fd8df6726f3cc128a978a1224bc64654)
       '@reduxjs/toolkit':
         specifier: ^2.9.0
         version: 2.14.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -1232,8 +1232,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@orchestrator-ui/orchestrator-ui-components@12.1.0':
-    resolution: {integrity: sha512-IzGj2jTHSRXOd5XEqUcWOaqFQ3fhprX4MlLwKh18t7C+z20q+40CQ7HNuSCioBTDuON7VJrd5tLKZGmcgtJ9jQ==}
+  '@orchestrator-ui/orchestrator-ui-components@12.2.0':
+    resolution: {integrity: sha512-aK1N8jWPb/EpURcGHfl+7zIcHXWAUIMjlaVFCXMkAlqT2xldzeeeIMmMNVR2ZxhWiPUucDjGAv9G2Snlf2Eh/Q==}
     peerDependencies:
       '@elastic/eui': ^122.1.0
       next: ^16.0.0
@@ -6254,7 +6254,7 @@ snapshots:
       - supports-color
       - zod
 
-  '@orchestrator-ui/orchestrator-ui-components@12.1.0(fd8df6726f3cc128a978a1224bc64654)':
+  '@orchestrator-ui/orchestrator-ui-components@12.2.0(fd8df6726f3cc128a978a1224bc64654)':
     dependencies:
       '@elastic/eui': 122.1.0(@elastic/datemath@5.0.3(moment@2.31.0))(@elastic/eui-theme-borealis@8.1.0(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.13.5(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css': 11.13.5(supports-color@8.1.1)
