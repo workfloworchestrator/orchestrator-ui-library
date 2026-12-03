@@ -105,7 +105,15 @@ const WfoSubscriptionRowDetails = ({
   );
 };
 
-export const WfoSubscriptionsListPage = () => {
+export type WfoSubscriptionsListPageProps = {
+  getTableColumnConfig?: (
+    defaultTableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem>,
+  ) => WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem>;
+};
+
+export const WfoSubscriptionsListPage = ({
+  getTableColumnConfig = (defaultTableColumnConfig) => defaultTableColumnConfig,
+}: WfoSubscriptionsListPageProps) => {
   const t = useTranslations('subscriptions.index');
   const tDetail = useTranslations('subscriptions.detail');
   const [activeTab, setActiveTab] = useQueryParam('activeTab', withDefault(StringParam, WfoSubscriptionListTab.ACTIVE));
@@ -146,7 +154,7 @@ export const WfoSubscriptionsListPage = () => {
     searchKeyScope: [selectedTab],
   });
 
-  const tableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem> = {
+  const defaultTableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem> = {
     subscriptionId: {
       columnType: ColumnType.DATA,
       searchPath: 'subscription.subscription_id',
@@ -206,12 +214,10 @@ export const WfoSubscriptionsListPage = () => {
     },
     'customer.fullname': {
       columnType: ColumnType.DATA,
-      searchPath: 'subscription.customer_name',
       label: t('customerFullname'),
     },
     'customer.shortcode': {
       columnType: ColumnType.DATA,
-      searchPath: 'subscription.customer_abbreviation',
       label: t('customerShortcode'),
       width: '150px',
     },
@@ -263,6 +269,7 @@ export const WfoSubscriptionsListPage = () => {
     },
   };
 
+  const tableColumnConfig = getTableColumnConfig(defaultTableColumnConfig);
   const searchPathToProperty = getSearchPathToPropertyMap<SubscriptionSearchListItem>(tableColumnConfig);
 
   // The search payload is derived entirely from the committed search state, which lives in the URL
