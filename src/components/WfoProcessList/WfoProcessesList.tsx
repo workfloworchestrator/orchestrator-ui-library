@@ -194,7 +194,7 @@ export const WfoProcessesList = ({
     processId: {
       columnType: ColumnType.DATA,
       label: t('processId'),
-      width: '90px',
+      width: '95px',
       renderData: (value) => <WfoFirstPartUUID UUID={value} />,
       renderDetails: (value) => value,
       renderTooltip: (value) => value,
