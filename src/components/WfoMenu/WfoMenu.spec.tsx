@@ -45,6 +45,7 @@ describe('WfoMenu', () => {
 
     openMenu();
     expect(screen.getByRole('separator')).toBeInTheDocument();
+    expect(screen.getByText('Custom')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Retry'));
     expect(onRetry).toHaveBeenCalledTimes(1);
@@ -74,6 +75,7 @@ describe('WfoMenu', () => {
     );
 
     openMenu();
+    expect(screen.getByText('Custom')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Custom'));
     await waitFor(() => expect(screen.queryByText('Custom')).not.toBeInTheDocument());
   });
