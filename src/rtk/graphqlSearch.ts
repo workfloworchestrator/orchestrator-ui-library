@@ -36,6 +36,7 @@ type BuildGraphqlSearchPayloadOptions<T> = {
   pageIndex: number;
   retrieverType: RetrieverType;
   filters?: Filter;
+  // Only for a text query, a structured search pages with an offset
   cursor?: string;
 };
 
