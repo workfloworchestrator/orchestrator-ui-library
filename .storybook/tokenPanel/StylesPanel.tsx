@@ -22,6 +22,7 @@ import {
   type CssDeclarationChange,
   type CssRuleReference,
   type CssSourceRule,
+  SAVE_HEADERS,
   STYLES_PANEL_API,
   STYLE_PREVIEW_EVENT,
   TOKEN_PANEL_API,
@@ -170,7 +171,9 @@ export const StylesPanel: FC = () => {
 
   const handleSave = async () => {
     const changes = Object.values(draftChanges);
-    const isSaved = await loadCssRules(fetch(STYLES_PANEL_API, { method: 'POST', body: JSON.stringify({ changes }) }));
+    const isSaved = await loadCssRules(
+      fetch(STYLES_PANEL_API, { method: 'POST', headers: SAVE_HEADERS, body: JSON.stringify({ changes }) }),
+    );
     if (!isSaved) return;
     setDraftChanges({});
     setStatusMessage(`Saved ${changes.length} value(s) to the CSS file.`);

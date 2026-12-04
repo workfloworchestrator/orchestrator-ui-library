@@ -25,6 +25,7 @@ import {
   toHexColor,
 } from './panelShared.tsx';
 import {
+  SAVE_HEADERS,
   TOKEN_PANEL_API,
   TOKEN_PREVIEW_EVENT,
   type TokenChange,
@@ -118,7 +119,7 @@ export const TokenPanel: FC = () => {
     });
     setStatusMessage('Saving and running build:tokens…');
     const isSaved = await loadSourceFiles(
-      fetch(TOKEN_PANEL_API, { method: 'POST', body: JSON.stringify({ changes }) }),
+      fetch(TOKEN_PANEL_API, { method: 'POST', headers: SAVE_HEADERS, body: JSON.stringify({ changes }) }),
     );
     if (!isSaved) return;
     setDraftValues({});

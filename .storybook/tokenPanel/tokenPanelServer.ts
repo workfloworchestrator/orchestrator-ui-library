@@ -12,6 +12,7 @@ import { parseCssRules, setCssDeclaration } from './cssSource.ts';
 import { setJsonStringValue } from './setJsonStringValue.ts';
 import {
   type CssDeclarationChange,
+  SAVE_HEADER,
   STYLES_PANEL_API,
   TOKEN_FILES,
   TOKEN_PANEL_API,
@@ -30,6 +31,11 @@ const readBody = (request: IncomingMessage) =>
     request.on('end', () => resolve(body));
     request.on('error', reject);
   });
+
+// Blocks saves from other websites: see SAVE_HEADER.
+const assertSaveHeader = (request: IncomingMessage) => {
+  if (request.headers[SAVE_HEADER] !== '1') throw new Error(`Missing ${SAVE_HEADER} header`);
+};
 
 const saveChanges = async (changes: TokenChange[]) => {
   for (const file of TOKEN_FILES) {
@@ -98,6 +104,7 @@ export const tokenPanelServer = (): Plugin => ({
       try {
         let files = new URL(request.url ?? '', 'http://localhost').searchParams.get('files')?.split(',') ?? [];
         if (request.method === 'POST') {
+          assertSaveHeader(request);
           const { changes } = JSON.parse(await readBody(request)) as { changes: CssDeclarationChange[] };
           saveCssChanges(changes);
           files = [...new Set(changes.map((change) => change.file))];
@@ -112,6 +119,7 @@ export const tokenPanelServer = (): Plugin => ({
     server.middlewares.use(TOKEN_PANEL_API, async (request, response) => {
       try {
         if (request.method === 'POST') {
+          assertSaveHeader(request);
           const { changes } = JSON.parse(await readBody(request)) as { changes: TokenChange[] };
           if (changes.some((change) => !TOKEN_FILES.includes(change.file))) throw new Error('Unknown token file');
           await saveChanges(changes);
