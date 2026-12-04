@@ -1,9 +1,9 @@
 import type { RuleGroupType } from 'react-querybuilder';
-import { formatQuery } from 'react-querybuilder/formatQuery';
 
-import { Filter, MatchingField, QueryCombinator, QueryOperator, SubscriptionStatus } from '@/types';
+import { MatchingField, QueryCombinator, QueryOperator, SubscriptionStatus } from '@/types';
 
 import { WfoFilterTab } from '../../components';
+import { parseRuleGroupToFilters } from '../WfoTable/WfoStructuredSearchTable/utils';
 
 export enum WfoSubscriptionListTab {
   ACTIVE = 'ACTIVE',
@@ -30,12 +30,6 @@ export const subscriptionListTabs: WfoFilterTab<WfoSubscriptionListTab>[] = [
     translationKey: 'all',
   },
 ];
-
-export const parseRuleGroupToFilters = (ruleGroup?: RuleGroupType) => {
-  const elasticQuery =
-    ruleGroup ? formatQuery(ruleGroup, { format: 'elasticsearch', fallbackExpression: '' }) : undefined;
-  return elasticQuery as unknown as Filter;
-};
 
 const getSubscriptionStatusesFromTab = (tab: WfoSubscriptionListTab) => {
   switch (tab) {

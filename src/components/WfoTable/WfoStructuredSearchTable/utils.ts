@@ -1,5 +1,5 @@
 import { type KeyboardEventHandler, useEffect, useRef } from 'react';
-import { FullOperator, RuleGroupType, RuleType, generateID } from 'react-querybuilder';
+import { FullOperator, RuleGroupType, RuleType, formatQuery, generateID } from 'react-querybuilder';
 import { prepareRuleGroup } from 'react-querybuilder';
 import {
   type CELExpression,
@@ -12,11 +12,10 @@ import {
   parseCEL,
 } from 'react-querybuilder/parseCEL';
 
-import { parseRuleGroupToFilters } from '@/components/WfoSubscriptionsList/subscriptionListTabs';
 import { useDebouncedCallback, useFieldsPathInfo } from '@/hooks';
 import { useGetEnvironmentVariablesQuery } from '@/rtk/endpoints/settings';
 import { type GraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
-import { EntityKind, OPERATOR_MAP, QueryOperator, ResultColumToPropertyMap, SearchOperator } from '@/types';
+import { EntityKind, Filter, OPERATOR_MAP, QueryOperator, ResultColumToPropertyMap, SearchOperator } from '@/types';
 import { stripQuotes } from '@/utils/strings';
 
 export const FILTER_CHANGE_DEBOUNCE_DELAY = 1000;
@@ -329,6 +328,13 @@ export const getSearchPathToPropertyMap = <T extends object>(
       column.searchPath ? [[column.searchPath, property] as const] : [],
     ),
   );
+
+// Formats a filter builder rule group as the elasticsearch filters that the search endpoint expects
+export const parseRuleGroupToFilters = (ruleGroup?: RuleGroupType) => {
+  const elasticQuery =
+    ruleGroup ? formatQuery(ruleGroup, { format: 'elasticsearch', fallbackExpression: '' }) : undefined;
+  return elasticQuery as unknown as Filter;
+};
 
 // The search that loads one row with all its columns, for the row details modal
 export const buildRowDetailsSearchPayload = <T>(
