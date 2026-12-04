@@ -14,7 +14,6 @@ import type { StoredTableConfig } from '@/components';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
-import { parseRuleGroupToFilters } from '@/components/WfoSubscriptionsList/subscriptionListTabs';
 import {
   TableColumnKeys,
   WfoFirstPartUUID,
@@ -23,7 +22,10 @@ import {
   useStructuredSearchState,
 } from '@/components/WfoTable';
 import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
-import { getSearchPathToPropertyMap } from '@/components/WfoTable/WfoStructuredSearchTable/utils';
+import {
+  getSearchPathToPropertyMap,
+  parseRuleGroupToFilters,
+} from '@/components/WfoTable/WfoStructuredSearchTable/utils';
 import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
