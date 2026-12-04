@@ -7,8 +7,8 @@ import { useRouter } from 'next/router';
 import { EuiBadgeGroup } from '@elastic/eui';
 
 import {
-  PATH_METADATA_ADD_SCHEDULE_TASK_FORM,
   PATH_METADATA_PRODUCTS,
+  PATH_SCHEDULES_NEW,
   StoredTableConfig,
   WfoDateTime,
   WfoFirstPartUUID,
@@ -364,7 +364,7 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
             (row) => (
               <WfoMenuItem
                 icon={WfoCogFill}
-                onClick={() => router.push(`${PATH_METADATA_ADD_SCHEDULE_TASK_FORM}/?workflowId=${row.workflowId}`)}
+                onClick={() => router.push(`${PATH_SCHEDULES_NEW}?workflowId=${row.workflowId}`)}
               >
                 {t('addSchedule')}
               </WfoMenuItem>

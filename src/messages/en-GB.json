@@ -81,7 +81,6 @@
     "metadataProductblocks": "Product blocks",
     "metadataProducts": "Products",
     "metadataResourceTypes": "Resource types",
-    "metadataScheduledTasks": "Schedules",
     "metadataTasks": "Tasks",
     "metadataWorkflows": "Workflows",
     "minimumOrchestratorCoreVersion": "Minimum orchestrator-core version",
@@ -90,6 +89,7 @@
     "processStatusBadge": "{count, plural, one {# {type}} other {# {type}s}}",
     "resetToDefault": "Reset to default",
     "savePreferences": "Save preferences",
+    "schedules": "Schedules",
     "settings": "Settings",
     "start": "Start",
     "subscriptions": "Subscriptions",
@@ -132,21 +132,10 @@
       "type": "Resource type",
       "usedInProductBlocks": "Used in product blocks"
     },
-    "scheduledTasks": {
-      "addSchedule": "Schedule task",
-      "ariaLabelDeleteButton": "Delete task schedule",
-      "deleteSchedule": "Delete schedule",
-      "deleteConfirmationQuestion": "Confirm deleting this schedule task",
-      "nextRuntime": "Next runtime",
-      "schedule": "Schedule",
-      "task": "Task",
-      "taskDescription": "Task description"
-    },
     "tabs": {
       "productBlocks": "Product blocks",
       "products": "Products",
       "resourceTypes": "Resource types",
-      "scheduledTasks": "Schedules",
       "tasks": "Tasks",
       "workflows": "Workflows"
     },
@@ -360,6 +349,17 @@
         "vlansInUseError": "VLAN range {vlans} are already in use for the selected service port"
       }
     }
+  },
+  "schedules": {
+    "addSchedule": "Schedule task",
+    "ariaLabelDeleteButton": "Delete task schedule",
+    "deleteConfirmationQuestion": "Confirm deleting this schedule task",
+    "deleteSchedule": "Delete schedule",
+    "nextRuntime": "Next runtime",
+    "schedule": "Schedule",
+    "task": "Task",
+    "taskDescription": "Task description",
+    "title": "Schedules"
   },
   "search": {
     "page": {

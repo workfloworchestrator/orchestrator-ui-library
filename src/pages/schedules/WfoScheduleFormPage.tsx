@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { PydanticForm } from 'pydantic-forms';
 import type { PydanticFormApiProvider } from 'pydantic-forms';
 
-import { PATH_METADATA_SCHEDULED_TASKS } from '@/components';
+import { PATH_SCHEDULES } from '@/components';
 import { Footer } from '@/components/WfoPydanticForm/Footer';
 import { useShowToastMessage } from '@/hooks';
 import { useGetPydanticFormsConfig } from '@/hooks/useGetPydanticFormsConfig';
@@ -21,7 +21,7 @@ import { ToastTypes } from '@/types';
 
 const START_SCHEDULE_PAYLOAD = {};
 
-export const WfoScheduleTaskFormPage = () => {
+export const WfoScheduleFormPage = () => {
   const { showToastMessage } = useShowToastMessage();
 
   const generateFormId = useMemo(() => {
@@ -41,7 +41,7 @@ export const WfoScheduleTaskFormPage = () => {
       if (request?.data?.workflow_id) {
         const resp = await createScheduledTask(request.data);
         if (!resp?.error) {
-          router.replace(PATH_METADATA_SCHEDULED_TASKS);
+          router.replace(PATH_SCHEDULES);
         }
       }
     },
@@ -95,7 +95,7 @@ export const WfoScheduleTaskFormPage = () => {
   const config = useGetPydanticFormsConfig(getPydanticFormProvider, (props) => <Footer {...props} />);
 
   const handleCancel = useCallback(() => {
-    const pfBasePath = PATH_METADATA_SCHEDULED_TASKS;
+    const pfBasePath = PATH_SCHEDULES;
     router.replace(pfBasePath);
   }, [router]);
 
