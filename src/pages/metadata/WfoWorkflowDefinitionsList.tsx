@@ -4,7 +4,7 @@ import type { RuleGroupType } from 'react-querybuilder';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiBadgeGroup, EuiButtonIcon, EuiContextMenuItem } from '@elastic/eui';
+import { EuiBadgeGroup } from '@elastic/eui';
 
 import {
   PATH_METADATA_PRODUCTS,
@@ -12,7 +12,7 @@ import {
   StoredTableConfig,
   WfoDateTime,
   WfoFirstPartUUID,
-  WfoPopover,
+  WfoMenuItem,
   WfoProductBlockBadge,
   WfoScheduledTasksBadgesContainer,
   WfoWorkflowTargetBadge,
@@ -36,7 +36,7 @@ import {
 import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
-import { WfoDotsHorizontal } from '@/icons/WfoDotsHorizontal';
+import { WfoCogFill } from '@/icons';
 import { useGetWorkflowListSearchQuery, useUpdateWorkflowMutation } from '@/rtk';
 import type { WorkflowListSearchPayload, WorkflowListSearchResponse } from '@/rtk/endpoints/metadata/workflows';
 import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
@@ -145,48 +145,6 @@ const WfoWorkflowRowDetails = ({ row, searchPathToProperty, tableColumnConfig }:
   );
 };
 
-const ScheduleTaskPopoverMenu = ({ workflowId }: { workflowId: string }) => {
-  const [isPopoverOpen, setIsPopoverOpen] = useState<boolean>(false);
-  const button = (
-    <EuiButtonIcon
-      iconType={() => <WfoDotsHorizontal />}
-      onClick={() => setIsPopoverOpen(!isPopoverOpen)}
-      aria-label="Schedule task popover menu"
-      isLoading={false}
-    />
-  );
-
-  return (
-    <WfoPopover
-      id="schedule-task-popover-menu"
-      isLoading={false}
-      PopoverContent={() => <SetScheduleButton workflowId={workflowId} closePopover={() => setIsPopoverOpen(false)} />}
-      button={button}
-      isPopoverOpen={isPopoverOpen}
-      closePopover={() => setIsPopoverOpen(false)}
-    />
-  );
-};
-
-const SetScheduleButton = ({ workflowId, closePopover }: { workflowId: string; closePopover: () => void }) => {
-  const t = useTranslations('metadata.tasks');
-  const router = useRouter();
-  return (
-    <EuiContextMenuItem
-      icon="gear"
-      css={{
-        whiteSpace: 'nowrap',
-      }}
-      onClick={() => {
-        closePopover();
-        router.push(`${PATH_SCHEDULES_NEW}?workflowId=${workflowId}`);
-      }}
-    >
-      {t('addSchedule')}
-    </EuiContextMenuItem>
-  );
-};
-
 export type WfoWorkflowDefinitionsListProps = {
   isTask: boolean;
   localStorageKey: string;
@@ -196,6 +154,7 @@ export type WfoWorkflowDefinitionsListProps = {
 export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkflowDefinitionsListProps) => {
   const t = useTranslations(isTask ? 'metadata.tasks' : 'metadata.workflows');
   const tProcesses = useTranslations('processes.index');
+  const router = useRouter();
   const [updateWorkflow] = useUpdateWorkflowMutation();
 
   const getStoredTableConfig = useStoredTableConfig<ListItem>(localStorageKey);
@@ -325,13 +284,6 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
       clipboardText: parseIsoString(parseDateToLocaleDateTimeString),
       renderTooltip: parseIsoString(parseDateToLocaleDateTimeString),
     },
-    ...(isTask && {
-      addSchedule: {
-        columnType: ColumnType.CONTROL,
-        width: '80px',
-        renderControl: (row: ListItem) => <ScheduleTaskPopoverMenu workflowId={row.workflowId} />,
-      },
-    }),
   };
 
   const searchPathToProperty = getSearchPathToPropertyMap<ListItem>(defaultTableColumns);
@@ -407,6 +359,18 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
         entityKind={EntityKind.WORKFLOW}
         detailModalTitle={isTask ? 'Details - Task' : 'Details - Workflow'}
         renderRowDetails={renderRowDetails}
+        renderRowActions={
+          isTask ?
+            (row) => (
+              <WfoMenuItem
+                icon={WfoCogFill}
+                onClick={() => router.push(`${PATH_SCHEDULES_NEW}?workflowId=${row.workflowId}`)}
+              >
+                {t('addSchedule')}
+              </WfoMenuItem>
+            )
+          : undefined
+        }
         data={items}
         error={mapRtkErrorToWfoError(error)}
         rowExpandingConfiguration={undefined}
