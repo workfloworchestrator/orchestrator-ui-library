@@ -1,0 +1,28 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--wfo-size-icon-tile);
+  height: var(--wfo-size-icon-tile);
+  border-radius: var(--wfo-radius-small);
+  /* White icon. The warning tile sets its own: it is light in dark mode. */
+  color: var(--wfo-color-status-on-icon);
+}
+
+.info {
+  background-color: var(--wfo-color-status-info-icon);
+}
+
+.warning {
+  background-color: var(--wfo-color-status-warning-icon);
+  color: var(--wfo-color-status-warning-on-icon);
+}
+
+.danger {
+  background-color: var(--wfo-color-status-danger-icon);
+}
+
+.success {
+  background-color: var(--wfo-color-status-success-icon);
+}

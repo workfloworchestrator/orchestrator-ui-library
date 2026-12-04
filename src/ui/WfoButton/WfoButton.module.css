@@ -1,0 +1,115 @@
+/*
+ * The variant, color and size come in as data attributes.
+ * Color sets the colors, variant decides where they go (fill, border or text only).
+ */
+.root {
+  --button-color: var(--wfo-color-action-primary-background);
+  --button-color-hover: var(--wfo-color-action-primary-background-hover);
+  --button-on-color: var(--wfo-color-action-primary-text);
+  --button-text-color: var(--wfo-color-text-link);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wfo-space-50);
+  min-height: 40px;
+  padding: 0 var(--wfo-space-150);
+  border: 0;
+  border-radius: var(--wfo-radius-small);
+  background: none;
+  /* Buttons do not inherit the font by default. */
+  font-family: inherit;
+  font-size: var(--wfo-font-size-body-default);
+  font-weight: var(--wfo-font-weight-medium);
+  line-height: var(--wfo-font-line-height-body-default);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.root[data-color='danger'] {
+  --button-color: var(--wfo-color-action-danger-background);
+  --button-color-hover: var(--wfo-color-action-danger-background-hover);
+  --button-on-color: var(--wfo-color-action-danger-text);
+  --button-text-color: var(--wfo-color-text-danger);
+}
+
+/* Variants */
+.root[data-variant='primary'] {
+  background-color: var(--button-color);
+  color: var(--button-on-color);
+}
+
+.root[data-variant='primary']:hover:not([data-disabled]) {
+  background-color: var(--button-color-hover);
+}
+
+.root[data-variant='secondary'] {
+  box-shadow: inset 0 0 0 var(--wfo-border-width-default) var(--button-text-color);
+  color: var(--button-text-color);
+}
+
+.root[data-variant='ghost'] {
+  font-weight: inherit;
+  color: var(--button-text-color);
+}
+
+.root[data-variant='secondary']:hover:not([data-disabled]),
+.root[data-variant='ghost']:hover:not([data-disabled]) {
+  background-color: var(--wfo-color-background-hover);
+}
+
+/* Sizes */
+.root[data-size='small'] {
+  min-height: 28px;
+  padding: 0 var(--wfo-space-100);
+}
+
+.root[data-size='small'] .label {
+  padding: 0;
+}
+
+.root[data-size='xsmall'] {
+  gap: calc(var(--wfo-space-50) / 2);
+  min-height: 24px;
+  padding: 0 calc(var(--wfo-space-150) / 2);
+  font-size: var(--wfo-font-size-body-small);
+  line-height: var(--wfo-font-line-height-body-small);
+}
+
+.root[data-size='xsmall'] .label {
+  padding: 0 calc(var(--wfo-space-50) / 2);
+}
+
+.root[data-icon-only] {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.root[data-full-width] {
+  display: flex;
+  width: 100%;
+}
+
+/* States */
+.root[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.root[aria-busy] {
+  cursor: progress;
+}
+
+.root:focus-visible {
+  outline: var(--wfo-focus-outline-width) solid var(--wfo-color-focus);
+  outline-offset: var(--wfo-focus-outline-offset);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.label {
+  padding: 0 var(--wfo-space-50);
+}

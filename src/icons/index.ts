@@ -17,6 +17,7 @@ export * from './WfoRefresh';
 export * from './WfoMinusCircleFill';
 export * from './WfoPlayCircle';
 export * from './WfoSearchStrikethrough';
+export * from './WfoMagnifyingGlass';
 export * from './WfoSortAsc';
 export * from './WfoSortDesc';
 export * from './WfoSideMenu';

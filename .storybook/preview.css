@@ -1,0 +1,22 @@
+/*
+ * Storybook is the host page here, like the app is in production. It sets the same page styles as the app, so the
+ * parts look the same in both places. The rem font tokens count from the 14px root.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: var(--wfo-font-family-base);
+  font-size: var(--wfo-font-size-body-default);
+  line-height: var(--wfo-font-line-height-body-default);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--wfo-color-background-default);
+  color: var(--wfo-color-text-default);
+}

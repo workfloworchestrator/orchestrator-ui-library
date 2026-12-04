@@ -3,6 +3,7 @@
     "advancedNestedSearch": "Advanced nested search",
     "applyFilter": "Apply filter",
     "bulkEditMode": "Bulk edit mode",
+    "clearSearchInput": "Clear search input",
     "createFilter": "Create a filter",
     "deselect": "Deselect",
     "deselectAll": "Deselect all",
@@ -12,6 +13,7 @@
     "errorMessage": "An error occurred",
     "exitBulkEditMode": "Exit bulk edit mode",
     "export": "Export",
+    "filterOptions": "Filter options",
     "insyncFalse": "out-of-sync",
     "insyncTrue": "in-sync",
     "loading": "Loading",
@@ -20,8 +22,10 @@
     "newTask": "New task",
     "noFailedTasks": "No failed tasks!",
     "noItemsFound": "No items found",
+    "noMatchingOptions": "<strong>{searchValue}</strong> doesn't match any options",
     "numberOfSelectedRows": "{count, plural, one {# row} other {# rows}} selected",
     "options": "Options",
+    "productStatus": "Product status",
     "removeFilter": "Remove filter",
     "retrieval": "Retrieval",
     "retrieverAuto": "Auto",
@@ -452,6 +456,20 @@
     "products": {
       "headerTitle": "Total number of products",
       "listTitle": "Total number of product instances"
+    },
+    "summary": {
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "resetLayout": "Reset layout",
+      "reorderCard": "Reorder {title}",
+      "reorderInstructions": "Press space to pick up a card, use the arrow keys to move it, press space again to drop it.",
+      "updating": "Updating",
+      "empty": "Nothing to show",
+      "summaryDetails": "Details of {title}",
+      "reorderPickedUp": "Picked up {title}.",
+      "reorderMovedOver": "{title} moved to the place of {overTitle}.",
+      "reorderDropped": "{title} dropped at the place of {overTitle}.",
+      "reorderCancelled": "Moving {title} cancelled."
     }
   },
   "subscriptions": {

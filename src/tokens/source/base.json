@@ -1,0 +1,247 @@
+{
+  "space": {
+    "50": {
+      "$value": "4px"
+    },
+    "100": {
+      "$value": "8px"
+    },
+    "150": {
+      "$value": "12px"
+    },
+    "200": {
+      "$value": "16px"
+    },
+    "300": {
+      "$value": "24px"
+    },
+    "400": {
+      "$value": "32px"
+    },
+    "500": {
+      "$value": "40px"
+    },
+    "600": {
+      "$value": "48px"
+    },
+    "700": {
+      "$value": "56px"
+    },
+    "800": {
+      "$value": "64px"
+    },
+    "$type": "dimension",
+    "$description": "100 = 8px. Each step is its number / 100 x 8px."
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Named, not numbered: a design uses only a few.",
+    "none": {
+      "$value": "0"
+    },
+    "small": {
+      "$value": "4px"
+    },
+    "medium": {
+      "$value": "8px"
+    },
+    "full": {
+      "$value": "9999px",
+      "$description": "Round ends, or a circle on a square."
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "default": {
+        "$value": "1px"
+      },
+      "strong": {
+        "$value": "2px"
+      }
+    }
+  },
+  "focus": {
+    "outline": {
+      "$type": "dimension",
+      "width": {
+        "$value": "2px"
+      },
+      "offset": {
+        "$value": "2px"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "base": {
+        "$value": "Inter, system-ui, Helvetica, Arial, sans-serif",
+        "$description": "Set on the page by the host (the app or Storybook); the parts inherit it."
+      }
+    },
+    "size": {
+      "xs": {
+        "$value": "12px"
+      },
+      "sm": {
+        "$value": "14px"
+      },
+      "md": {
+        "$value": "16px"
+      },
+      "lg": {
+        "$value": "20px"
+      },
+      "xl": {
+        "$value": "22px"
+      },
+      "2xl": {
+        "$value": "28px"
+      },
+      "body": {
+        "small": {
+          "$value": "{font.size.xs}"
+        },
+        "default": {
+          "$value": "{font.size.sm}"
+        },
+        "large": {
+          "$value": "{font.size.md}"
+        }
+      },
+      "heading": {
+        "level": {
+          "1": {
+            "$value": "{font.size.2xl}"
+          },
+          "2": {
+            "$value": "{font.size.xl}"
+          },
+          "3": {
+            "$value": "{font.size.lg}"
+          },
+          "4": {
+            "$value": "{font.size.md}"
+          },
+          "5": {
+            "$value": "{font.size.sm}"
+          },
+          "6": {
+            "$value": "{font.size.xs}"
+          }
+        }
+      },
+      "display": {
+        "$value": "{font.size.2xl}"
+      },
+      "$type": "dimension",
+      "$description": "Base scale xs to 2xl, written in px. The CSS gets rem counted from the 14px root of the page, so 1rem is 14px. Components use the named sizes: body, heading.level, display."
+    },
+    "lineHeight": {
+      "xs": {
+        "$value": "16px"
+      },
+      "sm": {
+        "$value": "20px"
+      },
+      "md": {
+        "$value": "24px"
+      },
+      "lg": {
+        "$value": "28px"
+      },
+      "xl": {
+        "$value": "28px"
+      },
+      "2xl": {
+        "$value": "36px"
+      },
+      "body": {
+        "small": {
+          "$value": "{font.lineHeight.xs}"
+        },
+        "default": {
+          "$value": "{font.lineHeight.sm}"
+        },
+        "large": {
+          "$value": "{font.lineHeight.md}"
+        }
+      },
+      "heading": {
+        "level": {
+          "1": {
+            "$value": "{font.lineHeight.2xl}"
+          },
+          "2": {
+            "$value": "{font.lineHeight.xl}"
+          },
+          "3": {
+            "$value": "{font.lineHeight.lg}"
+          },
+          "4": {
+            "$value": "{font.lineHeight.md}"
+          },
+          "5": {
+            "$value": "{font.lineHeight.sm}"
+          },
+          "6": {
+            "$value": "{font.lineHeight.xs}"
+          }
+        }
+      },
+      "display": {
+        "$value": "{font.lineHeight.2xl}"
+      },
+      "$type": "dimension",
+      "$description": "One line height per font size, each a multiple of 4px. Written in px, rem in the CSS, like the font sizes."
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "medium": {
+        "$value": 450,
+        "$description": "Button text."
+      },
+      "semiBold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "iconTile": {
+      "$value": "64px"
+    },
+    "cardHeaderHeight": {
+      "$value": "112px"
+    },
+    "dragHandleWidth": {
+      "$value": "24px"
+    },
+    "dragHandleHeight": {
+      "$value": "36px"
+    },
+    "gridColumnMinWidth": {
+      "$value": "320px",
+      "$description": "WfoGrid never makes a column narrower than this."
+    },
+    "collapsiblePanelMaxHeight": {
+      "$value": "360px"
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "z-index of parts that float above the page.",
+    "popover": {
+      "$value": 2000,
+      "$description": "Above the page header (1000), below modals (8000)."
+    },
+    "tooltip": {
+      "$value": 9000,
+      "$description": "Above everything else."
+    }
+  }
+}
