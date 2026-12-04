@@ -7,7 +7,7 @@ export type WfoSpinnerProps = {
   label: string;
 };
 
-/** Small busy indicator. It is as big as the text around it (1em). Replaces EuiLoadingSpinner. */
+/** Small busy indicator. It is as big as the text around it (1em). */
 export const WfoSpinner: FC<WfoSpinnerProps> = ({ label }) => (
   <span role="status" aria-label={label} className={styles.root} />
 );

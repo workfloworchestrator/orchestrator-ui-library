@@ -1,11 +1,15 @@
 /*
- * Storybook is the host page here, like the app is in production. It sets what EUI's global styles set in the app,
- * from the design tokens, so the parts look the same in both places.
+ * Storybook is the host page here, like the app is in production. It sets the same page styles as the app, so the
+ * parts look the same in both places. The rem font tokens count from the 14px root.
  */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
 }
 
 body {

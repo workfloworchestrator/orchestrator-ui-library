@@ -1,23 +1,62 @@
 {
   "color": {
     "$type": "color",
+    "brand": {
+      "primary": {
+        "$value": "#0077C8",
+        "$description": "The brand blue. Filled buttons use action.primary.background."
+      },
+      "accent": {
+        "$value": "#E67300",
+        "$description": "The brand orange."
+      }
+    },
     "text": {
       "default": {
-        "$value": "#384861"
+        "$value": "#334255"
       },
       "heading": {
-        "$value": "#111C2C"
+        "$value": "#0F172B"
       },
       "subdued": {
-        "$value": "#516381"
+        "$value": "#64758B"
       },
       "link": {
-        "$value": "#01689B"
+        "$value": "#0067AC"
+      },
+      "disabled": {
+        "$value": "#879BAD"
+      },
+      "inverse": {
+        "$value": "#FFFFFF"
+      },
+      "accent": {
+        "$value": "#B05200"
+      },
+      "success": {
+        "$value": "#007832"
+      },
+      "warning": {
+        "$value": "#8E6A00"
+      },
+      "danger": {
+        "$value": "#AC0A01"
+      }
+    },
+    "icon": {
+      "subdued": {
+        "$value": "#8E9FBC",
+        "$description": "Quiet icons that still work, like the clear button of a search field. Lighter than text.subdued."
       }
     },
     "border": {
       "default": {
-        "$value": "#CAD3E2"
+        "$value": "#CCD5E2",
+        "$description": "Panels and the lines between rows."
+      },
+      "field": {
+        "$value": "#CCD5E2",
+        "$description": "Text and search fields. Stronger than border.default in dark mode."
       }
     },
     "background": {
@@ -25,21 +64,50 @@
         "$value": "#FFFFFF"
       },
       "subdued": {
-        "$value": "#F6F9FC"
+        "$value": "#F4F6FA"
+      },
+      "neutral": {
+        "$value": "#FFFFFF"
+      },
+      "disabled": {
+        "$value": "#F1F1F8"
+      },
+      "accent": {
+        "$value": "#64758B"
       },
       "hover": {
         "$value": "rgba(23, 80, 186, 0.04)"
+      },
+      "floating": {
+        "$value": "#FFFFFF"
+      },
+      "highlight": {
+        "$value": "#CCE4F4"
+      },
+      "attention": {
+        "$value": "#FFF6DE",
+        "$description": "Soft yellow, to make an area stand out."
+      },
+      "header": {
+        "$value": "#04385F",
+        "$description": "The page header."
+      },
+      "inverse": {
+        "$value": "#0B1628"
       }
     },
     "action": {
       "primary": {
-        "background": { "$value": "#0B64DD" },
-        "backgroundHover": { "$value": "#0A54BC" },
+        "background": {
+          "$value": "#0077C8",
+          "$description": "The blue of the Workflow Orchestrator theme. wfoThemeModifications reads it too, as backgroundFilledPrimary."
+        },
+        "backgroundHover": { "$value": "#1750BA" },
         "text": { "$value": "#FFFFFF" }
       },
       "danger": {
         "background": { "$value": "#C61E25" },
-        "backgroundHover": { "$value": "#A8191F" },
+        "backgroundHover": { "$value": "#A71627" },
         "text": { "$value": "#FFFFFF" }
       }
     },
@@ -59,6 +127,10 @@
         }
       },
       "warning": {
+        "base": {
+          "$value": "#FFC514",
+          "$description": "Bright yellow, for dots and fills."
+        },
         "icon": {
           "$value": "#966B0C"
         },
@@ -85,11 +157,18 @@
           "$value": "#CCE8DF"
         }
       }
+    },
+    "shadow": {
+      "$value": "#000000",
+      "$description": "The base color of shadows."
     }
   },
   "shadow": {
     "lifted": {
       "$value": "0 12px 28px rgba(17, 28, 44, 0.22)"
+    },
+    "floating": {
+      "$value": "0 0 2px rgba(43, 57, 79, 0.16), 0 3px 10px rgba(43, 57, 79, 0.1), 0 6px 14px rgba(43, 57, 79, 0.06)"
     }
   }
 }

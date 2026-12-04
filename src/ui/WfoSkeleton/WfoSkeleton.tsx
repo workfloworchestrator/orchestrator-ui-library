@@ -11,7 +11,7 @@ export type WfoSkeletonProps = {
   children: ReactNode;
 };
 
-/** Grey placeholder lines while content loads. Replaces EuiSkeletonText. */
+/** Grey placeholder lines while content loads. */
 export const WfoSkeleton: FC<WfoSkeletonProps> = ({ isLoading, lines = 3, children }) =>
   isLoading ?
     <div aria-busy="true" className={styles.root}>

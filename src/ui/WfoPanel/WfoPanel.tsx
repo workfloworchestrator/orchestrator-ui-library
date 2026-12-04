@@ -13,7 +13,7 @@ export type WfoPanelProps = {
   className?: string;
 };
 
-/** A bordered surface that groups content. Replaces EuiPanel. */
+/** A bordered surface that groups content. */
 export const WfoPanel: FC<WfoPanelProps> = ({ children, padding = 200, className }) => (
   <div
     className={joinClassNames(styles.root, className)}

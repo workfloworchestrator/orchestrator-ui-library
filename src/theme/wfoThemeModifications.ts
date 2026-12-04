@@ -1,6 +1,6 @@
 import type { EuiThemeComputed, EuiThemeModifications } from '@elastic/eui';
 
-import { shadeOrchestratorColor, tintOrchestratorColor } from '../hooks/useOrchestratorTheme';
+import { wfoColorValues } from '../tokens/generated/tokens';
 
 type WfoThemeExtraColors = {
   colors: {
@@ -22,6 +22,42 @@ export type WfoComputedModifications = {
 type WfoThemeModifications = EuiThemeModifications<WfoThemeExtraColors>;
 
 export type WfoComputedTheme = EuiThemeComputed<WfoComputedModifications>;
+
+type WfoColorValues = (typeof wfoColorValues)[keyof typeof wfoColorValues];
+
+/** The EUI colors of one color mode, from the design tokens. */
+const toEuiColors = (colors: WfoColorValues) => ({
+  accent: colors.brandAccent,
+  backgroundBaseAccent: colors.backgroundAccent,
+  backgroundBaseDisabled: colors.backgroundDisabled,
+  backgroundBaseInteractiveHover: colors.backgroundHover,
+  backgroundBaseNeutral: colors.backgroundNeutral,
+  backgroundBasePlain: colors.backgroundDefault,
+  backgroundBaseSubdued: colors.backgroundSubdued,
+  backgroundFilledDanger: colors.actionDangerBackground,
+  backgroundFilledPrimary: colors.actionPrimaryBackground,
+  backgroundLightPrimary: colors.backgroundHighlight,
+  borderBasePlain: colors.borderField,
+  borderBaseSubdued: colors.borderDefault,
+  danger: colors.statusDangerIcon,
+  header: colors.backgroundHeader,
+  highlight: colors.backgroundAttention,
+  link: colors.textLink,
+  primary: colors.brandPrimary,
+  shadow: colors.shadow,
+  success: colors.statusSuccessIcon,
+  textAccent: colors.textAccent,
+  textDanger: colors.textDanger,
+  textDisabled: colors.textDisabled,
+  textHeading: colors.textHeading,
+  textInverse: colors.textInverse,
+  textParagraph: colors.textDefault,
+  textPrimary: colors.textLink,
+  textSubdued: colors.textSubdued,
+  textSuccess: colors.textSuccess,
+  textWarning: colors.textWarning,
+  warning: colors.statusWarningBase,
+});
 
 /*
  * Eui's default theme is Borealis. This is applied automatically. These are the modifications passed into modify
@@ -74,66 +110,12 @@ export const wfoThemeModifications: WfoThemeModifications = {
     xxxl: '48px',
     xxxxl: '64px',
   },
+  /*
+   * All colors come from the design tokens in src/tokens/source/color.*.json, so the design system parts (CSS
+   * variables --wfo-*) and the EUI components use the same values. Change a color there and run pnpm build:tokens.
+   */
   colors: {
-    DARK: {
-      accent: '#E67300',
-      backgroundBaseAccent: '#9CA3AF',
-      backgroundBaseDisabled: '#1F2937',
-      backgroundBaseNeutral: '#101827',
-      backgroundBaseSubdued: '#1F2937',
-      backgroundBasePlain: '#1F2937',
-      borderBasePlain: '#4B5563',
-      borderBaseSubdued: '#374151',
-      danger: '#FF4F46',
-      header: '#04385F',
-      highlight: '#51482F',
-      link: '#1F8DD8',
-      primary: '#0077C8',
-      backgroundLightPrimary: shadeOrchestratorColor('#0077C8'),
-      backgroundFilledPrimary: '#0167ad',
-      backgroundFilledDanger: '#BD271F',
-      shadow: '#000000',
-      success: '#13B054',
-      textAccent: '#E67300',
-      textDanger: '#FF4F46',
-      textDisabled: '#515c69',
-      textHeading: '#ffffff',
-      textParagraph: '#FFFFFF',
-      textPrimary: '#1F8DD8',
-      textSubdued: '#9CA3AF',
-      textSuccess: '#13B054',
-      textWarning: '#FFC514',
-      warning: '#FFC514',
-      textInverse: '#FFFFFF',
-    },
-    LIGHT: {
-      accent: '#E67300',
-      backgroundBaseAccent: '#64758B',
-      backgroundBaseDisabled: '#f1f1f8',
-      backgroundBaseNeutral: '#FFFFFF',
-      backgroundBaseSubdued: '#f4f6fa',
-      backgroundBasePlain: '#FFFFFF',
-      borderBasePlain: '#CCD5E2',
-      borderBaseSubdued: '#CCD5E2',
-      danger: '#BD271F',
-      header: '#04385F',
-      highlight: '#FFF6DE',
-      link: '#0067AC',
-      primary: '#0077C8',
-      backgroundLightPrimary: tintOrchestratorColor('#0077C8'),
-      backgroundFilledPrimary: '#0077C8',
-      shadow: '#000000',
-      success: '#008939',
-      textAccent: '#B05200',
-      textDanger: '#AC0A01',
-      textDisabled: '#879bad',
-      textHeading: '#0F172B',
-      textParagraph: '#334255',
-      textPrimary: '#0067AC',
-      textSubdued: '#64758B',
-      textSuccess: '#007832',
-      textWarning: '#8E6A00',
-      warning: '#FFC514',
-    },
+    DARK: toEuiColors(wfoColorValues.dark),
+    LIGHT: toEuiColors(wfoColorValues.light),
   },
 };

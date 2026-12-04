@@ -1,0 +1,196 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--wfo-color-text-default);
+  font-size: var(--wfo-font-size-body-default);
+  line-height: var(--wfo-font-line-height-body-default);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  margin-bottom: var(--wfo-space-100);
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: var(--wfo-space-100);
+  display: inline-flex;
+  color: var(--wfo-color-text-subdued);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 var(--wfo-space-400);
+  border: var(--wfo-border-width-default) solid var(--wfo-color-border-field);
+  border-radius: var(--wfo-radius-small);
+  background-color: transparent;
+  color: var(--wfo-color-text-default);
+  font-family: inherit;
+  font-size: var(--wfo-font-size-body-default);
+  line-height: var(--wfo-font-line-height-body-default);
+  appearance: none;
+}
+
+.searchInput::placeholder {
+  color: var(--wfo-color-text-subdued);
+}
+
+.searchInput:focus-visible {
+  outline: var(--wfo-focus-outline-width) solid var(--wfo-color-focus);
+  outline-offset: calc(-1 * var(--wfo-focus-outline-width));
+}
+
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: var(--wfo-space-50);
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wfo-color-icon-subdued);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.list {
+  max-height: var(--wfo-selectable-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 10%),
+    black var(--wfo-space-100),
+    black calc(100% - var(--wfo-space-100)),
+    rgb(0 0 0 / 10%)
+  );
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .list {
+      position: relative;
+      mask-image: none;
+    }
+
+    .list::before,
+    .list::after {
+      content: '';
+      display: block;
+      position: sticky;
+      z-index: 1;
+      height: var(--wfo-space-200);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .list::before {
+      top: 0;
+      margin-bottom: calc(-1 * var(--wfo-space-200));
+      background: linear-gradient(to bottom, var(--wfo-color-background-floating), transparent);
+      animation: fadeIn linear both;
+      animation-timeline: scroll(y);
+      animation-range: 0px var(--wfo-space-150);
+    }
+
+    .list::after {
+      bottom: 0;
+      margin-top: calc(-1 * var(--wfo-space-200));
+      background: linear-gradient(to top, var(--wfo-color-background-floating), transparent);
+      animation-name: fadeIn, fadeOut;
+      animation-timing-function: step-start, linear;
+      animation-fill-mode: forwards;
+      animation-timeline: scroll(y);
+      animation-range:
+        0% 100%,
+        calc(100% - var(--wfo-space-150)) 100%;
+    }
+
+    .list[data-empty]::before,
+    .list[data-empty]::after {
+      display: none;
+    }
+  }
+}
+
+.groupLabel {
+  padding: var(--wfo-space-100) var(--wfo-space-50);
+  color: var(--wfo-color-text-heading);
+  font-size: var(--wfo-font-size-body-small);
+  font-weight: var(--wfo-font-weight-semi-bold);
+  line-height: var(--wfo-font-line-height-body-small);
+}
+
+.group:not(:first-child) > .groupLabel {
+  padding-top: var(--wfo-space-300);
+}
+
+.option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--wfo-space-50);
+  min-height: 32px;
+  margin-left: var(--wfo-space-100);
+  padding: var(--wfo-space-50) var(--wfo-space-100);
+  border-bottom: var(--wfo-border-width-default) solid var(--wfo-color-border-default);
+  cursor: pointer;
+  user-select: none;
+}
+
+.list > .option:last-child,
+.group:last-child > .option:last-child {
+  border-bottom: 0;
+}
+
+.option[data-highlighted]:not([data-disabled]) {
+  background-color: var(--wfo-color-background-hover);
+  color: var(--wfo-color-text-link);
+  text-decoration: underline;
+}
+
+.option[data-disabled] {
+  color: var(--wfo-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: var(--wfo-space-100);
+  color: var(--wfo-color-text-subdued);
+  font-size: var(--wfo-font-size-body-small);
+  line-height: var(--wfo-font-line-height-body-small);
+  text-align: center;
+}

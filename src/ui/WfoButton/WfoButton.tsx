@@ -9,14 +9,14 @@ import styles from './WfoButton.module.css';
 
 export type WfoButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type WfoButtonColor = 'default' | 'danger';
-export type WfoButtonSize = 'small' | 'medium';
+export type WfoButtonSize = 'xsmall' | 'small' | 'medium';
 
 export type WfoButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'> & {
   /** primary: filled, the main action. secondary: outlined. ghost: text only, for toolbars. */
   variant?: WfoButtonVariant;
   /** danger: for actions that delete or stop something. */
   color?: WfoButtonColor;
-  /** small: in dense places such as toolbars and card headers. */
+  /** xsmall: small text, for example a filter in a dropdown. small: in dense places such as toolbars and card headers. */
   size?: WfoButtonSize;
   /** Decorative icon. Screen readers skip it. Without children, give the button an aria-label. */
   icon?: ReactNode;
@@ -30,7 +30,7 @@ export type WfoButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'colo
 
 /**
  * Starts an action, for example save or reset. To go to another page, use `WfoLink`.
- * Takes every native `<button>` prop. Replaces EuiButton, EuiButtonEmpty and EuiButtonIcon.
+ * Takes every native `<button>` prop.
  */
 export const WfoButton = forwardRef<HTMLButtonElement, WfoButtonProps>(
   (
@@ -72,7 +72,9 @@ export const WfoButton = forwardRef<HTMLButtonElement, WfoButtonProps>(
         className={joinClassNames(styles.root, className)}
       >
         {iconPosition === 'start' && iconSlot}
-        {children}
+        {children ?
+          <span className={styles.label}>{children}</span>
+        : null}
         {iconPosition === 'end' && iconSlot}
       </Button>
     );

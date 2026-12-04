@@ -77,27 +77,27 @@
       "$type": "fontFamily",
       "base": {
         "$value": "Inter, system-ui, Helvetica, Arial, sans-serif",
-        "$description": "Same stack as EUI. Set on the page by the host (the app or Storybook); the parts inherit it."
+        "$description": "Set on the page by the host (the app or Storybook); the parts inherit it."
       }
     },
     "size": {
       "xs": {
-        "$value": "0.75rem"
+        "$value": "12px"
       },
       "sm": {
-        "$value": "0.875rem"
+        "$value": "14px"
       },
       "md": {
-        "$value": "1rem"
+        "$value": "16px"
       },
       "lg": {
-        "$value": "1.25rem"
+        "$value": "20px"
       },
       "xl": {
-        "$value": "1.375rem"
+        "$value": "22px"
       },
       "2xl": {
-        "$value": "1.75rem"
+        "$value": "28px"
       },
       "body": {
         "small": {
@@ -136,26 +136,26 @@
         "$value": "{font.size.2xl}"
       },
       "$type": "dimension",
-      "$description": "Base scale xs to 2xl (12, 14, 16, 20, 22, 28px) in rem, so text follows the browser text size. Components use the named sizes: body, heading.level, display."
+      "$description": "Base scale xs to 2xl, written in px. The CSS gets rem counted from the 14px root of the page, so 1rem is 14px. Components use the named sizes: body, heading.level, display."
     },
     "lineHeight": {
       "xs": {
-        "$value": "1rem"
+        "$value": "16px"
       },
       "sm": {
-        "$value": "1.25rem"
+        "$value": "20px"
       },
       "md": {
-        "$value": "1.5rem"
+        "$value": "24px"
       },
       "lg": {
-        "$value": "1.75rem"
+        "$value": "28px"
       },
       "xl": {
-        "$value": "1.75rem"
+        "$value": "28px"
       },
       "2xl": {
-        "$value": "2.25rem"
+        "$value": "36px"
       },
       "body": {
         "small": {
@@ -194,10 +194,14 @@
         "$value": "{font.lineHeight.2xl}"
       },
       "$type": "dimension",
-      "$description": "One line height per font size, each a multiple of 4px (16, 20, 24, 28, 28, 36px)."
+      "$description": "One line height per font size, each a multiple of 4px. Written in px, rem in the CSS, like the font sizes."
     },
     "weight": {
       "$type": "fontWeight",
+      "medium": {
+        "$value": 450,
+        "$description": "Button text."
+      },
       "semiBold": {
         "$value": 600
       },
@@ -226,6 +230,18 @@
     },
     "collapsiblePanelMaxHeight": {
       "$value": "360px"
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "z-index of parts that float above the page.",
+    "popover": {
+      "$value": 2000,
+      "$description": "Above the page header (1000), below modals (8000)."
+    },
+    "tooltip": {
+      "$value": 9000,
+      "$description": "Above everything else."
     }
   }
 }
