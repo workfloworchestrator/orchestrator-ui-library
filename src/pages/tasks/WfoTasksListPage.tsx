@@ -19,6 +19,7 @@ import { PATH_TASKS } from '@/components';
 import { ProcessListItem, WfoProcessesList, WfoTitleWithWebsocketBadge } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoBulkProcessActions } from '@/components/WfoProcessList/WfoBulkProcessActions';
+import type { WfoBulkProcessAction } from '@/components/WfoProcessList/useBulkProcessAction';
 import {
   WfoStructuredSearchTableBulkEditConfiguration,
   WfoStructuredSearchTableColumnConfig,
@@ -30,10 +31,9 @@ import { WfoRefresh } from '@/icons';
 import { getTasksListTabTypeFromString } from '@/pages/tasks/getTasksListTabTypeFromString';
 import { WfoTasksListTabType, defaultTasksListTabs } from '@/pages/tasks/tabConfig';
 import { useRetryAllProcessesMutation } from '@/rtk/endpoints/processDetail';
-import { ProcessBulkAction } from '@/types';
 
-const bulkProcessActionsPerTab: Record<WfoTasksListTabType, ProcessBulkAction[]> = {
-  [WfoTasksListTabType.ACTIVE]: ['resume', 'abort', 'delete', 'note'],
+const bulkProcessActionsPerTab: Record<WfoTasksListTabType, WfoBulkProcessAction[]> = {
+  [WfoTasksListTabType.ACTIVE]: ['retry', 'abort', 'delete', 'note'],
   [WfoTasksListTabType.COMPLETED]: ['delete', 'note'],
 };
 
@@ -92,6 +92,7 @@ export const WfoTasksListPage = () => {
     renderActions: ({ selectedRows, clearSelection }) => (
       <WfoBulkProcessActions
         actions={bulkProcessActionsPerTab[selectedTasksListTab]}
+        translationNamespace="tasks.bulkActions"
         selectedProcesses={selectedRows}
         onActionDone={clearSelection}
       />
