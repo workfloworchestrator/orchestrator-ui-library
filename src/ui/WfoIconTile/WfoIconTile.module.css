@@ -6,7 +6,8 @@
   width: var(--wfo-size-icon-tile);
   height: var(--wfo-size-icon-tile);
   border-radius: var(--wfo-radius-small);
-  color: var(--wfo-color-background-default);
+  /* White icon, like the EUI tiles. The warning tile sets its own: it is light in dark mode. */
+  color: var(--wfo-color-status-on-icon);
 }
 
 .info {
@@ -15,6 +16,7 @@
 
 .warning {
   background-color: var(--wfo-color-status-warning-icon);
+  color: var(--wfo-color-status-warning-on-icon);
 }
 
 .danger {
