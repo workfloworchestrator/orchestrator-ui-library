@@ -12,7 +12,7 @@
         "$value": "#516381"
       },
       "link": {
-        "$value": "#1750BA"
+        "$value": "#01689B"
       }
     },
     "border": {
@@ -47,9 +47,12 @@
       "$value": "#0B64DD"
     },
     "status": {
+      "onIcon": {
+        "$value": "#FFFFFF"
+      },
       "info": {
         "icon": {
-          "$value": "#0B64DD"
+          "$value": "#0077C8"
         },
         "surface": {
           "$value": "#CEE0F8"
@@ -59,13 +62,16 @@
         "icon": {
           "$value": "#966B0C"
         },
+        "onIcon": {
+          "$value": "#FFFFFF"
+        },
         "surface": {
           "$value": "#FDF3D8"
         }
       },
       "danger": {
         "icon": {
-          "$value": "#C61E25"
+          "$value": "#BD271F"
         },
         "surface": {
           "$value": "#F4D2D3"
@@ -73,7 +79,7 @@
       },
       "success": {
         "icon": {
-          "$value": "#008A5E"
+          "$value": "#008939"
         },
         "surface": {
           "$value": "#CCE8DF"

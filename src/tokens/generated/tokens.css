@@ -62,7 +62,7 @@
   --wfo-color-text-default: #384861;
   --wfo-color-text-heading: #111c2c;
   --wfo-color-text-subdued: #516381;
-  --wfo-color-text-link: #1750ba;
+  --wfo-color-text-link: #01689b;
   --wfo-color-border-default: #cad3e2;
   --wfo-color-background-default: #ffffff;
   --wfo-color-background-subdued: #f6f9fc;
@@ -74,13 +74,15 @@
   --wfo-color-action-danger-background-hover: #a8191f;
   --wfo-color-action-danger-text: #ffffff;
   --wfo-color-focus: #0b64dd;
-  --wfo-color-status-info-icon: #0b64dd;
+  --wfo-color-status-on-icon: #ffffff;
+  --wfo-color-status-info-icon: #0077c8;
   --wfo-color-status-info-surface: #cee0f8;
   --wfo-color-status-warning-icon: #966b0c;
+  --wfo-color-status-warning-on-icon: #ffffff;
   --wfo-color-status-warning-surface: #fdf3d8;
-  --wfo-color-status-danger-icon: #c61e25;
+  --wfo-color-status-danger-icon: #bd271f;
   --wfo-color-status-danger-surface: #f4d2d3;
-  --wfo-color-status-success-icon: #008a5e;
+  --wfo-color-status-success-icon: #008939;
   --wfo-color-status-success-surface: #cce8df;
   --wfo-shadow-lifted: 0 12px 28px rgba(17, 28, 44, 0.22);
 }
@@ -90,7 +92,7 @@
     --wfo-color-text-default: #b4c1d5;
     --wfo-color-text-heading: #e3e8f2;
     --wfo-color-text-subdued: #98a8c3;
-    --wfo-color-text-link: #61a2ff;
+    --wfo-color-text-link: #58a7dc;
     --wfo-color-border-default: #485975;
     --wfo-color-background-default: #111c2c;
     --wfo-color-background-subdued: #0b1628;
@@ -102,13 +104,15 @@
     --wfo-color-action-danger-background-hover: #f8948e;
     --wfo-color-action-danger-text: #0b1628;
     --wfo-color-focus: #61a2ff;
-    --wfo-color-status-info-icon: #61a2ff;
+    --wfo-color-status-on-icon: #ffffff;
+    --wfo-color-status-info-icon: #0077c8;
     --wfo-color-status-info-surface: #223959;
     --wfo-color-status-warning-icon: #fcd883;
+    --wfo-color-status-warning-on-icon: #111c2c;
     --wfo-color-status-warning-surface: #4a3a12;
-    --wfo-color-status-danger-icon: #f6726a;
+    --wfo-color-status-danger-icon: #ff4f46;
     --wfo-color-status-danger-surface: #562825;
-    --wfo-color-status-success-icon: #24c292;
+    --wfo-color-status-success-icon: #13b054;
     --wfo-color-status-success-surface: #0d4433;
     --wfo-shadow-lifted: 0 12px 28px rgba(0, 0, 0, 0.6);
   }
@@ -118,7 +122,7 @@
   --wfo-color-text-default: #b4c1d5;
   --wfo-color-text-heading: #e3e8f2;
   --wfo-color-text-subdued: #98a8c3;
-  --wfo-color-text-link: #61a2ff;
+  --wfo-color-text-link: #58a7dc;
   --wfo-color-border-default: #485975;
   --wfo-color-background-default: #111c2c;
   --wfo-color-background-subdued: #0b1628;
@@ -130,13 +134,15 @@
   --wfo-color-action-danger-background-hover: #f8948e;
   --wfo-color-action-danger-text: #0b1628;
   --wfo-color-focus: #61a2ff;
-  --wfo-color-status-info-icon: #61a2ff;
+  --wfo-color-status-on-icon: #ffffff;
+  --wfo-color-status-info-icon: #0077c8;
   --wfo-color-status-info-surface: #223959;
   --wfo-color-status-warning-icon: #fcd883;
+  --wfo-color-status-warning-on-icon: #111c2c;
   --wfo-color-status-warning-surface: #4a3a12;
-  --wfo-color-status-danger-icon: #f6726a;
+  --wfo-color-status-danger-icon: #ff4f46;
   --wfo-color-status-danger-surface: #562825;
-  --wfo-color-status-success-icon: #24c292;
+  --wfo-color-status-success-icon: #13b054;
   --wfo-color-status-success-surface: #0d4433;
   --wfo-shadow-lifted: 0 12px 28px rgba(0, 0, 0, 0.6);
 }
