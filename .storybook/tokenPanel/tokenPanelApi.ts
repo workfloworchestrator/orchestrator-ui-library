@@ -1,6 +1,12 @@
 // Shared by the token panel (Storybook manager), the story preview and the dev server middleware (Node).
 export const TOKEN_PANEL_ADDON_ID = 'wfo/design-tokens';
 export const TOKEN_PANEL_API = '/__wfo-tokens';
+/**
+ * Every save sends this header. Another website cannot send a custom header to localhost without CORS permission,
+ * so it cannot make the dev server write files.
+ */
+export const SAVE_HEADER = 'x-wfo-panel';
+export const SAVE_HEADERS = { [SAVE_HEADER]: '1' };
 /** Channel event: manager -> preview. Payload: CSS variable name -> draft value. */
 export const TOKEN_PREVIEW_EVENT = 'wfo/design-tokens/preview';
 export const TOKEN_FILES = ['base.json', 'color.light.json', 'color.dark.json'] as const;
