@@ -7,6 +7,10 @@ import type { Decorator, Preview } from '@storybook/nextjs-vite';
 import messages from '../src/messages/en-GB.json';
 import '../src/tokens/generated/tokens.css';
 import './preview.css';
+import { connectTokenPanel } from './tokenPanel/tokenPanelPreview';
+
+// Shows the unsaved values of the "Design tokens" panel and tells it which tokens the story uses.
+connectTokenPanel();
 
 // Storybook shows the design system only: tokens, src/ui and the parts built from it. No EUI.
 const withDesignSystem: Decorator = (Story, { globals }) => {
