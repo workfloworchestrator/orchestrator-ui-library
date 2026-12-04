@@ -70,8 +70,15 @@ export type SearchParams = {
   };
 };
 
+export type WfoBulkEditActionsProps<T extends object> = {
+  selectedRows: T[];
+  clearSelection: () => void;
+};
+
 export type WfoStructuredSearchTableBulkEditConfiguration<T extends object> = {
   uniqueRowId: keyof T;
+  // Actions on the selected rows, rendered next to the select all button
+  renderActions?: (bulkEditActionsProps: WfoBulkEditActionsProps<T>) => React.ReactNode;
 };
 
 export type WfoStructuredSearchTableProps<T extends object> = Omit<
@@ -277,6 +284,11 @@ export const WfoStructuredSearchTable = <T extends object>({
     handleSearch({ ruleGroup: columnFilter.ruleGroup });
   };
 
+  const bulkEditActions = bulkEditConfiguration?.renderActions?.({
+    selectedRows: bulkEdit.selectedRows,
+    clearSelection: bulkEdit.handleClearSelection,
+  });
+
   return (
     // Modals opened from a row's "..." menu stay open while the rows refresh
     <WfoMenuModalHost>
@@ -338,7 +350,7 @@ export const WfoStructuredSearchTable = <T extends object>({
 
       {error && !isFilterBuilderVisible && <WfoErrorWithMessage error={error} />}
 
-      {bulkEdit.isBulkEditMode && <WfoBulkEditToolbar bulkEdit={bulkEdit} />}
+      {bulkEdit.isBulkEditMode && <WfoBulkEditToolbar bulkEdit={bulkEdit} actions={bulkEditActions} />}
 
       <EuiSpacer size="m" />
 
