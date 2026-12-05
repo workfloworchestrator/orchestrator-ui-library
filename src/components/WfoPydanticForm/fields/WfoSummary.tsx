@@ -11,7 +11,7 @@ import {
 import { EuiFlexItem, EuiFormRow, EuiText } from '@elastic/eui';
 
 import { useWithOrchestratorTheme } from '@/hooks';
-import { snakeToHuman } from '@/utils';
+import { sanitizeHtml, snakeToHuman } from '@/utils';
 
 import { getCommonFormFieldStyles, summaryFieldStyles } from './styles';
 import { getNestedSummaryLabel } from './wfoPydanticFormUtils';
@@ -68,7 +68,7 @@ export const WfoSummary: PydanticFormElement = ({ pydanticFormField }) => {
       {labels && <td className={`label`}>{translateSummaryField(getNestedSummaryLabel(labels, index))}</td>}
       <td className={`value`}>
         {typeof row === 'string' && row.includes('<!doctype html>') ?
-          <div className="emailMessage" dangerouslySetInnerHTML={{ __html: row }}></div>
+          <div className="emailMessage" dangerouslySetInnerHTML={{ __html: sanitizeHtml(row) }}></div>
         : row}
       </td>
       {extraColumnsData
