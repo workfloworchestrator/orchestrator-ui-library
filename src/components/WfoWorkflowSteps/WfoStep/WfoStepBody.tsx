@@ -6,6 +6,7 @@ import { WfoJsonCodeBlock, WfoMonacoCodeBlock, WfoTableCodeBlock } from '@/compo
 import { useWithOrchestratorTheme } from '@/hooks';
 import type { EmailState, FormUserPermissions, InputForm, Step, StepState } from '@/types';
 import { StepStatus } from '@/types';
+import { sanitizeHtml } from '@/utils';
 
 import { getWorkflowStepsStyles } from '../styles';
 import { CodeView } from './WfoCodeViewSelector';
@@ -70,7 +71,7 @@ export const WfoStepBody = ({
         <h4>Subject</h4>
         <p>{value.subject}</p>
         <h4>Message</h4>
-        <div className="emailMessage" dangerouslySetInnerHTML={{ __html: value.message }}></div>
+        <div className="emailMessage" dangerouslySetInnerHTML={{ __html: sanitizeHtml(value.message) }}></div>
       </EuiText>
     );
   };
