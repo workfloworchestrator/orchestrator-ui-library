@@ -262,15 +262,6 @@ export const WfoSubscriptionsListPage = () => {
       label: t('tag'),
       width: '100px',
     },
-    customerFullname: {
-      columnType: ColumnType.DATA,
-      label: t('customerFullname'),
-    },
-    customerShortcode: {
-      columnType: ColumnType.DATA,
-      label: t('customerShortcode'),
-      width: '150px',
-    },
     startDate: {
       columnType: ColumnType.DATA,
       label: t('startDate'),
