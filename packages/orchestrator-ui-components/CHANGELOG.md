@@ -1,5 +1,11 @@
 # @orchestrator-ui/orchestrator-ui-components
 
+## 9.0.3
+
+### Patch Changes
+
+- ded0873: Don't include customerFullname and customerShortcode columns in the subscription list table
+
 ## 9.0.2
 
 ### Patch Changes
