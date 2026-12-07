@@ -1,28 +1,18 @@
-import React, { ComponentType, FC, useMemo } from 'react';
+import React, { FC, useMemo } from 'react';
 
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 
-import type { WfoChatColors, WfoChatProps } from '@orchestrator-ui/orchestrator-agent-chat';
+import type { WfoChatAction, WfoChatColors, WfoChatProps } from '@orchestrator-ui/orchestrator-agent-chat';
 
 import { useGetOrchestratorConfig, useOrchestratorTheme, useWfoSession } from '@/hooks';
 import type { WfoComputedTheme } from '@/theme';
 
-import { WfoAgentAsk, useWfoAgentPageState } from './WfoAgentPageContext';
-
-/** A chip above the chat's input: a click sends `text` into the chat on screen. */
-type WfoAgentAction = { id: string; label: string; text: string };
-
-// TODO: drop once the dependency resolves to @orchestrator-ui/orchestrator-agent-chat 0.2.3, whose WfoChatProps
-// has `ask` and `actions` (WfoChatAsk, WfoChatAction). 0.2.2 types lack them and ignores them at runtime.
-type WfoChatPropsWithAsk = WfoChatProps & { ask?: WfoAgentAsk; actions?: WfoAgentAction[] };
+import { useWfoAgentPageState } from './WfoAgentPageContext';
 
 // The popup keeps its thread in session storage and renders in a shadow root: client only.
-const WfoChat = dynamic<WfoChatPropsWithAsk>(
-  () =>
-    import('@orchestrator-ui/orchestrator-agent-chat').then(
-      (module) => module.WfoChat as ComponentType<WfoChatPropsWithAsk>,
-    ),
+const WfoChat = dynamic<WfoChatProps>(
+  () => import('@orchestrator-ui/orchestrator-agent-chat').then((module) => module.WfoChat),
   { ssr: false },
 );
 
@@ -68,7 +58,7 @@ export const WfoAgentChat: FC = () => {
   const hasContext = context.length > 0;
   const hasForm = hasContext && !!page?.form;
 
-  const actions = useMemo<WfoAgentAction[] | undefined>(() => {
+  const actions = useMemo<WfoChatAction[] | undefined>(() => {
     if (!hasContext) return undefined;
     return [
       { id: 'askAboutPage', label: t('askAboutPageChip'), text: t('askAboutPage') },

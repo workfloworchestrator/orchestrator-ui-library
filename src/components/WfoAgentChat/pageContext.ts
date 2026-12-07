@@ -80,9 +80,9 @@ const MAX_TOTAL_ITEMS = 1_000_000_000;
 
 class InvalidPage extends Error {}
 
-const check = (condition: boolean): void => {
+function check(condition: boolean): asserts condition {
   if (!condition) throw new InvalidPage();
-};
+}
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -90,24 +90,24 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 /** An object with only the given keys (an `undefined` value counts as absent). */
 const checkObject = (value: unknown, keys: readonly string[]): Record<string, unknown> => {
   check(isObject(value));
-  const record = value as Record<string, unknown>;
-  check(Object.keys(record).every((key) => keys.includes(key) || record[key] === undefined));
-  return record;
+  check(Object.keys(value).every((key) => keys.includes(key) || value[key] === undefined));
+  return value;
 };
 
 const checkOneOf = <T extends string>(value: unknown, allowed: readonly T[]): T => {
-  check(typeof value === 'string' && (allowed as readonly string[]).includes(value));
-  return value as T;
+  const match = allowed.find((candidate) => candidate === value);
+  check(match !== undefined);
+  return match;
 };
 
 const checkUuid = (value: unknown): string => {
   check(typeof value === 'string' && UUID_PATTERN.test(value));
-  return (value as string).toLowerCase();
+  return value.toLowerCase();
 };
 
 const checkInteger = (value: unknown, min: number, max: number): number => {
   check(typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max);
-  return value as number;
+  return value;
 };
 
 const optional = <T>(value: unknown, validate: (value: unknown) => T): T | undefined =>
@@ -120,10 +120,10 @@ const toFocus = (value: unknown): WfoAgentFocus => {
 
 const toVisible = (value: unknown): WfoAgentVisible[] => {
   check(Array.isArray(value));
-  const visible = (value as unknown[]).map((item) => {
-    const entry = checkObject(item, ['kind', 'ids']);
-    check(Array.isArray(entry.ids) && (entry.ids as unknown[]).length <= WFO_PAGE_MAX_IDS_PER_KIND);
-    return { kind: checkOneOf(entry.kind, wfoAgentEntityKinds), ids: (entry.ids as unknown[]).map(checkUuid) };
+  const visible = value.map((item: unknown) => {
+    const { kind, ids } = checkObject(item, ['kind', 'ids']);
+    check(Array.isArray(ids) && ids.length <= WFO_PAGE_MAX_IDS_PER_KIND);
+    return { kind: checkOneOf(kind, wfoAgentEntityKinds), ids: ids.map(checkUuid) };
   });
   check(new Set(visible.map(({ kind }) => kind)).size === visible.length);
   check(visible.reduce((total, { ids }) => total + ids.length, 0) <= WFO_PAGE_MAX_IDS_TOTAL);
@@ -134,7 +134,7 @@ const toForm = (value: unknown): WfoAgentForm => {
   const form = checkObject(value, ['workflow', 'subscriptionId']);
   check(typeof form.workflow === 'string' && WORKFLOW_NAME_PATTERN.test(form.workflow));
   const subscriptionId = optional(form.subscriptionId, checkUuid);
-  return { workflow: form.workflow as string, ...(subscriptionId && { subscriptionId }) };
+  return { workflow: form.workflow, ...(subscriptionId && { subscriptionId }) };
 };
 
 const toWireValue = (value: unknown): Record<string, unknown> => {
@@ -185,8 +185,9 @@ export type WfoAgentListPageInput = {
   page: WfoAgentPageKind;
   activeTab?: WfoAgentTab;
   /**
-   * The rows on screen, per kind and in display order; `undefined` until they have loaded (or on an error). Cut to
-   * the first 100 per kind and 200 in total.
+   * The rows on screen in display order, grouped by kind and capped at 100 per kind and 200 in total.
+   * With RTK Query, wait for `currentData` because `data` can still hold rows from the previous query.
+   * Leave this undefined while waiting for the current results or when the query fails.
    */
   visible?: WfoAgentVisible[];
   filtered?: boolean;

@@ -12,19 +12,14 @@ import React, {
 
 import { useTranslations } from 'next-intl';
 
-import type { AgentContext } from '@orchestrator-ui/orchestrator-agent-chat';
+import type { AgentContext, WfoChatAsk } from '@orchestrator-ui/orchestrator-agent-chat';
 
 import { useGetOrchestratorConfig } from '@/hooks';
 
 import { WfoAgentPage, toWfoPageContext } from './pageContext';
 
 /** A question the page asks the agent: the chat opens and sends `text` once per `id`. */
-export type WfoAgentAsk = {
-  id: string;
-  text: string;
-  newChat?: boolean;
-  context?: AgentContext[];
-};
+export type WfoAgentAsk = WfoChatAsk;
 
 /** The questions a page can ask: each a translation in the `agent` namespace, never text built from page data. */
 export type WfoAgentAskKey = 'askAboutPage' | 'fillForm';

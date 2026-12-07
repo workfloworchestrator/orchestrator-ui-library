@@ -408,8 +408,6 @@ export const WfoProcessesList = ({
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The processes on screen, in display order: the rows the table gets. Only from `currentData`, the result for the
-  // current tab and page: while another tab or page loads, `data` still holds the previous rows.
   useWfoAgentPage(
     agentPage
       && buildWfoAgentListPage({
