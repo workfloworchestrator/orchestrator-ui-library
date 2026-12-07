@@ -56,12 +56,7 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
       return getTableConfig<T>(taskColumns as (keyof T)[]);
     }
     case ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY: {
-      const activeProcessColumns: (keyof ProcessListItem)[] = [
-        'productName',
-        'assignee',
-        'processId',
-        'startedAt',
-      ];
+      const activeProcessColumns: (keyof ProcessListItem)[] = ['productName', 'assignee', 'processId', 'startedAt'];
       return getTableConfig<T>(activeProcessColumns as (keyof T)[]);
     }
     case COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY: {
@@ -75,12 +70,7 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
       return getTableConfig<T>(completedProcessColumns as (keyof T)[]);
     }
     case ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY: {
-      const activeTasksColumns: (keyof ProcessListItem)[] = [
-        'assignee',
-        'workflowTarget',
-        'productName',
-        'processId',
-      ];
+      const activeTasksColumns: (keyof ProcessListItem)[] = ['assignee', 'workflowTarget', 'productName', 'processId'];
       return getTableConfig<T>(activeTasksColumns as (keyof T)[]);
     }
     case COMPLETED_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY: {
