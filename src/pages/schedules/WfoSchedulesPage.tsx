@@ -71,7 +71,7 @@ type ScheduledTaskListItem = ScheduledTaskDefinition & {
 
 const SCHEDULE_ID_SEARCH_PATH = 'schedule.schedule_id';
 
-// A schedule made through the API has a UUID; a schedule only in code (an APScheduler job) does not, so its task goes
+// Code-defined schedules lack a schedule UUID. Share their workflow UUID when available.
 const getVisibleSchedules = (schedules: Pick<ScheduledTaskListItem, 'id' | 'workflowId'>[]): WfoAgentVisible[] => {
   const scheduleIds = schedules.filter(({ id }) => isWfoAgentUuid(id)).map(({ id }) => id);
   const workflowIds = schedules

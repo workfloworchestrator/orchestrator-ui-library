@@ -14,10 +14,10 @@ import {
   WfoProcessStatusBadge,
   WfoWorkflowTargetBadge,
 } from '@/components';
-import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
-import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
 import { WfoAgentTab, buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
+import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
+import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import {
   TableColumnKeys,
   WfoFirstPartUUID,
