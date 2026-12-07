@@ -58,7 +58,6 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
     case ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY: {
       const activeProcessColumns: (keyof ProcessListItem)[] = [
         'productName',
-        'customer',
         'assignee',
         'processId',
         'startedAt',
@@ -69,7 +68,6 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
       const completedProcessColumns: (keyof ProcessListItem)[] = [
         'lastStep',
         'productName',
-        'customer',
         'assignee',
         'processId',
         'startedAt',
@@ -81,7 +79,6 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
         'assignee',
         'workflowTarget',
         'productName',
-        'customer',
         'processId',
       ];
       return getTableConfig<T>(activeTasksColumns as (keyof T)[]);
@@ -91,13 +88,12 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
         'assignee',
         'workflowTarget',
         'productName',
-        'customer',
         'processId',
       ];
       return getTableConfig<T>(completedTasksColumns as (keyof T)[]);
     }
     case SUBSCRIPTIONS_TABLE_LOCAL_STORAGE_KEY: {
-      const subscriptionColumns: (keyof SubscriptionListItem)[] = ['productName', 'customerFullname', 'metadata'];
+      const subscriptionColumns: (keyof SubscriptionListItem)[] = ['productName', 'metadata'];
       return getTableConfig<T>(subscriptionColumns as (keyof T)[]);
     }
     default:
