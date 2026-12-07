@@ -45,8 +45,7 @@ jest.mock('@/hooks', () => ({
 jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 jest.mock('next/router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 jest.mock('./WfoProcessListActions', () => ({
-  WfoProcessListActions: () => null,
-  useIsProcessRetryAllowed: () => () => false,
+  WfoProcessListRowActions: () => null,
 }));
 // The table shows the rows it gets, in their order
 jest.mock('@/components/WfoTable/WfoAdvancedTable', () => ({

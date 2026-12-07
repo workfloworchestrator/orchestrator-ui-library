@@ -50,7 +50,7 @@ const TASK_NAME_FIELD: keyof ScheduledTaskDefinition = 'name';
 
 type ScheduledTasksDefinitionExportItem = ScheduledTaskDefinition;
 
-// A schedule made through the API has a UUID; a schedule only in code (an APScheduler job) does not, so its task goes
+// Code-defined schedules lack a schedule UUID. Share their workflow UUID when available.
 const getVisibleSchedules = (schedules: ScheduledTaskDefinition[]): WfoAgentVisible[] => {
   const scheduleIds = schedules.filter(({ id }) => isWfoAgentUuid(id)).map(({ id }) => id);
   const workflowIds = schedules
