@@ -177,7 +177,6 @@ export const WfoSchedulesPage = () => {
 
   const { totalItems, sortFields, filterFields } = data?.pageInfo ?? {};
 
-  // Only from `currentData`: while another page loads, `data` still holds the previous rows
   useWfoAgentPage(
     buildWfoAgentListPage({
       page: 'metadata',
