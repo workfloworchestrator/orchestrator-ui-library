@@ -1,5 +1,6 @@
 export enum PolicyResource {
   NAVIGATION_METADATA = '/orchestrator/metadata/',
+  NAVIGATION_SCHEDULES = '/orchestrator/schedules/',
   NAVIGATION_SETTINGS = '/orchestrator/settings/',
   NAVIGATION_SUBSCRIPTIONS = '/orchestrator/subscriptions/',
   NAVIGATION_TASKS = '/orchestrator/tasks/',
