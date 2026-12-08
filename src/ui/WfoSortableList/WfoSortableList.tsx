@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useId, useState, useSyncExternalStore } from 'react';
+import React, { FC, ReactNode, useId, useState } from 'react';
 
 import {
   DndContext,
@@ -12,6 +12,7 @@ import {
 import type { Announcements, DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import styles from './WfoSortableList.module.css';
 import { moveSortableItem } from './moveSortableItem';
 import { closestVisibleCenter, visibleRectSortingStrategy } from './skipHiddenItems';
@@ -40,23 +41,6 @@ export type WfoSortableListProps = {
   /** Any layout, for example a `WfoGrid`, with one `WfoSortableItem` per id. */
   children: ReactNode;
 };
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-const getReducedMotionQuery = () =>
-  typeof window !== 'undefined' && typeof window.matchMedia === 'function' ?
-    window.matchMedia(REDUCED_MOTION_QUERY)
-  : null;
-const subscribeToReducedMotion = (onChange: () => void) => {
-  const reducedMotionQuery = getReducedMotionQuery();
-  reducedMotionQuery?.addEventListener('change', onChange);
-  return () => reducedMotionQuery?.removeEventListener('change', onChange);
-};
-const usePrefersReducedMotion = () =>
-  useSyncExternalStore(
-    subscribeToReducedMotion,
-    () => getReducedMotionQuery()?.matches ?? false,
-    () => false,
-  );
 
 const toDndAnnouncements = (announcements: WfoSortableListAnnouncements): Announcements => ({
   onDragStart: ({ active }) => announcements.onPickUp(String(active.id)),

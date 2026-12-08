@@ -6,14 +6,13 @@ import React, {
   RefObject,
   isValidElement,
   useCallback,
-  useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
 
 import { joinClassNames } from '@/utils/joinClassNames';
 
+import { useIsomorphicLayoutEffect } from '../hooks/useIsomorphicLayoutEffect';
 import { WfoSpace, toSpaceValue } from '../space';
 import styles from './WfoGrid.module.css';
 
@@ -31,9 +30,6 @@ export type WfoGridProps = {
   /** Space between rows and columns, as a space token. */
   gap?: WfoSpace;
 };
-
-// Measure before the browser paints, so the columns do not jump. On the server there is nothing to measure.
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /** The column min width when the token is missing. Keep it the same as --wfo-size-grid-column-min-width. */
 const FALLBACK_COLUMN_MIN_WIDTH = 320;
