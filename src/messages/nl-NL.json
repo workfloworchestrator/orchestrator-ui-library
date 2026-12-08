@@ -34,6 +34,8 @@
     "selectAll": "Selecteer alles",
     "selectRow": "Selecteer rij",
     "showAllColumnsInDetailView": "Toon alle kolommen in detailweergave",
+    "viewDetails": "Details bekijken",
+    "rowActions": "Rij-acties",
     "tableSettings": "Tabel instellingen",
     "totalRecords": "{total} records",
     "unauthorizedPage": "Niet geautoriseerd om deze pagina te bekijken",
@@ -79,7 +81,6 @@
     "metadataProductblocks": "Product blocks",
     "metadataProducts": "Products",
     "metadataResourceTypes": "Resource types",
-    "metadataScheduledTasks": "Schedules",
     "metadataTasks": "Taken",
     "metadataWorkflows": "Workflows",
     "minimumOrchestratorCoreVersion": "Minimale versie van orchestrator-core",
@@ -88,6 +89,7 @@
     "processStatusBadge": "{count, plural, one {# {type}} other {# {type}s}}",
     "resetToDefault": "Reset naar standaard",
     "savePreferences": "Voorkeuren opslaan",
+    "schedules": "Schedules",
     "settings": "Settings",
     "start": "Start",
     "subscriptions": "Subscriptions",
@@ -126,23 +128,14 @@
     "resourceTypes": {
       "description": "Resource type beschrijving",
       "resourceId": "ID",
+      "score": "Betrouwbaarheid",
       "type": "Resource type",
       "usedInProductBlocks": "Gebruikt in product blocks"
-    },
-    "scheduledTasks": {
-      "addSchedule": "Plan een taak",
-      "ariaLabelDeleteButton": "Schedule verwijderen",
-      "deleteConfirmationQuestion": "Bevestig de verwijdering van het schedule",
-      "nextRuntime": "Volgende uitvoer",
-      "schedule": "Schedule",
-      "task": "Taak",
-      "taskDescription": "Taak beschrijving"
     },
     "tabs": {
       "productBlocks": "Product blocks",
       "products": "Producten",
       "resourceTypes": "Resource types",
-      "scheduledTasks": "Schedules",
       "tasks": "Taken",
       "workflows": "Workflows"
     },
@@ -188,6 +181,7 @@
       "openWorkflowTaskInfo": "open workflow-/taakinformatie op een nieuw tabblad",
       "product": "Product",
       "relatedSubscriptions": "Gerelateerde subscriptions",
+      "subscription": "Subscription",
       "retry": "Probeer opnieuw",
       "retryTaskQuestion": "Weet je zeker dat je de {workflowName} taak opnieuw wilt proberen?",
       "retryWorkflowQuestion": "Weet je zeker dat je de {workflowName} workflow opnieuw wilt proberen?",
@@ -355,6 +349,17 @@
         "vlansInUseError": "VLAN range {vlans} is al in gebruik door geslecteerde service port"
       }
     }
+  },
+  "schedules": {
+    "addSchedule": "Plan een taak",
+    "ariaLabelDeleteButton": "Schedule verwijderen",
+    "deleteConfirmationQuestion": "Bevestig de verwijdering van het schedule",
+    "deleteSchedule": "Schedule verwijderen",
+    "nextRuntime": "Volgende uitvoer",
+    "schedule": "Schedule",
+    "task": "Taak",
+    "taskDescription": "Taak beschrijving",
+    "title": "Schedules"
   },
   "search": {
     "page": {

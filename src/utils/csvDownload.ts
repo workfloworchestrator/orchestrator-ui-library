@@ -6,15 +6,23 @@ import { GraphQLPageInfo, PaginatedSearchResults, ToastTypes } from '@/types';
 import { toObjectWithSerializedValues } from './toObjectWithSerializedValues';
 import { toObjectWithSortedKeys } from './toObjectWithSortedKeys';
 
+const FORMULA_PREFIX = /^[=+\-@\t\r]/;
+const PLAIN_NUMBER = /^[+-]?\d+(\.\d+)?$/;
+
+// Spreadsheets evaluate a cell that starts with one of FORMULA_PREFIX as a formula, also when it is quoted.
+// A leading quote makes them show it as text. Quotes in a value are doubled so it stays in its own cell.
+const toCsvValue = (value: unknown): string => {
+  if (value === null) {
+    return '';
+  }
+  const text = String(value);
+  const safeText = FORMULA_PREFIX.test(text) && !PLAIN_NUMBER.test(text) ? `'${text}` : text;
+  return `"${safeText.replace(/"/g, '""')}"`;
+};
+
 function toCsvFileContent<T extends object>(data: T[]): string {
   const headers = Object.keys(data[0]).join(';');
-  const rows = data.map((row) =>
-    Object.values(row)
-      .map((value) => (value === null ? '' : `"${value}"`))
-      .join(';')
-      .split('\n')
-      .join(' '),
-  );
+  const rows = data.map((row) => Object.values(row).map(toCsvValue).join(';').split('\n').join(' '));
   return [headers, ...rows].join('\n');
 }
 

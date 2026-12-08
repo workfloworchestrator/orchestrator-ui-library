@@ -1,5 +1,58 @@
 # @orchestrator-ui/orchestrator-ui-components
 
+## 12.3.0
+
+### Minor Changes
+
+- bf21119: Dependency updates and export fixes.
+  
+  - The `next` peer dependency is now `^16.4.5`.
+  - `dompurify` (`^3.5.1`) is now a dependency, `zod` is raised to `^4.6.7` and `undici` (via pydantic-forms) is set to `^8.12.2`.
+  - Confirmation mails in workflow steps and html documents in form summaries are rendered through the new `sanitizeHtml()` util.
+  - CSV exports: quotes inside a value are doubled, and a value that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading `'`, so a spreadsheet shows it as text. Plain numbers such as `-5` are left as they are.
+
+## 12.2.0
+
+### Minor Changes
+
+- 694584d: One `...` menu per table row, for a compact table with a consistent look.
+  
+  - New `WfoMenu`, `WfoMenuItem` and `WfoMenuSeparator`. They follow the Base UI Menu (`Menu.Root`, `Menu.Item`, `Menu.Separator`) with EUI inside, so a move to Base UI only changes these components. `useWfoMenu()` lets an item close the menu or open a modal. Tables wrap their rows in `WfoMenuModalHost`, so that modal stays open while the rows refresh. `WfoMenuItem` takes an icon component and gives every icon the same size and color.
+  - `WfoAdvancedTable` and `WfoStructuredSearchTable`: the expand icon column is replaced by a `...` column. "View details" is the first item. The new optional `renderRowActions(row)` prop adds the page's own menu items after it.
+  - Workflows and tasks lists: `WfoProcessListRowActions` shows `WfoProcessRetryMenuItem` and `WfoProcessDeltaMenuItem`. The delta opens in a modal instead of a popover. The tasks list no longer shows an empty `...` column.
+  - Subscriptions list: the subscription actions are a section below a separator in the row menu. Inside a `WfoMenu`, `WfoSubscriptionActions` renders only its compact items, and the menu stays open after a validate or reconcile starts so the item shows the running process.
+  - Scheduled tasks: "Delete" is a menu item. A failed delete shows its error toast once, instead of on every render. Metadata tasks: "Schedule task" is a menu item, the last column is gone.
+  - Deprecated, still exported but no longer used in the library: `WfoProcessListActions` and `WfoViewDetailsButton`.
+- 12299e0: Refactor the metadata resource types page to use the GraphQL `resourceTypes` search instead of the old query, in the structured search table.
+  
+  - The page gets the search bar, filter builder, retriever selection and pagination, with the search in the URL.
+  - New `getResourceTypeListSearch` endpoint (`useGetResourceTypeListSearchQuery`). The old `getResourceTypes` endpoint is kept.
+- 6bef1b4: Refactor the metadata workflows and tasks pages to use the GraphQL `workflows` search instead of the old query, in the structured search table.
+  
+  - The pages get the search bar, filter builder, retriever selection and pagination, with the search in the URL. Only visible columns are requested, and a score column shows during a query or filter.
+  - New `getWorkflowListSearch` endpoint (`useGetWorkflowListSearchQuery`), shared by both pages through the new `WfoWorkflowDefinitionsList`. The product tags and scheduled columns are not searchable, so they cannot be sorted or filtered.
+  - The old `getWorkflows` and `getTasks` endpoints are kept. The `workflowListObjectMapper` and `taskListObjectMapper` are removed.
+  - The row details modal loads the full workflow or task when it opens, so columns that are hidden in the table, such as the product tags, are filled.
+
+### Patch Changes
+
+- a113d9e: 295 Fixes for the new (beta) workflow layouts:
+  
+  - Start workflow: a modify or terminate workflow shows which subscription it changes (product, customer, link to the subscription) under the title.
+  - Start workflow: a summary page counts as the last page, so the step list shows no "Next steps" placeholder there.
+  - Start workflow: while the next page loads, a skeleton in the shape of a step shows instead of "Loading...", so the panel keeps its size.
+  - Start workflow: on the first load the known parts show at once ("Step 1", step 1 as the current step in the step list); the workflow title, subscription line, step title and fields show a skeleton of their size until they load, so nothing moves.
+  - Process detail: the websocket badge, the information link and the status badge each keep their own space (they overlapped, most visibly when the websocket is disconnected).
+  - Process detail (new layout): the shadows of the step cards no longer show next to and below the sticky header while you scroll (the header is wider than the content and has space at its bottom). A timeline click now scrolls the step to just below the header.
+  - Process detail (new layout): sticky lines of the code viewer in an open step no longer show over the sticky header.
+  - Both pages (new layout): the open user guide has a border on all sides; its right side was open above and below the tab.
+  - Both pages: the collapsed user guide is no longer cut off at the top when you scroll to the bottom of the page.
+- 6b23f18: Fix console warning
+- 63bf9a0: Fix closing confirmation dialogs with the close icon or Escape key.
+- 2652fb1: Remove searchPath customer_name and customer_abbreviation
+  
+  - Add an optional `getTableColumnConfig` callback to `WfoSubscriptionsListPage` so apps can customize column configuration while preserving the defaults.
+
 ## 12.1.0
 
 ### Minor Changes

@@ -16,7 +16,7 @@ import { parseRuleGroupToFilters } from '@/components/WfoSubscriptionsList/subsc
 import { useDebouncedCallback, useFieldsPathInfo } from '@/hooks';
 import { useGetEnvironmentVariablesQuery } from '@/rtk/endpoints/settings';
 import { type GraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
-import { EntityKind, OPERATOR_MAP, QueryOperator, ResultColumToPropertyMap } from '@/types';
+import { EntityKind, OPERATOR_MAP, QueryOperator, ResultColumToPropertyMap, SearchOperator } from '@/types';
 import { stripQuotes } from '@/utils/strings';
 
 export const FILTER_CHANGE_DEBOUNCE_DELAY = 1000;
@@ -234,18 +234,18 @@ export const useBuildColumnFilter = <T>(
 // has_component/not_has_component ride on notNull/null: they survive the CEL round trip
 // (`field != null` / `field == null`) and formatQuery(elasticsearch) turns them into
 // exists / must_not-exists, which the backend translates to component-presence filters.
-export const SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP: Record<string, QueryOperator> = {
-  eq: QueryOperator.EQUALS,
-  neq: QueryOperator.NOT_EQUALS,
-  lt: QueryOperator.LESS_THAN,
-  lte: QueryOperator.LESS_THAN_OR_EQUAL,
-  gt: QueryOperator.GREATER_THAN,
-  gte: QueryOperator.GREATER_THAN_OR_EQUAL,
-  between: QueryOperator.BETWEEN,
-  like: QueryOperator.CONTAINS,
-  not_regexp: QueryOperator.DOES_NOT_CONTAIN,
-  has_component: QueryOperator.IS_NOT_NULL,
-  not_has_component: QueryOperator.IS_NULL,
+export const SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP: Record<SearchOperator, QueryOperator> = {
+  [SearchOperator.EQUALS]: QueryOperator.EQUALS,
+  [SearchOperator.NOT_EQUALS]: QueryOperator.NOT_EQUALS,
+  [SearchOperator.LESS_THAN]: QueryOperator.LESS_THAN,
+  [SearchOperator.LESS_THAN_OR_EQUAL]: QueryOperator.LESS_THAN_OR_EQUAL,
+  [SearchOperator.GREATER_THAN]: QueryOperator.GREATER_THAN,
+  [SearchOperator.GREATER_THAN_OR_EQUAL]: QueryOperator.GREATER_THAN_OR_EQUAL,
+  [SearchOperator.BETWEEN]: QueryOperator.BETWEEN,
+  [SearchOperator.LIKE]: QueryOperator.CONTAINS,
+  [SearchOperator.NOT_REGEXP]: QueryOperator.DOES_NOT_CONTAIN,
+  [SearchOperator.HAS_COMPONENT]: QueryOperator.IS_NOT_NULL,
+  [SearchOperator.NOT_HAS_COMPONENT]: QueryOperator.IS_NULL,
 };
 
 // Operators without a value; marking them unary makes react-querybuilder's Rule hide the value editor.
@@ -273,18 +273,20 @@ export const hasNestedRuleWithEmptyValue = (ruleGroup?: RuleGroupType): boolean 
     return 'rules' in rule ? hasNestedRuleWithEmptyValue(rule) : isEmptyValue(rule);
   });
 
-export const operatorsToRQBOperatorOptionsMapper = (operators?: string[]): FullOperator[] => {
-  return (operators ?? []).map((operator) => {
-    const { symbol, description } = OPERATOR_MAP[operator] || { symbol: operator, description: operator };
-    const rqbOperator = SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP[operator] ?? operator;
-    return {
-      name: rqbOperator,
-      label: `${symbol} ${description}`,
-      value: rqbOperator,
-      ...(RQB_UNARY_OPERATORS.includes(rqbOperator) && { arity: 'unary' }),
-    };
-  });
+const toOperatorOption = (operator: string): FullOperator => {
+  const searchedOperator = operator as SearchOperator;
+  const { symbol, description } = OPERATOR_MAP[searchedOperator] ?? { symbol: operator, description: operator };
+  const rqbOperator = SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP[searchedOperator] ?? operator;
+  return {
+    name: rqbOperator,
+    label: `${symbol} ${description}`,
+    value: rqbOperator,
+    ...(RQB_UNARY_OPERATORS.includes(rqbOperator) && { arity: 'unary' }),
+  };
 };
+
+export const operatorsToRQBOperatorOptionsMapper = (operators?: string[]): FullOperator[] =>
+  (operators ?? []).map(toOperatorOption);
 
 export const onAddGroupHandler = (ruleGroup: RuleGroupType): RuleGroupType => {
   const [firstRule] = ruleGroup.rules;
