@@ -7,7 +7,8 @@ import { useTranslations } from 'next-intl';
 import type { EuiComboBoxOptionOption } from '@elastic/eui';
 import { EuiComboBox, EuiLoadingSpinner, EuiText } from '@elastic/eui';
 
-import { usePathAutocomplete } from '@/hooks';
+import { getWfoStructuredSearchTableStyles } from '@/components/WfoTable/WfoStructuredSearchTable/styles';
+import { usePathAutocomplete, useWithOrchestratorTheme } from '@/hooks';
 import { PathInfo, WfoQueryBuilderContext } from '@/types';
 
 // react-querybuilder applies the `.rule` class to the rule container and `.rule-value` to
@@ -46,16 +47,24 @@ export const WfoFieldSelector: FC<WfoFieldSelectorProps> = ({ handleOnChange, di
   const optionsRef = useRef<EuiComboBoxOptionOption<string>[]>([]);
   const handleFieldSelectionRef = useRef<(selected: EuiComboBoxOptionOption<string>[]) => void>(() => {});
   const t = useTranslations('search.page');
+  const { fieldSelectorPathIndentStyles } = useWithOrchestratorTheme(getWfoStructuredSearchTableStyles);
   const getOption = (path: string) => ({
     value: path,
     label: path,
   });
 
+  // Indent full paths beneath their leaf. Use `prepend` to preserve EUI's default
+  // option rendering, including match highlighting and truncation.
+  const getAutocompleteOption = (path: string): EuiComboBoxOptionOption<string> =>
+    path.includes('.') ?
+      { ...getOption(path), prepend: <span css={fieldSelectorPathIndentStyles} data-test-subj="pathIndent" /> }
+    : getOption(path);
+
   const isSelectablePath = (path: string) => useAdvancedNestedSearch || !path.includes('.');
 
   const getOptionsFromPathInfo = (pathInfos: PathInfo[]): EuiComboBoxOptionOption<string>[] =>
     pathInfos.flatMap((pathInfo) =>
-      [pathInfo.path, ...(pathInfo.availablePaths ?? [])].filter(isSelectablePath).map(getOption),
+      [pathInfo.path, ...(pathInfo.availablePaths ?? [])].filter(isSelectablePath).map(getAutocompleteOption),
     );
 
   const trimmedSearchTerm = searchTerm.trim();
