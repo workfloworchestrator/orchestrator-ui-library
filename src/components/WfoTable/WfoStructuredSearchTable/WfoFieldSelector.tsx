@@ -72,26 +72,31 @@ export const WfoFieldSelector: FC<WfoFieldSelectorProps> = ({ handleOnChange, di
   const autocompletePrefix = trimmedSearchTerm || (hasFocus ? selectedField : '');
   const { paths, loading: isLoading, error: errorMessage } = usePathAutocomplete(autocompletePrefix, entityKind);
 
+  const normalizedSearchTerm = trimmedSearchTerm.toLowerCase();
+  const matchesSearchTerm = (option: EuiComboBoxOptionOption<string>) =>
+    option.label.toLowerCase().includes(normalizedSearchTerm);
+
+  // The combobox is `async`: the backend decides which paths match, so EUI does not drop results
+  // that do not contain the typed text. Only while a lookup is pending (debounce or request) does the
+  // hook still return the previous lookup's paths; those are narrowed to the typed text so stale
+  // results do not linger, as EUI's own filter did before.
   const autocompleteOptions = getOptionsFromPathInfo(paths);
+  const listedAutocompleteOptions = isLoading ? autocompleteOptions.filter(matchesSearchTerm) : autocompleteOptions;
 
   const startTypingHintOption: EuiComboBoxOptionOption<string> = {
     label: t('startTypingToLoadOptions'),
     disabled: true,
   };
-  const options: EuiComboBoxOptionOption<string>[] = autocompletePrefix ? autocompleteOptions : [startTypingHintOption];
+  const options: EuiComboBoxOptionOption<string>[] =
+    autocompletePrefix ? listedAutocompleteOptions : [startTypingHintOption];
 
   const renderHintOption = (option: EuiComboBoxOptionOption<string>) => (
     <EuiText size="xs" color="default">
       {option.label}
     </EuiText>
   );
-  const normalizedSearchTerm = trimmedSearchTerm.toLowerCase();
   const hasListedOptions =
-    autocompletePrefix !== ''
-    && options.some(
-      (option) =>
-        !option.disabled && option.value !== selectedField && option.label.toLowerCase().includes(normalizedSearchTerm),
-    );
+    autocompletePrefix !== '' && options.some((option) => !option.disabled && option.value !== selectedField);
   const showLoadingState = isLoading && !hasListedOptions;
   const showFieldSpinner = isLoading && hasListedOptions;
   const fieldIconsContainer = useMemo(
@@ -165,6 +170,7 @@ export const WfoFieldSelector: FC<WfoFieldSelectorProps> = ({ handleOnChange, di
         && createPortal(<EuiLoadingSpinner size="m" aria-label={t('loadingOptions')} />, fieldIconsContainer)}
       <EuiComboBox
         placeholder={t('searchFieldsPlaceholder')}
+        async
         options={options}
         renderOption={autocompletePrefix ? undefined : renderHintOption}
         fullWidth={true}

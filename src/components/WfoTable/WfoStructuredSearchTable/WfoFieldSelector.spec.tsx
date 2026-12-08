@@ -120,6 +120,17 @@ describe('WfoFieldSelector', () => {
     expect(document.querySelector('.euiFormControlLayoutIcons [role="progressbar"]')).toBeInTheDocument();
   });
 
+  it('lists every loaded path, also those that do not contain the typed text', () => {
+    jest
+      .mocked(usePathAutocomplete)
+      .mockImplementation(() => ({ paths: [SAPS_PATH_INFO], loading: false, error: null }));
+    renderFieldSelector();
+
+    typeSearchTerm('sps');
+
+    expect(listedOptions()).toEqual(['saps', 'saps.port']);
+  });
+
   it('looks up the typed term and lists the returned paths', () => {
     renderFieldSelector();
 
