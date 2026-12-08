@@ -15,6 +15,7 @@ import { WfoFieldSelector } from './WfoFieldSelector';
 
 jest.mock('@/hooks', () => ({
   usePathAutocomplete: jest.fn(),
+  useWithOrchestratorTheme: () => ({}),
 }));
 
 jest.mock('next-intl', () => ({
@@ -126,6 +127,17 @@ describe('WfoFieldSelector', () => {
 
     expect(requestedPrefixes()).toContain('sa');
     expect(listedOptions()).toEqual(['saps', 'saps.port']);
+  });
+
+  it('indents the full paths below their leaf', () => {
+    renderFieldSelector();
+
+    typeSearchTerm('sa');
+
+    expect(
+      screen.getByRole('option', { name: 'saps.port' }).querySelector('[data-test-subj="pathIndent"]'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'saps' }).querySelector('[data-test-subj="pathIndent"]')).toBeNull();
   });
 
   it('selects a listed path and reports its operators and path info', () => {

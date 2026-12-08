@@ -196,6 +196,11 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     padding: theme.base / 2,
   });
 
+  const fieldSelectorPathIndentStyles = css({
+    display: 'inline-block',
+    width: theme.base,
+  });
+
   const expandingRowFieldStyles = css({
     display: 'flex',
     padding: `${theme.base / 8}px ${theme.base / 4}px`,
@@ -232,5 +237,6 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     optionsMenuSectionTitleStyles,
     optionsMenuCheckboxStyles,
     nextPageButtonStyle,
+    fieldSelectorPathIndentStyles,
   };
 };
