@@ -38,7 +38,6 @@ export const WfoTableHeaderCell: FC<WfoTableHeaderCellProps> = ({
 
   const isSortable = !!onSetSortOrder;
   const isFilterable = !!onSearch;
-  const fieldNameClass = fieldName.replace('.', '_');
 
   const smallContextMenuPopoverId = useGeneratedHtmlId({
     prefix: 'smallContextMenuPopover',
@@ -67,7 +66,6 @@ export const WfoTableHeaderCell: FC<WfoTableHeaderCellProps> = ({
       <EuiPopover
         className={HEADER_CELL_TITLE_BUTTON_CLASS}
         css={getTitleButtonStyle(sortOrder)}
-        initialFocus={`.euiPanel .euiFieldSearch.${fieldNameClass}`}
         id={smallContextMenuPopoverId}
         button={<WfoHeaderCellContentButton />}
         isOpen={isPopoverOpen}
@@ -78,7 +76,7 @@ export const WfoTableHeaderCell: FC<WfoTableHeaderCellProps> = ({
         <WfoPopoverHeader />
         <EuiHorizontalRule margin="none" />
         <WfoPopoverContent
-          fieldName={fieldNameClass}
+          fieldName={fieldName}
           onSearch={onSearch}
           closePopover={closePopover}
           isToggleFilter={isToggleFilter}
