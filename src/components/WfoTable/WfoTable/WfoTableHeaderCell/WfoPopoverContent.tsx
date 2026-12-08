@@ -1,4 +1,4 @@
-import React, { FC, useRef } from 'react';
+import React, { FC, useEffect, useRef } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -25,6 +25,10 @@ export const WfoPopoverContent: FC<WfoPopoverContentProps> = ({
   const t = useTranslations('common');
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, [inputRef]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,7 +79,6 @@ export const WfoPopoverContent: FC<WfoPopoverContentProps> = ({
       <EuiForm component="form" onSubmit={handleSubmit}>
         <EuiFormRow>
           <EuiFieldSearch
-            className={fieldName}
             placeholder={t('search')}
             inputRef={(input) => {
               inputRef.current = input;

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { WfoPopoverContent } from './WfoPopoverContent';
 
@@ -19,6 +19,12 @@ describe('WfoPopoverContent', () => {
 
     expect(screen.getByPlaceholderText('search')).toBeInTheDocument();
     expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+  });
+
+  it('focuses the search field on mount', async () => {
+    render(<WfoPopoverContent fieldName="description" onSearch={jest.fn()} closePopover={jest.fn()} />);
+
+    await waitFor(() => expect(screen.getByPlaceholderText('search')).toHaveFocus());
   });
 
   it('submits the typed search text', () => {
