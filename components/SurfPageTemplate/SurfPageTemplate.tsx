@@ -10,9 +10,9 @@ import {
     PATH_METADATA_PRODUCTS,
     PATH_METADATA_PRODUCT_BLOCKS,
     PATH_METADATA_RESOURCE_TYPES,
-    PATH_METADATA_SCHEDULED_TASKS,
     PATH_METADATA_TASKS,
     PATH_METADATA_WORKFLOWS,
+    PATH_SCHEDULES,
     PATH_SETTINGS,
     PATH_START,
     PATH_SUBSCRIPTIONS,
@@ -48,6 +48,7 @@ const urlPolicyMap = new Map<string, PolicyResourceSurf>([
     [PATH_NMS, PolicyResourceSurf.NMS],
     [PATH_LIR_PREFIXES, PolicyResourceSurf.LIR_PREFIXES],
     [PATH_TASKS, PolicyResourceSurf.TASKS],
+    [PATH_SCHEDULES, PolicyResourceSurf.SCHEDULES],
     [PATH_WORKFLOWS, PolicyResourceSurf.WORKFLOWS],
     [PATH_SUBSCRIPTIONS, PolicyResourceSurf.SUBSCRIPTIONS],
     [PATH_SETTINGS, PolicyResourceSurf.SETTINGS],
@@ -100,6 +101,20 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                     path={PATH_TASKS}
                     translationString="tasks"
                     isSelected={router.pathname.startsWith(PATH_TASKS)}
+                    isSubItem={true}
+                />
+            ),
+        },
+        {
+            name: t('schedules'),
+            isSelected: router.pathname.startsWith(PATH_SCHEDULES),
+            id: 'schedules',
+            href: PATH_SCHEDULES,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_SCHEDULES}
+                    translationString="schedules"
+                    isSelected={router.pathname.startsWith(PATH_SCHEDULES)}
                     isSubItem={true}
                 />
             ),
@@ -196,24 +211,6 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                             path={PATH_METADATA_TASKS}
                             translationString="metadataTasks"
                             isSelected={router.pathname === PATH_METADATA_TASKS}
-                            isSubItem={true}
-                        />
-                    ),
-                },
-                {
-                    name: t('metadataScheduledTasks'),
-                    id: 'metadata-scheduled-tasks',
-                    isSelected:
-                        router.pathname === PATH_METADATA_SCHEDULED_TASKS,
-                    href: PATH_METADATA_SCHEDULED_TASKS,
-                    renderItem: () => (
-                        <WfoMenuItemLink
-                            path={PATH_METADATA_SCHEDULED_TASKS}
-                            translationString="metadataScheduledTasks"
-                            isSelected={
-                                router.pathname ===
-                                PATH_METADATA_SCHEDULED_TASKS
-                            }
                             isSubItem={true}
                         />
                     ),
@@ -384,6 +381,7 @@ export const SurfPageTemplate: FC<WfoPageTemplateProps> = (props) => {
                                 PATH_SUBSCRIPTIONS,
                                 PATH_WORKFLOWS,
                                 PATH_TASKS,
+                                PATH_SCHEDULES,
                                 PATH_METADATA,
                                 PATH_SETTINGS,
                             ].some((path) => router.pathname.startsWith(path))}
