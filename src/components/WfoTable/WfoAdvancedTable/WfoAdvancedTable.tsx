@@ -20,6 +20,7 @@ import {
   getTableSettingsColumns,
   setTableConfigToLocalStorage,
 } from '@/components';
+import { WfoAskAgentButton } from '@/components/WfoAgentChat/WfoAskAgentButton';
 import { getRowDetailData } from '@/components/WfoTable/WfoAdvancedTable/getRowDetailData';
 import { useOrchestratorTheme } from '@/hooks';
 import { WfoGraphqlError } from '@/rtk';
@@ -45,6 +46,8 @@ export type WfoAdvancedTableProps<T extends object> = Omit<WfoTableProps<T>, 'co
   extraButtons?: React.ReactNode;
   // Items for the row's "..." menu (WfoMenuItem, WfoMenuSeparator), after "View details"
   renderRowActions?: (row: T) => React.ReactNode;
+  /** Shows the "ask the agent" button next to the search field: for a page's main list, not a table in a detail tab. */
+  showAskAgent?: boolean;
 };
 
 export const WfoAdvancedTable = <T extends object>({
@@ -61,6 +64,7 @@ export const WfoAdvancedTable = <T extends object>({
   disableSearch = false,
   extraButtons,
   renderRowActions,
+  showAskAgent = false,
   ...tableProps
 }: WfoAdvancedTableProps<T>) => {
   const { theme } = useOrchestratorTheme();
@@ -121,6 +125,7 @@ export const WfoAdvancedTable = <T extends object>({
         <EuiFlexItem>
           {!disableSearch && <WfoSearchField queryString={queryString} onUpdateQueryString={onUpdateQueryString} />}
         </EuiFlexItem>
+        {showAskAgent && <WfoAskAgentButton isFlexItem />}
         <EuiButton onClick={() => setShowSettingsModal(true)}>{t('editColumns')}</EuiButton>
         {onExportData && (
           <EuiButton isLoading={exportDataIsLoading} onClick={() => onExportData()}>

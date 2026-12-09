@@ -17,6 +17,8 @@ import {
   WfoScheduledTasksBadgesContainer,
   WfoWorkflowTargetBadge,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
@@ -305,7 +307,7 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
     includeProducts: !hiddenColumns.includes('productTags'),
   };
 
-  const { data, error, isFetching } = useGetWorkflowListSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching } = useGetWorkflowListSearchQuery(searchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -327,6 +329,20 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible:
+        currentData && !isSearchBlocked && !error ?
+          [{ kind: 'WORKFLOW', ids: items.map(({ workflowId }) => workflowId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   // The old export: the search export has no paths for the product tags.
   // The collection query can only apply the text search, so a committed filter is not applied to its rows.
@@ -357,6 +373,7 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
     <WfoMetadataPageLayout>
       <WfoStructuredSearchTable<ListItem>
         entityKind={EntityKind.WORKFLOW}
+        showAskAgent
         detailModalTitle={isTask ? 'Details - Task' : 'Details - Workflow'}
         renderRowDetails={renderRowDetails}
         renderRowActions={

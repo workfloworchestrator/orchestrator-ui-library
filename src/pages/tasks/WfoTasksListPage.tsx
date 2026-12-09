@@ -135,6 +135,7 @@ export const WfoTasksListPage = () => {
         dataDisplayParams={dataDisplayParams}
         setDataDisplayParam={setDataDisplayParam}
         alwaysOnFilters={alwaysOnFilters}
+        agentPage={{ page: 'tasks', activeTab: selectedTasksListTab }}
       />
     </>
   );

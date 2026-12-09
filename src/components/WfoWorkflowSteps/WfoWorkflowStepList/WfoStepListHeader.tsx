@@ -17,6 +17,7 @@ import {
   EuiTitle,
 } from '@elastic/eui';
 
+import { WfoAskAgentButton } from '@/components/WfoAgentChat/WfoAskAgentButton';
 import { useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
 import { WfoCode, WfoEyeFill } from '@/icons';
 import { StepDetailLevel } from '@/types';
@@ -141,6 +142,7 @@ export const WfoStepListHeader: FC<WfoStepListHeaderProps> = ({
         >
           {showDelta ? t('hideDelta') : t('showDelta')}
         </SecondaryButton>
+        <WfoAskAgentButton size="s" isQuiet={isCompact} />
         <EuiPopover button={viewOptionButton} isOpen={isViewOptionOpen} closePopover={closeViewOption} display="block">
           <div>
             <EuiForm component="form">

@@ -22,6 +22,8 @@ import {
   getQueryStringHandler,
 } from '@/components';
 import { PATH_SCHEDULES_NEW } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { WfoAgentVisible, buildWfoAgentListPage, isWfoAgentUuid } from '@/components/WfoAgentChat/pageContext';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoAdvancedTable } from '@/components/WfoTable/WfoAdvancedTable';
 import { WfoAdvancedTableColumnConfig } from '@/components/WfoTable/WfoAdvancedTable/types';
@@ -47,6 +49,18 @@ import { csvDownloadHandler, getCsvFileNameWithDate } from '@/utils/csvDownload'
 const TASK_NAME_FIELD: keyof ScheduledTaskDefinition = 'name';
 
 type ScheduledTasksDefinitionExportItem = ScheduledTaskDefinition;
+
+// Code-defined schedules lack a schedule UUID. Share their workflow UUID when available.
+const getVisibleSchedules = (schedules: ScheduledTaskDefinition[]): WfoAgentVisible[] => {
+  const scheduleIds = schedules.filter(({ id }) => isWfoAgentUuid(id)).map(({ id }) => id);
+  const workflowIds = schedules
+    .filter(({ id, workflowId }) => !isWfoAgentUuid(id) && isWfoAgentUuid(workflowId))
+    .map(({ workflowId }) => workflowId);
+  return [
+    { kind: 'SCHEDULE', ids: scheduleIds },
+    ...(workflowIds.length > 0 ? [{ kind: 'WORKFLOW' as const, ids: [...new Set(workflowIds)] }] : []),
+  ];
+};
 
 const WfoWorkflowNameById = ({ workflowId }: { workflowId: string }) => {
   const { workflowName } = useGetWorkflowNameById(workflowId);
@@ -157,11 +171,22 @@ export const WfoSchedulesPage = () => {
     sortBy: sortBy,
     query: queryString || undefined,
   };
-  const { data, isFetching, error } = useGetScheduledTasksQuery(graphqlQueryVariables);
+  const { data, currentData, isFetching, error } = useGetScheduledTasksQuery(graphqlQueryVariables);
   const [getSchedulesTrigger, { isFetching: isFetchingCsv }] = useLazyGetScheduledTasksQuery();
   const getSchedulesForExport = () => getSchedulesTrigger(getQueryVariablesForExport(graphqlQueryVariables)).unwrap();
 
   const { totalItems, sortFields, filterFields } = data?.pageInfo ?? {};
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible: currentData && !error ? getVisibleSchedules(currentData.schedules) : undefined,
+      filtered: !!queryString,
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   const pagination: Pagination = {
     pageSize: pageSize,
@@ -208,6 +233,7 @@ export const WfoSchedulesPage = () => {
         )}
         exportDataIsLoading={isFetchingCsv}
         disableSearch={true}
+        showAskAgent
         extraButtons={
           <EuiButton
             onClick={() => {

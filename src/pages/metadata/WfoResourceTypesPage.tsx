@@ -11,6 +11,8 @@ import {
   WfoProductBlockBadge,
 } from '@/components';
 import type { StoredTableConfig } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
@@ -232,7 +234,7 @@ export const WfoResourceTypesPage = () => {
     filters: buildFilters(committedQueryString, committedRuleGroup),
     cursor,
   });
-  const { data, error, isFetching } = useGetResourceTypeListSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching } = useGetResourceTypeListSearchQuery(searchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -257,6 +259,20 @@ export const WfoResourceTypesPage = () => {
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible:
+        currentData && !isSearchBlocked && !error ?
+          [{ kind: 'RESOURCE_TYPE', ids: resourceTypeListItems.map(({ resourceTypeId }) => resourceTypeId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   // The old export: the search export has no paths for the nested productBlocks list.
   // The collection query can only apply the text search, so a committed filter is not applied to its rows.
@@ -288,6 +304,7 @@ export const WfoResourceTypesPage = () => {
     <WfoMetadataPageLayout>
       <WfoStructuredSearchTable<ResourceTypeListItem>
         entityKind={EntityKind.RESOURCE_TYPE}
+        showAskAgent
         detailModalTitle="Details - Resource type"
         renderRowDetails={renderRowDetails}
         data={resourceTypeListItems}

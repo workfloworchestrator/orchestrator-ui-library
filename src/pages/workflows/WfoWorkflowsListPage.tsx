@@ -88,6 +88,7 @@ export const WfoWorkflowsListPage = () => {
         localStorageKey={localStorageKey}
         dataDisplayParams={dataDisplayParams}
         setDataDisplayParam={setDataDisplayParam}
+        agentPage={{ page: 'workflows', activeTab: selectedWorkflowsListTab }}
       />
     </>
   );

@@ -14,6 +14,8 @@ import {
   getPageIndexChangeHandler,
   getPageSizeChangeHandler,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { WfoAgentTab, buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import {
   DEFAULT_PAGE_SIZES,
   TableColumnKeys,
@@ -83,6 +85,11 @@ export type WfoProcessesListProps = {
   overrideDefaultTableColumns?: (
     defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem>,
   ) => WfoAdvancedTableColumnConfig<ProcessListItem>;
+  /**
+   * The list is the page's main list: it tells the agent which processes are on screen and shows the "ask the agent"
+   * button. `activeTab` is the tab as the page resolved it.
+   */
+  agentPage?: { page: 'workflows' | 'tasks'; activeTab?: WfoAgentTab };
 };
 
 export const WfoProcessesList = ({
@@ -92,6 +99,7 @@ export const WfoProcessesList = ({
   dataDisplayParams,
   overrideDefaultTableColumns,
   setDataDisplayParam,
+  agentPage,
 }: WfoProcessesListProps) => {
   const t = useTranslations('processes.index');
   const tError = useTranslations('errors');
@@ -107,13 +115,29 @@ export const WfoProcessesList = ({
     query: queryString || undefined,
   };
 
-  const { data, isFetching, error } = useGetProcessListQuery(processListQueryVars);
+  const { data, currentData, isFetching, error } = useGetProcessListQuery(processListQueryVars);
 
   const [getProcessListTrigger, { isFetching: isFetchingCsv }] = useLazyGetProcessListQuery();
 
   const { processes, pageInfo } = data || {};
 
   const processListItems = mapGraphQlProcessListResultToProcessListItems(processes || []);
+
+  useWfoAgentPage(
+    agentPage
+      && buildWfoAgentListPage({
+        ...agentPage,
+        visible:
+          currentData && !error ?
+            [{ kind: 'PROCESS', ids: processListItems.map(({ processId }) => processId) }]
+          : undefined,
+        filtered: !!queryString,
+        pageIndex,
+        pageSize,
+        totalItems: pageInfo?.totalItems,
+      }),
+  );
+
   const defaultTableColumns: WfoAdvancedTableColumnConfig<ProcessListItem> = {
     workflowName: {
       columnType: ColumnType.DATA,
@@ -269,6 +293,7 @@ export const WfoProcessesList = ({
       )}
       exportDataIsLoading={isFetchingCsv}
       renderRowActions={(processListItem) => <WfoProcessListRowActions processListItem={processListItem} />}
+      showAskAgent={!!agentPage}
     />
   );
 };
