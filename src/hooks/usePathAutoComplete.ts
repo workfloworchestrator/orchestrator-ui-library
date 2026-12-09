@@ -124,6 +124,7 @@ export const usePathAutocomplete = (prefix: string, entityType: EntityKind) => {
 };
 
 const MAX_PATH_LOOKUP_ATTEMPTS = 3;
+const PATH_LOOKUP_RETRY_BASE_DELAY_MS = 500;
 
 // Field paths never contain a newline, so it is a safe separator for a stable key of the fields.
 const FIELDS_KEY_SEPARATOR = '\n';
@@ -145,13 +146,17 @@ const isRetryablePathLookupError = (error: unknown) => {
  * selector, e.g. the fields of a query restored from the URL. Returns a map that gains
  * an entry per field once its lookup settles: the matching PathInfo, or null when the
  * backend does not know the path. Each field is looked up once. A failed lookup is only
- * retried when the error can be transient, and at most MAX_PATH_LOOKUP_ATTEMPTS times in total.
+ * retried when the error can be transient, after an exponential backoff, and at most
+ * MAX_PATH_LOOKUP_ATTEMPTS times in total.
  */
 export const useFieldsPathInfo = (fields: string[], entityType: EntityKind) => {
   const [fieldsPathInfo, setFieldsPathInfo] = useState<Map<string, PathInfo | null>>(new Map());
   const requestedFieldsRef = useRef<Set<string>>(new Set());
   const failedAttemptsRef = useRef<Map<string, number>>(new Map());
-  // Bumped after a failed lookup that may be retried, to run the lookup effect again.
+  // Identifies the current entity type, so a lookup started for a previous one can be ignored.
+  const generationRef = useRef(0);
+  const retryTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  // Bumped when a retry is due, to run the lookup effect again.
   const [retryCount, setRetryCount] = useState(0);
   const [fetchPaths] = useLazySearchPathsQuery();
   const { data: definitions, isError: definitionsFailed } = useSearchDefinitionsQuery();
@@ -168,34 +173,63 @@ export const useFieldsPathInfo = (fields: string[], entityType: EntityKind) => {
     requestedFieldsRef.current = new Set();
     failedAttemptsRef.current = new Map();
     setFieldsPathInfo(new Map());
+    const retryTimers = retryTimersRef.current;
+    return () => {
+      // Also runs on unmount: drop pending retries and ignore lookups that are still in flight.
+      generationRef.current += 1;
+      retryTimers.forEach(clearTimeout);
+      retryTimers.clear();
+    };
   }, [entityType]);
 
   useEffect(() => {
     if (!settledDefinitions) {
       return;
     }
-    const newFields = fieldsKey
-      .split(FIELDS_KEY_SEPARATOR)
-      .filter((field) => field && !requestedFieldsRef.current.has(field));
+    const generation = generationRef.current;
+    const newFields = new Set(fieldsKey.split(FIELDS_KEY_SEPARATOR));
     newFields.forEach((field) => {
+      if (!field || requestedFieldsRef.current.has(field)) {
+        return;
+      }
       requestedFieldsRef.current.add(field);
       fetchPaths({ q: field, entity_type: entityType }, true)
         .unwrap()
-        .then((pathData) => {
-          const pathInfos = mapPathAutocompleteResponseToPathInfos(pathData, settledDefinitions);
-          const match =
-            pathInfos.find((pathInfo) => pathInfo.path === field)
-            ?? pathInfos.find((pathInfo) => pathInfo.availablePaths?.includes(field));
-          setFieldsPathInfo((previous) => new Map(previous).set(field, match ?? null));
-        })
-        .catch((error) => {
-          const attempts = (failedAttemptsRef.current.get(field) ?? 0) + 1;
-          failedAttemptsRef.current.set(field, attempts);
-          if (attempts < MAX_PATH_LOOKUP_ATTEMPTS && isRetryablePathLookupError(error)) {
-            requestedFieldsRef.current.delete(field);
-            setRetryCount((count) => count + 1);
-          }
-        });
+        .then(
+          (pathData) => {
+            if (generation !== generationRef.current) {
+              return;
+            }
+            const pathInfos = mapPathAutocompleteResponseToPathInfos(pathData, settledDefinitions);
+            const match =
+              pathInfos.find((pathInfo) => pathInfo.path === field)
+              ?? pathInfos.find((pathInfo) => pathInfo.availablePaths?.includes(field));
+            setFieldsPathInfo((previous) => new Map(previous).set(field, match ?? null));
+          },
+          (error) => {
+            const attempts = (failedAttemptsRef.current.get(field) ?? 0) + 1;
+            if (
+              generation !== generationRef.current
+              || attempts >= MAX_PATH_LOOKUP_ATTEMPTS
+              || !isRetryablePathLookupError(error)
+            ) {
+              return;
+            }
+            failedAttemptsRef.current.set(field, attempts);
+            // The field stays in requestedFieldsRef until the retry is due, so rerenders don't refetch it.
+            const timer = setTimeout(
+              () => {
+                retryTimersRef.current.delete(timer);
+                requestedFieldsRef.current.delete(field);
+                setRetryCount((count) => count + 1);
+              },
+              PATH_LOOKUP_RETRY_BASE_DELAY_MS * 2 ** (attempts - 1),
+            );
+            retryTimersRef.current.add(timer);
+          },
+        )
+        // An error thrown while mapping the response is a bug, not a transient failure: don't retry it.
+        .catch((error) => console.error('Failed to process the path lookup of', field, error));
     });
   }, [fieldsKey, entityType, fetchPaths, settledDefinitions, retryCount]);
 
