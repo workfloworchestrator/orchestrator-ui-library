@@ -93,6 +93,20 @@ describe('WfoSummaryCard', () => {
     expect(chevron).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('does not toggle when the user selected text in the header, and toggles again after the selection is gone', () => {
+    renderCard({ defaultExpanded: false });
+    const chevron = screen.getByRole('button', { name: 'Details of Active workflows' });
+    const heading = screen.getByRole('heading', { level: 2 });
+
+    window.getSelection()?.selectAllChildren(heading);
+    fireEvent.click(heading);
+    expect(chevron).toHaveAttribute('aria-expanded', 'false');
+
+    window.getSelection()?.removeAllRanges();
+    fireEvent.click(heading);
+    expect(chevron).toHaveAttribute('aria-expanded', 'true');
+  });
+
   it('does not toggle when the title link is clicked', () => {
     renderCard({ button: { name: 'Show all', url: '/workflows' }, defaultExpanded: false });
 
