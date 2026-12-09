@@ -196,10 +196,10 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     padding: theme.base / 2,
   });
 
-  const fieldSelectorPathIndentStyles = css({
-    display: 'inline-block',
-    width: theme.base,
-  });
+  const fieldSelectorPathIndentStyles = (level = 1) =>
+    css({
+      paddingInlineStart: `${level * 1}rem`,
+    });
 
   const expandingRowFieldStyles = css({
     display: 'flex',
