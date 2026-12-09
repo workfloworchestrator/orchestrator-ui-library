@@ -152,5 +152,9 @@ const subscriptionListApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const { useGetSubscriptionListQuery, useLazyGetSubscriptionListQuery, useGetSubscriptionListSearchQuery } =
-  subscriptionListApi;
+export const {
+  useGetSubscriptionListQuery,
+  useLazyGetSubscriptionListQuery,
+  useGetSubscriptionListSearchQuery,
+  useLazyGetSubscriptionListSearchQuery,
+} = subscriptionListApi;

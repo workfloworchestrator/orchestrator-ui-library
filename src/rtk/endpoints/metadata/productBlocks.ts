@@ -170,8 +170,12 @@ const productBlocksApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const { useGetProductBlocksQuery, useLazyGetProductBlocksQuery, useGetProductBlockListSearchQuery } =
-  productBlocksApi;
+export const {
+  useGetProductBlocksQuery,
+  useLazyGetProductBlocksQuery,
+  useGetProductBlockListSearchQuery,
+  useLazyGetProductBlockListSearchQuery,
+} = productBlocksApi;
 
 const productBlocksRestApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({

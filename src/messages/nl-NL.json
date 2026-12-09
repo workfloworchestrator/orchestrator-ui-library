@@ -47,6 +47,7 @@
     "title": "Graag bevestigen"
   },
   "errors": {
+    "exportFailedTitle": "Export mislukt",
     "failedDeletingScheduledTask": "Fout bij het verwijderen de scheduled task",
     "invalidQueryParts": "De query bevat ongeldige onderdelen",
     "notAllResultsExported": "De huidige query resulteert in {totalResults} resultaten. Alleen de eerste {maximumExportedResults} resultaten worden geexporteerd",

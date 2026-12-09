@@ -52,6 +52,7 @@ export type WfoStructuredSearchTableDataColumnConfigItem<
   // only the visible columns; columns without a path (e.g. score) are not requested.
   searchPath?: string;
   clipboardText?: (cellValue: T[Property], row: T) => string;
+  renderCsv?: (cellValue: T[Property], row: T) => string;
 };
 export type WfoStructuredSearchTableDataColumnConfig<T extends object> = {
   [Property in keyof T]: WfoStructuredSearchTableDataColumnConfigItem<T, Property> | WfoTableControlColumnConfigItem<T>;

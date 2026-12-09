@@ -21,7 +21,7 @@ import {
   WfoStructuredSearchTableColumnConfig,
   useStructuredSearchState,
 } from '@/components/WfoTable';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   getSearchPathToPropertyMap,
   parseRuleGroupToFilters,
@@ -29,23 +29,19 @@ import {
 import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
-import { useGetResourceTypeListSearchQuery, useUpdateResourceTypeMutation } from '@/rtk';
-import type { ResourceTypeListSearchResponse } from '@/rtk/endpoints/metadata/resourceTypes';
-import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
-import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import {
-  BadgeType,
-  EntityKind,
-  MatchingField,
-  QueryCombinator,
-  QueryOperator,
-  ResourceTypeDefinition,
-  SortOrder,
-} from '@/types';
-import { getQueryUrl } from '@/utils';
+  useGetResourceTypeListSearchQuery,
+  useLazyGetResourceTypeListSearchQuery,
+  useUpdateResourceTypeMutation,
+} from '@/rtk';
+import type { ResourceTypeListSearchResponse } from '@/rtk/endpoints/metadata/resourceTypes';
+import { GraphqlSearchPayload, SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
+import { mapRtkErrorToWfoError } from '@/rtk/utils';
+import { BadgeType, EntityKind, MatchingField, QueryCombinator, QueryOperator, SortOrder } from '@/types';
+import type { ResourceTypeDefinition } from '@/types';
+import { getConcatenatedResult, getQueryUrl } from '@/utils';
 
 import { WfoMetadataPageLayout } from './WfoMetadataPageLayout';
-import { useResourceTypeListExport } from './resourceTypeListExport';
 
 // Only the visible columns are present in a hit
 export type ResourceTypeListItem = ResourceTypeDefinition & {
@@ -70,11 +66,11 @@ const buildFilters = (query: string, userRuleGroup?: RuleGroupType) => {
   return ruleGroup && parseRuleGroupToFilters(ruleGroup);
 };
 
+const ALWAYS_REQUESTED_PROPERTIES: (keyof ResourceTypeListItem)[] = ['resourceTypeId', 'resourceType'];
+
 // The matches of the implicit filter are not interesting to the user
 const removeImplicitMatches = (matchingFields: MatchingField[]) =>
   matchingFields.filter(({ path }) => path !== RESOURCE_TYPE_ID_SEARCH_PATH);
-
-const ALWAYS_REQUESTED_PROPERTIES: (keyof ResourceTypeListItem)[] = ['resourceTypeId', 'resourceType'];
 
 const getItemsFromGraphqlResponse = (
   data: ResourceTypeListSearchResponse,
@@ -216,6 +212,7 @@ export const WfoResourceTypesPage = () => {
       renderTooltip: (productBlocks) => {
         return productBlocks.map((productBlock) => <p key={productBlock.name}>- {productBlock.name}</p>);
       },
+      renderCsv: (productBlocks) => getConcatenatedResult(productBlocks, ['productBlockId', 'name']),
     },
   };
 
@@ -252,22 +249,27 @@ export const WfoResourceTypesPage = () => {
     sortableAndFilterableFieldNames,
   );
 
+  const hasImplicitStatusFilter = isEmptySearch(committedQueryString, committedRuleGroup);
+
   const resourceTypeListItems =
-    data && !isSearchBlocked ?
-      getItemsFromGraphqlResponse(data, isEmptySearch(committedQueryString, committedRuleGroup))
-    : [];
+    data && !isSearchBlocked ? getItemsFromGraphqlResponse(data, hasImplicitStatusFilter) : [];
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The old export: the search export has no paths for the nested productBlocks list.
-  // The collection query can only apply the text search, so a committed filter is not applied to its rows.
-  const { exportData, isExporting } = useResourceTypeListExport(
-    defaultTableColumns,
-    dataSorting,
-    pageSize,
-    committedQueryString,
-  );
+  const [getResourceTypeListSearchTrigger] = useLazyGetResourceTypeListSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<
+    ResourceTypeListItem,
+    GraphqlSearchPayload,
+    ResourceTypeListSearchResponse['searchEdges'][number]['node']
+  >({
+    searchPayload,
+    fetchPage: (payload) => getResourceTypeListSearchTrigger(payload).unwrap(),
+    mapResponse: (response) => getItemsFromGraphqlResponse(response, hasImplicitStatusFilter),
+    tableColumns: defaultTableColumns,
+    hiddenColumns,
+    fileName: 'ResourceTypes',
+  });
 
   const onShowNextPageFromCursor = () => {
     if (!isFetching) {

@@ -24,7 +24,7 @@ import {
   WfoStructuredSearchTableColumnConfig,
   useStructuredSearchState,
 } from '@/components/WfoTable';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
   buildRowDetailsSearchPayload,
@@ -34,8 +34,16 @@ import {
 import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
-import { useGetProductBlockListSearchQuery, useUpdateProductBlockMutation } from '@/rtk';
-import type { ProductBlockListSearchResponse } from '@/rtk/endpoints/metadata/productBlocks';
+import {
+  useGetProductBlockListSearchQuery,
+  useLazyGetProductBlockListSearchQuery,
+  useUpdateProductBlockMutation,
+} from '@/rtk';
+import type {
+  ProductBlockListSearchPayload,
+  ProductBlockListSearchResponse,
+  ProductBlockSearchNode,
+} from '@/rtk/endpoints/metadata/productBlocks';
 import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import {
@@ -48,10 +56,15 @@ import {
   ResultColumToPropertyMap,
   SortOrder,
 } from '@/types';
-import { getProductLifecycleStatus, getQueryUrl, parseDateToLocaleDateTimeString, parseIsoString } from '@/utils';
+import {
+  getConcatenatedResult,
+  getProductLifecycleStatus,
+  getQueryUrl,
+  parseDateToLocaleDateTimeString,
+  parseIsoString,
+} from '@/utils';
 
 import { WfoMetadataPageLayout } from './WfoMetadataPageLayout';
-import { useProductBlockListExport } from './productBlockListExport';
 
 // Only the visible columns are present in a hit
 export type ProductBlockListItem = ProductBlockDefinition & {
@@ -82,8 +95,6 @@ const removeImplicitStatusMatches = (matchingFields: MatchingField[]) =>
       || !Object.values(ProductLifecycleStatus).some((status) => status === text.toLowerCase()),
   );
 
-const ALWAYS_REQUESTED_PROPERTIES: (keyof ProductBlockListItem)[] = ['productBlockId', 'name'];
-
 const getItemsFromGraphqlResponse = (
   data: ProductBlockListSearchResponse,
   hasImplicitFilter: boolean,
@@ -99,6 +110,8 @@ const getItemsFromGraphqlResponse = (
         },
       }) as ProductBlockListItem,
   );
+
+const ALWAYS_REQUESTED_PROPERTIES: (keyof ProductBlockListItem)[] = ['productBlockId', 'name'];
 
 type WfoProductBlockRowDetailsProps = {
   row: ProductBlockListItem;
@@ -238,7 +251,7 @@ export const WfoProductBlocksPage = () => {
       label: t('dependingProductBlocks'),
       renderData: (dependsOn) => (
         <>
-          {dependsOn.map(({ name }, index) => (
+          {(dependsOn ?? []).map(({ name }, index) => (
             <WfoProductBlockBadge
               key={index}
               link={getQueryUrl(PATH_METADATA_PRODUCT_BLOCKS, `name:"${name}"`)}
@@ -250,8 +263,9 @@ export const WfoProductBlocksPage = () => {
         </>
       ),
       renderTooltip: (productBlocks) => {
-        return productBlocks.map((productBlock) => <p key={productBlock.name}>- {productBlock.name}</p>);
+        return (productBlocks ?? []).map((productBlock) => <p key={productBlock.name}>- {productBlock.name}</p>);
       },
+      renderCsv: (dependsOn) => getConcatenatedResult(dependsOn ?? [], ['name']),
     },
     resourceTypes: {
       columnType: ColumnType.DATA,
@@ -259,7 +273,7 @@ export const WfoProductBlocksPage = () => {
       width: '700px',
       renderData: (resourceTypes) => (
         <>
-          {resourceTypes.map(({ resourceType }, index) => (
+          {(resourceTypes ?? []).map(({ resourceType }, index) => (
             <WfoProductBlockBadge
               key={index}
               link={getQueryUrl(PATH_METADATA_RESOURCE_TYPES, `resourceType:"${resourceType}"`)}
@@ -272,7 +286,7 @@ export const WfoProductBlocksPage = () => {
       ),
       renderDetails: (resourceTypes) => (
         <EuiBadgeGroup gutterSize="s">
-          {resourceTypes.map(({ resourceType }, index) => (
+          {(resourceTypes ?? []).map(({ resourceType }, index) => (
             <WfoProductBlockBadge
               key={index}
               link={getQueryUrl(PATH_METADATA_RESOURCE_TYPES, `resourceType:"${resourceType}"`)}
@@ -284,10 +298,11 @@ export const WfoProductBlocksPage = () => {
         </EuiBadgeGroup>
       ),
       renderTooltip: (resourceTypes) => {
-        return resourceTypes.map((resourceType) => (
+        return (resourceTypes ?? []).map((resourceType) => (
           <p key={resourceType.resourceType}>- {resourceType.resourceType}</p>
         ));
       },
+      renderCsv: (resourceTypes) => getConcatenatedResult(resourceTypes ?? [], ['resourceType', 'description']),
     },
     createdAt: {
       columnType: ColumnType.DATA,
@@ -326,11 +341,12 @@ export const WfoProductBlocksPage = () => {
     filters: buildFilters(committedRuleGroup),
     cursor,
   });
-  const { data, error, isFetching } = useGetProductBlockListSearchQuery({
+  const productBlockListSearchPayload: ProductBlockListSearchPayload = {
     ...searchPayload,
     includeResourceTypes: !hiddenColumns.includes('resourceTypes'),
     includeDependsOn: !hiddenColumns.includes('dependsOn'),
-  });
+  };
+  const { data, error, isFetching } = useGetProductBlockListSearchQuery(productBlockListSearchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -348,19 +364,27 @@ export const WfoProductBlocksPage = () => {
     sortableAndFilterableFieldNames,
   );
 
-  const productBlockListItems = data && !isSearchBlocked ? getItemsFromGraphqlResponse(data, !committedRuleGroup) : [];
+  const hasImplicitStatusFilter = !committedRuleGroup;
+
+  const productBlockListItems =
+    data && !isSearchBlocked ? getItemsFromGraphqlResponse(data, hasImplicitStatusFilter) : [];
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The old export: the search export has no paths for the nested resourceTypes and dependsOn lists.
-  // The collection query can only apply the text search, so a committed filter is not applied to its rows.
-  const { exportData, isExporting } = useProductBlockListExport(
-    defaultTableColumns,
-    dataSorting,
-    pageSize,
-    committedQueryString,
-  );
+  const [getProductBlockListSearchTrigger] = useLazyGetProductBlockListSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<
+    ProductBlockListItem,
+    ProductBlockListSearchPayload,
+    ProductBlockSearchNode
+  >({
+    searchPayload: productBlockListSearchPayload,
+    fetchPage: (payload) => getProductBlockListSearchTrigger(payload).unwrap(),
+    mapResponse: (response) => getItemsFromGraphqlResponse(response, hasImplicitStatusFilter),
+    tableColumns: defaultTableColumns,
+    hiddenColumns,
+    fileName: 'ProductBlocks',
+  });
 
   const onShowNextPageFromCursor = () => {
     if (!isFetching) {

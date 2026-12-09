@@ -18,15 +18,13 @@ import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceSc
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import {
   TableColumnKeys,
-  WfoExportComputedColumn,
   WfoFirstPartUUID,
   WfoStructuredSearchTable,
   WfoStructuredSearchTableBulkEditConfiguration,
   WfoStructuredSearchTableColumnConfig,
-  useSearchExport,
   useStructuredSearchState,
 } from '@/components/WfoTable';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
   buildRowDetailsSearchPayload,
@@ -37,10 +35,11 @@ import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
 import { WfoProcessListSubscriptionsCell } from '@/pages';
-import { useGetProcessListSearchQuery } from '@/rtk';
+import { useGetProcessListSearchQuery, useLazyGetProcessListSearchQuery } from '@/rtk';
 import type {
   ProcessListSearchPayload,
   ProcessListSearchResponse,
+  ProcessSearchNode,
   ProcessSubscriptions,
 } from '@/rtk/endpoints/processList';
 import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
@@ -75,23 +74,8 @@ export type ProcessListItem = Pick<
 
 const getSubscriptions = (value?: ProcessSubscriptions) => value?.searchEdges.map(({ node }) => node) ?? [];
 
-const EXPORT_MAX_PROCESS_SUBSCRIPTIONS = 5;
-
-const subscriptionsExportColumn: WfoExportComputedColumn<ProcessListItem> = {
-  property: 'subscriptions',
-  responseColumns: Array.from({ length: EXPORT_MAX_PROCESS_SUBSCRIPTIONS }, (_, index) => index).flatMap((index) => [
-    `process.subscriptions.${index}.subscription_id`,
-    `process.subscriptions.${index}.description`,
-  ]),
-  getValue: (responseColumns) =>
-    getConcatenatedResult(
-      Array.from({ length: EXPORT_MAX_PROCESS_SUBSCRIPTIONS }, (_, index) => ({
-        subscriptionId: responseColumns[`process.subscriptions.${index}.subscription_id`],
-        description: responseColumns[`process.subscriptions.${index}.description`],
-      })).filter(({ subscriptionId }) => subscriptionId),
-      ['subscriptionId', 'description'],
-    ),
-};
+const getSubscriptionsExportText = (subscriptions?: ProcessSubscriptions): string =>
+  getConcatenatedResult(getSubscriptions(subscriptions), ['subscriptionId', 'description']);
 
 const ALWAYS_REQUESTED_PROPERTIES: (keyof ProcessListItem)[] = [
   'processId',
@@ -308,6 +292,7 @@ export const WfoProcessesList = ({
         getSubscriptions(value)
           .map(({ subscriptionId }) => subscriptionId)
           .join(', '),
+      renderCsv: getSubscriptionsExportText,
     },
     createdBy: {
       columnType: ColumnType.DATA,
@@ -400,12 +385,14 @@ export const WfoProcessesList = ({
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  const { exportData, isExporting } = useSearchExport<ProcessListItem>({
-    entityKind: EntityKind.PROCESS,
-    searchPathToProperty,
-    tableColumnConfig: tableColumns,
+  const [getProcessListSearchTrigger] = useLazyGetProcessListSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<ProcessListItem, ProcessListSearchPayload, ProcessSearchNode>({
+    searchPayload,
+    fetchPage: (payload) => getProcessListSearchTrigger(payload).unwrap(),
+    mapResponse: getItemsFromGraphqlResponse,
+    tableColumns,
+    hiddenColumns,
     fileName: 'Processes',
-    computedColumns: [subscriptionsExportColumn],
   });
 
   const onShowNextPageFromCursor = () => {
@@ -464,7 +451,7 @@ export const WfoProcessesList = ({
       setPageSize={onUpdatePageSize}
       totalItems={totalItems}
       hasNextPage={hasNextPage}
-      onExportData={() => exportData(searchPayload)}
+      onExportData={exportData}
       exportDataIsLoading={isExporting}
       bulkEditConfiguration={bulkEditConfiguration}
       renderRowActions={(processListItem) => <WfoProcessListRowActions processListItem={processListItem} />}

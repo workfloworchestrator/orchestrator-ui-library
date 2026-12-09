@@ -31,12 +31,11 @@ import {
   WfoSubscriptionNoteEdit,
   WfoSubscriptionStatusBadge,
   subscriptionListTabs,
-  useSearchExport,
   useStructuredSearchState,
 } from '@/components';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   buildRowDetailsSearchPayload,
   getSearchPathToPropertyMap,
@@ -44,8 +43,12 @@ import {
 import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
-import { useGetSubscriptionListSearchQuery } from '@/rtk';
-import type { SubscriptionListSearchPayload, SubscriptionListSearchResponse } from '@/rtk/endpoints/subscriptionList';
+import { useGetSubscriptionListSearchQuery, useLazyGetSubscriptionListSearchQuery } from '@/rtk';
+import type {
+  SubscriptionListSearchPayload,
+  SubscriptionListSearchResponse,
+  SubscriptionSearchNode,
+} from '@/rtk/endpoints/subscriptionList';
 import { buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import { EntityKind, ResultColumToPropertyMap, SortOrder } from '@/types';
@@ -54,10 +57,10 @@ import { parseDate, parseDateToLocaleDateTimeString } from '@/utils';
 const ALWAYS_REQUESTED_PROPERTIES: (keyof SubscriptionSearchListItem)[] = ['subscriptionId'];
 
 const getItemsFromGraphqlResponse = (
-  data: SubscriptionListSearchResponse,
+  response: SubscriptionListSearchResponse,
   selectedTab: WfoSubscriptionListTab,
 ): SubscriptionSearchListItem[] =>
-  data.searchEdges.map(
+  response.searchEdges.map(
     ({ score, matchingFields, node }) =>
       ({
         ...node,
@@ -319,10 +322,17 @@ export const WfoSubscriptionsListPage = ({
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  const { exportData, isExporting } = useSearchExport<SubscriptionSearchListItem>({
-    entityKind: EntityKind.SUBSCRIPTION,
-    searchPathToProperty,
-    tableColumnConfig,
+  const [getSubscriptionListSearchTrigger] = useLazyGetSubscriptionListSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<
+    SubscriptionSearchListItem,
+    SubscriptionListSearchPayload,
+    SubscriptionSearchNode
+  >({
+    searchPayload,
+    fetchPage: (payload) => getSubscriptionListSearchTrigger(payload).unwrap(),
+    mapResponse: (response) => getItemsFromGraphqlResponse(response, selectedTab),
+    tableColumns: tableColumnConfig,
+    hiddenColumns,
     fileName: 'Subscriptions',
   });
 
@@ -402,7 +412,7 @@ export const WfoSubscriptionsListPage = ({
         setPageSize={onUpdatePageSize}
         totalItems={totalItems}
         hasNextPage={hasNextPage}
-        onExportData={() => exportData(searchPayload)}
+        onExportData={exportData}
         bulkEditConfiguration={{ uniqueRowId: 'subscriptionId' }}
         exportDataIsLoading={isExporting}
       />
