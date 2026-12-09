@@ -76,7 +76,7 @@ export const resourceTypeListSearchQuery = `query ResourceTypeListSearch(
                     resourceTypeId
                     resourceType
                     description
-                    productBlocks { name }
+                    productBlocks { productBlockId name }
                 }
             }
             pageInfo {
@@ -119,8 +119,12 @@ const resourceTypesApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const { useGetResourceTypesQuery, useLazyGetResourceTypesQuery, useGetResourceTypeListSearchQuery } =
-  resourceTypesApi;
+export const {
+  useGetResourceTypesQuery,
+  useLazyGetResourceTypesQuery,
+  useGetResourceTypeListSearchQuery,
+  useLazyGetResourceTypeListSearchQuery,
+} = resourceTypesApi;
 
 const resourceTypesRestApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({

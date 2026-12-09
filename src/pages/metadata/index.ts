@@ -4,7 +4,4 @@ export * from './WfoProductsPage';
 export * from './WfoWorkflowsPage';
 export * from './WfoTasksPage';
 export * from './WfoMetadataPageLayout';
-export * from './productListExport';
-export * from './resourceTypeListExport';
 export * from './WfoWorkflowDefinitionsList';
-export * from './workflowDefinitionListExport';

@@ -24,10 +24,9 @@ import {
   TableColumnKeys,
   WfoStructuredSearchTable,
   WfoStructuredSearchTableColumnConfig,
-  useSearchExport,
   useStructuredSearchState,
 } from '@/components/WfoTable';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
   buildRowDetailsSearchPayload,
@@ -39,8 +38,16 @@ import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/
 import { ConfirmationDialogContext } from '@/contexts';
 import { useShowToastMessage, useStoredTableConfig } from '@/hooks';
 import { WfoTrash } from '@/icons';
-import { useDeleteScheduledTaskMutation, useGetScheduledTasksSearchQuery } from '@/rtk';
-import type { ScheduledTasksSearchResponse } from '@/rtk/endpoints/metadata/scheduledTasks';
+import {
+  useDeleteScheduledTaskMutation,
+  useGetScheduledTasksSearchQuery,
+  useLazyGetScheduledTasksSearchQuery,
+} from '@/rtk';
+import type {
+  ScheduledTaskSearchNode,
+  ScheduledTasksSearchPayload,
+  ScheduledTasksSearchResponse,
+} from '@/rtk/endpoints/metadata/scheduledTasks';
 import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import {
@@ -293,7 +300,7 @@ export const WfoSchedulesPage = () => {
   const searchPathToProperty = getSearchPathToPropertyMap<ScheduledTaskListItem>(defaultTableColumns);
 
   // The search payload is derived entirely from the committed search state, which lives in the URL
-  const searchPayload = {
+  const searchPayload: ScheduledTasksSearchPayload = {
     ...buildGraphqlSearchPayload<ScheduledTaskListItem>({
       searchPathToProperty,
       alwaysRequestedProperties: ALWAYS_REQUESTED_PROPERTIES,
@@ -332,10 +339,17 @@ export const WfoSchedulesPage = () => {
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  const { exportData, isExporting } = useSearchExport<ScheduledTaskListItem>({
-    entityKind: EntityKind.SCHEDULE,
-    searchPathToProperty,
-    tableColumnConfig: defaultTableColumns,
+  const [getScheduledTasksSearchTrigger] = useLazyGetScheduledTasksSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<
+    ScheduledTaskListItem,
+    ScheduledTasksSearchPayload,
+    ScheduledTaskSearchNode
+  >({
+    searchPayload,
+    fetchPage: (payload) => getScheduledTasksSearchTrigger(payload).unwrap(),
+    mapResponse: getItemsFromGraphqlResponse,
+    tableColumns: defaultTableColumns,
+    hiddenColumns,
     fileName: 'Schedules',
   });
 
@@ -407,7 +421,7 @@ export const WfoSchedulesPage = () => {
         setPageSize={onUpdatePageSize}
         totalItems={totalItems}
         hasNextPage={hasNextPage}
-        onExportData={() => exportData(searchPayload)}
+        onExportData={exportData}
         exportDataIsLoading={isExporting}
       />
     </>

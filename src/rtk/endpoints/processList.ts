@@ -166,4 +166,9 @@ const processApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const { useGetProcessListQuery, useLazyGetProcessListQuery, useGetProcessListSearchQuery } = processApi;
+export const {
+  useGetProcessListQuery,
+  useLazyGetProcessListQuery,
+  useGetProcessListSearchQuery,
+  useLazyGetProcessListSearchQuery,
+} = processApi;

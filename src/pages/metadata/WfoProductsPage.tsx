@@ -21,7 +21,7 @@ import {
   WfoStructuredSearchTableColumnConfig,
   useStructuredSearchState,
 } from '@/components/WfoTable';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
   buildRowDetailsSearchPayload,
@@ -33,10 +33,15 @@ import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/
 import { useStoredTableConfig } from '@/hooks';
 import {
   useGetProductListSearchQuery,
+  useLazyGetProductListSearchQuery,
   useUpdateProductDescriptionMutation,
   useUpdateProductStatusMutation,
 } from '@/rtk';
-import type { ProductListSearchResponse } from '@/rtk/endpoints/metadata/products';
+import type {
+  ProductListSearchPayload,
+  ProductListSearchResponse,
+  ProductSearchNode,
+} from '@/rtk/endpoints/metadata/products';
 import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import {
@@ -49,10 +54,15 @@ import {
   ResultColumToPropertyMap,
   SortOrder,
 } from '@/types';
-import { getProductLifecycleStatus, getQueryUrl, parseDateToLocaleDateTimeString, parseIsoString } from '@/utils';
+import {
+  getConcatenatedResult,
+  getProductLifecycleStatus,
+  getQueryUrl,
+  parseDateToLocaleDateTimeString,
+  parseIsoString,
+} from '@/utils';
 
 import { WfoMetadataPageLayout } from './WfoMetadataPageLayout';
-import { useProductListExport } from './productListExport';
 
 // Only the visible columns are present in a hit
 export type ProductListItem = ProductDefinition & {
@@ -251,6 +261,7 @@ export const WfoProductsPage = () => {
       columnType: ColumnType.DATA,
       label: t('fixedInputs'),
       width: '400px',
+      renderCsv: (fixedInputs) => getConcatenatedResult(fixedInputs ?? [], ['name', 'value']),
       renderData: (fixedInputs) => (
         <>
           {(fixedInputs ?? []).map((fixedInput, index) => (
@@ -270,6 +281,7 @@ export const WfoProductsPage = () => {
       columnType: ColumnType.DATA,
       label: t('productBlocks'),
       width: '250px',
+      renderCsv: (productBlocks) => getConcatenatedResult(productBlocks ?? [], ['name']),
       renderData: (productBlocks) => (
         <>
           {(productBlocks ?? []).map(({ name }, index) => (
@@ -313,11 +325,12 @@ export const WfoProductsPage = () => {
     filters: buildFilters(committedQueryString, committedRuleGroup),
     cursor,
   });
-  const { data, error, isFetching } = useGetProductListSearchQuery({
+  const productListSearchPayload: ProductListSearchPayload = {
     ...searchPayload,
     includeProductBlocks: !hiddenColumns.includes('productBlocks'),
     includeFixedInputs: !hiddenColumns.includes('fixedInputs'),
-  });
+  };
+  const { data, error, isFetching } = useGetProductListSearchQuery(productListSearchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -335,20 +348,22 @@ export const WfoProductsPage = () => {
     sortableAndFilterableFieldNames,
   );
 
-  const productListItems =
-    data && !isSearchBlocked ?
-      getItemsFromGraphqlResponse(data, isEmptySearch(committedQueryString, committedRuleGroup))
-    : [];
+  const hasImplicitStatusFilter = isEmptySearch(committedQueryString, committedRuleGroup);
+
+  const productListItems = data && !isSearchBlocked ? getItemsFromGraphqlResponse(data, hasImplicitStatusFilter) : [];
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  const { exportData, isExporting } = useProductListExport(
-    defaultTableColumns,
-    dataSorting,
-    pageSize,
-    committedQueryString,
-  );
+  const [getProductListSearchTrigger] = useLazyGetProductListSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<ProductListItem, ProductListSearchPayload, ProductSearchNode>({
+    searchPayload: productListSearchPayload,
+    fetchPage: (payload) => getProductListSearchTrigger(payload).unwrap(),
+    mapResponse: (response) => getItemsFromGraphqlResponse(response, hasImplicitStatusFilter),
+    tableColumns: defaultTableColumns,
+    hiddenColumns,
+    fileName: 'Products',
+  });
 
   const onShowNextPageFromCursor = () => {
     if (!isFetching) {

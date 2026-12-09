@@ -187,6 +187,7 @@ export const {
   useGetWorkflowsQuery,
   useLazyGetWorkflowsQuery,
   useGetWorkflowListSearchQuery,
+  useLazyGetWorkflowListSearchQuery,
   useGetDescriptionForWorkflowNameQuery,
 } = workflowsApi;
 

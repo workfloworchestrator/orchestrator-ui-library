@@ -47,6 +47,7 @@
     "title": "Please confirm"
   },
   "errors": {
+    "exportFailedTitle": "Export failed",
     "failedDeletingScheduledTask": "Error deleting scheduled task",
     "invalidQueryParts": "The query contains invalid parts",
     "notAllResultsExported": "The current query returned {totalResults} results. Only the first {maximumExportedResults} rows will be exported",

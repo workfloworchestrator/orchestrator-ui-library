@@ -48,9 +48,13 @@ jest.mock('@/rtk', () => ({
     mockGetScheduledTasksSearchQuery(payload);
     return { isFetching: false };
   },
+  useLazyGetScheduledTasksSearchQuery: () => [jest.fn()],
 }));
 jest.mock('@/rtk/endpoints/settings', () => ({ useGetEnvironmentVariablesQuery: jest.fn() }));
-jest.mock('@/components/WfoTable/WfoStructuredSearchTable', () => ({ WfoRowDetails: () => null }));
+jest.mock('@/components/WfoTable/WfoStructuredSearchTable', () => ({
+  WfoRowDetails: () => null,
+  useTableCsvExport: () => ({ exportData: jest.fn(), isExporting: false }),
+}));
 jest.mock('@/components/WfoContentHeader/WfoContentHeader', () => ({ WfoContentHeader: () => null }));
 jest.mock('@/components', () => ({
   METADATA_SCHEDULES_LOCAL_STORAGE_KEY: 'metadata-schedules',
@@ -65,7 +69,6 @@ jest.mock('@/components', () => ({
 }));
 jest.mock('@/components/WfoTable', () => ({
   WfoStructuredSearchTable: ({ renderRowActions }: MockStructuredSearchTableProps) => renderRowActions(scheduledTask),
-  useSearchExport: () => ({ exportData: jest.fn(), isExporting: false }),
   useStructuredSearchState: () => ({
     committedQueryString: '',
     committedFilterString: '',

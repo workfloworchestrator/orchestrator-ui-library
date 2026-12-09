@@ -1,7 +1,8 @@
+import { MAXIMUM_ITEMS_FOR_BULK_FETCHING } from '../configuration/constants';
 import { getQueryVariablesForExport } from './getQueryVariablesForExport';
 
 describe('getQueryVariablesForExport', () => {
-  it('returns queryVariables with first and after property set to 1000 and 0', () => {
+  it('returns queryVariables with first set to the bulk fetching maximum and after set to 0', () => {
     const queryVariables = {
       first: 10,
       after: 20,
@@ -11,7 +12,7 @@ describe('getQueryVariablesForExport', () => {
     const result = getQueryVariablesForExport(queryVariables);
 
     expect(result).toEqual({
-      first: 1000,
+      first: MAXIMUM_ITEMS_FOR_BULK_FETCHING,
       after: 0,
       otherField: 'test',
     });

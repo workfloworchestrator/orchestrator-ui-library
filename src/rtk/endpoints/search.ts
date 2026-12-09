@@ -25,9 +25,6 @@ export interface SearchPayload {
   cursor?: string;
 }
 
-// The export endpoint defaults the limit to SEARCH_MAX_EXPORT_LIMIT, so no limit is sent
-export type SearchExportPayload = Omit<SearchPayload, 'cursor' | 'limit'>;
-
 export interface SearchDefinitionsResponse {
   [key: string]: {
     operators: string[];
@@ -104,27 +101,6 @@ const searchApi = orchestratorApi.injectEndpoints({
       },
       providesTags: getCacheTag(CacheTagType.subscriptions),
     }),
-    // Exports run as a mutation so the (large) result never lands in, or overwrites, the cached table results
-    searchExport: build.mutation<PaginatedSearchResults, SearchExportPayload>({
-      query: ({ entity_type, query, filters, retriever, response_columns, order_by }) => ({
-        url: `search/${getEndpointPath(entity_type)}/export`,
-        method: 'POST',
-        body: {
-          query,
-          filters,
-          retriever,
-          order_by: order_by && !query ? order_by : undefined,
-          response_columns,
-        },
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }),
-      transformResponse: mapSearchResults,
-      extraOptions: {
-        baseQueryType: BaseQueryTypes.fetch,
-      },
-    }),
     searchPaths: build.query<PathAutocompleteResponse, { q: string; entity_type: EntityKind }>({
       query: ({ q, entity_type }) => ({
         url: `search/paths?q=${encodeURIComponent(q)}&entity_type=${entity_type}`,
@@ -146,10 +122,4 @@ const searchApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const {
-  useSearchQuery,
-  useSearchExportMutation,
-  useSearchPathsQuery,
-  useLazySearchPathsQuery,
-  useSearchDefinitionsQuery,
-} = searchApi;
+export const { useSearchQuery, useSearchPathsQuery, useLazySearchPathsQuery, useSearchDefinitionsQuery } = searchApi;

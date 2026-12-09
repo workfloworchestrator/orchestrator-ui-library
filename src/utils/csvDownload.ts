@@ -1,7 +1,7 @@
 import { TranslationValues } from 'next-intl';
 
 import { MAXIMUM_ITEMS_FOR_BULK_FETCHING } from '@/configuration';
-import { GraphQLPageInfo, PaginatedSearchResults, ToastTypes } from '@/types';
+import { GraphQLPageInfo, ToastTypes } from '@/types';
 
 import { toObjectWithSerializedValues } from './toObjectWithSerializedValues';
 import { toObjectWithSortedKeys } from './toObjectWithSortedKeys';
@@ -11,11 +11,17 @@ const PLAIN_NUMBER = /^[+-]?\d+(\.\d+)?$/;
 
 // Spreadsheets evaluate a cell that starts with one of FORMULA_PREFIX as a formula, also when it is quoted.
 // A leading quote makes them show it as text. Quotes in a value are doubled so it stays in its own cell.
+const isInvalidDate = (value: unknown) => value instanceof Date && Number.isNaN(value.getTime());
+
+// String(date) writes a timezone-dependent text, so a date is written as ISO 8601 in UTC. An invalid date has no
+// ISO form and leaves the cell empty.
+const toCsvText = (value: unknown): string => (value instanceof Date ? value.toISOString() : String(value));
+
 const toCsvValue = (value: unknown): string => {
-  if (value === null) {
+  if (value === null || isInvalidDate(value)) {
     return '';
   }
-  const text = String(value);
+  const text = toCsvText(value);
   const safeText = FORMULA_PREFIX.test(text) && !PLAIN_NUMBER.test(text) ? `'${text}` : text;
   return `"${safeText.replace(/"/g, '""')}"`;
 };
@@ -61,13 +67,6 @@ export const getCsvFileNameWithDate = (fileNameWithoutExtension: string) => {
   return `${fileNameWithoutExtension}_${year}-${month}-${day}-${hour}${minute}${second}.csv`;
 };
 
-// The search export endpoint caps the rows at SEARCH_MAX_EXPORT_LIMIT and only signals the cut-off through
-// has_next_page. Returns the values for the notAllResultsExported toast, or undefined when nothing was cut off.
-export const getSearchExportTruncation = (exportResult: PaginatedSearchResults, exportedCount: number) =>
-  exportResult.page_info.has_next_page ?
-    { totalResults: exportResult.cursor?.total_items ?? exportedCount, maximumExportedResults: exportedCount }
-  : undefined;
-
 // This async function should be used when the exported data needs to be fetched from somewhere else
 export const csvDownloadHandler =
   <T extends object, U extends object>(
@@ -102,17 +101,3 @@ export const csvDownloadHandler =
 
     initiateCsvFileDownload(data, keyOrder, filename);
   };
-
-export const getPageInfoForSyncExport = (
-  dataLength: number,
-  sortFields?: string[],
-  filterFields?: string[],
-): GraphQLPageInfo => ({
-  startCursor: 0,
-  endCursor: Math.max(0, dataLength - 1),
-  hasNextPage: false,
-  totalItems: dataLength,
-  hasPreviousPage: false,
-  sortFields: sortFields ?? [],
-  filterFields: filterFields ?? [],
-});

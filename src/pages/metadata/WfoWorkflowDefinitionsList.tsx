@@ -26,7 +26,7 @@ import {
   WfoStructuredSearchTableColumnConfig,
   useStructuredSearchState,
 } from '@/components/WfoTable';
-import { WfoRowDetails } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
   buildRowDetailsSearchPayload,
@@ -37,8 +37,12 @@ import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
 import { useStoredTableConfig } from '@/hooks';
 import { WfoCogFill } from '@/icons';
-import { useGetWorkflowListSearchQuery, useUpdateWorkflowMutation } from '@/rtk';
-import type { WorkflowListSearchPayload, WorkflowListSearchResponse } from '@/rtk/endpoints/metadata/workflows';
+import { useGetWorkflowListSearchQuery, useLazyGetWorkflowListSearchQuery, useUpdateWorkflowMutation } from '@/rtk';
+import type {
+  WorkflowListSearchPayload,
+  WorkflowListSearchResponse,
+  WorkflowSearchNode,
+} from '@/rtk/endpoints/metadata/workflows';
 import { SearchScore, buildGraphqlSearchPayload, getSearchPath } from '@/rtk/graphqlSearch';
 import { mapRtkErrorToWfoError } from '@/rtk/utils';
 import {
@@ -51,11 +55,17 @@ import {
   WorkflowDefinition,
   WorkflowTarget,
 } from '@/types';
-import { getQueryUrl, onlyUnique, parseDateToLocaleDateTimeString, parseIsoString } from '@/utils';
+import {
+  getConcatenatedResult,
+  getQueryUrl,
+  onlyUnique,
+  parseDateToLocaleDateTimeString,
+  parseIsoString,
+} from '@/utils';
 
 import { WfoMetadataPageLayout } from './WfoMetadataPageLayout';
-import { useWorkflowDefinitionsListExport } from './workflowDefinitionListExport';
 
+// Only the visible columns are present in a hit
 export type WorkflowListItem = Pick<
   WorkflowDefinition,
   'workflowId' | 'name' | 'description' | 'target' | 'createdAt'
@@ -265,6 +275,11 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
           ?.filter(onlyUnique)
           .sort((tagA, tagB) => tagA.localeCompare(tagB))
           .map((productTag) => <p key={productTag}>- {productTag}</p>),
+      renderCsv: (productTags) =>
+        getConcatenatedResult(
+          (productTags ?? []).map((tag) => ({ tag })),
+          ['tag'],
+        ),
     },
     ...(isTask && {
       scheduleFrequency: {
@@ -328,15 +343,15 @@ export const WfoWorkflowDefinitionsList = ({ isTask, localStorageKey }: WfoWorkf
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
-  // The old export: the search export has no paths for the product tags.
-  // The collection query can only apply the text search, so a committed filter is not applied to its rows.
-  const { exportData, isExporting } = useWorkflowDefinitionsListExport(
-    isTask,
-    defaultTableColumns,
-    dataSorting,
-    pageSize,
-    committedQueryString,
-  );
+  const [getWorkflowListSearchTrigger] = useLazyGetWorkflowListSearchQuery();
+  const { exportData, isExporting } = useTableCsvExport<ListItem, WorkflowListSearchPayload, WorkflowSearchNode>({
+    searchPayload,
+    fetchPage: (payload) => getWorkflowListSearchTrigger(payload).unwrap(),
+    mapResponse: getItemsFromGraphqlResponse,
+    tableColumns: defaultTableColumns,
+    hiddenColumns,
+    fileName: isTask ? 'Tasks' : 'Workflows',
+  });
 
   const onShowNextPageFromCursor = () => {
     if (!isFetching) {

@@ -1,5 +1,6 @@
 export * from './WfoStructuredSearchTable';
 export * from './WfoExpandingSearchRow';
 export * from './useStructuredSearchState';
-export * from './useSearchExport';
+export * from './graphqlSearchExport';
+export * from './useGraphqlSearchExport';
 export * from './WfoRowDetails';

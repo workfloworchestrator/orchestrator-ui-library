@@ -181,5 +181,9 @@ const scheduledTasksApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const { useGetScheduledTasksSearchQuery, useDeleteScheduledTaskMutation, useCreateScheduledTaskMutation } =
-  scheduledTasksApi;
+export const {
+  useGetScheduledTasksSearchQuery,
+  useLazyGetScheduledTasksSearchQuery,
+  useDeleteScheduledTaskMutation,
+  useCreateScheduledTaskMutation,
+} = scheduledTasksApi;
