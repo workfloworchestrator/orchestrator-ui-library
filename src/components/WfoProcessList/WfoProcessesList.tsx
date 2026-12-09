@@ -272,13 +272,11 @@ export const WfoProcessesList = ({
     },
     'customer.fullname': {
       columnType: ColumnType.DATA,
-      searchPath: 'customer_name',
       label: t('customer'),
       width: '250px',
     },
     'customer.shortcode': {
       columnType: ColumnType.DATA,
-      searchPath: 'customer_abbreviation',
       label: t('customerAbbreviation'),
       width: '125px',
     },
