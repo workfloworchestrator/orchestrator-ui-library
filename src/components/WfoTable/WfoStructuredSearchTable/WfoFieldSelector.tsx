@@ -53,12 +53,11 @@ export const WfoFieldSelector: FC<WfoFieldSelectorProps> = ({ handleOnChange, di
     label: path,
   });
 
-  // Indent full paths beneath their leaf. Use `prepend` to preserve EUI's default
+  // Indent full paths beneath their leaf. Styling the option itself keeps EUI's default
   // option rendering, including match highlighting and truncation.
+  const currentLevel = 2;
   const getAutocompleteOption = (path: string): EuiComboBoxOptionOption<string> =>
-    path.includes('.') ?
-      { ...getOption(path), prepend: <span css={fieldSelectorPathIndentStyles} data-test-subj="pathIndent" /> }
-    : getOption(path);
+    path.includes('.') ? { ...getOption(path), css: fieldSelectorPathIndentStyles(currentLevel) } : getOption(path);
 
   const isSelectablePath = (path: string) => useAdvancedNestedSearch || !path.includes('.');
 
