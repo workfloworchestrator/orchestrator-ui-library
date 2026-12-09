@@ -108,9 +108,15 @@ export const WfoSummaryCard: FC<WfoSummaryCardProps> = ({
 
   const DefaultIcon = defaultIconByColor[color];
 
-  // Clicking the card toggles it, except on links and buttons inside the header.
+  // Clicking the card toggles it, except on links and buttons inside the header, and when the user
+  // selected text in the header: letting go of the mouse after a selection is also a click.
   const handleHeaderClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest('a,button')) return;
+    const selection = window.getSelection();
+    const selectionIsInHeader =
+      event.currentTarget.contains(selection?.anchorNode ?? null)
+      || event.currentTarget.contains(selection?.focusNode ?? null);
+    if (selection && !selection.isCollapsed && selectionIsInHeader) return;
     setExpanded(!isExpanded);
   };
 
