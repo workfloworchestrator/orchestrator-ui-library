@@ -18,7 +18,11 @@ import {
 import { PATH_TASKS } from '@/components';
 import { ProcessListItem, WfoProcessesList, WfoTitleWithWebsocketBadge } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
-import { WfoStructuredSearchTableColumnConfig } from '@/components/WfoTable/WfoStructuredSearchTable';
+import { WfoRetrySelectedTasksButton } from '@/components/WfoProcessList/WfoRetrySelectedTasksButton';
+import {
+  WfoStructuredSearchTableBulkEditConfiguration,
+  WfoStructuredSearchTableColumnConfig,
+} from '@/components/WfoTable/WfoStructuredSearchTable';
 import { PolicyResource } from '@/configuration/policy-resources';
 import { ConfirmationDialogContext } from '@/contexts';
 import { useCheckEngineStatus, useOrchestratorTheme } from '@/hooks';
@@ -77,6 +81,17 @@ export const WfoTasksListPage = () => {
     },
   });
 
+  // Only the active tasks can be retried, bulk edit of the completed tasks has no actions
+  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem> | undefined =
+    selectedTasksListTab === WfoTasksListTabType.ACTIVE ?
+      {
+        uniqueRowId: 'processId',
+        renderActions: ({ selectedRows, clearSelection }) => (
+          <WfoRetrySelectedTasksButton selectedTasks={selectedRows} onRetryStarted={clearSelection} />
+        ),
+      }
+    : undefined;
+
   return (
     <>
       <WfoContentHeader title={<WfoTitleWithWebsocketBadge title="Tasks" />}>
@@ -106,6 +121,7 @@ export const WfoTasksListPage = () => {
         overrideDefaultTableColumns={handleOverrideTableColumns}
         isTask
         statuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.statuses ?? []}
+        bulkEditConfiguration={bulkEditConfiguration}
       />
     </>
   );

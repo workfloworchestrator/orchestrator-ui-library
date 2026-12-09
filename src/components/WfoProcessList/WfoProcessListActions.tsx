@@ -8,11 +8,10 @@ import { ConfirmationDialogContext } from '@/contexts';
 import { useCheckEngineStatus, usePolicy } from '@/hooks';
 import { WfoCode, WfoRefresh } from '@/icons';
 import { useRetryProcessMutation } from '@/rtk/endpoints/processDetail';
-import { ProcessRetryableStatuses } from '@/types';
-import { listIncludesStatus } from '@/utils';
 
 import { WfoProcessListDeltaModal, hasProcessDelta } from './WfoProcessListDeltaModal';
 import type { ProcessListItem } from './WfoProcessesList';
+import { isProcessRetryable } from './utils';
 
 type WfoProcessListRowActionsProps = {
   processListItem: ProcessListItem;
@@ -25,10 +24,8 @@ type WfoProcessListActionsProps = WfoProcessListRowActionsProps;
 export const useIsProcessRetryAllowed = () => {
   const { isAllowed } = usePolicy();
 
-  return ({ lastStatus, userPermissions }: ProcessListItem) =>
-    isAllowed(PolicyResource.PROCESS_RETRY)
-    && userPermissions?.retryAllowed === true
-    && listIncludesStatus(ProcessRetryableStatuses, lastStatus);
+  return (processListItem: ProcessListItem) =>
+    isAllowed(PolicyResource.PROCESS_RETRY) && isProcessRetryable(processListItem);
 };
 
 // Renders nothing when the row cannot be retried
