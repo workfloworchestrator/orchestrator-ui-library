@@ -5,81 +5,10 @@ import {
   getSearchVariables,
   toSelection,
 } from '@/rtk/graphqlSearch';
-import {
-  BaseGraphQlResult,
-  CACHETAG_TYPE_LIST,
-  CacheTagType,
-  GraphqlQueryVariables,
-  Process,
-  ProcessListResult,
-  Subscription,
-} from '@/types';
+import { CACHETAG_TYPE_LIST, CacheTagType, Process, Subscription } from '@/types';
 import { getCacheTag } from '@/utils/cacheTag';
 
 import { orchestratorApi } from '../api';
-
-export const processListQuery = `
-    query ProcessList(
-        $first: Int!
-        $after: Int!
-        $sortBy: [GraphqlSort!]
-        $filterBy: [GraphqlFilter!]
-        $query: String
-    ) {
-        processes(
-            first: $first
-            after: $after
-            sortBy: $sortBy
-            filterBy: $filterBy
-            query: $query
-        ) {
-            page {
-                workflowName
-                lastStep
-                lastStatus
-                workflowTarget
-                product {
-                    name
-                    tag
-                }
-                customer {
-                    fullname
-                    shortcode
-                }
-                createdBy
-                assignee
-                processId
-                startedAt
-                lastModifiedAt
-                isTask
-                subscriptions {
-                    page {
-                        subscriptionId
-                        description
-                    }
-                }
-                note
-                userPermissions {
-                    retryAllowed
-                    resumeAllowed
-                }
-            }
-            pageInfo {
-                hasNextPage
-                hasPreviousPage
-                startCursor
-                totalItems
-                endCursor
-                sortFields
-                filterFields
-            }
-        }
-    }
-`;
-
-export type ProcessListResponse = {
-  processes: Process[];
-} & BaseGraphQlResult;
 
 // Selected next to the requested columns: processId identifies the row, isTask and userPermissions
 // drive the row actions, and subscriptions is not a search path (it is only requested when its column is visible)
@@ -143,18 +72,6 @@ export type ProcessListSearchPayload = GraphqlSearchPayload & { includeSubscript
 
 const processApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({
-    getProcessList: build.query<ProcessListResponse, GraphqlQueryVariables<Process>>({
-      query: (variables) => ({ document: processListQuery, variables }),
-      transformResponse: (response: ProcessListResult): ProcessListResponse => {
-        const processes = response.processes.page || [];
-
-        return {
-          processes,
-          pageInfo: response.processes?.pageInfo || {},
-        };
-      },
-      providesTags: getCacheTag(CacheTagType.processes, CACHETAG_TYPE_LIST),
-    }),
     getProcessListSearch: build.query<ProcessListSearchResponse, ProcessListSearchPayload>({
       query: (payload) => ({
         document: getProcessListSearchQuery(payload.columns, payload.includeSubscriptions),
@@ -166,9 +83,4 @@ const processApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const {
-  useGetProcessListQuery,
-  useLazyGetProcessListQuery,
-  useGetProcessListSearchQuery,
-  useLazyGetProcessListSearchQuery,
-} = processApi;
+export const { useGetProcessListSearchQuery, useLazyGetProcessListSearchQuery } = processApi;

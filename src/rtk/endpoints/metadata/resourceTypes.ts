@@ -1,58 +1,8 @@
 import { METADATA_RESOURCE_TYPE_ENDPOINT } from '@/configuration';
 import { BaseQueryTypes, orchestratorApi } from '@/rtk';
 import { GraphqlSearchPayload, GraphqlSearchResponse, getSearchVariables } from '@/rtk/graphqlSearch';
-import {
-  BaseGraphQlResult,
-  CacheTagType,
-  GraphqlQueryVariables,
-  MetadataDescriptionParams,
-  ResourceTypeDefinition,
-  ResourceTypeDefinitionsResult,
-} from '@/types';
+import { CacheTagType, MetadataDescriptionParams, ResourceTypeDefinition } from '@/types';
 import { getCacheTag } from '@/utils';
-
-export const resourceTypesQuery = `
-query MetadataResourceTypes(
-    $first: Int!
-    $after: Int!
-    $sortBy: [GraphqlSort!]
-    $query: String
-) {
-    resourceTypes(
-        first: $first
-        after: $after
-        sortBy: $sortBy
-        query: $query
-    ) {
-        page {
-            resourceTypeId
-            resourceType
-            description
-            productBlocks {
-                description
-                name
-                productBlockId
-                status
-                createdAt
-                endDate
-            }
-        }
-        pageInfo {
-            endCursor
-            hasNextPage
-            hasPreviousPage
-            startCursor
-            totalItems
-            sortFields
-            filterFields
-        }
-    }
-}
-`;
-
-export type ResourceTypesResponse = {
-  resourceTypes: ResourceTypeDefinition[];
-} & BaseGraphQlResult;
 
 // All columns are always requested, so hiding and showing a column never leaves rows without its data
 export const resourceTypeListSearchQuery = `query ResourceTypeListSearch(
@@ -92,22 +42,6 @@ export type ResourceTypeListSearchResponse = GraphqlSearchResponse<ResourceTypeD
 
 const resourceTypesApi = orchestratorApi.injectEndpoints({
   endpoints: (builder) => ({
-    getResourceTypes: builder.query<ResourceTypesResponse, GraphqlQueryVariables<ResourceTypeDefinition>>({
-      query: (variables) => ({
-        document: resourceTypesQuery,
-        variables,
-      }),
-      transformResponse: (response: ResourceTypeDefinitionsResult): ResourceTypesResponse => {
-        const resourceTypes = response.resourceTypes.page || [];
-        const pageInfo = response.resourceTypes.pageInfo || {};
-
-        return {
-          resourceTypes,
-          pageInfo,
-        };
-      },
-      providesTags: getCacheTag(CacheTagType.metadataResourceTypes),
-    }),
     getResourceTypeListSearch: builder.query<ResourceTypeListSearchResponse, GraphqlSearchPayload>({
       query: (payload) => ({
         document: resourceTypeListSearchQuery,
@@ -119,12 +53,7 @@ const resourceTypesApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const {
-  useGetResourceTypesQuery,
-  useLazyGetResourceTypesQuery,
-  useGetResourceTypeListSearchQuery,
-  useLazyGetResourceTypeListSearchQuery,
-} = resourceTypesApi;
+export const { useGetResourceTypeListSearchQuery, useLazyGetResourceTypeListSearchQuery } = resourceTypesApi;
 
 const resourceTypesRestApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({
