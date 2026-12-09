@@ -8,67 +8,8 @@ import {
   toSelection,
 } from '@/rtk/graphqlSearch';
 import { MetadataDescriptionParams } from '@/types';
-import {
-  BaseGraphQlResult,
-  CacheTagType,
-  GraphqlQueryVariables,
-  ProductBlockDefinition,
-  ProductBlockDefinitionsResult,
-} from '@/types';
-import { getCacheTag, getProductLifecycleStatus } from '@/utils';
-
-export const productBlocksQuery = `
-    query MetadataProductBlocks(
-        $first: Int!
-        $after: Int!
-        $sortBy: [GraphqlSort!]
-        $query: String
-    ) {
-        productBlocks(
-            first: $first
-            after: $after
-            sortBy: $sortBy
-            query: $query
-        ) {
-            page {
-                productBlockId
-                name
-                tag
-                description
-                status
-                createdAt
-                endDate
-                resourceTypes {
-                    description
-                    resourceType
-                    resourceTypeId
-                }
-                dependsOn {
-                    productBlockId
-                    name
-                    tag
-                    description
-                    status
-                    createdAt
-                    endDate
-                }
-            }
-            pageInfo {
-                endCursor
-                hasNextPage
-                hasPreviousPage
-                startCursor
-                totalItems
-                sortFields
-                filterFields
-            }
-        }
-    }
-`;
-
-export type ProductBlocksResponse = {
-  productBlocks: ProductBlockDefinition[];
-} & BaseGraphQlResult;
+import { CacheTagType, ProductBlockDefinition } from '@/types';
+import { getCacheTag } from '@/utils';
 
 const NESTED_LIST_FIELDS = ['resourceTypes', 'dependsOn'];
 
@@ -132,29 +73,6 @@ export type ProductBlockListSearchPayload = GraphqlSearchPayload & {
 
 const productBlocksApi = orchestratorApi.injectEndpoints({
   endpoints: (builder) => ({
-    getProductBlocks: builder.query<ProductBlocksResponse, GraphqlQueryVariables<ProductBlockDefinition>>({
-      query: (variables) => ({
-        document: productBlocksQuery,
-        variables,
-      }),
-      transformResponse: (response: ProductBlockDefinitionsResult): ProductBlocksResponse => {
-        const productBlocks = (response.productBlocks.page || []).map((productBlock) => ({
-          ...productBlock,
-          status: getProductLifecycleStatus(productBlock.status),
-          dependsOn: productBlock.dependsOn.map((dependsOnBlock) => ({
-            ...dependsOnBlock,
-            status: getProductLifecycleStatus(dependsOnBlock.status),
-          })),
-        }));
-        const pageInfo = response.productBlocks.pageInfo || {};
-
-        return {
-          productBlocks,
-          pageInfo,
-        };
-      },
-      providesTags: getCacheTag(CacheTagType.metadataProductBlocks),
-    }),
     getProductBlockListSearch: builder.query<ProductBlockListSearchResponse, ProductBlockListSearchPayload>({
       query: (payload) => ({
         document: getProductBlockListSearchQuery(
@@ -170,12 +88,7 @@ const productBlocksApi = orchestratorApi.injectEndpoints({
   }),
 });
 
-export const {
-  useGetProductBlocksQuery,
-  useLazyGetProductBlocksQuery,
-  useGetProductBlockListSearchQuery,
-  useLazyGetProductBlockListSearchQuery,
-} = productBlocksApi;
+export const { useGetProductBlockListSearchQuery, useLazyGetProductBlockListSearchQuery } = productBlocksApi;
 
 const productBlocksRestApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({

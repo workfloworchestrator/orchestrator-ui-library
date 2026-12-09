@@ -395,14 +395,6 @@ export interface ProcessStepsResult {
   workflows: GraphQlSinglePage<{ steps: StartProcessStep[] }>;
 }
 
-export interface ProductBlockDefinitionsResult {
-  productBlocks: GraphQlResultPage<ProductBlockDefinition>;
-}
-
-export interface ResourceTypeDefinitionsResult {
-  resourceTypes: GraphQlResultPage<ResourceTypeDefinition>;
-}
-
 export interface ProcessListResult<T = Process> {
   processes: GraphQlResultPage<T>;
 }
@@ -428,10 +420,6 @@ export interface CustomersResult {
 
 export interface CustomersWithSubscriptionCountResult {
   customers: GraphQlSinglePage<CustomerWithSubscriptionCount>;
-}
-
-export interface TaskDefinitionsResult<T = TaskDefinition> {
-  workflows: GraphQlResultPage<T>;
 }
 
 export interface WorkflowDefinitionsResult<T = WorkflowDefinition> {
