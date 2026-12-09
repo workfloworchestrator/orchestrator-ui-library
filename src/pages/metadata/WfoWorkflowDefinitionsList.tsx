@@ -20,7 +20,6 @@ import {
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
-import { parseRuleGroupToFilters } from '@/components/WfoSubscriptionsList/subscriptionListTabs';
 import {
   TableColumnKeys,
   WfoStructuredSearchTable,
@@ -32,6 +31,7 @@ import {
   SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP,
   buildRowDetailsSearchPayload,
   getSearchPathToPropertyMap,
+  parseRuleGroupToFilters,
 } from '@/components/WfoTable/WfoStructuredSearchTable/utils';
 import { ColumnType } from '@/components/WfoTable/WfoTable';
 import { mapSortableAndFilterableValuesToTableColumnConfig } from '@/components/WfoTable/WfoTable/utils';
