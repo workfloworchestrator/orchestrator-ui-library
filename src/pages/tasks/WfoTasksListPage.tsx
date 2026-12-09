@@ -18,7 +18,8 @@ import {
 import { PATH_TASKS } from '@/components';
 import { ProcessListItem, WfoProcessesList, WfoTitleWithWebsocketBadge } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
-import { WfoRetrySelectedTasksButton } from '@/components/WfoProcessList/WfoRetrySelectedTasksButton';
+import { WfoBulkProcessActions } from '@/components/WfoProcessList/WfoBulkProcessActions';
+import type { WfoBulkProcessAction } from '@/components/WfoProcessList/useBulkProcessAction';
 import {
   WfoStructuredSearchTableBulkEditConfiguration,
   WfoStructuredSearchTableColumnConfig,
@@ -27,9 +28,14 @@ import { PolicyResource } from '@/configuration/policy-resources';
 import { ConfirmationDialogContext } from '@/contexts';
 import { useCheckEngineStatus, useOrchestratorTheme } from '@/hooks';
 import { WfoRefresh } from '@/icons';
-import { WfoTasksListTabType, defaultTasksListTabs } from '@/pages';
 import { getTasksListTabTypeFromString } from '@/pages/tasks/getTasksListTabTypeFromString';
+import { WfoTasksListTabType, defaultTasksListTabs } from '@/pages/tasks/tabConfig';
 import { useRetryAllProcessesMutation } from '@/rtk/endpoints/processDetail';
+
+const bulkProcessActionsPerTab: Record<WfoTasksListTabType, WfoBulkProcessAction[]> = {
+  [WfoTasksListTabType.ACTIVE]: ['retry', 'abort', 'delete', 'note'],
+  [WfoTasksListTabType.COMPLETED]: ['delete', 'note'],
+};
 
 export const WfoTasksListPage = () => {
   const router = useRouter();
@@ -81,16 +87,17 @@ export const WfoTasksListPage = () => {
     },
   });
 
-  // Only the active tasks can be retried, bulk edit of the completed tasks has no actions
-  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem> | undefined =
-    selectedTasksListTab === WfoTasksListTabType.ACTIVE ?
-      {
-        uniqueRowId: 'processId',
-        renderActions: ({ selectedRows, clearSelection }) => (
-          <WfoRetrySelectedTasksButton selectedTasks={selectedRows} onRetryStarted={clearSelection} />
-        ),
-      }
-    : undefined;
+  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem> = {
+    uniqueRowId: 'processId',
+    renderActions: ({ selectedRows, clearSelection }) => (
+      <WfoBulkProcessActions
+        actions={bulkProcessActionsPerTab[selectedTasksListTab]}
+        translationNamespace="tasks.bulkActions"
+        selectedProcesses={selectedRows}
+        onActionDone={clearSelection}
+      />
+    ),
+  };
 
   return (
     <>
