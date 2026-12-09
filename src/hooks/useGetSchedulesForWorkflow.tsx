@@ -31,7 +31,10 @@ export const useGetSchedulesForWorkflow = (workflowId: ScheduledTaskDefinition['
     }),
   });
 
-  const workflowSchedules = isFetching ? [] : (data?.searchEdges ?? []).map(({ node }) => node.trigger ?? '');
+  const workflowSchedulesOrEmpty = isFetching ? [] : (data?.searchEdges ?? []);
+  const workflowSchedules = workflowSchedulesOrEmpty
+    .map(({ node }) => node.trigger ?? '')
+    .filter((trigger) => typeof trigger === 'string');
 
   return { workflowSchedules, isFetching, isError };
 };
