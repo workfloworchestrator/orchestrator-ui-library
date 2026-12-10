@@ -17,7 +17,7 @@ const getProcessNodeSelection = (fields: string[], includeSubscriptions: boolean
     'processId',
     'isTask',
     'userPermissions { retryAllowed resumeAllowed }',
-    ...(includeSubscriptions ? ['subscriptions { searchEdges { node { subscriptionId description } } }'] : []),
+    ...(includeSubscriptions ? ['subscriptions { page { subscriptionId description } }'] : []),
     ...fields.map(toSelection),
   ].join('\n');
 
@@ -53,7 +53,7 @@ export const getProcessListSearchQuery = (fields: string[], includeSubscriptions
   `;
 
 export type ProcessSubscriptions = {
-  searchEdges: { node: Pick<Subscription, 'subscriptionId' | 'description'> }[];
+  page: Pick<Subscription, 'subscriptionId' | 'description'>[];
 };
 
 // Only the selected columns are present in a hit
