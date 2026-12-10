@@ -8,7 +8,7 @@ import {
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const getTableColumnConfig: NonNullable<
-    WfoSubscriptionsListPageProps['getTableColumnConfig']
+    WfoSubscriptionsListPageProps['overrideDefaultTableColumns']
 > = (config) => ({
     ...config,
     'customer.fullname': {
@@ -27,7 +27,7 @@ export default function SubscriptionsPage() {
             resource={PolicyResource.NAVIGATION_SUBSCRIPTIONS}
         >
             <WfoSubscriptionsListPage
-                getTableColumnConfig={getTableColumnConfig}
+                overrideDefaultTableColumns={getTableColumnConfig}
             />
         </WfoPolicyRenderPageFallback>
     );

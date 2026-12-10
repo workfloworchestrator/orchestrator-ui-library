@@ -24,4 +24,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@orchestrator-ui/orchestrator-agent-chat@0.2.2'
-  - '@orchestrator-ui/orchestrator-ui-components@12.1.0 || 12.2.0'
+  - '@orchestrator-ui/orchestrator-ui-components@12.1.0 || 12.2.0 || 13.0.0-rc.0'

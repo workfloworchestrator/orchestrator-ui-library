@@ -202,8 +202,8 @@ importers:
         specifier: ^1.2.0
         version: 1.10.0
       '@orchestrator-ui/orchestrator-ui-components':
-        specifier: 12.2.0
-        version: 12.2.0(fd8df6726f3cc128a978a1224bc64654)
+        specifier: 13.0.0-rc.0
+        version: 13.0.0-rc.0(fd8df6726f3cc128a978a1224bc64654)
       '@reduxjs/toolkit':
         specifier: ^2.9.0
         version: 2.14.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -1232,11 +1232,11 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@orchestrator-ui/orchestrator-ui-components@12.2.0':
-    resolution: {integrity: sha512-aK1N8jWPb/EpURcGHfl+7zIcHXWAUIMjlaVFCXMkAlqT2xldzeeeIMmMNVR2ZxhWiPUucDjGAv9G2Snlf2Eh/Q==}
+  '@orchestrator-ui/orchestrator-ui-components@13.0.0-rc.0':
+    resolution: {integrity: sha512-YjWAOqXLH5NoxyHsgx4nIewaKUep4oh5IluPyQY0i485DdhDCZKgIzeNbcHHo30Lfzte3XgBdEf9Vg6H09Udmg==}
     peerDependencies:
       '@elastic/eui': ^122.1.0
-      next: ^16.0.0
+      next: ^16.4.5
       react: ^18.3.1
       react-dom: ^18.3.1
 
@@ -6254,7 +6254,7 @@ snapshots:
       - supports-color
       - zod
 
-  '@orchestrator-ui/orchestrator-ui-components@12.2.0(fd8df6726f3cc128a978a1224bc64654)':
+  '@orchestrator-ui/orchestrator-ui-components@13.0.0-rc.0(fd8df6726f3cc128a978a1224bc64654)':
     dependencies:
       '@elastic/eui': 122.1.0(@elastic/datemath@5.0.3(moment@2.31.0))(@elastic/eui-theme-borealis@8.1.0(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.13.5(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css': 11.13.5(supports-color@8.1.1)
@@ -6265,6 +6265,7 @@ snapshots:
       '@tanstack/react-virtual': 3.14.26(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       cron-parser: 5.10.6
       cronstrue: 3.41.0
+      dompurify: 3.4.16
       graphql-request: 7.4.0(graphql@16.15.0)
       invariant: 2.2.4
       lodash: 4.18.1
