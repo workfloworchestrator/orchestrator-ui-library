@@ -212,7 +212,7 @@ describe('WfoSubscriptionsListPage export', () => {
   it('exports in the order of the configured table columns', () => {
     render(
       <WfoSubscriptionsListPage
-        getTableColumnConfig={(config) => ({
+        overrideDefaultTableColumns={(config) => ({
           note: config.note!,
           subscriptionId: config.subscriptionId!,
           description: config.description!,
