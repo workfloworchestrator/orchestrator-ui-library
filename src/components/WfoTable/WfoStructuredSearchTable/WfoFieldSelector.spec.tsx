@@ -6,7 +6,7 @@ import React, { type ComponentProps } from 'react';
 import { defaultPlaceholderFieldName } from 'react-querybuilder';
 
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { usePathAutocomplete } from '@/hooks';
 import { EntityKind, type PathInfo, type WfoQueryBuilderContext } from '@/types';
@@ -69,102 +69,111 @@ const renderFieldSelector = (field: string = defaultPlaceholderFieldName) => {
 };
 
 const getSearchInput = () => screen.getByRole('combobox');
-const typeSearchTerm = (searchTerm: string) => fireEvent.change(getSearchInput(), { target: { value: searchTerm } });
+const fireInAct = (fireEventAction: () => void) =>
+  act(async () => {
+    fireEventAction();
+  });
+const typeSearchTerm = (searchTerm: string) =>
+  fireInAct(() => fireEvent.change(getSearchInput(), { target: { value: searchTerm } }));
+const focusSearchInput = () => fireInAct(() => fireEvent.focus(getSearchInput()));
+const blurSearchInput = () => fireInAct(() => fireEvent.blur(getSearchInput()));
+const clickOption = (optionName: string) =>
+  fireInAct(() => fireEvent.click(screen.getByRole('option', { name: optionName })));
 const requestedPrefixes = () => jest.mocked(usePathAutocomplete).mock.calls.map(([prefix]) => prefix);
 const listedOptions = () => screen.queryAllByRole('option').map((option) => option.textContent);
 
 describe('WfoFieldSelector', () => {
   beforeEach(() => mockAutocomplete());
 
-  it('does not look up the placeholder field and only shows a typing hint before typing', () => {
+  it('does not look up the placeholder field and only shows a typing hint before typing', async () => {
     renderFieldSelector();
 
-    fireEvent.focus(getSearchInput());
+    await focusSearchInput();
 
     expect(requestedPrefixes().every((prefix) => prefix === '')).toBe(true);
     expect(listedOptions()).toEqual(['startTypingToLoadOptions']);
     expect(screen.getByRole('option', { name: 'startTypingToLoadOptions' })).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it('shows the loading state instead of a no-match message while nothing is listed yet', () => {
+  it('shows the loading state instead of a no-match message while nothing is listed yet', async () => {
     mockAutocomplete(true);
     renderFieldSelector();
 
-    typeSearchTerm('unknown');
+    await typeSearchTerm('unknown');
 
     expect(screen.getByText('Loading options')).toBeInTheDocument();
     expect(listedOptions()).toEqual([]);
     expect(screen.queryByText(/doesn't match any options/)).not.toBeInTheDocument();
   });
 
-  it('shows the loading state when the previous paths do not match the new text', () => {
+  it('shows the loading state when the previous paths do not match the new text', async () => {
     // The hook keeps the previous lookup's paths until the new ones arrive.
     jest
       .mocked(usePathAutocomplete)
       .mockImplementation(() => ({ paths: [SAPS_PATH_INFO], loading: true, error: null }));
     renderFieldSelector();
 
-    typeSearchTerm('sax');
+    await typeSearchTerm('sax');
 
     expect(listedOptions()).toEqual([]);
     expect(screen.getByText('Loading options')).toBeInTheDocument();
     expect(screen.queryByText(/doesn't match any options/)).not.toBeInTheDocument();
   });
 
-  it('keeps listed options visible while the next lookup runs and spins inside the field', () => {
+  it('keeps listed options visible while the next lookup runs and spins inside the field', async () => {
     mockAutocomplete(true);
     renderFieldSelector();
 
-    typeSearchTerm('sa');
+    await typeSearchTerm('sa');
 
     expect(listedOptions()).toEqual(['saps', 'saps.port']);
     expect(screen.queryByText('Loading options')).not.toBeInTheDocument();
     expect(document.querySelector('.euiFormControlLayoutIcons [role="progressbar"]')).toBeInTheDocument();
   });
 
-  it('looks up the typed term and lists the returned paths', () => {
+  it('looks up the typed term and lists the returned paths', async () => {
     renderFieldSelector();
 
-    typeSearchTerm('sa');
+    await typeSearchTerm('sa');
 
     expect(requestedPrefixes()).toContain('sa');
     expect(listedOptions()).toEqual(['saps', 'saps.port']);
   });
 
-  it('indents the full paths below their leaf', () => {
+  it('indents the full paths below their leaf', async () => {
     renderFieldSelector();
 
-    typeSearchTerm('sa');
+    await typeSearchTerm('sa');
 
     expect(screen.getByRole('option', { name: 'saps.port' })).toHaveStyle({ paddingInlineStart: '2rem' });
     expect(screen.getByRole('option', { name: 'saps' })).not.toHaveStyle({ paddingInlineStart: '2rem' });
   });
 
-  it('selects a listed path and reports its operators and path info', () => {
+  it('selects a listed path and reports its operators and path info', async () => {
     const { handleOnChange, onFieldSelected } = renderFieldSelector();
 
-    typeSearchTerm('sa');
-    fireEvent.click(screen.getByRole('option', { name: 'saps' }));
+    await typeSearchTerm('sa');
+    await clickOption('saps');
 
     expect(handleOnChange).toHaveBeenCalledWith('saps');
     expect(onFieldSelected).toHaveBeenCalledWith('saps', SAPS_PATH_INFO.operators, SAPS_PATH_INFO);
   });
 
-  it('drops the options again as soon as the input is cleared', () => {
+  it('drops the options again as soon as the input is cleared', async () => {
     renderFieldSelector();
 
-    typeSearchTerm('sa');
+    await typeSearchTerm('sa');
     expect(listedOptions()).toEqual(['saps', 'saps.port']);
 
-    typeSearchTerm('');
+    await typeSearchTerm('');
 
     expect(listedOptions()).toEqual(['startTypingToLoadOptions']);
   });
 
-  it('does not offer the raw typed text as an option and reports no match once loaded', () => {
+  it('does not offer the raw typed text as an option and reports no match once loaded', async () => {
     renderFieldSelector();
 
-    typeSearchTerm('unknown');
+    await typeSearchTerm('unknown');
 
     expect(listedOptions()).toEqual([]);
     expect(screen.getByText(/doesn't match any options/)).toBeInTheDocument();
@@ -178,15 +187,15 @@ describe('WfoFieldSelector', () => {
     expect(requestedPrefixes().every((prefix) => prefix === '')).toBe(true);
   });
 
-  it('lists options for the selected field as soon as the selector is opened', () => {
+  it('lists options for the selected field as soon as the selector is opened', async () => {
     renderFieldSelector('saps');
 
-    fireEvent.focus(getSearchInput());
+    await focusSearchInput();
 
     expect(requestedPrefixes()).toContain('saps');
     expect(listedOptions()).toEqual(['saps', 'saps.port']);
 
-    fireEvent.blur(getSearchInput());
+    await blurSearchInput();
 
     expect(jest.mocked(usePathAutocomplete).mock.lastCall?.[0]).toBe('');
   });
