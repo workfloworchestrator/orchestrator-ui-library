@@ -1,0 +1,32 @@
+name: Publish RC to NPM
+on:
+    workflow_dispatch:
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+    id-token: write # Required for OIDC
+    contents: write
+    pull-requests: write
+    packages: write
+
+jobs:
+    publish-rc:
+        if: github.event_name == 'workflow_dispatch'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: pnpm/action-setup@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+                  registry-url: 'https://registry.npmjs.org'
+                  cache: 'pnpm'
+
+            - name: Installing dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Publish release candidate
+              run: pnpm run release-rc
