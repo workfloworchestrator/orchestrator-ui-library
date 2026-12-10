@@ -72,7 +72,7 @@ export type ProcessListItem = Pick<
   score?: SearchScore;
 };
 
-const getSubscriptions = (value?: ProcessSubscriptions) => value?.searchEdges.map(({ node }) => node) ?? [];
+const getSubscriptions = (value?: ProcessSubscriptions) => value?.page ?? [];
 
 const getSubscriptionsExportText = (subscriptions?: ProcessSubscriptions): string =>
   getConcatenatedResult(getSubscriptions(subscriptions), ['subscriptionId', 'description']);

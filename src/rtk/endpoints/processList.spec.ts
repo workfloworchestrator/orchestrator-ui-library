@@ -30,6 +30,6 @@ describe('getProcessListSearchQuery()', () => {
   ])('%s the subscriptions when includeSubscriptions is %s', (_description, includeSubscriptions, isSelected) => {
     const query = getProcessListSearchQuery([], includeSubscriptions);
 
-    expect(query.includes('subscriptions { searchEdges { node { subscriptionId description } } }')).toBe(isSelected);
+    expect(query.includes('subscriptions { page { subscriptionId description } }')).toBe(isSelected);
   });
 });
