@@ -45,7 +45,7 @@
     "changeset": "changeset",
     "release": "pnpm run build && pnpm run lint && pnpm run test && changeset pre exit && changeset publish",
     "prepare": "husky && pnpm run generate-version",
-    "release-rc": "pnpm run build && pnpm run lint && pnpm run test && changeset pre enter rc && changeset publish"
+    "release-rc": "changeset pre enter rc && changeset version && pnpm run build && pnpm run lint && pnpm run test && changeset publish"
   },
   "dependencies": {
     "@emotion/css": "^11.11.2",
