@@ -16,7 +16,7 @@ import {
   WfoStartTaskButtonComboBox,
 } from '@/components';
 import { PATH_TASKS } from '@/components';
-import { ProcessListItem, WfoProcessesList, WfoTitleWithWebsocketBadge } from '@/components';
+import { ProcessListItem, WfoProcessesList, WfoProcessesListProps, WfoTitleWithWebsocketBadge } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoBulkProcessActions } from '@/components/WfoProcessList/WfoBulkProcessActions';
 import type { WfoBulkProcessAction } from '@/components/WfoProcessList/useBulkProcessAction';
@@ -37,7 +37,13 @@ const bulkProcessActionsPerTab: Record<WfoTasksListTabType, WfoBulkProcessAction
   [WfoTasksListTabType.COMPLETED]: ['delete', 'note'],
 };
 
-export const WfoTasksListPage = () => {
+export type WfoTasksListPageProps = {
+  overrideDefaultTableColumns?: WfoProcessesListProps['overrideDefaultTableColumns'];
+};
+
+export const WfoTasksListPage = ({
+  overrideDefaultTableColumns = (tableColumns) => tableColumns,
+}: WfoTasksListPageProps) => {
   const router = useRouter();
   const t = useTranslations('tasks.page');
   const [activeTab, setActiveTab] = useQueryParam('activeTab', withDefault(StringParam, WfoTasksListTabType.ACTIVE));
@@ -77,15 +83,16 @@ export const WfoTasksListPage = () => {
   // Only the name column differs from the process lists, the rest of the columns and their order are the default
   const handleOverrideTableColumns: (
     defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem>,
-  ) => WfoStructuredSearchTableColumnConfig<ProcessListItem> = (defaultTableColumns) => ({
-    ...defaultTableColumns,
-    workflowName: {
-      columnType: ColumnType.DATA,
-      searchPath: 'process.workflow_name',
-      label: t('taskName'),
-      renderData: (value, { processId }) => <Link href={`${PATH_TASKS}/${processId}`}>{value}</Link>,
-    },
-  });
+  ) => WfoStructuredSearchTableColumnConfig<ProcessListItem> = (defaultTableColumns) =>
+    overrideDefaultTableColumns({
+      ...defaultTableColumns,
+      workflowName: {
+        columnType: ColumnType.DATA,
+        searchPath: 'process.workflow_name',
+        label: t('taskName'),
+        renderData: (value, { processId }) => <Link href={`${PATH_TASKS}/${processId}`}>{value}</Link>,
+      },
+    });
 
   const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem> = {
     uniqueRowId: 'processId',
