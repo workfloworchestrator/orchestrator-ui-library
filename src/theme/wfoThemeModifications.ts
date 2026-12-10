@@ -19,7 +19,7 @@ export type WfoComputedModifications = {
   };
 };
 
-type WfoThemeModifications = EuiThemeModifications<WfoThemeExtraColors>;
+export type WfoThemeModifications = EuiThemeModifications<WfoThemeExtraColors>;
 
 export type WfoComputedTheme = EuiThemeComputed<WfoComputedModifications>;
 
