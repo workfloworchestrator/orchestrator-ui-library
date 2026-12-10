@@ -27,9 +27,6 @@ jobs:
                   registry-url: 'https://registry.npmjs.org'
                   cache: 'pnpm'
 
-            - name: Update npm
-              run: npm install -g npm@latest && npm --version
-
             - name: Installing dependencies
               run: pnpm install --frozen-lockfile
 
@@ -69,9 +66,6 @@ jobs:
                   node-version: '24'
                   registry-url: 'https://registry.npmjs.org'
                   cache: 'pnpm'
-
-            - name: Update npm
-              run: npm install -g npm@latest && npm --version
 
             - name: Installing dependencies
               run: pnpm install --frozen-lockfile
