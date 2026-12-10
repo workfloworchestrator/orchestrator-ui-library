@@ -143,7 +143,7 @@ describe('WfoSubscriptionsListPage table column configuration', () => {
   it('uses app-provided search paths for customer columns', () => {
     render(
       <WfoSubscriptionsListPage
-        getTableColumnConfig={(config) => ({
+        overrideDefaultTableColumns={(config) => ({
           ...config,
           'customer.fullname': {
             ...config['customer.fullname']!,

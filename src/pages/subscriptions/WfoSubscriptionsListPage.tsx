@@ -109,13 +109,13 @@ const WfoSubscriptionRowDetails = ({
 };
 
 export type WfoSubscriptionsListPageProps = {
-  getTableColumnConfig?: (
+  overrideDefaultTableColumns?: (
     defaultTableColumnConfig: WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem>,
   ) => WfoStructuredSearchTableColumnConfig<SubscriptionSearchListItem>;
 };
 
 export const WfoSubscriptionsListPage = ({
-  getTableColumnConfig = (defaultTableColumnConfig) => defaultTableColumnConfig,
+  overrideDefaultTableColumns = (defaultTableColumnConfig) => defaultTableColumnConfig,
 }: WfoSubscriptionsListPageProps) => {
   const t = useTranslations('subscriptions.index');
   const tDetail = useTranslations('subscriptions.detail');
@@ -272,7 +272,7 @@ export const WfoSubscriptionsListPage = ({
     },
   };
 
-  const tableColumnConfig = getTableColumnConfig(defaultTableColumnConfig);
+  const tableColumnConfig = overrideDefaultTableColumns(defaultTableColumnConfig);
   const searchPathToProperty = getSearchPathToPropertyMap<SubscriptionSearchListItem>(tableColumnConfig);
 
   // The search payload is derived entirely from the committed search state, which lives in the URL

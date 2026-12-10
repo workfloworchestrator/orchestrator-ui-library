@@ -17,6 +17,7 @@ import {
   WfoBulkProcessActions,
   WfoFilterTabs,
   WfoProcessesList,
+  WfoProcessesListProps,
   WfoStructuredSearchTableBulkEditConfiguration,
   WfoTitleWithWebsocketBadge,
 } from '@/components';
@@ -30,7 +31,11 @@ const bulkProcessActionsPerTab: Record<WfoWorkflowsListTabType, WfoBulkProcessAc
   [WfoWorkflowsListTabType.COMPLETED]: ['note'],
 };
 
-export const WfoWorkflowsListPage = () => {
+export type WfoWorkflowsListPageProps = {
+  overrideDefaultTableColumns?: WfoProcessesListProps['overrideDefaultTableColumns'];
+};
+
+export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflowsListPageProps) => {
   const router = useRouter();
   const t = useTranslations('workflows.index');
   const [activeTab, setActiveTab] = useQueryParam(
@@ -82,6 +87,7 @@ export const WfoWorkflowsListPage = () => {
         isTask={false}
         statuses={defaultWorkflowsListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.statuses ?? []}
         localStorageKey={localStorageKey}
+        overrideDefaultTableColumns={overrideDefaultTableColumns}
         bulkEditConfiguration={bulkEditConfiguration}
       />
     </>
