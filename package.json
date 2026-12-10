@@ -43,8 +43,9 @@
     "prettier": "prettier -c \"{**/*,*}.{ts,tsx,json,js,md}\"",
     "prettier-fix": "prettier --write \"{**/*,*}.{ts,tsx,json,js,md}\"",
     "changeset": "changeset",
-    "release": "pnpm run build && pnpm run lint && pnpm run test && changeset publish",
-    "prepare": "husky && pnpm run generate-version"
+    "release": "pnpm run build && pnpm run lint && pnpm run test && changeset pre exit && changeset publish",
+    "prepare": "husky && pnpm run generate-version",
+    "release-rc": "pnpm run build && pnpm run lint && pnpm run test && changeset pre enter rc && changeset publish"
   },
   "dependencies": {
     "@emotion/css": "^11.11.2",
