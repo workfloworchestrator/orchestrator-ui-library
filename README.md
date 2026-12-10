@@ -37,8 +37,6 @@ pnpm run prettier
 
 Each PR, which typically addresses an existing ticket from the issue list, should have a reference to the issue (eg use the issue number in the branch name). Furthermore the PR should include a changeset describing the changes of the PR, which will become part of the changelog in NPM.
 
-<<<<<<< HEAD
-
 ## Pull requests
 
 Open PRs as **draft** and click _Ready for review_ once CI passes. That triggers one Greptile review.
@@ -47,13 +45,7 @@ Open PRs as **draft** and click _Ready for review_ once CI passes. That triggers
 - PRs from authors without write access are not reviewed automatically; a maintainer adds `greptile-review`.
 - Admins can add `greptile-review-trex` for an in-depth review.
 
-# Release and publish
-
-=======
-
 ## Release and publish
-
-> > > > > > > 8170f08a (Change repo to only include and publish the orchestator-ui-components package)
 
 ### Preparing the release
 
@@ -71,6 +63,17 @@ Once the pull-request with a changeset file is merged to the main branch another
 ### Release to NPM
 
 Just merge the `Version Packages` PR into main, and the package will be published to npm automatically. The release is tagged as `v<version>`.
+
+#### RC releases
+
+A release candidate (RC) can be published to npm by triggering the `Publish RC to NPM` workflow manually:
+
+1. Go to the [Actions tab](https://github.com/workfloworchestrator/orchestrator-ui-library/actions/workflows/publish-rc-to-npm.yml) of the repository and select `Publish RC to NPM` (`.github/workflows/publish-rc-to-npm.yml`).
+2. Click `Run workflow`, select the branch to release from (usually `main`) and start the run.
+
+The workflow requires at least one changeset `.md` file in the `.changeset` folder of the selected branch. Without a changeset the workflow fails and nothing is published.
+
+The version is derived from the pending changesets plus an RC number: `<next version>-rc.<n>`, e.g. `13.0.0-rc.1`. The RC number is one higher than the highest RC of that version already on npm, so every run publishes a new RC, even when nothing changed since the previous one. RCs are published under the `rc` dist-tag (`npm install @orchestrator-ui/orchestrator-ui-components@rc`) and do not change the `latest` version. Nothing is committed back to the repository.
 
 ## Frontend-Backend versioning dependency
 
