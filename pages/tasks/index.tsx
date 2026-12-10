@@ -6,10 +6,14 @@ import {
     WfoTasksListPage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { overrideProcessListTableColumns } from '@/utils';
+
 export function TasksPage() {
     return (
         <WfoPolicyRenderPageFallback resource={PolicyResource.NAVIGATION_TASKS}>
-            <WfoTasksListPage />
+            <WfoTasksListPage
+                overrideDefaultTableColumns={overrideProcessListTableColumns}
+            />
         </WfoPolicyRenderPageFallback>
     );
 }
