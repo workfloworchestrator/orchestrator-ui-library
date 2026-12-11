@@ -1,37 +1,62 @@
 {
+  "base": {
+    "$description": "Change these 4 tokens to restyle the library. They work on :root only. All other tokens derive from them.",
+    "color": {
+      "primary": {
+        "$type": "color",
+        "$value": "#0b64dd",
+        "$description": "The one color to change. Primary buttons, their hover and the focus ring derive from it (dark mode mixes it with white)."
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Every --wfo-space-* step is a multiple of this. 100 = base."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "radius.medium = base, radius.small = half. none and full stay fixed."
+    },
+    "fontSize": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$description": "Every font size and line height is a multiple of this."
+    }
+  },
   "space": {
     "50": {
-      "$value": "4px"
+      "$value": "calc({base.space} * 0.5)"
     },
     "100": {
-      "$value": "8px"
+      "$value": "{base.space}"
     },
     "150": {
-      "$value": "12px"
+      "$value": "calc({base.space} * 1.5)"
     },
     "200": {
-      "$value": "16px"
+      "$value": "calc({base.space} * 2)"
     },
     "300": {
-      "$value": "24px"
+      "$value": "calc({base.space} * 3)"
     },
     "400": {
-      "$value": "32px"
+      "$value": "calc({base.space} * 4)"
     },
     "500": {
-      "$value": "40px"
+      "$value": "calc({base.space} * 5)"
     },
     "600": {
-      "$value": "48px"
+      "$value": "calc({base.space} * 6)"
     },
     "700": {
-      "$value": "56px"
+      "$value": "calc({base.space} * 7)"
     },
     "800": {
-      "$value": "64px"
+      "$value": "calc({base.space} * 8)"
     },
     "$type": "dimension",
-    "$description": "100 = 8px. Each step is its number / 100 x 8px."
+    "$description": "Each step is its number / 100 x base.space."
   },
   "radius": {
     "$type": "dimension",
@@ -40,10 +65,10 @@
       "$value": "0"
     },
     "small": {
-      "$value": "4px"
+      "$value": "calc({base.radius} / 2)"
     },
     "medium": {
-      "$value": "8px"
+      "$value": "{base.radius}"
     },
     "full": {
       "$value": "9999px",
@@ -82,22 +107,22 @@
     },
     "size": {
       "xs": {
-        "$value": "0.75rem"
+        "$value": "calc({base.fontSize} * 0.75)"
       },
       "sm": {
-        "$value": "0.875rem"
+        "$value": "calc({base.fontSize} * 0.875)"
       },
       "md": {
-        "$value": "1rem"
+        "$value": "{base.fontSize}"
       },
       "lg": {
-        "$value": "1.25rem"
+        "$value": "calc({base.fontSize} * 1.25)"
       },
       "xl": {
-        "$value": "1.375rem"
+        "$value": "calc({base.fontSize} * 1.375)"
       },
       "2xl": {
-        "$value": "1.75rem"
+        "$value": "calc({base.fontSize} * 1.75)"
       },
       "body": {
         "small": {
@@ -136,26 +161,26 @@
         "$value": "{font.size.2xl}"
       },
       "$type": "dimension",
-      "$description": "Base scale xs to 2xl (12, 14, 16, 20, 22, 28px) in rem, so text follows the browser text size. Components use the named sizes: body, heading.level, display."
+      "$description": "Scale xs to 2xl, each a multiple of base.fontSize, in rem so text follows the browser text size. Components use the named sizes: body, heading.level, display."
     },
     "lineHeight": {
       "xs": {
-        "$value": "1rem"
+        "$value": "{base.fontSize}"
       },
       "sm": {
-        "$value": "1.25rem"
+        "$value": "calc({base.fontSize} * 1.25)"
       },
       "md": {
-        "$value": "1.5rem"
+        "$value": "calc({base.fontSize} * 1.5)"
       },
       "lg": {
-        "$value": "1.75rem"
+        "$value": "calc({base.fontSize} * 1.75)"
       },
       "xl": {
-        "$value": "1.75rem"
+        "$value": "calc({base.fontSize} * 1.75)"
       },
       "2xl": {
-        "$value": "2.25rem"
+        "$value": "calc({base.fontSize} * 2.25)"
       },
       "body": {
         "small": {
@@ -194,7 +219,7 @@
         "$value": "{font.lineHeight.2xl}"
       },
       "$type": "dimension",
-      "$description": "One line height per font size, each a multiple of 4px (16, 20, 24, 28, 28, 36px)."
+      "$description": "One line height per font size, each a multiple of base.fontSize."
     },
     "weight": {
       "$type": "fontWeight",
