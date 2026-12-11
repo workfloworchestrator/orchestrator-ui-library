@@ -26,6 +26,7 @@ nav:
           - ADR 0006 - Proposal on types: decisions/records/0006-types-extended.md
           - ADR 0007 - Proposal on component naming: decisions/records/0007-component-naming.md
           - ADR 0008 - TypeScript conventions: decisions/records/0008-typescript-conventions.md
+          - ADR 0009 - Design system with CSS modules and tokens: decisions/records/0009-design-system-css-modules-and-tokens.md
   - Development:
       - Linting: development/linting.md
       - Development setup: development/setup.md

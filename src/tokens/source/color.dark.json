@@ -1,0 +1,95 @@
+{
+  "color": {
+    "$type": "color",
+    "text": {
+      "default": {
+        "$value": "#B4C1D5"
+      },
+      "heading": {
+        "$value": "#E3E8F2"
+      },
+      "subdued": {
+        "$value": "#98A8C3"
+      },
+      "link": {
+        "$value": "#58A7DC"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "#485975"
+      }
+    },
+    "background": {
+      "default": {
+        "$value": "#111C2C"
+      },
+      "subdued": {
+        "$value": "#0B1628"
+      },
+      "hover": {
+        "$value": "rgba(255, 255, 255, 0.08)"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": { "$value": "#61A2FF" },
+        "backgroundHover": { "$value": "#85B7FF" },
+        "text": { "$value": "#0B1628" }
+      },
+      "danger": {
+        "background": { "$value": "#F6726A" },
+        "backgroundHover": { "$value": "#F8948E" },
+        "text": { "$value": "#0B1628" }
+      }
+    },
+    "focus": {
+      "$value": "#61A2FF"
+    },
+    "status": {
+      "onIcon": {
+        "$value": "#FFFFFF"
+      },
+      "info": {
+        "icon": {
+          "$value": "#0077C8"
+        },
+        "surface": {
+          "$value": "#223959"
+        }
+      },
+      "warning": {
+        "icon": {
+          "$value": "#FCD883"
+        },
+        "onIcon": {
+          "$value": "#111C2C"
+        },
+        "surface": {
+          "$value": "#4A3A12"
+        }
+      },
+      "danger": {
+        "icon": {
+          "$value": "#FF4F46"
+        },
+        "surface": {
+          "$value": "#562825"
+        }
+      },
+      "success": {
+        "icon": {
+          "$value": "#13B054"
+        },
+        "surface": {
+          "$value": "#0D4433"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "lifted": {
+      "$value": "0 12px 28px rgba(0, 0, 0, 0.6)"
+    }
+  }
+}
