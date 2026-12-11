@@ -8,6 +8,7 @@ nav:
   - Guides:
       - Frontend / Backend Compatibility: guides/compatibility.md
       - Step Importance and Detail Levels: guides/step-importance.md
+      - Customize design tokens: guides/design-tokens.md
       - Upgrade Guides:
           - v8.1: guides/upgrading/8.1.md
           - v8.4: guides/upgrading/8.4.md
@@ -27,6 +28,7 @@ nav:
           - ADR 0007 - Proposal on component naming: decisions/records/0007-component-naming.md
           - ADR 0008 - TypeScript conventions: decisions/records/0008-typescript-conventions.md
           - ADR 0009 - Design system with CSS modules and tokens: decisions/records/0009-design-system-css-modules-and-tokens.md
+          - ADR 0010 - Consumers override design tokens with plain CSS: decisions/records/0010-consumers-override-design-tokens-with-css.md
   - Development:
       - Linting: development/linting.md
       - Development setup: development/setup.md

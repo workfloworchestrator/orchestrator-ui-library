@@ -30,6 +30,7 @@ The current records are listed below and are also available in the navigation.
 | [0007](records/0007-component-naming.md) | Proposal on component naming    |
 | [0008](records/0008-typescript-conventions.md) | TypeScript conventions          |
 | [0009](records/0009-design-system-css-modules-and-tokens.md) | Design system with CSS modules and tokens (Proposed) |
+| [0010](records/0010-consumers-override-design-tokens-with-css.md) | Consumers override design tokens with plain CSS (Accepted) |
 
 ## Adding a new ADR
 
