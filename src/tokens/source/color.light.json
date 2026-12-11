@@ -3,21 +3,41 @@
     "$type": "color",
     "text": {
       "default": {
-        "$value": "#384861"
+        "$value": "#334255"
       },
       "heading": {
-        "$value": "#111C2C"
+        "$value": "#0F172B"
       },
       "subdued": {
-        "$value": "#516381"
+        "$value": "#64758B"
       },
       "link": {
-        "$value": "#01689B"
+        "$value": "#0067AC"
+      },
+      "disabled": {
+        "$value": "#879BAD"
+      },
+      "inverse": {
+        "$value": "#FFFFFF"
+      },
+      "danger": {
+        "$value": "#AC0A01"
+      }
+    },
+    "icon": {
+      "subdued": {
+        "$value": "#8E9FBC",
+        "$description": "Quiet icons that still work, like the clear button of a search field. Lighter than text.subdued."
       }
     },
     "border": {
       "default": {
-        "$value": "#CAD3E2"
+        "$value": "#CCD5E2",
+        "$description": "Panels and the lines between rows."
+      },
+      "field": {
+        "$value": "#CCD5E2",
+        "$description": "Text and search fields. Stronger than border.default in dark mode."
       }
     },
     "background": {
@@ -25,26 +45,38 @@
         "$value": "#FFFFFF"
       },
       "subdued": {
-        "$value": "#F6F9FC"
+        "$value": "#F4F6FA"
       },
       "hover": {
         "$value": "rgba(23, 80, 186, 0.04)"
+      },
+      "floating": {
+        "$value": "#FFFFFF"
+      },
+      "highlight": {
+        "$value": "#CCE4F4"
+      },
+      "inverse": {
+        "$value": "#0B1628"
       }
     },
     "action": {
       "primary": {
-        "background": { "$value": "#0B64DD" },
-        "backgroundHover": { "$value": "#0A54BC" },
+        "background": {
+          "$value": "#0077C8",
+          "$description": "The blue of the Workflow Orchestrator theme, like backgroundFilledPrimary in wfoThemeModifications."
+        },
+        "backgroundHover": { "$value": "#1750BA" },
         "text": { "$value": "#FFFFFF" }
       },
       "danger": {
         "background": { "$value": "#C61E25" },
-        "backgroundHover": { "$value": "#A8191F" },
+        "backgroundHover": { "$value": "#A71627" },
         "text": { "$value": "#FFFFFF" }
       }
     },
     "focus": {
-      "$value": "#0B64DD"
+      "$value": "#0067AC"
     },
     "status": {
       "onIcon": {
@@ -55,7 +87,7 @@
           "$value": "#0077C8"
         },
         "surface": {
-          "$value": "#CEE0F8"
+          "$value": "#CCE4F4"
         }
       },
       "warning": {
@@ -66,7 +98,7 @@
           "$value": "#FFFFFF"
         },
         "surface": {
-          "$value": "#FDF3D8"
+          "$value": "#FDE9B5"
         }
       },
       "danger": {
@@ -74,7 +106,7 @@
           "$value": "#BD271F"
         },
         "surface": {
-          "$value": "#F4D2D3"
+          "$value": "#FDDDD8"
         }
       },
       "success": {
@@ -82,7 +114,7 @@
           "$value": "#008939"
         },
         "surface": {
-          "$value": "#CCE8DF"
+          "$value": "#C9F3E3"
         }
       }
     }
@@ -90,6 +122,9 @@
   "shadow": {
     "lifted": {
       "$value": "0 12px 28px rgba(17, 28, 44, 0.22)"
+    },
+    "floating": {
+      "$value": "0 0 2px rgba(43, 57, 79, 0.16), 0 3px 10px rgba(43, 57, 79, 0.1), 0 6px 14px rgba(43, 57, 79, 0.06)"
     }
   }
 }

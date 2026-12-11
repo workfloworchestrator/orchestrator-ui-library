@@ -1,0 +1,58 @@
+.root {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: var(--wfo-space-100);
+  display: inline-flex;
+  color: var(--wfo-color-text-subdued);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 var(--wfo-space-400);
+  border: var(--wfo-border-width-default) solid var(--wfo-color-border-field);
+  border-radius: var(--wfo-radius-small);
+  background-color: transparent;
+  color: var(--wfo-color-text-default);
+  font-family: inherit;
+  font-size: var(--wfo-font-size-body-default);
+  line-height: var(--wfo-font-line-height-body-default);
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--wfo-color-text-subdued);
+}
+
+.input:focus-visible {
+  outline: var(--wfo-focus-outline-width) solid var(--wfo-color-focus);
+  outline-offset: calc(-1 * var(--wfo-focus-outline-width));
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: var(--wfo-space-50);
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wfo-color-icon-subdued);
+  cursor: pointer;
+  transform: translateY(-50%);
+}

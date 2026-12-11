@@ -77,27 +77,27 @@
       "$type": "fontFamily",
       "base": {
         "$value": "Inter, system-ui, Helvetica, Arial, sans-serif",
-        "$description": "Same stack as EUI. Set on the page by the host (the app or Storybook); the parts inherit it."
+        "$description": "Set on the page by the host (the app or Storybook); the parts inherit it."
       }
     },
     "size": {
       "xs": {
-        "$value": "0.75rem"
+        "$value": "0.86rem"
       },
       "sm": {
-        "$value": "0.875rem"
-      },
-      "md": {
         "$value": "1rem"
       },
+      "md": {
+        "$value": "1.14rem"
+      },
       "lg": {
-        "$value": "1.25rem"
+        "$value": "1.43rem"
       },
       "xl": {
-        "$value": "1.375rem"
+        "$value": "1.71rem"
       },
       "2xl": {
-        "$value": "1.75rem"
+        "$value": "2.14rem"
       },
       "body": {
         "small": {
@@ -136,26 +136,26 @@
         "$value": "{font.size.2xl}"
       },
       "$type": "dimension",
-      "$description": "Base scale xs to 2xl (12, 14, 16, 20, 22, 28px) in rem, so text follows the browser text size. Components use the named sizes: body, heading.level, display."
+      "$description": "Base scale xs to 2xl (12, 14, 16, 20, 24, 30px), the same as the EUI title sizes xxxs to l. In rem, so text follows the browser text size; 1rem is 14px, the root EUI sets on the page. Components use the named sizes: body, heading.level, display."
     },
     "lineHeight": {
       "xs": {
-        "$value": "1rem"
+        "$value": "1.14rem"
       },
       "sm": {
-        "$value": "1.25rem"
+        "$value": "1.43rem"
       },
       "md": {
-        "$value": "1.5rem"
+        "$value": "1.71rem"
       },
       "lg": {
-        "$value": "1.75rem"
+        "$value": "1.71rem"
       },
       "xl": {
-        "$value": "1.75rem"
+        "$value": "2rem"
       },
       "2xl": {
-        "$value": "2.25rem"
+        "$value": "2.57rem"
       },
       "body": {
         "small": {
@@ -194,10 +194,14 @@
         "$value": "{font.lineHeight.2xl}"
       },
       "$type": "dimension",
-      "$description": "One line height per font size, each a multiple of 4px (16, 20, 24, 28, 28, 36px)."
+      "$description": "One line height per font size, each a multiple of 4px (16, 20, 24, 24, 28, 36px), the same as EUI. In rem from the 14px root, like the font sizes."
     },
     "weight": {
       "$type": "fontWeight",
+      "medium": {
+        "$value": 450,
+        "$description": "Button text."
+      },
       "semiBold": {
         "$value": 600
       },

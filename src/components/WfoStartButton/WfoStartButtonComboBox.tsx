@@ -1,24 +1,21 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import {
-  EuiButton,
-  EuiButtonEmpty,
-  EuiFlexGroup,
-  EuiHighlight,
-  EuiPopover,
-  EuiSelectable,
-  EuiSpacer,
-  EuiToolTip,
-} from '@elastic/eui';
-
-import { useGetOrchestratorConfig, useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
+import { useGetOrchestratorConfig } from '@/hooks';
 import { WfoChevronDown, WfoLockFilled, WfoPlusCircleFill } from '@/icons';
 import { ProductLifecycleStatus, StartComboBoxOption } from '@/types';
+import {
+  WfoButton,
+  WfoFlexGroup,
+  WfoHighlight,
+  WfoPopoverPopup,
+  WfoPopoverRoot,
+  WfoPopoverTrigger,
+  WfoSelectable,
+  WfoTooltip,
+} from '@/ui';
 import { getProductLifecycleStatus } from '@/utils';
-
-import { getStyles } from './styles';
 
 export type WfoStartButtonComboBoxProps = {
   buttonText: string;
@@ -45,133 +42,99 @@ export const WfoStartButtonComboBox = ({
   const t = useTranslations('common');
   const { startWorkflowFilters } = useGetOrchestratorConfig();
   const [isPopoverOpen, setPopoverOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
-  const { theme } = useOrchestratorTheme();
-  const { selectableStyle } = useWithOrchestratorTheme(getStyles);
+  const [isStatusPopoverOpen, setStatusPopoverOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
-  //EUI puts a native browser title on every option, set to the label.
-  const hideBrowserTooltip = (option: StartComboBoxOption): StartComboBoxOption =>
-    option.disabled && !option.isGroupLabel ? { ...option, title: '' } : option;
-
-  const renderComboBoxOption = (option: StartComboBoxOption, search: string) => {
-    const label = <EuiHighlight search={search}>{option.label}</EuiHighlight>;
-    if (!option.disabled || option.isGroupLabel) {
+  const renderComboBoxOption = (option: StartComboBoxOption, searchValue: string) => {
+    const label = <WfoHighlight text={option.label} search={searchValue} />;
+    if (!option.disabled) {
       return label;
     }
     return (
-      <EuiToolTip content={t('disabledInsufficientRights')} display="block">
-        <span style={{ display: 'flex', alignItems: 'center', gap: theme.size.xxs }}>
-          <WfoLockFilled />
+      <WfoTooltip content={t('disabledInsufficientRights')}>
+        <WfoFlexGroup alignItems="center" gap={50} isResponsive={false}>
+          <span aria-hidden="true">
+            <WfoLockFilled />
+          </span>
           {label}
-        </span>
-      </EuiToolTip>
+        </WfoFlexGroup>
+      </WfoTooltip>
     );
   };
 
-  const Button = (
-    <EuiButton
-      onClick={() => {
-        setPopoverOpen(!isPopoverOpen);
-        setSearchValue('');
-      }}
-      iconType={() => <WfoPlusCircleFill color={theme.colors.textGhost} />}
-      fullWidth={isProcess}
-      fill
-    >
-      {buttonText}
-    </EuiButton>
-  );
-
-  const [isFilterPopoverOpen, setFilterPopoverOpen] = React.useState(false);
-
-  const ProductStatePicker = () => {
-    return setSelectedProductStatus ?
-        <EuiFlexGroup justifyContent="flexEnd" gutterSize="none">
-          <EuiPopover
-            button={
-              <EuiButtonEmpty
-                css={{
-                  '.euiButtonEmpty__content': {
-                    gap: theme.size.xxs,
-                  },
-                }}
-                size="xs"
-                iconSide="right"
-                iconType={() => <WfoChevronDown height={18} width={18} color="currentColor" />}
-                onClick={() => setFilterPopoverOpen((v) => !v)}
-              >
-                <b>{selectedProductStatus ?? ProductLifecycleStatus.ACTIVE}</b>
-              </EuiButtonEmpty>
-            }
-            isOpen={isFilterPopoverOpen}
-            closePopover={() => setFilterPopoverOpen(false)}
-            anchorPosition="downRight"
-          >
-            {startWorkflowFilters?.map((productStatus) => (
-              <div key={productStatus}>
-                <EuiButtonEmpty
-                  key={productStatus}
-                  size="xs"
-                  onClick={() => {
-                    setSelectedProductStatus(getProductLifecycleStatus(productStatus));
-                    setFilterPopoverOpen(false);
-                  }}
-                >
-                  {productStatus ?? ProductLifecycleStatus.ACTIVE}
-                </EuiButtonEmpty>
-              </div>
-            ))}
-          </EuiPopover>
-        </EuiFlexGroup>
-      : <></>;
+  const handleOptionSelect = (option: StartComboBoxOption) => {
+    setPopoverOpen(false);
+    onOptionChange(option);
   };
 
+  const handleProductStatusSelect = (productStatus: string) => {
+    setSelectedProductStatus?.(getProductLifecycleStatus(productStatus));
+    setStatusPopoverOpen(false);
+  };
+
+  /** Starts in the search field. On touch the popup gets the focus, so the keyboard does not cover the list. */
+  const getInitialFocus = (openType: string) => (openType === 'touch' ? true : searchInputRef.current);
+
+  const renderEmptyMessage = (searchValue: string) =>
+    searchValue ?
+      t.rich('noMatchingOptions', { searchValue, strong: (chunks) => <strong>{chunks}</strong> })
+    : t('noItemsFound');
+
   return (
-    <EuiPopover
-      css={{ display: 'flex' }}
-      initialFocus={`.euiSelectable .euiFieldSearch`}
-      button={Button}
-      isOpen={isPopoverOpen}
-      closePopover={() => {
-        setPopoverOpen(false);
-        setSearchValue('');
-      }}
-    >
-      {startWorkflowFilters && <ProductStatePicker />}
-      <EuiSelectable<StartComboBoxOption>
-        className={className}
-        css={selectableStyle}
-        searchable
-        // EUI 122 renders a checkbox indicator for unselected options in multi-select
-        // EuiSelectables; EUI 113 rendered an `empty` icon, i.e. nothing visible.
-        listProps={{ showIcons: false }}
-        options={(optionsFilter ? optionsFilter(options, searchValue) : options).map(hideBrowserTooltip)}
-        renderOption={renderComboBoxOption}
-        isPreFiltered={!!optionsFilter}
-        searchProps={
-          optionsFilter ?
-            {
-              value: searchValue,
-              onChange: (value: string) => {
-                // EuiSelectable also reports the initial value on mount, skip it to avoid a redundant update
-                if (value !== searchValue) {
-                  setSearchValue(value);
-                }
-              },
-            }
-          : undefined
+    <WfoPopoverRoot open={isPopoverOpen} onOpenChange={setPopoverOpen}>
+      <WfoPopoverTrigger
+        render={
+          <WfoButton icon={<WfoPlusCircleFill color="currentColor" />} isFullWidth={isProcess}>
+            {buttonText}
+          </WfoButton>
         }
-        onChange={(_, __, changedOption) => onOptionChange(changedOption)}
-        height={200}
-      >
-        {(list, search) => (
-          <>
-            {search}
-            <EuiSpacer size="s" />
-            {list}
-          </>
+      />
+      <WfoPopoverPopup aria-label={buttonText} initialFocus={getInitialFocus}>
+        {startWorkflowFilters && setSelectedProductStatus && (
+          <WfoFlexGroup justifyContent="end" gap={0}>
+            <WfoPopoverRoot open={isStatusPopoverOpen} onOpenChange={setStatusPopoverOpen}>
+              <WfoPopoverTrigger
+                render={
+                  <WfoButton
+                    variant="ghost"
+                    size="xsmall"
+                    icon={<WfoChevronDown width={18} height={18} color="currentColor" />}
+                    iconPosition="end"
+                  >
+                    <b>{selectedProductStatus ?? ProductLifecycleStatus.ACTIVE}</b>
+                  </WfoButton>
+                }
+              />
+              <WfoPopoverPopup align="end" aria-label={t('productStatus')}>
+                <WfoFlexGroup direction="column" alignItems="start" gap={0}>
+                  {startWorkflowFilters.map((productStatus) => (
+                    <WfoButton
+                      key={productStatus}
+                      variant="ghost"
+                      size="xsmall"
+                      onClick={() => handleProductStatusSelect(productStatus)}
+                    >
+                      {productStatus}
+                    </WfoButton>
+                  ))}
+                </WfoFlexGroup>
+              </WfoPopoverPopup>
+            </WfoPopoverRoot>
+          </WfoFlexGroup>
         )}
-      </EuiSelectable>
-    </EuiPopover>
+        <WfoSelectable<StartComboBoxOption>
+          className={className}
+          options={options}
+          onOptionSelect={handleOptionSelect}
+          renderOption={renderComboBoxOption}
+          filterOptions={optionsFilter}
+          searchPlaceholder={t('filterOptions')}
+          clearSearchLabel={t('clearSearchInput')}
+          emptyMessage={renderEmptyMessage}
+          maxHeight={200}
+          searchInputRef={searchInputRef}
+        />
+      </WfoPopoverPopup>
+    </WfoPopoverRoot>
   );
 };
