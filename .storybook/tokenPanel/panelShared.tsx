@@ -2,6 +2,7 @@
 import { styled } from 'storybook/theming';
 
 import { wfoTokens } from '../../src/tokens';
+import { resolveCssVariables } from './resolveCssVariables.ts';
 import type { TokenFile } from './tokenPanelApi.ts';
 
 export type TokenSourceFiles = Record<TokenFile, Record<string, unknown>>;
@@ -36,7 +37,24 @@ export const toHexColor = (color: string) => {
   if (!context) return '#000000';
   context.fillStyle = '#000000';
   context.fillStyle = color;
-  return context.fillStyle.startsWith('#') ? context.fillStyle : '#000000';
+  if (context.fillStyle.startsWith('#')) return context.fillStyle;
+  // A color the canvas keeps as "rgba(…)" or "color(srgb …)" (a mix, a transparent color): read one painted pixel.
+  context.clearRect(0, 0, 1, 1);
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+  if (!alpha) return '#000000';
+  return `#${[red, green, blue].map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+};
+
+// The swatch of a formula token ("color-mix(…)", "var(--wfo-…)"): the color the browser computes for it.
+// The manager has no tokens.css, so each var() is first replaced by the panel's own token value (mode and draft aware).
+export const toSwatchHexColor = (tokenValue: string, cssValuesByVariable: Record<string, string>) => {
+  const probe = document.createElement('span');
+  probe.style.color = resolveCssVariables(toCssValue(tokenValue), cssValuesByVariable);
+  document.body.appendChild(probe);
+  const computedColor = getComputedStyle(probe).color;
+  probe.remove();
+  return toHexColor(computedColor);
 };
 
 export const getDraftKey = (token: Pick<DesignToken, 'file' | 'path'>) => `${token.file}:${token.path.join('.')}`;

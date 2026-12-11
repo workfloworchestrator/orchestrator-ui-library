@@ -22,7 +22,7 @@ import {
   flattenTokens,
   getDraftKey,
   toCssValue,
-  toHexColor,
+  toSwatchHexColor,
 } from './panelShared.tsx';
 import {
   SAVE_HEADERS,
@@ -75,6 +75,10 @@ export const TokenPanel: FC = () => {
       && (!isUsedFilterOn || usedTokens.includes(token.cssVariable)),
   );
   const draftCount = Object.keys(draftValues).length;
+  // Every visible token (with its unsaved draft), to compute the swatch of a formula token.
+  const cssValuesByVariable = Object.fromEntries(
+    tokens.map((token) => [token.cssVariable, toCssValue(draftValues[getDraftKey(token)] ?? token.value)]),
+  );
 
   const previewValues: TokenPreviewValues = Object.fromEntries(
     tokens.flatMap((token) => {
@@ -160,7 +164,7 @@ export const TokenPanel: FC = () => {
               <ColorPicker
                 type="color"
                 aria-label={`${token.cssVariable} color picker`}
-                value={toHexColor(draftValue)}
+                value={toSwatchHexColor(draftValue, cssValuesByVariable)}
                 onChange={(event) => updateDraftValue(token, event.target.value.toUpperCase())}
               />
             : <span />}
