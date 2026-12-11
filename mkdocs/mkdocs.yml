@@ -29,6 +29,7 @@ nav:
           - ADR 0008 - TypeScript conventions: decisions/records/0008-typescript-conventions.md
           - ADR 0009 - Design system with CSS modules and tokens: decisions/records/0009-design-system-css-modules-and-tokens.md
           - ADR 0010 - Consumers override design tokens with plain CSS: decisions/records/0010-consumers-override-design-tokens-with-css.md
+          - ADR 0011 - A base token layer that the other tokens derive from at runtime: decisions/records/0011-base-token-layer.md
   - Development:
       - Linting: development/linting.md
       - Development setup: development/setup.md

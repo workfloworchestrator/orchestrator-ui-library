@@ -4,6 +4,46 @@ The library draws its look with `--wfo-*` CSS variables, called design tokens. Y
 overriding them in one plain CSS file. You need no build step. The choice is recorded in
 [ADR 0010](../decisions/records/0010-consumers-override-design-tokens-with-css.md).
 
+## Base layer: change 4 values
+
+Most restyling needs only 4 tokens. They are at the top of `tokens.css`, under the banner
+`BASE: change these`. All other tokens derive from them at runtime, so one override restyles the whole library. The
+choice is recorded in [ADR 0011](../decisions/records/0011-base-token-layer.md).
+
+| Token | Default | What follows it |
+| --- | --- | --- |
+| `--wfo-base-color-primary` | `#0b64dd` | Primary button background and hover, and the focus ring. In dark mode the library mixes it with white, so it stays readable on a dark page. |
+| `--wfo-base-space` | `8px` | Every `--wfo-space-*` step (`--wfo-space-100` is the base, `--wfo-space-200` is twice the base). |
+| `--wfo-base-radius` | `8px` | `--wfo-radius-medium` is the base, `--wfo-radius-small` is half. `--wfo-radius-none` and `--wfo-radius-full` do not change. |
+| `--wfo-base-font-size` | `1rem` | Every font size and line height. The font family and weights do not change. |
+
+Example file, imported after the library CSS (see [Override a token](#override-a-token)):
+
+```css
+:root {
+  --wfo-base-color-primary: #c01c28;
+  --wfo-base-space: 4px;
+  --wfo-base-radius: 0px;
+  --wfo-base-font-size: 1.125rem;
+}
+```
+
+Good to know:
+
+- **Base tokens work on `:root` only.** Setting one on a child element, for example
+  `.my-section { --wfo-base-space: 4px; }`, changes nothing there. To restyle one area, override the derived tokens on
+  that element, for example `.my-section { --wfo-space-100: 4px; --wfo-color-action-primary-background: green; }`
+  in a CSS module. Parts inside it use those values. Parts outside it do not change.
+- **A wrong value gives no warning.** The browser ignores it, as with any token.
+- **Dark mode derives from the primary color.** Overriding a derived token only in light mode (for example
+  `--wfo-color-action-primary-background`) leaves dark mode on the base color. See [Dark mode](#dark-mode).
+- **Set these yourself.** Links, danger and status colors, the hover tint, and the text color on a primary button keep
+  their own values. If your primary color is light, set `--wfo-color-action-primary-text` to a dark color.
+- **Check the contrast.** The text on a primary button and the primary color on the page need 4.5:1.
+
+To try values and get the CSS, open the Storybook story **Design tokens / Theme builder**. It has 4 controls, a live
+preview of the parts, a contrast warning per light and dark mode, and a "Copy CSS" button.
+
 ## Find the token names
 
 All tokens are in `src/tokens/generated/tokens.css` inside the

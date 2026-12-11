@@ -33,8 +33,14 @@
     },
     "action": {
       "primary": {
-        "background": { "$value": "#61A2FF" },
-        "backgroundHover": { "$value": "#85B7FF" },
+        "background": {
+          "$value": "color-mix(in srgb, {base.color.primary}, white 39%)",
+          "$description": "The base primary color mixed with 39% white, so it stays readable on a dark page."
+        },
+        "backgroundHover": {
+          "$value": "color-mix(in srgb, {color.action.primary.background}, white 21%)",
+          "$description": "The background mixed with 21% white."
+        },
         "text": { "$value": "#0B1628" }
       },
       "danger": {
@@ -44,7 +50,8 @@
       }
     },
     "focus": {
-      "$value": "#61A2FF"
+      "$value": "{color.action.primary.background}",
+      "$description": "Follows the primary background."
     },
     "status": {
       "onIcon": {
