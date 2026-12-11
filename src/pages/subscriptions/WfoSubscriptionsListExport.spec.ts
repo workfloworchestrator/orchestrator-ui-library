@@ -147,6 +147,7 @@ describe('the subscriptions table export', () => {
       return 'blob:csv';
     };
     URL.revokeObjectURL = () => undefined;
+    jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
   });
 
   afterEach(() => {

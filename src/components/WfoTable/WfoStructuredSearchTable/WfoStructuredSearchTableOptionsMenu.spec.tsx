@@ -1,7 +1,7 @@
 import React, { type ComponentProps } from 'react';
 
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { useEmbeddingEnabled } from '@/components/WfoTable/WfoStructuredSearchTable/utils';
 import { RetrieverType } from '@/types';
@@ -21,7 +21,12 @@ jest.mock('next-intl', () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-const renderOptionsMenu = (props: Partial<ComponentProps<typeof WfoStructuredSearchTableOptionsMenu>> = {}) => {
+const clickInAct = (element: HTMLElement) =>
+  act(async () => {
+    fireEvent.click(element);
+  });
+
+const renderOptionsMenu = async (props: Partial<ComponentProps<typeof WfoStructuredSearchTableOptionsMenu>> = {}) => {
   const defaultProps = {
     onShowTableSettings: jest.fn(),
     advancedNestedSearch: true,
@@ -31,7 +36,7 @@ const renderOptionsMenu = (props: Partial<ComponentProps<typeof WfoStructuredSea
   };
   const mergedProps = { ...defaultProps, ...props };
   render(<WfoStructuredSearchTableOptionsMenu {...mergedProps} />);
-  fireEvent.click(screen.getByRole('button', { name: 'options' }));
+  await clickInAct(screen.getByRole('button', { name: 'options' }));
   return mergedProps;
 };
 
@@ -42,9 +47,9 @@ describe('WfoStructuredSearchTableOptionsMenu', () => {
 
   it.each([RetrieverType.Auto, RetrieverType.Fuzzy, RetrieverType.Semantic, RetrieverType.Hybrid])(
     'hides the retrieval menu entry when embeddings are disabled and the stored selection is %s',
-    (retrieverType) => {
+    async (retrieverType) => {
       jest.mocked(useEmbeddingEnabled).mockReturnValue(false);
-      renderOptionsMenu({ retrieverType });
+      await renderOptionsMenu({ retrieverType });
 
       expect(screen.getByText('tableSettings')).toBeInTheDocument();
       expect(screen.queryByText(/^retrieval:/)).not.toBeInTheDocument();
@@ -52,9 +57,9 @@ describe('WfoStructuredSearchTableOptionsMenu', () => {
   );
 
   it('offers all retrievers when the backend enables embedding support', async () => {
-    renderOptionsMenu();
+    await renderOptionsMenu();
 
-    fireEvent.click(screen.getByText('retrieval: retrieverAuto'));
+    await clickInAct(screen.getByText('retrieval: retrieverAuto'));
 
     expect(await screen.findByText('retrieverAuto')).toBeInTheDocument();
     expect(screen.getByText('retrieverFuzzy')).toBeInTheDocument();
@@ -62,40 +67,40 @@ describe('WfoStructuredSearchTableOptionsMenu', () => {
     expect(screen.getByText('retrieverHybrid')).toBeInTheDocument();
   });
 
-  it('opens the table settings', () => {
-    const { onShowTableSettings } = renderOptionsMenu();
+  it('opens the table settings', async () => {
+    const { onShowTableSettings } = await renderOptionsMenu();
 
-    fireEvent.click(screen.getByText('tableSettings'));
+    await clickInAct(screen.getByText('tableSettings'));
 
     expect(onShowTableSettings).toHaveBeenCalledTimes(1);
   });
 
-  it('shows the advanced nested search setting as a checkbox reflecting its current value', () => {
-    renderOptionsMenu({ advancedNestedSearch: false });
+  it('shows the advanced nested search setting as a checkbox reflecting its current value', async () => {
+    await renderOptionsMenu({ advancedNestedSearch: false });
 
     expect(screen.getByRole('checkbox', { name: 'advancedNestedSearch' })).not.toBeChecked();
   });
 
-  it('toggles the advanced nested search setting and keeps the menu open', () => {
-    const { onToggleAdvancedNestedSearch } = renderOptionsMenu({ advancedNestedSearch: true });
+  it('toggles the advanced nested search setting and keeps the menu open', async () => {
+    const { onToggleAdvancedNestedSearch } = await renderOptionsMenu({ advancedNestedSearch: true });
 
-    fireEvent.click(screen.getByRole('checkbox', { name: 'advancedNestedSearch' }));
+    await clickInAct(screen.getByRole('checkbox', { name: 'advancedNestedSearch' }));
     expect(onToggleAdvancedNestedSearch).toHaveBeenCalledWith(false);
 
     expect(screen.getByText('tableSettings')).toBeInTheDocument();
   });
 
   it('shows the selected retriever and picks another one from the sub panel', async () => {
-    const { onUpdateRetrieverType } = renderOptionsMenu({ retrieverType: RetrieverType.Fuzzy });
+    const { onUpdateRetrieverType } = await renderOptionsMenu({ retrieverType: RetrieverType.Fuzzy });
 
-    fireEvent.click(screen.getByText('retrieval: retrieverFuzzy'));
+    await clickInAct(screen.getByText('retrieval: retrieverFuzzy'));
     fireEvent.click(await screen.findByText('retrieverSemantic'));
 
     await waitFor(() => expect(onUpdateRetrieverType).toHaveBeenCalledWith(RetrieverType.Semantic));
   });
 
-  it('only offers the CSV download and bulk edit mode when the table supports them', () => {
-    renderOptionsMenu({
+  it('only offers the CSV download and bulk edit mode when the table supports them', async () => {
+    await renderOptionsMenu({
       bulkEdit: { isBulkEditAvailable: false, isBulkEditMode: false, handleToggleBulkEditMode: jest.fn() },
     });
 
@@ -103,19 +108,19 @@ describe('WfoStructuredSearchTableOptionsMenu', () => {
     expect(screen.queryByText('bulkEditMode')).not.toBeInTheDocument();
   });
 
-  it('downloads the CSV and toggles the bulk edit mode', () => {
+  it('downloads the CSV and toggles the bulk edit mode', async () => {
     const onExportData = jest.fn();
     const handleToggleBulkEditMode = jest.fn();
-    renderOptionsMenu({
+    await renderOptionsMenu({
       onExportData,
       bulkEdit: { isBulkEditAvailable: true, isBulkEditMode: false, handleToggleBulkEditMode },
     });
 
-    fireEvent.click(screen.getByText('downloadCsv'));
+    await clickInAct(screen.getByText('downloadCsv'));
     expect(onExportData).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole('button', { name: 'options' }));
-    fireEvent.click(screen.getByText('bulkEditMode'));
+    await clickInAct(screen.getByRole('button', { name: 'options' }));
+    await clickInAct(screen.getByText('bulkEditMode'));
     expect(handleToggleBulkEditMode).toHaveBeenCalledWith(true);
   });
 });

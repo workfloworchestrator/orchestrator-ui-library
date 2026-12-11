@@ -1,7 +1,7 @@
 import React from 'react';
 
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { WfoStartButtonComboBox } from './WfoStartButtonComboBox';
 import { filterGroupedStartOptions, getStartWorkflowComboBoxOptions } from './utils';
@@ -43,8 +43,15 @@ const renderComboBox = (onOptionChange = jest.fn()) => {
   return onOptionChange;
 };
 
-const openDropdown = () => fireEvent.click(screen.getByText('New subscription'));
+const openDropdown = () =>
+  act(async () => {
+    fireEvent.click(screen.getByText('New subscription'));
+  });
 const getSearchField = () => screen.getByPlaceholderText('Filter options');
+const searchFor = (value: string) =>
+  act(async () => {
+    fireEvent.change(getSearchField(), { target: { value } });
+  });
 
 describe('WfoStartButtonComboBox with grouped options', () => {
   // EuiSelectable virtualizes its list and only renders rows once its container has a size, which jsdom never gives it
@@ -60,11 +67,11 @@ describe('WfoStartButtonComboBox with grouped options', () => {
     getBoundingClientRect.mockRestore();
   });
 
-  it('keeps all products of a group matching the search value under its heading', () => {
+  it('keeps all products of a group matching the search value under its heading', async () => {
     renderComboBox();
-    openDropdown();
+    await openDropdown();
 
-    fireEvent.change(getSearchField(), { target: { value: 'bb' } });
+    await searchFor('bb');
 
     expect(screen.getByText('CESNET BB')).toBeInTheDocument();
     expect(screen.getByRole('option', { name: /^core link/ })).toBeInTheDocument();
@@ -73,14 +80,12 @@ describe('WfoStartButtonComboBox with grouped options', () => {
     expect(screen.queryByRole('option', { name: /^ip service/ })).not.toBeInTheDocument();
   });
 
-  it('selects the first product, not the group heading, by keyboard', () => {
+  it('selects the first product, not the group heading, by keyboard', async () => {
     const onOptionChange = renderComboBox();
-    openDropdown();
+    await openDropdown();
 
-    const searchField = getSearchField();
-    fireEvent.change(searchField, { target: { value: 'bb' } });
-    fireEvent.keyDown(searchField, { key: 'ArrowDown' });
-    fireEvent.keyDown(searchField, { key: 'Enter' });
+    await searchFor('bb');
+    fireEvent.keyDown(getSearchField(), { key: 'Enter' });
 
     expect(onOptionChange).toHaveBeenCalledTimes(1);
     expect(onOptionChange).toHaveBeenCalledWith(
@@ -91,14 +96,14 @@ describe('WfoStartButtonComboBox with grouped options', () => {
     );
   });
 
-  it('resets the search when the dropdown is closed and opened again', () => {
+  it('resets the search when the dropdown is closed and opened again', async () => {
     renderComboBox();
-    openDropdown();
-    fireEvent.change(getSearchField(), { target: { value: 'bb' } });
+    await openDropdown();
+    await searchFor('bb');
     expect(screen.queryByRole('option', { name: /^ip service/ })).not.toBeInTheDocument();
 
-    openDropdown();
-    openDropdown();
+    await openDropdown();
+    await openDropdown();
 
     expect(getSearchField()).toHaveValue('');
     expect(screen.getByText('Other')).toBeInTheDocument();

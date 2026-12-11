@@ -102,7 +102,9 @@ jest.mock('@/components/WfoTable', () => ({
 
 describe('WfoSchedulesPage', () => {
   it('shows an error toast when deleting a scheduled task fails', async () => {
-    mockDeleteScheduledTask.mockReturnValue({ unwrap: () => Promise.reject(new Error('Delete failed')) });
+    const deleteError = new Error('Delete failed');
+    mockDeleteScheduledTask.mockReturnValue({ unwrap: () => Promise.reject(deleteError) });
+    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
 
     const { getByText } = render(<WfoSchedulesPage />);
     getByText('deleteSchedule').click();
@@ -112,6 +114,7 @@ describe('WfoSchedulesPage', () => {
 
     expect(mockDeleteScheduledTask).toHaveBeenCalledWith({ workflowId: 'workflow-id', scheduleId: 'schedule-id' });
     expect(mockShowToastMessage).toHaveBeenCalledWith(ToastTypes.ERROR, '', 'failedDeletingScheduledTask');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Failed to delete scheduled task.', deleteError);
   });
 
   it.each([
