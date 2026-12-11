@@ -1,5 +1,63 @@
 # @orchestrator-ui/orchestrator-ui-components
 
+## 13.0.0
+
+### Major Changes
+
+- c2c94e3: Add an optional `overrideDefaultTableColumns` prop to `WfoWorkflowsListPage` and `WfoTasksListPage` so apps can customize the column configuration of the lists while preserving the defaults.
+  
+  - On the tasks list the override is applied after the task name column override.
+  - Breaking: the `getTableColumnConfig` prop of `WfoSubscriptionsListPage` is renamed to `overrideDefaultTableColumns`, the same name as on the workflows and tasks lists.
+- 731a80c: Refactor the schedules page to use the GraphQL `scheduledTasks` search instead of the old query, in the structured search table.
+  
+  - The page gets the search bar, filter builder, retriever selection and pagination, with the search in the URL. Only visible columns are requested, and a score column shows during a query or filter.
+  - New `getScheduledTasksSearch` endpoint (`useGetScheduledTasksSearchQuery`). The old `getScheduledTasks` endpoint is removed.
+  - The row details modal loads the full scheduled task when it opens, so columns that are hidden in the table are filled. Rows link to their subscription and show their form inputs when present.
+  - add subscription column to the schedules list and formInputs shown similarly to the delta view in workflows page.
+- b2d6c24: Remove the old paged GraphQL list queries that the structured search lists replaced and that nothing uses anymore.
+  
+  - Removed endpoints and hooks: `useGetProductsQuery`, `useGetProductBlocksQuery`, `useGetResourceTypesQuery`, `useGetWorkflowsQuery`, `useGetTasksQuery`, `useGetProcessListQuery` and their `useLazy...` variants. Use the `...ListSearch` hooks instead, for example `useGetProductListSearchQuery`.
+  - Removed the query documents and response types that went with them: `products`, `productBlocksQuery`, `resourceTypesQuery`, `workflowsQuery`, `tasksQuery`, `processListQuery`, `ProductsResponse`, `ProductBlocksResponse`, `ResourceTypesResponse`, `WorkflowsResponse`, `TasksResponse`, `ProcessListResponse`, `ProductBlockDefinitionsResult`, `ResourceTypeDefinitionsResult` and `TaskDefinitionsResult`.
+- 8608102: 299 Schedules is now a main menu item directly below Tasks, at `/schedules` (list) and `/schedules/new` (form). It is no longer a Metadata sub-item or tab. The list page has its own "Schedules" header. Saved table settings for the schedules table are kept.
+  
+  Breaking changes:
+  
+  - `WfoScheduledTasksPage` is renamed to `WfoSchedulesPage` and `WfoScheduleTaskFormPage` to `WfoScheduleFormPage`.
+  - `PATH_METADATA_SCHEDULED_TASKS` and `PATH_METADATA_ADD_SCHEDULE_TASK_FORM` are removed. Use `PATH_SCHEDULES` (`/schedules`) and `PATH_SCHEDULES_NEW` (`/schedules/new`).
+  - New permission `PolicyResource.NAVIGATION_SCHEDULES` (`/orchestrator/schedules/`) controls the Schedules menu item. Your policy must allow it, otherwise the item is hidden.
+  - Translation keys moved: `main.metadataScheduledTasks` → `main.schedules`, `metadata.scheduledTasks.*` → `schedules.*` (plus `schedules.title`). `metadata.tabs.scheduledTasks` is removed.
+  - Apps must move their page files: replace `pages/metadata/scheduled-tasks.tsx` and `pages/metadata/schedule-task-form.tsx` with `pages/schedules/index.tsx` (`WfoSchedulesPage`) and `pages/schedules/new.tsx` (`WfoScheduleFormPage`). The old URLs show "page not found".
+
+### Minor Changes
+
+- 80ca792: Refactor the workflows and tasks list to use the GraphQL `processes` search with the new structured search table
+  
+  - Both pages get the search bar, filter builder, retriever selection and pagination like the subscriptions list, with the search and the page of a structured search in the URL. Only visible columns are requested, and a score column shows during a query or filter.
+  - change filter of `defaultWorkflowsListTabs` and `defaultTasksListTabs` to a list of statuses.
+  - `WfoProcessesList` takes `isTask` and `statuses` instead of `alwaysOnFilters`, `dataDisplayParams` and `setDataDisplayParam`. `processListObjectMappers` is removed, and the csv export of the list goes through the search export.
+  - Search list columns are keyed by the GraphQL path of their value. Subscriptions `productName`, `tag`, `customerFullname`, `customerShortcode` and processes `productName`, `tag`, `customer`, `customerAbbreviation` are now `product.name`, `product.tag`, `customer.fullname`, `customer.shortcode`. Hidden columns reappear once, and the csv exports are named by the translated column labels.
+  - `getSubscriptionListSearch` and the new `getProcessListSearch` take GraphQL fields in the payload `columns` (`'product.name'`, not `'subscription.product.name'`).
+  - `parseRuleGroupToFilters` moved from `subscriptionListTabs` to the `WfoStructuredSearchTable` utils.
+  - The process row details modal uses the shared row details search, so columns that are hidden in the table are filled.
+- 468fa98: Export structured-search tables through their GraphQL searches
+  
+  - The CSV exports of the process, subscription and metadata lists run the committed GraphQL search in pages of 100, up to 1,000 rows, so the committed filters and selected columns are kept.
+  - The export follows the table: the CSV columns and headers come from the visible table columns, and a column can set `renderCsv` to write a nested list as text.
+- 5b3dbd8: Add a "Retry selected" button to the bulk edit of the active tasks list.
+  
+  - `WfoStructuredSearchTable`'s `bulkEditConfiguration` takes an optional `renderActions` that renders actions on the selected rows next to the select all button.
+  - `WfoProcessesList` takes an optional `bulkEditConfiguration`.
+  - The number of selected rows is shown below the bulk edit buttons.
+  - New `useBulkProcessActionMutation` for the bulk endpoint (`resume`, `abort`, `delete` and `note` actions).
+
+### Patch Changes
+
+- 5e98a55: Fix column popover search field not always being focussed
+- b659814:
+- fdb9d8a: Indent the full paths below their field in the filter builder's field selector dropdown
+- e235cf5: 266 Add the processes actions to the workflows and tasks list pages
+- 33536ae: Standardized on 95px for id columns
+
 ## 12.3.0
 
 ### Minor Changes
