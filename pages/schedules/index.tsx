@@ -1,13 +1,14 @@
 import React from 'react';
 
 import {
-    PolicyResource,
     WfoPolicyRenderPageFallback,
     WfoSchedulesPage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
+import { PolicyResourceSurf } from '@/configuration/policy-resources-surf';
+
 export const SchedulesPage = () => (
-    <WfoPolicyRenderPageFallback resource={PolicyResource.NAVIGATION_SCHEDULES}>
+    <WfoPolicyRenderPageFallback resource={PolicyResourceSurf.SCHEDULES}>
         <WfoSchedulesPage />
     </WfoPolicyRenderPageFallback>
 );
