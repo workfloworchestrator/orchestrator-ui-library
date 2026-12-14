@@ -1,9 +1,5 @@
 {
   "space": {
-<<<<<<< HEAD
-=======
-    "$type": "dimension",
->>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
     "50": {
       "$value": "4px"
     },
@@ -18,7 +14,6 @@
     },
     "300": {
       "$value": "24px"
-<<<<<<< HEAD
     },
     "400": {
       "$value": "32px"
@@ -75,14 +70,6 @@
       "offset": {
         "$value": "2px"
       }
-=======
-    }
-  },
-  "radius": {
-    "$type": "dimension",
-    "100": {
-      "$value": "4px"
->>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
     }
   },
   "font": {
@@ -93,7 +80,6 @@
         "$description": "Same stack as EUI. Set on the page by the host (the app or Storybook); the parts inherit it."
       }
     },
-<<<<<<< HEAD
     "size": {
       "xs": {
         "$value": "0.75rem"
@@ -209,26 +195,6 @@
       },
       "$type": "dimension",
       "$description": "One line height per font size, each a multiple of 4px (16, 20, 24, 28, 28, 36px)."
-=======
-    "lineHeight": {
-      "$type": "number",
-      "base": {
-        "$value": 1.1429,
-        "$description": "16px at 14px, like EUI."
-      }
-    },
-    "size": {
-      "$type": "dimension",
-      "100": {
-        "$value": "14px"
-      },
-      "200": {
-        "$value": "16px"
-      },
-      "300": {
-        "$value": "28px"
-      }
->>>>>>> 7fb25f21 (Add design tokens with light and dark mode)
     },
     "weight": {
       "$type": "fontWeight",
