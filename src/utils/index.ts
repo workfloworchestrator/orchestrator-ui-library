@@ -22,4 +22,5 @@ export * from './toObjectWithSortedKeys';
 export * from './uuid';
 export * from './cacheTag';
 export * from './getQueryParams';
+export * from './pathSegment';
 export * from './sanitizeHtml';

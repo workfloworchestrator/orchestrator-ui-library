@@ -61,8 +61,23 @@ export const WfoPydanticForm = ({
 
   const getPydanticFormProvider = useCallback(() => {
     const pydanticFormProvider: PydanticFormApiProvider = async ({ requestBody = [], formKey }) => {
-      const userInputs =
-        _.isEmpty(startProcessPayload) ? [...requestBody] : [{ ...startProcessPayload }, ...requestBody];
+      const hasUrlPayload = !_.isEmpty(startProcessPayload);
+
+      // Values from the URL can complete a workflow's first form, and the first request would then start the
+      // process on page load. Ask for confirmation locally first; the process starts only after the user submits.
+      if (hasUrlPayload && requestBody.length === 0) {
+        return {
+          form: {
+            type: 'object',
+            title: isTask ? t('confirmStartTaskTitle') : t('confirmStartWorkflowTitle'),
+            properties: {},
+          },
+          meta: { hasNext: false },
+        };
+      }
+
+      // The first entry holds the (empty) values of the local confirmation page.
+      const userInputs = hasUrlPayload ? [{ ...startProcessPayload }, ...requestBody.slice(1)] : [...requestBody];
 
       const response = startProcess({
         workflowName: formKey,
