@@ -1,5 +1,7 @@
 name: Lint, test and build
 on: [push]
+permissions:
+    contents: read
 jobs:
     linting-and-prettier:
         runs-on: ubuntu-latest
