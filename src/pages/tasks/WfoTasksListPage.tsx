@@ -135,6 +135,7 @@ export const WfoTasksListPage = ({
         overrideDefaultTableColumns={handleOverrideTableColumns}
         isTask
         statuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.statuses ?? []}
+        excludeStatuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.excludeStatuses}
         bulkEditConfiguration={bulkEditConfiguration}
       />
     </>

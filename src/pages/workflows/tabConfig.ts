@@ -1,5 +1,5 @@
 import { WfoProcessListTab } from '@/components';
-import { ProcessActiveStatuses, ProcessDoneStatuses } from '@/types';
+import { ProcessDoneStatuses } from '@/types';
 
 export enum WfoWorkflowsListTabType {
   ACTIVE = 'ACTIVE',
@@ -10,7 +10,8 @@ export const defaultWorkflowsListTabs: WfoProcessListTab<WfoWorkflowsListTabType
   {
     id: WfoWorkflowsListTabType.ACTIVE,
     translationKey: 'active',
-    statuses: ProcessActiveStatuses,
+    statuses: ProcessDoneStatuses,
+    excludeStatuses: true,
   },
   {
     id: WfoWorkflowsListTabType.COMPLETED,

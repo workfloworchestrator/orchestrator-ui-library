@@ -84,24 +84,33 @@ const ALWAYS_REQUESTED_PROPERTIES: (keyof ProcessListItem)[] = [
   'workflowTarget',
 ];
 
-const buildTabRuleGroup = (isTask: boolean, statuses: ProcessStatus[]): RuleGroupType => ({
+const buildStatusRuleGroup = (statuses: ProcessStatus[], excludeStatuses: boolean): RuleGroupType => ({
+  combinator: excludeStatuses ? 'and' : 'or',
+  rules: statuses.map((status) => ({
+    field: 'process.last_status',
+    operator: excludeStatuses ? SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.neq : SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq,
+    value: status,
+  })),
+});
+
+const buildTabRuleGroup = (isTask: boolean, statuses: ProcessStatus[], excludeStatuses: boolean): RuleGroupType => ({
   combinator: 'and',
   rules: [
     { field: 'process.is_task', operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq, value: isTask },
-    {
-      combinator: 'or',
-      rules: statuses.map((status) => ({
-        field: 'process.last_status',
-        operator: SEARCH_OPERATOR_TO_RQB_OPERATOR_MAP.eq,
-        value: status,
-      })),
-    },
+    buildStatusRuleGroup(statuses, excludeStatuses),
   ],
 });
 
 // The filters of the tab and the filter the user committed, combined into one search filter
-const buildTabAndUserFilters = (isTask: boolean, statuses: ProcessStatus[], userRuleGroup?: RuleGroupType) => {
-  const ruleGroups = [buildTabRuleGroup(isTask, statuses), userRuleGroup].filter(Boolean) as RuleGroupType[];
+const buildTabAndUserFilters = (
+  isTask: boolean,
+  statuses: ProcessStatus[],
+  excludeStatuses: boolean,
+  userRuleGroup?: RuleGroupType,
+) => {
+  const ruleGroups = [buildTabRuleGroup(isTask, statuses, excludeStatuses), userRuleGroup].filter(
+    Boolean,
+  ) as RuleGroupType[];
   return parseRuleGroupToFilters(ruleGroups.length === 1 ? ruleGroups[0] : { combinator: 'and', rules: ruleGroups });
 };
 
@@ -146,11 +155,16 @@ const WfoProcessRowDetails = ({ row, searchPathToProperty, tableColumnConfig }: 
 };
 
 // A filter tab of a process list: the statuses of the processes that it lists
-export type WfoProcessListTab<TabType> = WfoFilterTab<TabType> & { statuses: ProcessStatus[] };
+// With excludeStatuses the tab lists the processes that are NOT in one of those statuses
+export type WfoProcessListTab<TabType> = WfoFilterTab<TabType> & {
+  statuses: ProcessStatus[];
+  excludeStatuses?: boolean;
+};
 
 export type WfoProcessesListProps = {
   isTask: boolean;
   statuses: ProcessStatus[];
+  excludeStatuses?: boolean;
   localStorageKey: string;
   overrideDefaultTableColumns?: (
     defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem>,
@@ -161,6 +175,7 @@ export type WfoProcessesListProps = {
 export const WfoProcessesList = ({
   isTask,
   statuses,
+  excludeStatuses = false,
   localStorageKey,
   overrideDefaultTableColumns,
   bulkEditConfiguration,
@@ -200,7 +215,7 @@ export const WfoProcessesList = ({
   } = useStructuredSearchState<ProcessListItem>({
     defaultSorting: { field: 'lastModifiedAt', sortOrder: SortOrder.DESC },
     // A cursor is only valid within the tab it was requested for
-    searchKeyScope: [isTask, statuses],
+    searchKeyScope: [isTask, statuses, excludeStatuses],
   });
 
   const defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem> = {
@@ -355,7 +370,7 @@ export const WfoProcessesList = ({
       query: committedQueryString,
       pageSize,
       retrieverType,
-      filters: buildTabAndUserFilters(isTask, statuses, committedRuleGroup),
+      filters: buildTabAndUserFilters(isTask, statuses, excludeStatuses, committedRuleGroup),
       pageIndex,
       cursor,
     }),

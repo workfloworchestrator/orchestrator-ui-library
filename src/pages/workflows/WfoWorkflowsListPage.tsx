@@ -86,6 +86,7 @@ export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflo
       <WfoProcessesList
         isTask={false}
         statuses={defaultWorkflowsListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.statuses ?? []}
+        excludeStatuses={defaultWorkflowsListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.excludeStatuses}
         localStorageKey={localStorageKey}
         overrideDefaultTableColumns={overrideDefaultTableColumns}
         bulkEditConfiguration={bulkEditConfiguration}
