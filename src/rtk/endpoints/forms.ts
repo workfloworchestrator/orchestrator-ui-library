@@ -1,4 +1,5 @@
 import { BaseQueryTypes, orchestratorApi } from '@/rtk';
+import { toPathSegment } from '@/utils/pathSegment';
 
 const PROCESS_ENDPOINT = 'processes';
 const RESUME_ENDPOINT = 'resume';
@@ -8,7 +9,7 @@ const formsApi = orchestratorApi.injectEndpoints({
   endpoints: (build) => ({
     startProcess: build.mutation<{ id: string }, { workflowName: string; userInputs: object[] }>({
       query: ({ workflowName, userInputs }) => ({
-        url: `${PROCESS_ENDPOINT}/${workflowName}`,
+        url: `${PROCESS_ENDPOINT}/${toPathSegment(workflowName)}`,
         method: 'POST',
         body: JSON.stringify(userInputs),
         headers: {

@@ -36,6 +36,57 @@ const start = (error: unknown) => {
   return mockProvider({ formKey: 'create_thing', requestBody: [] });
 };
 
+describe('WfoPydanticForm with a start payload from the URL', () => {
+  const SUBSCRIPTION_PAYLOAD = { subscription_id: '11111111-1111-4111-8111-111111111111' };
+
+  const renderWithPayload = () => {
+    mockStartProcess.mockResolvedValue({ data: { id: 'process-1' } });
+    render(<WfoPydanticForm processName="validate_thing" startProcessPayload={SUBSCRIPTION_PAYLOAD} />);
+  };
+
+  it('asks for confirmation on page load instead of starting the process', async () => {
+    renderWithPayload();
+
+    const response = await mockProvider({ formKey: 'validate_thing', requestBody: [] });
+
+    expect(mockStartProcess).not.toHaveBeenCalled();
+    expect(response).toEqual({
+      form: expect.objectContaining({ type: 'object', title: 'confirmStartWorkflowTitle', properties: {} }),
+      meta: { hasNext: false },
+    });
+  });
+
+  it.each([
+    ['the confirmation', [{}], [SUBSCRIPTION_PAYLOAD]],
+    ['a later form page', [{}, { note: 'x' }], [SUBSCRIPTION_PAYLOAD, { note: 'x' }]],
+  ])('starts the process after %s, without the confirmation input', async (_label, requestBody, userInputs) => {
+    renderWithPayload();
+
+    await mockProvider({ formKey: 'validate_thing', requestBody });
+
+    expect(mockStartProcess).toHaveBeenCalledWith({ workflowName: 'validate_thing', userInputs });
+  });
+
+  it('uses the task wording for tasks', async () => {
+    render(<WfoPydanticForm processName="task_thing" startProcessPayload={SUBSCRIPTION_PAYLOAD} isTask />);
+
+    await expect(mockProvider({ formKey: 'task_thing', requestBody: [] })).resolves.toMatchObject({
+      form: { title: 'confirmStartTaskTitle' },
+    });
+  });
+});
+
+describe('WfoPydanticForm without a start payload', () => {
+  it('fetches the first form page from the API as before', async () => {
+    mockStartProcess.mockResolvedValue({ error: { status: 510, data: { form: {}, meta: { hasNext: false } } } });
+    render(<WfoPydanticForm processName="create_thing" />);
+
+    await mockProvider({ formKey: 'create_thing', requestBody: [] });
+
+    expect(mockStartProcess).toHaveBeenCalledWith({ workflowName: 'create_thing', userInputs: [] });
+  });
+});
+
 describe('WfoPydanticForm on a denied start', () => {
   it('shows the API detail as toast and root error and stays on the form', async () => {
     const detail = "User is not authorized to start 'create_thing' workflow";

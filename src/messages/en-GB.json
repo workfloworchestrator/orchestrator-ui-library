@@ -240,6 +240,8 @@
     "userInputForm": {
       "back": "Back",
       "cancel": "Cancel",
+      "confirmStartTaskTitle": "Start this task?",
+      "confirmStartWorkflowTitle": "Start this workflow?",
       "forbiddenFallback": "You are not allowed to perform this action.",
       "forbiddenTitle": "Not authorized",
       "help": "Help",
