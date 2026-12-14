@@ -29,7 +29,9 @@ const makeStore = () =>
                 orchestratorApiBaseUrl: 'http://api.test/api',
                 authActive: false,
             }),
-            customApis: () => [],
+            customApis: () => [
+                { apiName: 'cim', apiBaseUrl: 'http://cim.test/api' },
+            ],
         },
         middleware: (getDefaultMiddleware) =>
             getDefaultMiddleware().concat(orchestratorApi.middleware),
@@ -133,6 +135,44 @@ describe('standard start process API with SURF task inputs', () => {
 
         expect(submittedRequests[0].body).toEqual([{}]);
     });
+
+    it('does not send a request for a workflow name that changes the API path', async () => {
+        const store = makeStore();
+        jest.spyOn(console, 'error').mockImplementation(() => undefined);
+
+        const result = await store.dispatch(
+            surfFormsApi.endpoints.startProcess.initiate({
+                workflowName: '../settings/search-index/reset',
+                userInputs: [],
+            }),
+        );
+
+        expect(result.error).toBeDefined();
+        expect(submittedRequests).toEqual([]);
+    });
+
+    it.each([
+        ['a regular form key', 'create_ticket_form', 1],
+        ['a form key that changes the API path', '../../admin%23', 0],
+    ])(
+        'sends %s to the CIM forms API only when it is one path segment',
+        async (_label, formKey, expectedRequests) => {
+            const store = makeStore();
+            jest.spyOn(console, 'error').mockImplementation(() => undefined);
+
+            await store.dispatch(
+                surfFormsApi.endpoints.cimForm.initiate({
+                    formKey,
+                    userInputs: [],
+                }),
+            );
+
+            expect(submittedRequests).toHaveLength(expectedRequests);
+            submittedRequests.forEach(({ url }) =>
+                expect(url).toBe(`http://cim.test/api/forms/${formKey}`),
+            );
+        },
+    );
 
     it('preserves the existing request for other workflows with an OLO URL context', async () => {
         mockRouter.router.query = { olo_circuit_id: '42' };

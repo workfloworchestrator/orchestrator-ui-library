@@ -179,7 +179,7 @@ overrides:
   '@orchestrator-ui/orchestrator-ui-components>@elastic/eui': ^122.1.0
   next-query-params>next: ^16.3.5
   eslint-plugin-react>eslint: ^10.3.0
-  dompurify: 3.4.16
+  dompurify: ^3.5.1
   csstype: 3.2.3
 
 importers:
@@ -202,8 +202,8 @@ importers:
         specifier: ^1.2.0
         version: 1.10.0
       '@orchestrator-ui/orchestrator-ui-components':
-        specifier: 13.0.0-rc.1
-        version: 13.0.0-rc.1(fd8df6726f3cc128a978a1224bc64654)
+        specifier: 13.0.0-rc.2
+        version: 13.0.0-rc.2(fd8df6726f3cc128a978a1224bc64654)
       '@reduxjs/toolkit':
         specifier: ^2.9.0
         version: 2.14.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -1232,8 +1232,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@orchestrator-ui/orchestrator-ui-components@13.0.0-rc.1':
-    resolution: {integrity: sha512-+DkuwcB9t7EIHXcn5FXoGQMPxPBkkbCFR0E21OuD+Xr9ohcwJSbi0aO9O3GTFalOthmlk7EZcC4QDV4odGRQsA==}
+  '@orchestrator-ui/orchestrator-ui-components@13.0.0-rc.2':
+    resolution: {integrity: sha512-YDzvRpwp2Y0gpVWAa7mbQyZk8RcqnYD4Ya3CZtFD88hZsI9sdTlQq4TW+7RIt/iNWyELN1VZyzqULbsxavG+UQ==}
     peerDependencies:
       '@elastic/eui': ^122.1.0
       next: ^16.4.5
@@ -2791,8 +2791,8 @@ packages:
   dom-helpers@5.2.1:
     resolution: {integrity: sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA==}
 
-  dompurify@3.4.16:
-    resolution: {integrity: sha512-sqo+pNp3qRhCIpbgRi1y8Tgk27Bo2Ry7w0dC1NBeNTdZChWjz9Xb/KOoZbRP/R6pQZ80Qw8YhXw13hWWBbMRnQ==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   dotenv@17.4.2:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
@@ -3105,6 +3105,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.6:
     resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
@@ -4247,6 +4248,7 @@ packages:
 
   po-parser@2.2.0:
     resolution: {integrity: sha512-NdTrKgh0oO7+y+RFX8KKhOB438x/j94UGXEFzl/7pHH0JjWSn42iJ9tgmPksIO6n1JKDHmNDcejPJfKspljB9g==}
+    deprecated: Moved to @eloqnt/po-parser, which continues from 2.2.1 with the same API
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -6254,7 +6256,7 @@ snapshots:
       - supports-color
       - zod
 
-  '@orchestrator-ui/orchestrator-ui-components@13.0.0-rc.1(fd8df6726f3cc128a978a1224bc64654)':
+  '@orchestrator-ui/orchestrator-ui-components@13.0.0-rc.2(fd8df6726f3cc128a978a1224bc64654)':
     dependencies:
       '@elastic/eui': 122.1.0(@elastic/datemath@5.0.3(moment@2.31.0))(@elastic/eui-theme-borealis@8.1.0(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.13.5(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css': 11.13.5(supports-color@8.1.1)
@@ -6265,7 +6267,7 @@ snapshots:
       '@tanstack/react-virtual': 3.14.26(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       cron-parser: 5.10.6
       cronstrue: 3.41.0
-      dompurify: 3.4.16
+      dompurify: 3.5.1
       graphql-request: 7.4.0(graphql@16.15.0)
       invariant: 2.2.4
       lodash: 4.18.1
@@ -7653,7 +7655,7 @@ snapshots:
       '@babel/runtime': 7.29.14
       csstype: 3.2.3
 
-  dompurify@3.4.16:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -9401,7 +9403,7 @@ snapshots:
 
   monaco-editor@0.57.0:
     dependencies:
-      dompurify: 3.4.16
+      dompurify: 3.5.1
       marked: 14.0.0
 
   ms@2.1.3: {}

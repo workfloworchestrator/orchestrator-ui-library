@@ -11,7 +11,8 @@ overrides:
   '@orchestrator-ui/orchestrator-ui-components>@elastic/eui': 'catalog:'
   next-query-params>next: 'catalog:'
   eslint-plugin-react>eslint: 'catalog:'
-  dompurify: 3.4.16
+  # monaco-editor pins an exact, older dompurify; lift it to the version the component library uses.
+  dompurify: ^3.5.1
   # csstype 3.2.4 makes getWfoReactSelectStyles from the component library incompatible with
   # the react-select style types. Keep the version the npm lockfile had until that is fixed.
   csstype: 3.2.3
@@ -24,4 +25,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@orchestrator-ui/orchestrator-agent-chat@0.2.2'
-  - '@orchestrator-ui/orchestrator-ui-components@12.1.0 || 12.2.0 || 13.0.0-rc.0 || 13.0.0-rc.1'
+  - '@orchestrator-ui/orchestrator-ui-components@12.1.0 || 12.2.0 || 13.0.0-rc.0 || 13.0.0-rc.1 || 13.0.0-rc.2'
