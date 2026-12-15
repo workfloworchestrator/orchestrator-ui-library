@@ -11,6 +11,16 @@ This package contains the frontend components and pages used with an orchestrato
 
 This package is meant to be consumed by an app that connects it to a running workflow orchestrator. For an example setup have a look at the [example orchestrator ui][3].
 
+### Styles
+
+The library imports its own stylesheet (`dist/index.css`), so you do not need to do anything. It holds the design
+tokens (`--wfo-*` CSS variables) and the styles of the components. `WfoPageTemplate` switches the tokens between light
+and dark mode. Without `WfoPageTemplate`, set `data-wfo-color-mode="light"` or `"dark"` on `<html>` yourself; until
+then, the OS setting decides.
+
+Your bundler must support CSS imports from `node_modules`. Next.js, Vite and webpack with a CSS loader do. For Jest,
+map CSS files to a stub; `next/jest` does this for you.
+
 ## Development
 
 This repository only contains the library; it does not run on its own. To develop it, clone it into an app that uses the

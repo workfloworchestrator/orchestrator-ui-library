@@ -1,0 +1,46 @@
+.root {
+  margin: 0;
+  color: var(--wfo-color-text-heading);
+}
+
+.appearanceLevel1,
+.appearanceLevel2,
+.appearanceLevel3 {
+  font-weight: var(--wfo-font-weight-bold);
+}
+
+.appearanceLevel4,
+.appearanceLevel5,
+.appearanceLevel6 {
+  font-weight: var(--wfo-font-weight-semi-bold);
+}
+
+.appearanceLevel1 {
+  font-size: var(--wfo-font-size-heading-level-1);
+  line-height: var(--wfo-font-line-height-heading-level-1);
+}
+
+.appearanceLevel2 {
+  font-size: var(--wfo-font-size-heading-level-2);
+  line-height: var(--wfo-font-line-height-heading-level-2);
+}
+
+.appearanceLevel3 {
+  font-size: var(--wfo-font-size-heading-level-3);
+  line-height: var(--wfo-font-line-height-heading-level-3);
+}
+
+.appearanceLevel4 {
+  font-size: var(--wfo-font-size-heading-level-4);
+  line-height: var(--wfo-font-line-height-heading-level-4);
+}
+
+.appearanceLevel5 {
+  font-size: var(--wfo-font-size-heading-level-5);
+  line-height: var(--wfo-font-line-height-heading-level-5);
+}
+
+.appearanceLevel6 {
+  font-size: var(--wfo-font-size-heading-level-6);
+  line-height: var(--wfo-font-line-height-heading-level-6);
+}
