@@ -78,7 +78,7 @@
     "react-diff-view": "^3.2.0",
     "react-draggable": "^4.4.6",
     "react-hook-form": "^7.77.0",
-    "react-querybuilder": "^8.18.0",
+    "react-querybuilder": "8.24.3",
     "react-redux": "^9.3.0",
     "react-select": "^5.8.0",
     "refractor": "^3.6.0",

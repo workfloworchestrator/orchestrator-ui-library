@@ -5,7 +5,6 @@ describe('getSummaryCardColor', () => {
     expect(getSummaryCardColor('warning', 3)).toBe('warning');
     expect(getSummaryCardColor('success', '-')).toBe('success');
   });
-
   it.each([
     [3, 'danger'],
     ['3', 'danger'],
