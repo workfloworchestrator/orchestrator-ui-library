@@ -16,6 +16,7 @@ The New subscription and New task buttons are built on Base UI, without EUI
   - `WfoPopoverRoot`, `WfoPopoverTrigger` and `WfoPopoverPopup`, instead of `EuiPopover`. The popup sits 4px from the trigger. Escape and a click outside close it, and focus goes back to the button. Props `side`, `align` and `padding` (a space token).
   - `WfoInlineCombobox`, instead of `EuiSelectable` for choosing one option: a search field above the list. The options are a flat list, like in EUI: an option with `isGroupLabel` starts a group. Props: `renderOption`, `filterOptions` (replaces the search), `isPreFiltered` with `searchValue` and `onSearchChange` (for a search on the server), `emptyMessage`, `searchPlaceholder` and `clearSearchLabel`. `filterInlineComboboxOptions` is the default search.
   - `WfoTooltip` (`content`, `side`, `delay`) instead of `EuiToolTip`, and `WfoHighlight` instead of `EuiHighlight`.
+  - `WfoHighlight` instead of `EuiHighlight`.
   - Icon `WfoMagnifyingGlass`.
 - Design tokens:
   - Font sizes and line heights count from the 14px root font size of the page: 14px is `1rem`. The app has this root, and Storybook now sets it too. Before, text in the design system parts was 12.5% too small in the app. The token source has them in px and the build converts them to rem.
