@@ -1,11 +1,11 @@
 {
   "base": {
-    "$description": "Change these 4 tokens to restyle the library. They work on :root only. All other tokens derive from them.",
+    "$description": "Change these 4 tokens to restyle the library. They work on :root only. Spacing, radius and type derive from them.",
     "color": {
       "primary": {
         "$type": "color",
-        "$value": "#0b64dd",
-        "$description": "The one color to change. Primary buttons, their hover and the focus ring derive from it (dark mode mixes it with white)."
+        "$value": "#0077C8",
+        "$description": "The blue of the Workflow Orchestrator theme. The light mode primary button is this color. Its hover, the focus ring and dark mode have fixed values, like EuiButton."
       }
     },
     "space": {
@@ -20,8 +20,8 @@
     },
     "fontSize": {
       "$type": "dimension",
-      "$value": "1rem",
-      "$description": "Every font size and line height is a multiple of this."
+      "$value": "1.142857rem",
+      "$description": "Every font size and line height is a multiple of this. 16px on the 14px root font size EUI sets on the page, so body text is 14px."
     }
   },
   "space": {
@@ -119,10 +119,10 @@
         "$value": "calc({base.fontSize} * 1.25)"
       },
       "xl": {
-        "$value": "calc({base.fontSize} * 1.375)"
+        "$value": "calc({base.fontSize} * 1.5)"
       },
       "2xl": {
-        "$value": "calc({base.fontSize} * 1.75)"
+        "$value": "calc({base.fontSize} * 1.875)"
       },
       "body": {
         "small": {
@@ -161,7 +161,7 @@
         "$value": "{font.size.2xl}"
       },
       "$type": "dimension",
-      "$description": "Scale xs to 2xl, each a multiple of base.fontSize, in rem so text follows the browser text size. Components use the named sizes: body, heading.level, display."
+      "$description": "Scale xs to 2xl (12, 14, 16, 20, 24, 30px with the default base.fontSize), the same as the EUI title sizes xxxs to l. Each a multiple of base.fontSize, in rem so text follows the browser text size. Components use the named sizes: body, heading.level, display."
     },
     "lineHeight": {
       "xs": {
@@ -174,7 +174,7 @@
         "$value": "calc({base.fontSize} * 1.5)"
       },
       "lg": {
-        "$value": "calc({base.fontSize} * 1.75)"
+        "$value": "calc({base.fontSize} * 1.5)"
       },
       "xl": {
         "$value": "calc({base.fontSize} * 1.75)"
@@ -219,10 +219,14 @@
         "$value": "{font.lineHeight.2xl}"
       },
       "$type": "dimension",
-      "$description": "One line height per font size, each a multiple of base.fontSize."
+      "$description": "One line height per font size (16, 20, 24, 24, 28, 36px with the default base.fontSize), the same as EUI. Each a multiple of base.fontSize."
     },
     "weight": {
       "$type": "fontWeight",
+      "medium": {
+        "$value": 450,
+        "$description": "Button text."
+      },
       "semiBold": {
         "$value": 600
       },

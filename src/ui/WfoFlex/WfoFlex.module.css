@@ -1,0 +1,95 @@
+.group {
+  display: flex;
+  flex-grow: 1;
+  gap: var(--wfo-flex-group-gap);
+}
+
+/* Direction */
+.group[data-direction='row'] {
+  flex-direction: row;
+}
+
+.group[data-direction='rowReverse'] {
+  flex-direction: row-reverse;
+}
+
+.group[data-direction='column'] {
+  flex-direction: column;
+}
+
+.group[data-direction='columnReverse'] {
+  flex-direction: column-reverse;
+}
+
+/* Align items */
+.group[data-align-items='stretch'] {
+  align-items: stretch;
+}
+
+.group[data-align-items='start'] {
+  align-items: flex-start;
+}
+
+.group[data-align-items='center'] {
+  align-items: center;
+}
+
+.group[data-align-items='end'] {
+  align-items: flex-end;
+}
+
+.group[data-align-items='baseline'] {
+  align-items: baseline;
+}
+
+/* Justify content */
+.group[data-justify-content='start'] {
+  justify-content: flex-start;
+}
+
+.group[data-justify-content='center'] {
+  justify-content: center;
+}
+
+.group[data-justify-content='end'] {
+  justify-content: flex-end;
+}
+
+.group[data-justify-content='spaceBetween'] {
+  justify-content: space-between;
+}
+
+.group[data-justify-content='spaceAround'] {
+  justify-content: space-around;
+}
+
+.group[data-justify-content='spaceEvenly'] {
+  justify-content: space-evenly;
+}
+
+.group[data-wrapping] {
+  flex-wrap: wrap;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 0;
+  flex-basis: auto;
+}
+
+.item[data-grow] {
+  flex-grow: var(--wfo-flex-item-grow, 1);
+  flex-basis: 0%;
+}
+
+@media only screen and (max-width: 767px) {
+  .group[data-responsive] {
+    flex-wrap: wrap;
+  }
+
+  .group[data-responsive] > .item {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
