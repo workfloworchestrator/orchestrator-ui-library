@@ -1,5 +1,5 @@
 .root {
-  --wfo-selectable-max-height: 240px;
+  --wfo-inline-combobox-max-height: 240px;
 
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 }
 
 .list {
-  max-height: var(--wfo-selectable-max-height);
+  max-height: var(--wfo-inline-combobox-max-height);
   overflow-y: auto;
   overscroll-behavior: contain;
   mask-image: linear-gradient(

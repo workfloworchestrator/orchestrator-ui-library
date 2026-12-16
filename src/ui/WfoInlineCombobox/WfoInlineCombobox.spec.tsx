@@ -3,10 +3,10 @@ import React, { useState } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { WfoSelectable, WfoSelectableProps } from './WfoSelectable';
-import { WfoSelectableOption } from './selectableOptions';
+import { WfoInlineCombobox, WfoInlineComboboxProps } from './WfoInlineCombobox';
+import { WfoInlineComboboxOption } from './inlineComboboxOptions';
 
-type ProductOption = WfoSelectableOption & { productId?: string };
+type ProductOption = WfoInlineComboboxOption & { productId?: string };
 
 const groupedOptions: ProductOption[] = [
   { id: 'Core', label: 'Core', isGroupLabel: true },
@@ -21,10 +21,10 @@ const flatOptions: ProductOption[] = [
   { id: 'Port', label: 'Port', productId: 'id-port' },
 ];
 
-const renderSelectable = (props: Partial<WfoSelectableProps<ProductOption>> = {}) => {
+const renderInlineCombobox = (props: Partial<WfoInlineComboboxProps<ProductOption>> = {}) => {
   const onOptionSelect = jest.fn();
   render(
-    <WfoSelectable<ProductOption>
+    <WfoInlineCombobox<ProductOption>
       options={groupedOptions}
       onOptionSelect={onOptionSelect}
       searchPlaceholder="Filter options"
@@ -38,9 +38,9 @@ const renderSelectable = (props: Partial<WfoSelectableProps<ProductOption>> = {}
 
 const getOptionLabels = () => screen.queryAllByRole('option').map((option) => option.textContent);
 
-describe('WfoSelectable', () => {
+describe('WfoInlineCombobox', () => {
   it('shows the options under their group labels', () => {
-    renderSelectable();
+    renderInlineCombobox();
 
     expect(screen.getByRole('group', { name: 'Core' })).toBeInTheDocument();
     expect(within(screen.getByRole('group', { name: 'Other' })).getByRole('option')).toHaveTextContent('ip service');
@@ -49,7 +49,7 @@ describe('WfoSelectable', () => {
   });
 
   it('shows a flat list without groups', () => {
-    renderSelectable({ options: flatOptions });
+    renderInlineCombobox({ options: flatOptions });
 
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
     expect(getOptionLabels()).toEqual(['Fast link', 'Port']);
@@ -57,7 +57,7 @@ describe('WfoSelectable', () => {
 
   it('filters on the search value and marks it in the labels', async () => {
     const user = userEvent.setup();
-    const { searchField } = renderSelectable();
+    const { searchField } = renderInlineCombobox();
 
     await user.type(searchField, 'LINK');
 
@@ -68,7 +68,7 @@ describe('WfoSelectable', () => {
 
   it('searches the searchable label', async () => {
     const user = userEvent.setup();
-    const { searchField } = renderSelectable({ options: flatOptions });
+    const { searchField } = renderInlineCombobox({ options: flatOptions });
 
     await user.type(searchField, 'core_link');
 
@@ -78,7 +78,7 @@ describe('WfoSelectable', () => {
   it('empties the search with the clear button and keeps the focus in the search field', async () => {
     const user = userEvent.setup();
     const onSearchChange = jest.fn();
-    const { searchField } = renderSelectable({ onSearchChange });
+    const { searchField } = renderInlineCombobox({ onSearchChange });
     expect(screen.queryByRole('button', { name: 'Clear search input' })).not.toBeInTheDocument();
 
     await user.type(searchField, 'link');
@@ -93,7 +93,7 @@ describe('WfoSelectable', () => {
 
   it('shows the empty message with the search value when nothing matches', async () => {
     const user = userEvent.setup();
-    const { searchField } = renderSelectable();
+    const { searchField } = renderInlineCombobox();
 
     await user.type(searchField, 'xyz');
 
@@ -103,7 +103,7 @@ describe('WfoSelectable', () => {
 
   it('chooses an option with the arrow keys and Enter, and skips group labels', async () => {
     const user = userEvent.setup();
-    const { onOptionSelect, searchField } = renderSelectable();
+    const { onOptionSelect, searchField } = renderInlineCombobox();
 
     await user.click(searchField);
     await user.keyboard('{ArrowDown}{Enter}');
@@ -116,7 +116,7 @@ describe('WfoSelectable', () => {
 
   it('chooses an option on click, but not a disabled one', async () => {
     const user = userEvent.setup();
-    const { onOptionSelect } = renderSelectable();
+    const { onOptionSelect } = renderInlineCombobox();
 
     await user.click(screen.getByRole('option', { name: 'node Cisco' }));
     expect(onOptionSelect).not.toHaveBeenCalled();
@@ -128,7 +128,7 @@ describe('WfoSelectable', () => {
   it('uses renderOption for the options, not for the group labels', async () => {
     const user = userEvent.setup();
     const renderOption = jest.fn((option: ProductOption, searchValue: string) => `${option.label} (${searchValue})`);
-    const { searchField } = renderSelectable({ renderOption });
+    const { searchField } = renderInlineCombobox({ renderOption });
 
     await user.type(searchField, 'i');
 
@@ -141,7 +141,7 @@ describe('WfoSelectable', () => {
     const filterOptions = jest.fn((options: ProductOption[], searchValue: string) =>
       options.filter((option) => option.isGroupLabel || option.productId === searchValue),
     );
-    const { searchField } = renderSelectable({ filterOptions });
+    const { searchField } = renderInlineCombobox({ filterOptions });
 
     await user.type(searchField, 'id-ip-service');
 
@@ -155,7 +155,7 @@ describe('WfoSelectable', () => {
     const ServerSearch = () => {
       const [searchValue, setSearchValue] = useState('');
       return (
-        <WfoSelectable<ProductOption>
+        <WfoInlineCombobox<ProductOption>
           // The "server" only knows Port, whatever the search value.
           options={[flatOptions[1]]}
           isPreFiltered
@@ -182,7 +182,7 @@ describe('WfoSelectable', () => {
 
   it('passes the class name on', () => {
     const { container } = render(
-      <WfoSelectable
+      <WfoInlineCombobox
         options={flatOptions}
         onOptionSelect={jest.fn()}
         searchPlaceholder="Filter options"

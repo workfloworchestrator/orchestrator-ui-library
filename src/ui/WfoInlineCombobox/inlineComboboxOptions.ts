@@ -1,4 +1,4 @@
-export type WfoSelectableOption = {
+export type WfoInlineComboboxOption = {
   /** Stable key of the option, unique in the list. Keep it the same across re-renders and filtering; do not use the index. */
   id: string;
   /** The text of the option. The default search looks in it. */
@@ -12,7 +12,7 @@ export type WfoSelectableOption = {
 };
 
 /** Options under one heading. Options before the first heading form a group without one. `items`, as Base UI needs. */
-export type WfoSelectableGroup<TOption extends WfoSelectableOption> = {
+export type WfoInlineComboboxGroup<TOption extends WfoInlineComboboxOption> = {
   heading?: TOption;
   items: TOption[];
 };
@@ -21,10 +21,10 @@ export type WfoSelectableGroup<TOption extends WfoSelectableOption> = {
  * Splits a flat list of options into groups at each group label.
  * A heading without options is left out.
  */
-export const groupSelectableOptions = <TOption extends WfoSelectableOption>(
+export const groupInlineComboboxOptions = <TOption extends WfoInlineComboboxOption>(
   options: TOption[],
-): WfoSelectableGroup<TOption>[] => {
-  const groups: WfoSelectableGroup<TOption>[] = [];
+): WfoInlineComboboxGroup<TOption>[] => {
+  const groups: WfoInlineComboboxGroup<TOption>[] = [];
 
   options.forEach((option) => {
     if (option.isGroupLabel) {
@@ -46,7 +46,7 @@ export const groupSelectableOptions = <TOption extends WfoSelectableOption>(
  * The default search: keeps the options whose searchableLabel (or else label) contains the search
  * value, in any case. The group labels stay; a heading that keeps no options is left out when the list is grouped.
  */
-export const filterSelectableOptions = <TOption extends WfoSelectableOption>(
+export const filterInlineComboboxOptions = <TOption extends WfoInlineComboboxOption>(
   options: TOption[],
   searchValue: string,
 ): TOption[] => {

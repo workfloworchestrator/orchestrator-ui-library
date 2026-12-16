@@ -9,10 +9,10 @@ import {
   WfoButton,
   WfoFlexGroup,
   WfoHighlight,
+  WfoInlineCombobox,
   WfoPopoverPopup,
   WfoPopoverRoot,
   WfoPopoverTrigger,
-  WfoSelectable,
   WfoTooltip,
 } from '@/ui';
 import { getProductLifecycleStatus } from '@/utils';
@@ -122,7 +122,7 @@ export const WfoStartButtonComboBox = ({
             </WfoPopoverRoot>
           </WfoFlexGroup>
         )}
-        <WfoSelectable<StartComboBoxOption>
+        <WfoInlineCombobox<StartComboBoxOption>
           className={className}
           options={options}
           onOptionSelect={handleOptionSelect}

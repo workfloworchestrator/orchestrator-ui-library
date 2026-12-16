@@ -11,10 +11,10 @@ import { WfoButton } from '../WfoButton';
 import { WfoHighlight } from '../WfoHighlight';
 import { WfoPopoverPopup, WfoPopoverRoot, WfoPopoverTrigger } from '../WfoPopover';
 import { WfoTooltip } from '../WfoTooltip';
-import { WfoSelectable, WfoSelectableProps } from './WfoSelectable';
-import { WfoSelectableOption } from './selectableOptions';
+import { WfoInlineCombobox, WfoInlineComboboxProps } from './WfoInlineCombobox';
+import { WfoInlineComboboxOption } from './inlineComboboxOptions';
 
-const productOptions: WfoSelectableOption[] = [
+const productOptions: WfoInlineComboboxOption[] = [
   { id: 'Core', label: 'Core', isGroupLabel: true },
   { id: 'core link', label: 'core link' },
   { id: 'node Cisco', label: 'node Cisco' },
@@ -25,9 +25,9 @@ const productOptions: WfoSelectableOption[] = [
   { id: 'Fast link', label: 'Fast link', searchableLabel: 'Fast link core_link' },
 ];
 
-const meta: Meta<typeof WfoSelectable<WfoSelectableOption>> = {
-  title: 'Design system/Selectable',
-  component: WfoSelectable,
+const meta: Meta<typeof WfoInlineCombobox<WfoInlineComboboxOption>> = {
+  title: 'Design system/Inline combobox',
+  component: WfoInlineCombobox,
   decorators: [withMaxWidth(320)],
   args: {
     options: productOptions,
@@ -51,7 +51,7 @@ const meta: Meta<typeof WfoSelectable<WfoSelectableOption>> = {
 };
 export default meta;
 
-type Story = StoryObj<typeof WfoSelectable<WfoSelectableOption>>;
+type Story = StoryObj<typeof WfoInlineCombobox<WfoInlineComboboxOption>>;
 
 /** Type to filter. Use the arrow keys and Enter, or click, to choose an option. */
 export const Playground: Story = {};
@@ -77,7 +77,7 @@ export const DisabledWithTooltip: Story = {
 };
 
 // Called as a function by Storybook, not as <InPopoverStory />, so the Docs code shows the real parts.
-const InPopoverStory = (args: WfoSelectableProps<WfoSelectableOption>) => {
+const InPopoverStory = (args: WfoInlineComboboxProps<WfoInlineComboboxOption>) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <WfoPopoverRoot open={isOpen} onOpenChange={setIsOpen}>
@@ -85,7 +85,7 @@ const InPopoverStory = (args: WfoSelectableProps<WfoSelectableOption>) => {
         render={<WfoButton icon={<WfoPlusCircleFill color="currentColor" />}>New subscription</WfoButton>}
       />
       <WfoPopoverPopup align="start" aria-label="New subscription">
-        <WfoSelectable
+        <WfoInlineCombobox
           {...args}
           onOptionSelect={(option) => {
             setIsOpen(false);

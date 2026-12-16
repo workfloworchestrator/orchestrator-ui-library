@@ -6,15 +6,15 @@ import { joinClassNames } from '@/utils/joinClassNames';
 
 import { WfoHighlight } from '../WfoHighlight';
 import { WfoSearchInput } from '../WfoSearchInput';
-import styles from './WfoSelectable.module.css';
+import styles from './WfoInlineCombobox.module.css';
 import {
-  WfoSelectableGroup,
-  WfoSelectableOption,
-  filterSelectableOptions,
-  groupSelectableOptions,
-} from './selectableOptions';
+  WfoInlineComboboxGroup,
+  WfoInlineComboboxOption,
+  filterInlineComboboxOptions,
+  groupInlineComboboxOptions,
+} from './inlineComboboxOptions';
 
-export type WfoSelectableProps<TOption extends WfoSelectableOption> = {
+export type WfoInlineComboboxProps<TOption extends WfoInlineComboboxOption> = {
   /** A flat list: an option with `isGroupLabel` is the heading of the options after it. */
   options: TOption[];
   /** Called with the option that the user chooses, by click or with the arrow keys and Enter. */
@@ -31,7 +31,7 @@ export type WfoSelectableProps<TOption extends WfoSelectableOption> = {
    * Use `onSearchChange` to hear the search value.
    */
   isPreFiltered?: boolean;
-  /** The search value, when you control it. Without it, the selectable keeps its own, empty at first. */
+  /** The search value, when you control it. Without it, the combobox keeps its own, empty at first. */
   searchValue?: string;
   /** Called with every new search value the user types. */
   onSearchChange?: (searchValue: string) => void;
@@ -51,11 +51,11 @@ export type WfoSelectableProps<TOption extends WfoSelectableOption> = {
  * for a dropdown. Arrow keys move through the options and Enter chooses one; disabled options and group labels cannot
  * be chosen. Built on the Base UI Combobox.
  */
-export const WfoSelectable = <TOption extends WfoSelectableOption>({
+export const WfoInlineCombobox = <TOption extends WfoInlineComboboxOption>({
   options,
   onOptionSelect,
   renderOption,
-  filterOptions = filterSelectableOptions,
+  filterOptions = filterInlineComboboxOptions,
   isPreFiltered = false,
   searchValue: controlledSearchValue,
   onSearchChange,
@@ -64,14 +64,14 @@ export const WfoSelectable = <TOption extends WfoSelectableOption>({
   emptyMessage,
   searchInputRef,
   className,
-}: WfoSelectableProps<TOption>) => {
+}: WfoInlineComboboxProps<TOption>) => {
   const [ownSearchValue, setOwnSearchValue] = useState('');
   const searchValue = controlledSearchValue ?? ownSearchValue;
   const hasSearchValue = searchValue !== '';
 
   const visibleOptions = isPreFiltered ? options : filterOptions(options, searchValue);
   const isGrouped = options.some((option) => option.isGroupLabel);
-  const items = isGrouped ? groupSelectableOptions(visibleOptions) : visibleOptions;
+  const items = isGrouped ? groupInlineComboboxOptions(visibleOptions) : visibleOptions;
 
   const renderItem = (option: TOption) => (
     <Combobox.Item key={option.id} value={option} disabled={option.disabled} className={styles.option}>
@@ -79,7 +79,7 @@ export const WfoSelectable = <TOption extends WfoSelectableOption>({
     </Combobox.Item>
   );
 
-  const renderGroup = (group: WfoSelectableGroup<TOption>) => (
+  const renderGroup = (group: WfoInlineComboboxGroup<TOption>) => (
     <Combobox.Group key={group.heading ? group.heading.id : 'no-heading'} items={group.items} className={styles.group}>
       {group.heading && <Combobox.GroupLabel className={styles.groupLabel}>{group.heading.label}</Combobox.GroupLabel>}
       <Combobox.Collection>{renderItem}</Combobox.Collection>
