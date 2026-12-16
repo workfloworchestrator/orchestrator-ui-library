@@ -1,4 +1,6 @@
 .root {
+  --wfo-selectable-max-height: 240px;
+
   display: flex;
   flex-direction: column;
   min-width: 0;

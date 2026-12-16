@@ -1,4 +1,7 @@
 .root {
+  --wfo-search-input-min-height: 32px;
+  --wfo-search-input-icon-size: 24px;
+
   position: relative;
   display: flex;
   min-width: 0;
@@ -17,7 +20,7 @@
 .input {
   box-sizing: border-box;
   width: 100%;
-  min-height: 32px;
+  min-height: var(--wfo-search-input-min-height);
   margin: 0;
   padding: 0 var(--wfo-space-400);
   border: var(--wfo-border-width-default) solid var(--wfo-color-border-field);
@@ -55,4 +58,9 @@
   color: var(--wfo-color-icon-subdued);
   cursor: pointer;
   transform: translateY(-50%);
+}
+
+.clearButton svg {
+  width: var(--wfo-search-input-icon-size);
+  height: var(--wfo-search-input-icon-size);
 }

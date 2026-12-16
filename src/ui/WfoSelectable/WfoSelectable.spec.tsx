@@ -9,16 +9,16 @@ import { WfoSelectableOption } from './selectableOptions';
 type ProductOption = WfoSelectableOption & { productId?: string };
 
 const groupedOptions: ProductOption[] = [
-  { label: 'Core', isGroupLabel: true },
-  { label: 'core link', productId: 'id-core-link' },
-  { label: 'node Cisco', productId: 'id-node', disabled: true },
-  { label: 'Other', isGroupLabel: true },
-  { label: 'ip service', productId: 'id-ip-service' },
+  { id: 'Core', label: 'Core', isGroupLabel: true },
+  { id: 'core link', label: 'core link', productId: 'id-core-link' },
+  { id: 'node Cisco', label: 'node Cisco', productId: 'id-node', disabled: true },
+  { id: 'Other', label: 'Other', isGroupLabel: true },
+  { id: 'ip service', label: 'ip service', productId: 'id-ip-service' },
 ];
 
 const flatOptions: ProductOption[] = [
-  { label: 'Fast link', searchableLabel: 'Fast link core_link', productId: 'id-fast' },
-  { label: 'Port', productId: 'id-port' },
+  { id: 'Fast link', label: 'Fast link', searchableLabel: 'Fast link core_link', productId: 'id-fast' },
+  { id: 'Port', label: 'Port', productId: 'id-port' },
 ];
 
 const renderSelectable = (props: Partial<WfoSelectableProps<ProductOption>> = {}) => {
@@ -180,7 +180,7 @@ describe('WfoSelectable', () => {
     expect(getOptionLabels()).toEqual(['Port']);
   });
 
-  it('sets the list height and passes the class name on', () => {
+  it('passes the class name on', () => {
     const { container } = render(
       <WfoSelectable
         options={flatOptions}
@@ -188,11 +188,10 @@ describe('WfoSelectable', () => {
         searchPlaceholder="Filter options"
         clearSearchLabel="Clear search input"
         emptyMessage="No options"
-        maxHeight={200}
         className="custom-width"
       />,
     );
 
-    expect(container.querySelector('.custom-width')).toHaveStyle({ '--wfo-selectable-max-height': '200px' });
+    expect(container.querySelector('.custom-width')).toBeInTheDocument();
   });
 });

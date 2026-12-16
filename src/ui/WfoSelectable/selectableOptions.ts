@@ -1,4 +1,6 @@
 export type WfoSelectableOption = {
+  /** Stable key of the option, unique in the list. Keep it the same across re-renders and filtering; do not use the index. */
+  id: string;
   /** The text of the option. The default search looks in it. */
   label: string;
   /** Searched instead of the label, for example the label plus another name of the same thing. */

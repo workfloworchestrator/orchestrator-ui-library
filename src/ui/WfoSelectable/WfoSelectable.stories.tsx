@@ -15,14 +15,14 @@ import { WfoSelectable, WfoSelectableProps } from './WfoSelectable';
 import { WfoSelectableOption } from './selectableOptions';
 
 const productOptions: WfoSelectableOption[] = [
-  { label: 'Core', isGroupLabel: true },
-  { label: 'core link' },
-  { label: 'node Cisco' },
-  { label: 'node Nokia', disabled: true },
-  { label: 'Other', isGroupLabel: true },
-  { label: 'ip service' },
-  { label: 'L2VPN' },
-  { label: 'Fast link', searchableLabel: 'Fast link core_link' },
+  { id: 'Core', label: 'Core', isGroupLabel: true },
+  { id: 'core link', label: 'core link' },
+  { id: 'node Cisco', label: 'node Cisco' },
+  { id: 'node Nokia', label: 'node Nokia', disabled: true },
+  { id: 'Other', label: 'Other', isGroupLabel: true },
+  { id: 'ip service', label: 'ip service' },
+  { id: 'L2VPN', label: 'L2VPN' },
+  { id: 'Fast link', label: 'Fast link', searchableLabel: 'Fast link core_link' },
 ];
 
 const meta: Meta<typeof WfoSelectable<WfoSelectableOption>> = {
@@ -35,7 +35,6 @@ const meta: Meta<typeof WfoSelectable<WfoSelectableOption>> = {
     searchPlaceholder: 'Filter options',
     clearSearchLabel: 'Clear search input',
     emptyMessage: (searchValue: string) => `${searchValue} doesn't match any options`,
-    maxHeight: 240,
   },
   argTypes: {
     options: { control: false },

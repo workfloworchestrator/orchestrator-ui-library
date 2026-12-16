@@ -1,7 +1,7 @@
 import { filterSelectableOptions, groupSelectableOptions } from './selectableOptions';
 
-const heading = (label: string) => ({ label, isGroupLabel: true });
-const option = (label: string, searchableLabel?: string) => ({ label, searchableLabel });
+const heading = (label: string) => ({ id: label, label, isGroupLabel: true });
+const option = (label: string, searchableLabel?: string) => ({ id: label, label, searchableLabel });
 
 describe('groupSelectableOptions', () => {
   it('starts a group at each group label', () => {

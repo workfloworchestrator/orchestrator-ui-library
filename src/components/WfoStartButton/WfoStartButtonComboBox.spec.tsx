@@ -34,8 +34,8 @@ const groupedOptions = getStartWorkflowComboBoxOptions(
 );
 
 const taskOptions: StartComboBoxOption[] = [
-  { data: { workflowName: 'task_clean_up' }, label: 'Clean up tasks' },
-  { data: { workflowName: 'task_validate' }, label: 'Validate products', disabled: true },
+  { id: 'task_clean_up', data: { workflowName: 'task_clean_up' }, label: 'Clean up tasks' },
+  { id: 'task_validate', data: { workflowName: 'task_validate' }, label: 'Validate products', disabled: true },
 ];
 
 const renderComboBox = (props: Partial<WfoStartButtonComboBoxProps> = {}) => {

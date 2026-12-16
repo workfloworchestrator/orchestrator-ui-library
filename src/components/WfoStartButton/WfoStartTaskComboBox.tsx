@@ -20,6 +20,7 @@ export const WfoStartTaskButtonComboBox = () => {
 
   const comboBoxOptions: StartComboBoxOption[] = [...taskOptions]
     .map((option) => ({
+      id: `task:${option.name}`,
       data: {
         workflowName: option.name,
       },

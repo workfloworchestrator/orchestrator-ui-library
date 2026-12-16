@@ -24,6 +24,7 @@ const toSortedComboBoxOptions = (
     .map((option) => {
       const label = getStartWorkflowOptionLabel(option, labelSource);
       const comboBoxOption: StartComboBoxOption = {
+        id: `${option.productId ?? ''}:${option.workflowName}`,
         data: {
           workflowName: option.workflowName,
           productId: option.productId,
@@ -66,7 +67,7 @@ export const getStartWorkflowComboBoxOptions = (
       return;
     }
     comboBoxOptions.push(
-      { label: groupLabel, isGroupLabel: true, data: { workflowName: '' } },
+      { id: `group:${groupLabel}`, label: groupLabel, isGroupLabel: true, data: { workflowName: '' } },
       ...toSortedComboBoxOptions(groupOptions, labelSource),
     );
   };

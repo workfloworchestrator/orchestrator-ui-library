@@ -131,7 +131,6 @@ export const WfoStartButtonComboBox = ({
           searchPlaceholder={t('filterOptions')}
           clearSearchLabel={t('clearSearchInput')}
           emptyMessage={renderEmptyMessage}
-          maxHeight={200}
           searchInputRef={searchInputRef}
         />
       </WfoPopoverPopup>

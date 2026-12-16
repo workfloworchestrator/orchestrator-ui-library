@@ -443,6 +443,8 @@ export interface InUseByRelationsDetailResult {
 }
 
 export type StartComboBoxOption = {
+  /** Stable key of the option in the list. */
+  id: string;
   data: {
     workflowName: string;
     productId?: string;

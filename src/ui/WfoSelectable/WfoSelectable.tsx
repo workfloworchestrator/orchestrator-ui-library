@@ -1,4 +1,4 @@
-import React, { CSSProperties, ReactNode, Ref, useState } from 'react';
+import React, { ReactNode, Ref, useState } from 'react';
 
 import { Combobox } from '@base-ui/react/combobox';
 
@@ -41,14 +41,10 @@ export type WfoSelectableProps<TOption extends WfoSelectableOption> = {
   clearSearchLabel: string;
   /** Shown when there is no option to show. A function gets the search value. */
   emptyMessage: ReactNode | ((searchValue: string) => ReactNode);
-  /** Most height of the list in pixels. Taller lists scroll. */
-  maxHeight?: number;
   /** Ref to the search field, for example to focus it when a popover opens. */
   searchInputRef?: Ref<HTMLInputElement>;
   className?: string;
 };
-
-const getRootStyle = (maxHeight: number) => ({ '--wfo-selectable-max-height': `${maxHeight}px` }) as CSSProperties;
 
 /**
  * A search field above a list of options to choose one from. The list is always open: put it in a WfoPopoverPopup
@@ -66,7 +62,6 @@ export const WfoSelectable = <TOption extends WfoSelectableOption>({
   searchPlaceholder,
   clearSearchLabel,
   emptyMessage,
-  maxHeight = 240,
   searchInputRef,
   className,
 }: WfoSelectableProps<TOption>) => {
@@ -78,14 +73,14 @@ export const WfoSelectable = <TOption extends WfoSelectableOption>({
   const isGrouped = options.some((option) => option.isGroupLabel);
   const items = isGrouped ? groupSelectableOptions(visibleOptions) : visibleOptions;
 
-  const renderItem = (option: TOption, index: number) => (
-    <Combobox.Item key={`${index}-${option.label}`} value={option} disabled={option.disabled} className={styles.option}>
+  const renderItem = (option: TOption) => (
+    <Combobox.Item key={option.id} value={option} disabled={option.disabled} className={styles.option}>
       {renderOption ? renderOption(option, searchValue) : <WfoHighlight text={option.label} search={searchValue} />}
     </Combobox.Item>
   );
 
-  const renderGroup = (group: WfoSelectableGroup<TOption>, groupIndex: number) => (
-    <Combobox.Group key={`${groupIndex}-${group.heading?.label ?? ''}`} items={group.items} className={styles.group}>
+  const renderGroup = (group: WfoSelectableGroup<TOption>) => (
+    <Combobox.Group key={group.heading ? group.heading.id : 'no-heading'} items={group.items} className={styles.group}>
       {group.heading && <Combobox.GroupLabel className={styles.groupLabel}>{group.heading.label}</Combobox.GroupLabel>}
       <Combobox.Collection>{renderItem}</Combobox.Collection>
     </Combobox.Group>
@@ -120,7 +115,7 @@ export const WfoSelectable = <TOption extends WfoSelectableOption>({
       onInputValueChange={handleInputValueChange}
       onOpenChange={handleOpenChange}
     >
-      <div className={joinClassNames(styles.root, className)} style={getRootStyle(maxHeight)}>
+      <div className={joinClassNames(styles.root, className)}>
         <WfoSearchInput
           ref={searchInputRef}
           render={<Combobox.Input />}
