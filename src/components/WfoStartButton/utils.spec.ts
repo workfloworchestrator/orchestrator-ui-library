@@ -33,17 +33,25 @@ describe('WfoStartButton utils', () => {
 
         expect(result).toEqual([
           {
+            id: 'id-core link:create_core_link',
             data: { workflowName: 'create_core_link', productId: 'id-core link' },
             label: 'core link',
             disabled: false,
           },
           {
+            id: 'id-ip service:create_ip_service',
             data: { workflowName: 'create_ip_service', productId: 'id-ip service' },
             label: 'ip service',
             disabled: true,
           },
-          { data: { workflowName: 'create_l2_path', productId: 'id-l2 path' }, label: 'l2 path', disabled: false },
           {
+            id: 'id-l2 path:create_l2_path',
+            data: { workflowName: 'create_l2_path', productId: 'id-l2 path' },
+            label: 'l2 path',
+            disabled: false,
+          },
+          {
+            id: 'id-node Cisco:create_node_Cisco',
             data: { workflowName: 'create_node_Cisco', productId: 'id-node Cisco' },
             label: 'node Cisco',
             disabled: false,

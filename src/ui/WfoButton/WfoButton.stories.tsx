@@ -16,7 +16,7 @@ const meta: Meta<typeof WfoButton> = {
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
     color: { control: 'inline-radio', options: ['default', 'danger'] },
-    size: { control: 'inline-radio', options: ['small', 'medium'] },
+    size: { control: 'inline-radio', options: ['xsmall', 'small', 'medium'] },
     iconPosition: { control: 'inline-radio', options: ['start', 'end'] },
     icon: { control: false },
   },
@@ -70,11 +70,12 @@ export const WithIcon: Story = {
   ),
 };
 
-/** small for dense places such as toolbars and card headers. */
+/** xsmall has small text, for example a filter in a dropdown. small for dense places such as toolbars and card headers. */
 export const Sizes: Story = {
   decorators: [withRow],
   render: () => (
     <>
+      <WfoButton size="xsmall">Extra small</WfoButton>
       <WfoButton size="small">Small</WfoButton>
       <WfoButton size="medium">Medium</WfoButton>
     </>

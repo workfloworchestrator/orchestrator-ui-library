@@ -40,11 +40,9 @@ describe('tokens.css base layer', () => {
     groupTokens.forEach(([, tokenValue]) => expect(tokenValue).toContain(`var(${baseName})`));
   });
 
-  it('derives the primary action color from the base color in light and dark mode', () => {
-    const primaryBackground = '--wfo-color-action-primary-background';
-
-    expect(rootTokens[primaryBackground]).toContain('var(--wfo-base-color-primary)');
-    expect(darkTokens[primaryBackground]).toContain('var(--wfo-base-color-primary)');
+  // Dark mode has the fixed blue of the Workflow Orchestrator theme, like EuiButton.
+  it('derives the light mode primary action color from the base color', () => {
+    expect(rootTokens['--wfo-color-action-primary-background']).toContain('var(--wfo-base-color-primary)');
   });
 
   it('keeps fixed sizes and unrelated colors out of the base layer', () => {
