@@ -1,5 +1,124 @@
 # @orchestrator-ui/orchestrator-ui-components
 
+## 13.0.0
+
+### Major Changes
+
+- c2c94e3: Add an optional `overrideDefaultTableColumns` prop to `WfoWorkflowsListPage` and `WfoTasksListPage` so apps can customize the column configuration of the lists while preserving the defaults.
+  
+  - On the tasks list the override is applied after the task name column override.
+  - Breaking: the `getTableColumnConfig` prop of `WfoSubscriptionsListPage` is renamed to `overrideDefaultTableColumns`, the same name as on the workflows and tasks lists.
+- 731a80c: Refactor the schedules page to use the GraphQL `scheduledTasks` search instead of the old query, in the structured search table.
+  
+  - The page gets the search bar, filter builder, retriever selection and pagination, with the search in the URL. Only visible columns are requested, and a score column shows during a query or filter.
+  - New `getScheduledTasksSearch` endpoint (`useGetScheduledTasksSearchQuery`). The old `getScheduledTasks` endpoint is removed.
+  - The row details modal loads the full scheduled task when it opens, so columns that are hidden in the table are filled. Rows link to their subscription and show their form inputs when present.
+  - add subscription column to the schedules list and formInputs shown similarly to the delta view in workflows page.
+- b2d6c24: Remove the old paged GraphQL list queries that the structured search lists replaced and that nothing uses anymore.
+  
+  - Removed endpoints and hooks: `useGetProductsQuery`, `useGetProductBlocksQuery`, `useGetResourceTypesQuery`, `useGetWorkflowsQuery`, `useGetTasksQuery`, `useGetProcessListQuery` and their `useLazy...` variants. Use the `...ListSearch` hooks instead, for example `useGetProductListSearchQuery`.
+  - Removed the query documents and response types that went with them: `products`, `productBlocksQuery`, `resourceTypesQuery`, `workflowsQuery`, `tasksQuery`, `processListQuery`, `ProductsResponse`, `ProductBlocksResponse`, `ResourceTypesResponse`, `WorkflowsResponse`, `TasksResponse`, `ProcessListResponse`, `ProductBlockDefinitionsResult`, `ResourceTypeDefinitionsResult` and `TaskDefinitionsResult`.
+- 8608102: 299 Schedules is now a main menu item directly below Tasks, at `/schedules` (list) and `/schedules/new` (form). It is no longer a Metadata sub-item or tab. The list page has its own "Schedules" header. Saved table settings for the schedules table are kept.
+  
+  Breaking changes:
+  
+  - `WfoScheduledTasksPage` is renamed to `WfoSchedulesPage` and `WfoScheduleTaskFormPage` to `WfoScheduleFormPage`.
+  - `PATH_METADATA_SCHEDULED_TASKS` and `PATH_METADATA_ADD_SCHEDULE_TASK_FORM` are removed. Use `PATH_SCHEDULES` (`/schedules`) and `PATH_SCHEDULES_NEW` (`/schedules/new`).
+  - New permission `PolicyResource.NAVIGATION_SCHEDULES` (`/orchestrator/schedules/`) controls the Schedules menu item. Your policy must allow it, otherwise the item is hidden.
+  - Translation keys moved: `main.metadataScheduledTasks` → `main.schedules`, `metadata.scheduledTasks.*` → `schedules.*` (plus `schedules.title`). `metadata.tabs.scheduledTasks` is removed.
+  - Apps must move their page files: replace `pages/metadata/scheduled-tasks.tsx` and `pages/metadata/schedule-task-form.tsx` with `pages/schedules/index.tsx` (`WfoSchedulesPage`) and `pages/schedules/new.tsx` (`WfoScheduleFormPage`). The old URLs show "page not found".
+
+### Minor Changes
+
+- 16e6af1: Base token layer: restyle the library with 4 values
+  
+  - New public tokens `--wfo-base-color-primary`, `--wfo-base-space`, `--wfo-base-radius` and `--wfo-base-font-size`. The other tokens derive from them at runtime and a token you already override still wins. They work on `:root` only.
+  - New Storybook story "Design tokens / Theme builder": try the 4 values, see contrast warnings, and copy the CSS.
+  
+  **Nothing breaks.** Defaults look the same, except in dark mode: the primary color changes from `#61a2ff` to `#6aa0ea` and its hover from `#85b7ff` to `#89b4ee`.
+- 80ca792: Refactor the workflows and tasks list to use the GraphQL `processes` search with the new structured search table
+  
+  - Both pages get the search bar, filter builder, retriever selection and pagination like the subscriptions list, with the search and the page of a structured search in the URL. Only visible columns are requested, and a score column shows during a query or filter.
+  - change filter of `defaultWorkflowsListTabs` and `defaultTasksListTabs` to a list of statuses.
+  - `WfoProcessesList` takes `isTask` and `statuses` instead of `alwaysOnFilters`, `dataDisplayParams` and `setDataDisplayParam`. `processListObjectMappers` is removed, and the csv export of the list goes through the search export.
+  - Search list columns are keyed by the GraphQL path of their value. Subscriptions `productName`, `tag`, `customerFullname`, `customerShortcode` and processes `productName`, `tag`, `customer`, `customerAbbreviation` are now `product.name`, `product.tag`, `customer.fullname`, `customer.shortcode`. Hidden columns reappear once, and the csv exports are named by the translated column labels.
+  - `getSubscriptionListSearch` and the new `getProcessListSearch` take GraphQL fields in the payload `columns` (`'product.name'`, not `'subscription.product.name'`).
+  - `parseRuleGroupToFilters` moved from `subscriptionListTabs` to the `WfoStructuredSearchTable` utils.
+  - The process row details modal uses the shared row details search, so columns that are hidden in the table are filled.
+- 9a4af5c: Override the `--wfo-*` design tokens with one plain CSS file
+  
+  - Set only the tokens you want to change in your own CSS file, with the same selectors as the library (`:root`, `:root[data-wfo-color-mode='dark']` and the `prefers-color-scheme: dark` block). Import the file in `_app` after the library import. All other tokens keep the library values, also after an upgrade. See the new guide "Customize design tokens". The token names are in `src/tokens/generated/tokens.css` in the package. Renaming or removing a token is a breaking change from now on.
+  - New `mapThemeModificationsToTokenCss(themeModifications)` turns your EUI theme modifications into the starting CSS for that file. Use it once, then edit the file by hand. It writes only values that differ from `wfoThemeModifications`, and its header comment lists related tokens to check and keys that have no token. Type: `WfoThemeModifications`.
+  - `mapThemeModificationsToTokenCss` is deprecated from the start. It is removed after EUI is gone from the library. Keep passing your theme modifications to `EuiProvider` for the EUI parts.
+  
+  **Nothing breaks.** Without an override file the app looks the same.
+- 468fa98: Export structured-search tables through their GraphQL searches
+  
+  - The CSV exports of the process, subscription and metadata lists run the committed GraphQL search in pages of 100, up to 1,000 rows, so the committed filters and selected columns are kept.
+  - The export follows the table: the CSV columns and headers come from the visible table columns, and a column can set `renderCsv` to write a nested list as text.
+- 5b3dbd8: Add a "Retry selected" button to the bulk edit of the active tasks list.
+  
+  - `WfoStructuredSearchTable`'s `bulkEditConfiguration` takes an optional `renderActions` that renders actions on the selected rows next to the select all button.
+  - `WfoProcessesList` takes an optional `bulkEditConfiguration`.
+  - The number of selected rows is shown below the bulk edit buttons.
+  - New `useBulkProcessActionMutation` for the bulk endpoint (`resume`, `abort`, `delete` and `note` actions).
+- 594c5d5: The New subscription and New task buttons are built on Base UI, without EUI
+  
+  - `WfoStartWorkflowComboBox` and `WfoStartTaskComboBox` keep their props and look like before. What works differently: the dropdown closes when you choose an option. Focus is no longer kept inside the dropdown, so Tab out of it closes it. A long option name wraps instead of being cut off. The clear button of the search field is not in the Tab order.
+  - `WfoButton` looks like `EuiButton`:
+    - Primary has the blue of the Workflow Orchestrator theme: `#0077C8` (hover `#1750BA`), in dark mode `#0167AD` (hover `#3788FF`), with white text.
+    - Danger: `#C61E25` (hover `#A71627`), in dark mode `#BD271F` (hover `#EE4C48`), with white text. Secondary and ghost use the link color, or `--wfo-color-text-danger` for danger.
+    - Size `medium` is 40px high, with 14px text in weight 450 and the same spacing as `EuiButton`. The text is in its own `<span>`.
+    - New size `xsmall`: 24px high with 12px text. `small` stays 28px.
+    - Secondary draws its outline inside the button (`box-shadow`) instead of with a border, so all variants have the same size.
+  - New design system parts, without EUI:
+    - `WfoFlexGroup` and `WfoFlexItem`, like `EuiFlexGroup` and `EuiFlexItem`. `gap` takes a space token (default `200`, 16px, like the EUI default). Also `direction`, `alignItems`, `justifyContent`, `isWrapping` and `isResponsive` (default on: below 768px a row wraps and its items take the full width, like EUI). `WfoFlexItem grow` is `true` (default), `false` or 1 to 10.
+    - `WfoPopoverRoot`, `WfoPopoverTrigger` and `WfoPopoverPopup`, instead of `EuiPopover`. The popup sits 4px from the trigger. Escape and a click outside close it, and focus goes back to the button. Props `side`, `align` and `padding` (a space token).
+    - `WfoInlineCombobox`, instead of `EuiSelectable` for choosing one option: a search field above the list. The options are a flat list, like in EUI: an option with `isGroupLabel` starts a group. Props: `renderOption`, `filterOptions` (replaces the search), `isPreFiltered` with `searchValue` and `onSearchChange` (for a search on the server), `emptyMessage`, `searchPlaceholder` and `clearSearchLabel`. `filterInlineComboboxOptions` is the default search.
+    - `WfoTooltip` (`content`, `side`, `delay`) instead of `EuiToolTip`, and `WfoHighlight` instead of `EuiHighlight`.
+    - Icon `WfoMagnifyingGlass`.
+  - Design tokens:
+    - Font sizes and line heights count from the 14px root font size of the page: 14px is `1rem`. The app has this root, and Storybook now sets it too. Before, text in the design system parts was 12.5% too small in the app. The token source has them in px and the build converts them to rem.
+    - All colors of the theme are in the token files, and `wfoThemeModifications` reads them from there (`wfoColorValues`), so each color is set in one place. EUI parts look exactly as before.
+    - Text, heading, subdued and link text, borders, the subdued background and the dark page background now have the colors of the Workflow Orchestrator theme.
+    - New: `--wfo-font-weight-medium` (450), `--wfo-color-brand-primary`, `--wfo-color-brand-accent`, `--wfo-color-text-accent`, `--wfo-color-text-success`, `--wfo-color-text-warning`, `--wfo-color-text-danger`, `--wfo-color-text-disabled`, `--wfo-color-text-inverse`, `--wfo-color-icon-subdued`, `--wfo-color-border-field`, `--wfo-color-background-neutral`, `--wfo-color-background-disabled`, `--wfo-color-background-accent`, `--wfo-color-background-floating`, `--wfo-color-background-highlight`, `--wfo-color-background-attention`, `--wfo-color-background-header`, `--wfo-color-background-inverse`, `--wfo-color-status-warning-base`, `--wfo-color-shadow`, `--wfo-shadow-floating`, and the stacking layers `--wfo-layer-popover` and `--wfo-layer-tooltip`.
+  - Texts in `common`, in English and Dutch: `clearSearchInput`, `filterOptions`, `noMatchingOptions` and `productStatus`. Apps get them from the library and can still override them.
+  
+  **One change to check.** `StartComboBoxOption` has a new required field `id`: a stable key that is unique in the list, for example `${productId}:${workflowName}`. An app that builds these options itself must add it. The props of the start buttons did not change, and no token was removed or renamed.
+- 23889f8: New start page summary cards, built on a first set of design system parts
+  
+  - `WfoSummaryCards` shows the cards in a grid of up to 3 columns. Users can drag the cards into a new order (also with the keyboard), open and close them one by one or all at once, and reset the order. The order and the open cards are saved in the browser. Give every card a unique `key`: it identifies the card in the saved order. Without it every card still shows, but the saved order and open cards do not fit; in development the console shows an error. New optional prop `storageKey`, for a second `WfoSummaryCards` on the same site.
+  - `WfoSummaryCard` opens and closes. Inside `WfoSummaryCards` the saved state decides; on its own it starts open, like before (`defaultExpanded`). New props: `color` (`success` green, `info` blue, `warning` orange, `danger` red; default `info`) and `icon` (your own icon in the tile). You decide which color fits.
+  - The six ready-made start page cards take an optional `color`: a fixed color (`"warning"`), or a rule that gets the count, for example `color={(count) => (count === 0 ? 'success' : 'info')}`. Without it they keep their defaults: green for active and my workflows, blue for subscriptions and products, and red above 0 / green at 0 for failed tasks and out of sync subscriptions (before: always red). Type: `SummaryCardColor`.
+  - Design tokens: `--wfo-*` CSS variables for light and dark mode. Space: `--wfo-space-50` to `--wfo-space-800` (100 = 8px). Font sizes in rem, by use: `--wfo-font-size-body-small/default/large`, `--wfo-font-size-heading-level-1` to `-6` and `--wfo-font-size-display`, each with its own `--wfo-font-line-height-*`. Radius: `--wfo-radius-none/small/medium/full`. Also `--wfo-border-width-*` and `--wfo-focus-outline-*`. The library imports its own `dist/index.css`, so apps need no change. `WfoPageTemplate` sets the mode; without it, set `data-wfo-color-mode` on `<html>`, or the OS setting decides.
+  - Design system parts, without EUI: `WfoGrid` (`gap`), `WfoPanel` (`padding`; both take a space token like `200`), `WfoCollapsible*`, `WfoButton` (variants `primary`, `secondary`, `ghost`; color `danger`; sizes; icon at start or end; `isLoading`; `isFullWidth`), `WfoLink`, `WfoList`, `WfoSortableList` (with translatable screen reader `announcements`), `WfoSortableItem` (with its own drag handle), `WfoSpinner`, `WfoSkeleton`, `WfoIconTile` (`color`) and `WfoHeading` (`level` for the tag, `appearanceLevel` for the look, both 1 to 6).
+  - Prop names in the design system: `variant` (how it is drawn), `color` (the color set by meaning), `size`.
+  - Fix: `WfoExclamationTriangle` was smaller than its box and not centered. It now fills its box like the other icons, so it looks a little bigger.
+  
+  **Nothing breaks.** The items below still work and look the same, but they are deprecated and will be removed in the next major version. In development, the console shows a warning once, with what to use instead.
+  
+  | Deprecated                    | Use instead                                                                       |
+  | ----------------------------- | --------------------------------------------------------------------------------- |
+  | `WfoSummaryCard headerStatus` | `color`: `Success` → `"success"`, `Error` → `"danger"`, `Neutral` → `"info"`      |
+  | `WfoSummaryCard headerBadge`  | `icon={<YourIcon />}`; the tile color comes from `color`                          |
+  | `WfoSummaryCardHeader`        | `WfoSummaryCard` (props `color` and `icon`), or `WfoIconTile` in your layout      |
+  | `WfoSummaryCardList`          | `WfoList`                                                                         |
+  | `WfoSummaryCardListItem`      | `WfoListItem` inside a `WfoList`, with a `WfoLink` for a link                     |
+  | `getNumberOfColumns`          | `WfoGrid` with `maxColumns`                                                       |
+
+### Patch Changes
+
+- f1364f3: Ask for confirmation before starting a workflow or task from a link that pre-fills its form (`subscriptionId` or `productId` in the URL). The start request is now sent only after the user clicks "Start". Workflow names are validated before they are used in API paths.
+  
+  **Action needed if your app overrides `startProcess`:** apps that replace the `startProcess` endpoint with `orchestratorApi.injectEndpoints({ ..., overrideExisting: true })` do not get the workflow name check. Build the path with the exported `toPathSegment()` helper, for example ``url: `processes/${toPathSegment(workflowName)}` ``. See [GHSA-73v9-4jrx-p5r2](https://github.com/workfloworchestrator/orchestrator-ui-library/security/advisories/GHSA-73v9-4jrx-p5r2).
+- e19acc9: Change the default active processes filter in workflows and tasks list page to 'not in statuses' filter instead of 'in status' for increased search speed.
+- 5e98a55: Fix column popover search field not always being focussed
+- b659814:
+- fdb9d8a: Indent the full paths below their field in the filter builder's field selector dropdown
+- 56d8292: Build the library with `@reduxjs/toolkit` 2.14.0. The published type files copy types from the toolkit version used for the build. A build with 2.16.0 broke apps on an older toolkit with many "implicitly has an 'any' type" errors. Apps on `@reduxjs/toolkit` 2.14.0 or newer work (tested with 2.14.0 and 2.16.0). Apps on 2.13.0 or older get type errors.
+- e235cf5: 266 Add the processes actions to the workflows and tasks list pages
+- 33536ae: Standardized on 95px for id columns
+
 ## 12.3.0
 
 ### Minor Changes
