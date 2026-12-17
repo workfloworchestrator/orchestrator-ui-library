@@ -14,6 +14,8 @@ import {
   WfoProductBlockBadge,
   WfoProductStatusBadge,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
@@ -346,7 +348,7 @@ export const WfoProductBlocksPage = () => {
     includeResourceTypes: !hiddenColumns.includes('resourceTypes'),
     includeDependsOn: !hiddenColumns.includes('dependsOn'),
   };
-  const { data, error, isFetching } = useGetProductBlockListSearchQuery(productBlockListSearchPayload);
+  const { data, currentData, error, isFetching } = useGetProductBlockListSearchQuery(productBlockListSearchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -371,6 +373,20 @@ export const WfoProductBlocksPage = () => {
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible:
+        currentData && !isSearchBlocked && !error ?
+          [{ kind: 'PRODUCT_BLOCK', ids: productBlockListItems.map(({ productBlockId }) => productBlockId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   const [getProductBlockListSearchTrigger] = useLazyGetProductBlockListSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<
@@ -411,6 +427,7 @@ export const WfoProductBlocksPage = () => {
     <WfoMetadataPageLayout>
       <WfoStructuredSearchTable<ProductBlockListItem>
         entityKind={EntityKind.PRODUCT_BLOCK}
+        showAskAgent
         renderRowDetails={renderRowDetails}
         data={productBlockListItems}
         error={mapRtkErrorToWfoError(error)}

@@ -90,6 +90,7 @@ export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflo
         localStorageKey={localStorageKey}
         overrideDefaultTableColumns={overrideDefaultTableColumns}
         bulkEditConfiguration={bulkEditConfiguration}
+        agentPage={{ page: 'workflows', activeTab: selectedWorkflowsListTab }}
       />
     </>
   );

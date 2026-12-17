@@ -33,6 +33,8 @@ import {
   subscriptionListTabs,
   useStructuredSearchState,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
@@ -292,7 +294,7 @@ export const WfoSubscriptionsListPage = ({
     cursor,
   });
 
-  const { data, error, isFetching, endpointName } = useGetSubscriptionListSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching, endpointName } = useGetSubscriptionListSearchQuery(searchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -321,6 +323,21 @@ export const WfoSubscriptionsListPage = ({
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'subscriptions',
+      activeTab: selectedTab,
+      visible:
+        currentData && !isSearchBlocked && !error ?
+          [{ kind: 'SUBSCRIPTION', ids: subscriptionListItems.map(({ subscriptionId }) => subscriptionId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   const [getSubscriptionListSearchTrigger] = useLazyGetSubscriptionListSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<
@@ -377,6 +394,7 @@ export const WfoSubscriptionsListPage = ({
           </>
         )}
         entityKind={EntityKind.SUBSCRIPTION}
+        showAskAgent
         renderRowDetails={renderRowDetails}
         data={subscriptionListItems}
         error={mapRtkErrorToWfoError(error)}
