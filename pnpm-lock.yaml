@@ -227,8 +227,8 @@ importers:
         specifier: ^4.7.0
         version: 4.7.0(monaco-editor@0.57.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@orchestrator-ui/orchestrator-agent-chat':
-        specifier: ^0.2.2
-        version: 0.2.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)(supports-color@8.1.1)(zod@4.6.7)
+        specifier: ^0.3.0
+        version: 0.3.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)(supports-color@8.1.1)(zod@4.6.7)
       '@rtk-query/graphql-request-base-query':
         specifier: ^2.3.1
         version: 2.3.2(@reduxjs/toolkit@2.16.0(@types/react@18.3.32)(react-redux@9.3.1(@types/react@18.3.32)(react@18.3.1)(redux@5.0.1))(react@18.3.1))(graphql@16.15.0)
@@ -1848,8 +1848,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@orchestrator-ui/orchestrator-agent-chat@0.2.2':
-    resolution: {integrity: sha512-C+zhF0sWtHx72BRP4PG5yr0s83MnivCHmSio4p0JnFgstwVUslcfuGXt+p8Z+LHi2pD75GjOOJQZbSd/u/GLfQ==}
+  '@orchestrator-ui/orchestrator-agent-chat@0.3.0':
+    resolution: {integrity: sha512-9TelF3il0kS6A/hoYVms6WYrqj4rgEjYGTnxFhfgLgSHJLi5fbh1SC+DM+smvIV3EYz56Lu2Xsngkl99cnjbZg==}
     engines: {node: '>=20'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -8137,7 +8137,7 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.1':
     optional: true
 
-  '@orchestrator-ui/orchestrator-agent-chat@0.2.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)(supports-color@8.1.1)(zod@4.6.7)':
+  '@orchestrator-ui/orchestrator-agent-chat@0.3.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react-is@19.3.1)(react@18.3.1)(redux@5.0.1)(supports-color@8.1.1)(zod@4.6.7)':
     dependencies:
       '@ag-ui/client': 1.0.4(zod@4.6.7)
       lucide-react: 1.91.0(@types/react@18.3.32)(react@18.3.1)
