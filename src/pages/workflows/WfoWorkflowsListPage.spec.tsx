@@ -39,7 +39,7 @@ describe('WfoWorkflowsListPage', () => {
 
     expect(screen.getByTestId('structured-search-list-page')).toBeInTheDocument();
     expect(screen.queryByTestId('legacy-list-page')).not.toBeInTheDocument();
-    expect(mockUseIsOrchestratorCoreVersionSupported).toHaveBeenCalledWith('5.7.0');
+    expect(mockUseIsOrchestratorCoreVersionSupported).toHaveBeenCalledWith('5.8.0');
   });
 
   it('renders only the legacy list page when the version is not supported', () => {

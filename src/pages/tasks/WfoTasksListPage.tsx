@@ -7,7 +7,7 @@ import { useIsOrchestratorCoreVersionSupported } from '@/hooks';
 import { WfoTasksLegacyListPage } from './WfoTasksLegacyListPage';
 import { WfoTasksStructuredSearchListPage } from './WfoTasksStructuredSearchListPage';
 
-const MINIMUM_ORCHESTRATOR_CORE_VERSION_FOR_STRUCTURED_SEARCH = '5.7.0';
+const MINIMUM_ORCHESTRATOR_CORE_VERSION_FOR_STRUCTURED_SEARCH = '5.8.0';
 
 export type WfoTasksListPageProps = {
   overrideDefaultTableColumns?: WfoProcessesStructuredSearchListProps['overrideDefaultTableColumns'];
