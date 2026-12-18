@@ -16,6 +16,6 @@ export * from './WfoSkeleton';
 export * from './WfoSortableItem';
 export * from './WfoSortableList';
 export * from './WfoSpinner';
-export * from './WfoTooltip';
+export * from './WfoToolTip';
 export type { WfoSpace } from './space';
 export type { WfoStatusColor } from './statusColor';

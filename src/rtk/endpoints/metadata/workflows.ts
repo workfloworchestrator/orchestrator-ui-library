@@ -46,6 +46,7 @@ query MetadataWorkflowListSearch(
                 text
                 path
                 highlightIndices
+                retriever
             }
             node {
                 ${getWorkflowNodeSelection(fields, includeProducts)}

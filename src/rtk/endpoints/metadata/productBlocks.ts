@@ -44,6 +44,7 @@ export const getProductBlockListSearchQuery = (
                     text
                     path
                     highlightIndices
+                    retriever
                 }
                 node {
                     ${getProductBlockNodeSelection(fields, includeResourceTypes, includeDependsOn)}

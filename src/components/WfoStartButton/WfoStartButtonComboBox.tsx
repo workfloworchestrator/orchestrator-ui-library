@@ -13,7 +13,7 @@ import {
   WfoPopoverPopup,
   WfoPopoverRoot,
   WfoPopoverTrigger,
-  WfoTooltip,
+  WfoToolTip,
 } from '@/ui';
 import { getProductLifecycleStatus } from '@/utils';
 
@@ -51,14 +51,14 @@ export const WfoStartButtonComboBox = ({
       return label;
     }
     return (
-      <WfoTooltip content={t('disabledInsufficientRights')}>
+      <WfoToolTip tooltipContent={t('disabledInsufficientRights')}>
         <WfoFlexGroup alignItems="center" gap={50} isResponsive={false}>
           <span aria-hidden="true">
             <WfoLockFilled />
           </span>
           {label}
         </WfoFlexGroup>
-      </WfoTooltip>
+      </WfoToolTip>
     );
   };
 

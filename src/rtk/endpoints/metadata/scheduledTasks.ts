@@ -31,6 +31,7 @@ export const getScheduledTasksSearchQuery = (fields: string[], includeSubscripti
                     text
                     path
                     highlightIndices
+                    retriever
                 }
                 node {
                     ${getScheduledTasksNodeSelection(fields, includeSubscription)}
