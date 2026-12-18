@@ -120,7 +120,7 @@ export const WfoSubscriptionActionsMenuItem: FC<MenuItemProps> = ({
   };
 
   const getIcon = () => {
-    if (isLoading) return <EuiLoadingSpinner size="m" />;
+    if (isLoading) return <EuiLoadingSpinner size="l" />;
     return subscriptionActionReason ?
         <div css={disabledIconStyle}>
           <WfoTargetTypeIcon target={target} disabled />
@@ -133,11 +133,11 @@ export const WfoSubscriptionActionsMenuItem: FC<MenuItemProps> = ({
         </div>;
   };
 
-  const ActionItem = () => (
+  const actionItem = (
     <EuiContextMenuItem icon={getIcon()} disabled={!!subscriptionActionReason} css={contextMenuItemStyle}>
       {subscriptionAction.description}
     </EuiContextMenuItem>
   );
 
-  return subscriptionActionReason ? tooltipIt(<ActionItem />) : linkIt(<ActionItem />);
+  return subscriptionActionReason ? tooltipIt(actionItem) : linkIt(actionItem);
 };

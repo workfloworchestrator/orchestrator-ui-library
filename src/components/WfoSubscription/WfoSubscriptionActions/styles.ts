@@ -82,9 +82,14 @@ export const getSubscriptionActionStyles = ({ theme }: WfoThemeHelpers) => {
     paddingBlock: theme.size.s,
   });
 
+  const menuLoadingStyle = css({
+    padding: theme.size.s,
+  });
+
   return {
     clickableStyle,
     contextMenuItemStyle,
+    menuLoadingStyle,
     expandableMenuItemStyle,
     expandButtonStyle,
     expandedContentStyle,
