@@ -8,23 +8,25 @@ import { EuiSpacer } from '@elastic/eui';
 
 import {
   ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+  ACTIVE_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+  COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   PATH_WORKFLOWS,
 } from '@/components';
 import {
-  ProcessListItem,
+  ProcessStructuredSearchListItem,
   WfoBulkProcessAction,
   WfoBulkProcessActions,
   WfoFilterTabs,
-  WfoProcessesList,
-  WfoProcessesListProps,
+  WfoProcessesStructuredSearchList,
+  WfoProcessesStructuredSearchListProps,
   WfoStructuredSearchTableBulkEditConfiguration,
   WfoTitleWithWebsocketBadge,
 } from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 
 import { getWorkflowsListTabTypeFromString } from './getWorkflowsListTabTypeFromString';
-import { WfoWorkflowsListTabType, defaultWorkflowsListTabs } from './tabConfig';
+import { WfoWorkflowsListTabType, defaultWorkflowsStructuredSearchListTabs } from './tabConfig';
 
 const bulkProcessActionsPerTab: Record<WfoWorkflowsListTabType, WfoBulkProcessAction[]> = {
   [WfoWorkflowsListTabType.ACTIVE]: ['retry', 'abort', 'note'],
@@ -32,7 +34,7 @@ const bulkProcessActionsPerTab: Record<WfoWorkflowsListTabType, WfoBulkProcessAc
 };
 
 export type WfoWorkflowsListPageProps = {
-  overrideDefaultTableColumns?: WfoProcessesListProps['overrideDefaultTableColumns'];
+  overrideDefaultTableColumns?: WfoProcessesStructuredSearchListProps['overrideDefaultTableColumns'];
 };
 
 export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflowsListPageProps) => {
@@ -47,6 +49,11 @@ export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflo
 
   const localStorageKey =
     selectedWorkflowsListTab === WfoWorkflowsListTabType.ACTIVE ?
+      ACTIVE_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY
+    : COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY;
+
+  const legacyLocalStorageKey =
+    selectedWorkflowsListTab === WfoWorkflowsListTabType.ACTIVE ?
       ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY
     : COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY;
 
@@ -59,7 +66,7 @@ export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflo
     return null;
   }
 
-  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem> = {
+  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessStructuredSearchListItem> = {
     uniqueRowId: 'processId',
     renderActions: ({ selectedRows, clearSelection }) => (
       <WfoBulkProcessActions
@@ -76,18 +83,23 @@ export const WfoWorkflowsListPage = ({ overrideDefaultTableColumns }: WfoWorkflo
       <WfoContentHeader title={<WfoTitleWithWebsocketBadge title={t('title')} />} />
 
       <WfoFilterTabs
-        tabs={defaultWorkflowsListTabs}
+        tabs={defaultWorkflowsStructuredSearchListTabs}
         translationNamespace="workflows.tabs"
         selectedTab={selectedWorkflowsListTab}
         onChangeTab={handleChangeWorkflowsListTab}
       />
       <EuiSpacer size="xxl" />
 
-      <WfoProcessesList
+      <WfoProcessesStructuredSearchList
         isTask={false}
-        statuses={defaultWorkflowsListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.statuses ?? []}
-        excludeStatuses={defaultWorkflowsListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.excludeStatuses}
+        statuses={
+          defaultWorkflowsStructuredSearchListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.statuses ?? []
+        }
+        excludeStatuses={
+          defaultWorkflowsStructuredSearchListTabs.find(({ id }) => id === selectedWorkflowsListTab)?.excludeStatuses
+        }
         localStorageKey={localStorageKey}
+        legacyLocalStorageKey={legacyLocalStorageKey}
         overrideDefaultTableColumns={overrideDefaultTableColumns}
         bulkEditConfiguration={bulkEditConfiguration}
       />

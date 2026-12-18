@@ -49,7 +49,7 @@ import { getConcatenatedResult, parseDate, parseDateToLocaleDateTimeString } fro
 
 import { WfoProcessListRowActions } from './WfoProcessListActions';
 
-export type ProcessListItem = Pick<
+export type ProcessStructuredSearchListItem = Pick<
   Process,
   | 'workflowName'
   | 'lastStep'
@@ -77,7 +77,7 @@ const getSubscriptions = (value?: ProcessSubscriptions) => value?.page ?? [];
 const getSubscriptionsExportText = (subscriptions?: ProcessSubscriptions): string =>
   getConcatenatedResult(getSubscriptions(subscriptions), ['subscriptionId', 'description']);
 
-const ALWAYS_REQUESTED_PROPERTIES: (keyof ProcessListItem)[] = [
+const ALWAYS_REQUESTED_PROPERTIES: (keyof ProcessStructuredSearchListItem)[] = [
   'processId',
   'workflowName',
   'lastStatus',
@@ -114,7 +114,7 @@ const buildTabAndUserFilters = (
   return parseRuleGroupToFilters(ruleGroups.length === 1 ? ruleGroups[0] : { combinator: 'and', rules: ruleGroups });
 };
 
-const getItemsFromGraphqlResponse = (data: ProcessListSearchResponse): ProcessListItem[] =>
+const getItemsFromGraphqlResponse = (data: ProcessListSearchResponse): ProcessStructuredSearchListItem[] =>
   data.searchEdges.map(
     ({ score, matchingFields, node }) =>
       ({
@@ -126,13 +126,13 @@ const getItemsFromGraphqlResponse = (data: ProcessListSearchResponse): ProcessLi
         startedAt: parseDate(node.startedAt),
         lastModifiedAt: parseDate(node.lastModifiedAt),
         score: { score, matchingFields },
-      }) as ProcessListItem,
+      }) as ProcessStructuredSearchListItem,
   );
 
 type WfoProcessRowDetailsProps = {
-  row: ProcessListItem;
-  searchPathToProperty: ResultColumToPropertyMap<ProcessListItem>;
-  tableColumnConfig: WfoStructuredSearchTableColumnConfig<ProcessListItem>;
+  row: ProcessStructuredSearchListItem;
+  searchPathToProperty: ResultColumToPropertyMap<ProcessStructuredSearchListItem>;
+  tableColumnConfig: WfoStructuredSearchTableColumnConfig<ProcessStructuredSearchListItem>;
 };
 
 // The table request leaves out the hidden columns, so the details modal loads the full process
@@ -156,34 +156,39 @@ const WfoProcessRowDetails = ({ row, searchPathToProperty, tableColumnConfig }: 
 
 // A filter tab of a process list: the statuses of the processes that it lists
 // With excludeStatuses the tab lists the processes that are NOT in one of those statuses
-export type WfoProcessListTab<TabType> = WfoFilterTab<TabType> & {
+export type WfoProcessStructuredSearchListTab<TabType> = WfoFilterTab<TabType> & {
   statuses: ProcessStatus[];
   excludeStatuses?: boolean;
 };
 
-export type WfoProcessesListProps = {
+export type WfoProcessesStructuredSearchListProps = {
   isTask: boolean;
   statuses: ProcessStatus[];
   excludeStatuses?: boolean;
   localStorageKey: string;
+  legacyLocalStorageKey?: string;
   overrideDefaultTableColumns?: (
-    defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem>,
-  ) => WfoStructuredSearchTableColumnConfig<ProcessListItem>;
-  bulkEditConfiguration?: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem>;
+    defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessStructuredSearchListItem>,
+  ) => WfoStructuredSearchTableColumnConfig<ProcessStructuredSearchListItem>;
+  bulkEditConfiguration?: WfoStructuredSearchTableBulkEditConfiguration<ProcessStructuredSearchListItem>;
 };
 
-export const WfoProcessesList = ({
+export const WfoProcessesStructuredSearchList = ({
   isTask,
   statuses,
   excludeStatuses = false,
   localStorageKey,
+  legacyLocalStorageKey,
   overrideDefaultTableColumns,
   bulkEditConfiguration,
-}: WfoProcessesListProps) => {
+}: WfoProcessesStructuredSearchListProps) => {
   const t = useTranslations('processes.index');
   const router = useRouter();
-  const getStoredTableConfig = useStoredTableConfig<ProcessListItem>(localStorageKey);
-  const [tableDefaults, setTableDefaults] = useState<StoredTableConfig<ProcessListItem>>();
+  const getStoredTableConfig = useStoredTableConfig<ProcessStructuredSearchListItem>(
+    localStorageKey,
+    legacyLocalStorageKey,
+  );
+  const [tableDefaults, setTableDefaults] = useState<StoredTableConfig<ProcessStructuredSearchListItem>>();
   const {
     committedQueryString,
     committedFilterString,
@@ -212,13 +217,13 @@ export const WfoProcessesList = ({
     onUpdatePageSize,
     showPage,
     onShowNextPage,
-  } = useStructuredSearchState<ProcessListItem>({
+  } = useStructuredSearchState<ProcessStructuredSearchListItem>({
     defaultSorting: { field: 'lastModifiedAt', sortOrder: SortOrder.DESC },
     // A cursor is only valid within the tab it was requested for
     searchKeyScope: [isTask, statuses, excludeStatuses],
   });
 
-  const defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem> = {
+  const defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessStructuredSearchListItem> = {
     score: {
       columnType: ColumnType.DATA,
       label: t('score'),
@@ -355,14 +360,14 @@ export const WfoProcessesList = ({
   const tableColumns =
     overrideDefaultTableColumns ? overrideDefaultTableColumns(defaultTableColumns) : defaultTableColumns;
 
-  const searchPathToProperty = getSearchPathToPropertyMap<ProcessListItem>(tableColumns);
+  const searchPathToProperty = getSearchPathToPropertyMap<ProcessStructuredSearchListItem>(tableColumns);
 
   // The search payload is derived entirely from the committed search state, which lives in the URL
   // (queryString and filterString params). Changing any of these values (whether via the UI or a
   // browser back/forward that updates the URL) produces a new payload and RTK Query re-runs the search.
   // RTK Query keys the request on the serialized payload, so it needs no memoization.
   const searchPayload: ProcessListSearchPayload = {
-    ...buildGraphqlSearchPayload<ProcessListItem>({
+    ...buildGraphqlSearchPayload<ProcessStructuredSearchListItem>({
       searchPathToProperty,
       alwaysRequestedProperties: ALWAYS_REQUESTED_PROPERTIES,
       hiddenColumns,
@@ -389,7 +394,7 @@ export const WfoProcessesList = ({
 
   const sortableAndFilterableFieldNames = [...searchPathToProperty.values()].map(String);
   const isSortingAllowed = queryString === '';
-  const tableConfig = mapSortableAndFilterableValuesToTableColumnConfig<ProcessListItem>(
+  const tableConfig = mapSortableAndFilterableValuesToTableColumnConfig<ProcessStructuredSearchListItem>(
     tableColumns,
     isSortingAllowed ? sortableAndFilterableFieldNames : [],
     sortableAndFilterableFieldNames,
@@ -401,7 +406,11 @@ export const WfoProcessesList = ({
   const nextPageCursor = data?.nextPageCursor ?? undefined;
 
   const [getProcessListSearchTrigger] = useLazyGetProcessListSearchQuery();
-  const { exportData, isExporting } = useTableCsvExport<ProcessListItem, ProcessListSearchPayload, ProcessSearchNode>({
+  const { exportData, isExporting } = useTableCsvExport<
+    ProcessStructuredSearchListItem,
+    ProcessListSearchPayload,
+    ProcessSearchNode
+  >({
     searchPayload,
     fetchPage: (payload) => getProcessListSearchTrigger(payload).unwrap(),
     mapResponse: getItemsFromGraphqlResponse,
@@ -416,19 +425,19 @@ export const WfoProcessesList = ({
     }
   };
 
-  const additionalHiddenColumns: TableColumnKeys<ProcessListItem> =
+  const additionalHiddenColumns: TableColumnKeys<ProcessStructuredSearchListItem> =
     // only show 'score' when there is an active query or filter
     committedQueryString || committedFilterString ? [] : ['score'];
 
   // We manually show/hide the score column and shouldn't be configurable by the user.
-  const nonEditableColumns: TableColumnKeys<ProcessListItem> = ['score'];
+  const nonEditableColumns: TableColumnKeys<ProcessStructuredSearchListItem> = ['score'];
 
-  const renderRowDetails = (row: ProcessListItem) => (
+  const renderRowDetails = (row: ProcessStructuredSearchListItem) => (
     <WfoProcessRowDetails row={row} searchPathToProperty={searchPathToProperty} tableColumnConfig={tableColumns} />
   );
 
   return (
-    <WfoStructuredSearchTable<ProcessListItem>
+    <WfoStructuredSearchTable<ProcessStructuredSearchListItem>
       entityKind={EntityKind.PROCESS}
       detailModalTitle={isTask ? 'Details - Task' : 'Details - Process'}
       renderRowDetails={renderRowDetails}

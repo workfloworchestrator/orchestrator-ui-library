@@ -9,14 +9,21 @@ import { EuiButton, EuiSpacer } from '@elastic/eui';
 
 import {
   ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY,
+  ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   COMPLETED_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY,
+  COMPLETED_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   ColumnType,
   WfoFilterTabs,
   WfoIsAllowedToRender,
   WfoStartTaskButtonComboBox,
 } from '@/components';
 import { PATH_TASKS } from '@/components';
-import { ProcessListItem, WfoProcessesList, WfoProcessesListProps, WfoTitleWithWebsocketBadge } from '@/components';
+import {
+  ProcessStructuredSearchListItem,
+  WfoProcessesStructuredSearchList,
+  WfoProcessesStructuredSearchListProps,
+  WfoTitleWithWebsocketBadge,
+} from '@/components';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoBulkProcessActions } from '@/components/WfoProcessList/WfoBulkProcessActions';
 import type { WfoBulkProcessAction } from '@/components/WfoProcessList/useBulkProcessAction';
@@ -29,7 +36,7 @@ import { ConfirmationDialogContext } from '@/contexts';
 import { useCheckEngineStatus, useOrchestratorTheme } from '@/hooks';
 import { WfoRefresh } from '@/icons';
 import { getTasksListTabTypeFromString } from '@/pages/tasks/getTasksListTabTypeFromString';
-import { WfoTasksListTabType, defaultTasksListTabs } from '@/pages/tasks/tabConfig';
+import { WfoTasksListTabType, defaultTasksStructuredSearchListTabs } from '@/pages/tasks/tabConfig';
 import { useRetryAllProcessesMutation } from '@/rtk/endpoints/processDetail';
 
 const bulkProcessActionsPerTab: Record<WfoTasksListTabType, WfoBulkProcessAction[]> = {
@@ -38,7 +45,7 @@ const bulkProcessActionsPerTab: Record<WfoTasksListTabType, WfoBulkProcessAction
 };
 
 export type WfoTasksListPageProps = {
-  overrideDefaultTableColumns?: WfoProcessesListProps['overrideDefaultTableColumns'];
+  overrideDefaultTableColumns?: WfoProcessesStructuredSearchListProps['overrideDefaultTableColumns'];
 };
 
 export const WfoTasksListPage = ({
@@ -51,6 +58,11 @@ export const WfoTasksListPage = ({
   const selectedTasksListTab = getTasksListTabTypeFromString(activeTab);
 
   const localStorageKey =
+    selectedTasksListTab === WfoTasksListTabType.ACTIVE ?
+      ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY
+    : COMPLETED_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY;
+
+  const legacyLocalStorageKey =
     selectedTasksListTab === WfoTasksListTabType.ACTIVE ?
       ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY
     : COMPLETED_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY;
@@ -82,8 +94,8 @@ export const WfoTasksListPage = ({
 
   // Only the name column differs from the process lists, the rest of the columns and their order are the default
   const handleOverrideTableColumns: (
-    defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem>,
-  ) => WfoStructuredSearchTableColumnConfig<ProcessListItem> = (defaultTableColumns) =>
+    defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessStructuredSearchListItem>,
+  ) => WfoStructuredSearchTableColumnConfig<ProcessStructuredSearchListItem> = (defaultTableColumns) =>
     overrideDefaultTableColumns({
       ...defaultTableColumns,
       workflowName: {
@@ -94,7 +106,7 @@ export const WfoTasksListPage = ({
       },
     });
 
-  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem> = {
+  const bulkEditConfiguration: WfoStructuredSearchTableBulkEditConfiguration<ProcessStructuredSearchListItem> = {
     uniqueRowId: 'processId',
     renderActions: ({ selectedRows, clearSelection }) => (
       <WfoBulkProcessActions
@@ -123,19 +135,22 @@ export const WfoTasksListPage = ({
       </WfoContentHeader>
 
       <WfoFilterTabs
-        tabs={defaultTasksListTabs}
+        tabs={defaultTasksStructuredSearchListTabs}
         translationNamespace="tasks.tabs"
         selectedTab={selectedTasksListTab}
         onChangeTab={handleChangeTasksListTab}
       />
       <EuiSpacer size="xxl" />
 
-      <WfoProcessesList
+      <WfoProcessesStructuredSearchList
         localStorageKey={localStorageKey}
+        legacyLocalStorageKey={legacyLocalStorageKey}
         overrideDefaultTableColumns={handleOverrideTableColumns}
         isTask
-        statuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.statuses ?? []}
-        excludeStatuses={defaultTasksListTabs.find(({ id }) => id === selectedTasksListTab)?.excludeStatuses}
+        statuses={defaultTasksStructuredSearchListTabs.find(({ id }) => id === selectedTasksListTab)?.statuses ?? []}
+        excludeStatuses={
+          defaultTasksStructuredSearchListTabs.find(({ id }) => id === selectedTasksListTab)?.excludeStatuses
+        }
         bulkEditConfiguration={bulkEditConfiguration}
       />
     </>

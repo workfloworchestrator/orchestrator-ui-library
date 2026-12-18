@@ -1,13 +1,13 @@
 import { ProcessStatus } from '@/types';
 
-import type { ProcessListItem } from './WfoProcessesList';
+import type { ProcessListRow } from './utils';
 import { isProcessAbortable, isProcessDeletable, isProcessRetryable } from './utils';
 
 // The @/utils barrel imports the whole component tree, which hits a circular import in Jest
 jest.mock('@/utils', () => jest.requireActual('@/utils/listIncludesStatus'));
 
 const getProcess = (lastStatus: ProcessStatus, { isTask = true, retryAllowed = true } = {}) =>
-  ({ lastStatus, isTask, userPermissions: { retryAllowed, resumeAllowed: retryAllowed } }) as ProcessListItem;
+  ({ lastStatus, isTask, userPermissions: { retryAllowed, resumeAllowed: retryAllowed } }) as ProcessListRow;
 
 describe('process list utils', () => {
   it.each([

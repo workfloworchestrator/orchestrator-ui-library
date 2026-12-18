@@ -9,15 +9,15 @@ import { ConfirmationDialogContext } from '@/contexts';
 import { useCheckEngineStatus, usePolicy } from '@/hooks';
 import { WfoRefresh, WfoXCircleFill } from '@/icons';
 
-import type { ProcessListItem } from './WfoProcessesList';
 import { WfoBulkProcessAction, useBulkProcessAction } from './useBulkProcessAction';
+import type { ProcessListRow } from './utils';
 import { isProcessAbortable, isProcessDeletable, isProcessRetryable } from './utils';
 
 export type WfoConfirmedBulkProcessAction = Exclude<WfoBulkProcessAction, 'note'>;
 
 type BulkProcessActionConfig = {
   policyResource: PolicyResource;
-  canApplyTo: (process: ProcessListItem) => boolean;
+  canApplyTo: (process: ProcessListRow) => boolean;
   needsRunningEngine: boolean;
   iconType: EuiButtonProps['iconType'];
   color?: EuiButtonProps['color'];
@@ -49,7 +49,7 @@ const bulkProcessActionConfigs: Record<WfoConfirmedBulkProcessAction, BulkProces
 export type WfoBulkProcessActionButtonProps = {
   action: WfoConfirmedBulkProcessAction;
   translationNamespace: string;
-  selectedProcesses: ProcessListItem[];
+  selectedProcesses: ProcessListRow[];
   onActionDone: () => void;
 };
 

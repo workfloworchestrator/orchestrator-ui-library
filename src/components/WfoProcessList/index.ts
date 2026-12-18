@@ -1,4 +1,4 @@
-export * from './WfoProcessesList';
+export * from './WfoProcessesStructuredSearchList';
 export * from './WfoProcessListActions';
 export * from './WfoBulkProcessActions';
 export * from './WfoBulkProcessActionButton';

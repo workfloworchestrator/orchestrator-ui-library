@@ -24,7 +24,7 @@ const baseQueryVariablesForProcess: Partial<GraphqlQueryVariables<Process>> = {
 const getTaskFilter = (isTask: boolean): GraphqlFilter<Process> => {
   return {
     // Todo: isTask is not a key of Process
-    // However, backend still supports it. Field should not be a keyof ProcessListItem (or process)
+    // However, backend still supports it. Field should not be a keyof ProcessStructuredSearchListItem (or process)
     // https://github.com/workfloworchestrator/orchestrator-ui/issues/290
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore waiting for fix in backend

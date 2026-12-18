@@ -1,4 +1,4 @@
-import { WfoProcessListTab } from '@/components';
+import { WfoProcessStructuredSearchListTab } from '@/components';
 import { ProcessDoneStatuses } from '@/types';
 
 export enum WfoTasksListTabType {
@@ -6,7 +6,7 @@ export enum WfoTasksListTabType {
   COMPLETED = 'COMPLETED',
 }
 
-export const defaultTasksListTabs: WfoProcessListTab<WfoTasksListTabType>[] = [
+export const defaultTasksStructuredSearchListTabs: WfoProcessStructuredSearchListTab<WfoTasksListTabType>[] = [
   {
     id: WfoTasksListTabType.ACTIVE,
     translationKey: 'active',
