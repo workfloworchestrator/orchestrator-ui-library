@@ -16,11 +16,19 @@ import {
 import { getActionItemsByTarget } from '@/components/WfoSubscription';
 import { WfoSubscriptionActionsMenuItem } from '@/components/WfoSubscription/WfoSubscriptionActions/WfoSubscriptionActionsMenuItem';
 import { WfoSubscriptionActionsMenuStatusItem } from '@/components/WfoSubscription/WfoSubscriptionActions/WfoSubscriptionActionsMenuStatusItem';
-import { useActiveProcess } from '@/components/WfoSubscription/WfoSubscriptionActions/utils';
+import { getSubscriptionActionStyles } from '@/components/WfoSubscription/WfoSubscriptionActions/styles';
+import {
+  getActionTargetOfWorkflow,
+  useRunningWorkflowName,
+} from '@/components/WfoSubscription/WfoSubscriptionActions/utils';
 import { PolicyResource } from '@/configuration/policy-resources';
-import { useOrchestratorTheme, usePolicy } from '@/hooks';
+import { useOrchestratorTheme, usePolicy, useWithOrchestratorTheme } from '@/hooks';
 import { WfoDotsHorizontal } from '@/icons/WfoDotsHorizontal';
-import { useGetSubscriptionActionsQuery, useGetSubscriptionDetailQuery, useStartProcessMutation } from '@/rtk';
+import {
+  useGetSubscriptionActionsQuery,
+  useGetSubscriptionDetailQuery,
+  useStartSubscriptionProcessWithOptimisticUpdateMutation,
+} from '@/rtk';
 import { SubscriptionAction, WorkflowTarget } from '@/types';
 
 type MenuBlockProps = {
@@ -31,6 +39,11 @@ const MenuBlock: FC<MenuBlockProps> = ({ title }) => (
     <h3>{title}</h3>
   </EuiTitle>
 );
+
+const RowMenuDotsIcon = () => {
+  const { theme } = useOrchestratorTheme();
+  return <WfoDotsHorizontal color={theme.colors.textDisabled} />;
+};
 
 export type WfoSubscriptionActionsProps = {
   subscriptionId: string;
@@ -46,7 +59,7 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   subscriptionPath = PATH_SUBSCRIPTIONS,
 }) => {
   const t = useTranslations('subscriptions.detail.actions');
-  const { theme } = useOrchestratorTheme();
+  const { menuLoadingStyle } = useWithOrchestratorTheme(getSubscriptionActionStyles);
 
   // Inside a table row's "..." menu (WfoMenu) these are only the compact items: that menu is the popover.
   // It stays open after an action starts, so the item can show the running process.
@@ -62,23 +75,35 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   const router = useRouter();
   const disableQuery = isLoading || (!isPopoverOpen && compactMode);
   const { isAllowed } = usePolicy();
-  const { data: subscriptionActions, isLoading: subscriptionActionsIsLoading } = useGetSubscriptionActionsQuery(
+  const { data: subscriptionActions, isLoading: isSubscriptionActionsLoading } = useGetSubscriptionActionsQuery(
     { subscriptionId },
     { skip: disableQuery },
   );
-  const [startProcess] = useStartProcessMutation();
+  const [startSubscriptionProcessWithOptimisticUpdate] = useStartSubscriptionProcessWithOptimisticUpdateMutation();
 
-  const { data: subscriptionDetail, isLoading: subscriptionDetailIsLoading } = useGetSubscriptionDetailQuery(
+  const { data: subscriptionDetail, isLoading: isSubscriptionDetailLoading } = useGetSubscriptionDetailQuery(
     {
       subscriptionId,
     },
     { skip: !isPopoverOpen && compactMode, refetchOnMountOrArgChange: true },
   );
 
-  const processes = subscriptionDetail?.subscription?.processes?.page;
-  const { hasActiveProcess, isCompleted, setProcessId } = useActiveProcess(processes);
+  const { runningWorkflowName, isLoading: isRunningWorkflowLoading } = useRunningWorkflowName(subscriptionId, {
+    skip: !isPopoverOpen,
+  });
+  const hasRunningProcess = runningWorkflowName !== undefined;
+  const runningTarget = getActionTargetOfWorkflow(runningWorkflowName, subscriptionActions);
+  const isValidateRunning = runningTarget === WorkflowTarget.VALIDATE;
+  const isReconcileRunning = runningTarget === WorkflowTarget.RECONCILE;
 
-  const buttonIsLoading = isCompleted ? !isCompleted : hasActiveProcess;
+  const toBlockedByRunningProcess = (actionItems: SubscriptionAction[], target: WorkflowTarget) =>
+    hasRunningProcess && runningTarget !== target ?
+      actionItems.map((subscriptionAction) =>
+        subscriptionAction.reason ? subscriptionAction : (
+          { ...subscriptionAction, reason: 'subscription.running_process' }
+        ),
+      )
+    : actionItems;
 
   const onButtonClick = () => setPopover(!isPopoverOpen);
   const closePopover = () => setPopover(false);
@@ -107,9 +132,7 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   const button =
     compactMode ?
       <EuiButtonIcon
-        iconType={() =>
-          buttonIsLoading ? <EuiLoadingSpinner /> : <WfoDotsHorizontal color={theme.colors.textDisabled} />
-        }
+        iconType={hasRunningProcess ? EuiLoadingSpinner : RowMenuDotsIcon}
         onClick={onButtonClick}
         aria-label="Row context menu"
         isLoading={isLoading}
@@ -138,21 +161,9 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
     router.push(url);
   };
 
-  const silentlyStartAction = (actionName: string) => {
-    startProcess({
-      workflowName: actionName,
-      userInputs: [
-        {
-          subscription_id: subscriptionId,
-        },
-      ],
-    })
+  const optimisticallyStartAction = (actionName: string) => {
+    startSubscriptionProcessWithOptimisticUpdate({ subscriptionId, workflowName: actionName })
       .unwrap()
-      .then((response) => {
-        if (response?.id) {
-          setProcessId(response.id);
-        }
-      })
       .catch((error) => {
         console.error(`Failed to start action:`, error);
       })
@@ -163,7 +174,7 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
 
   const handleActionClick = (actionName: string, compactMode: boolean, isTask: boolean = false) => {
     if (compactMode) {
-      silentlyStartAction(actionName);
+      optimisticallyStartAction(actionName);
     } else {
       redirectToUrl(actionName, isTask);
     }
@@ -193,10 +204,10 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
         <>
           {!compactMode && <MenuBlock title={t('tasks')} />}
           {renderMenuItems(
-            allowedValidateActionItems,
+            toBlockedByRunningProcess(allowedValidateActionItems, WorkflowTarget.VALIDATE),
             WorkflowTarget.VALIDATE,
             (actionName) => handleActionClick(actionName, compactMode, true),
-            buttonIsLoading,
+            isValidateRunning,
           )}
         </>
       : <WfoSubscriptionActionsMenuStatusItem message={t('noTasks')} target={WorkflowTarget.VALIDATE} />}
@@ -205,14 +216,10 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
         <>
           {!compactMode && <MenuBlock title={t('reconcile')} />}
           {renderMenuItems(
-            allowedReconcileActionItems.map((subscriptionAction) =>
-              buttonIsLoading && !subscriptionAction.reason ?
-                { ...subscriptionAction, reason: 'subscription.running_process' }
-              : subscriptionAction,
-            ),
+            toBlockedByRunningProcess(allowedReconcileActionItems, WorkflowTarget.RECONCILE),
             WorkflowTarget.RECONCILE,
             (actionName) => handleActionClick(actionName, compactMode, false),
-            buttonIsLoading,
+            isReconcileRunning,
           )}
         </>
       )}
@@ -249,12 +256,17 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
     </>
   );
 
-  const MenuItemsList = () => (compactMode ? compactItems : fullItems);
-  const isMenuLoading =
-    subscriptionActionsIsLoading || (compactMode && subscriptionDetailIsLoading) || isLoading || false;
+  const menuItems = compactMode ? compactItems : fullItems;
+  const isSetInSyncLoading = compactMode && isSubscriptionDetailLoading;
+  const menuLoadingStates = [isLoading, isSubscriptionActionsLoading, isRunningWorkflowLoading, isSetInSyncLoading];
+  const isMenuLoading = menuLoadingStates.some(Boolean);
 
   if (menu) {
-    return isMenuLoading ? <EuiLoadingSpinner /> : <MenuItemsList />;
+    return isMenuLoading ?
+        <div css={menuLoadingStyle}>
+          <EuiLoadingSpinner size="m" />
+        </div>
+      : menuItems;
   }
 
   return (
@@ -262,9 +274,10 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
       id={'subscriptionActionPopover'}
       isLoading={isMenuLoading}
       button={button}
-      PopoverContent={MenuItemsList}
       isPopoverOpen={isPopoverOpen}
       closePopover={() => setPopover(false)}
-    />
+    >
+      {menuItems}
+    </WfoPopover>
   );
 };

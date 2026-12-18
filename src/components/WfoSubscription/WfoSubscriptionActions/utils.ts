@@ -1,27 +1,52 @@
 import { useEffect, useState } from 'react';
 
-import { useGetProcessDetailQuery } from '@/rtk';
-import { ProcessStatus, StepStatus, SubscriptionDetailProcess } from '@/types';
+import { getActionItemsByTarget } from '@/components/WfoSubscription/utils/utils';
+import { useGetSubscriptionRunningProcessQuery } from '@/rtk';
+import { SubscriptionActions, WorkflowTarget } from '@/types';
 
-export const useActiveProcess = (processes: SubscriptionDetailProcess[] | undefined) => {
-  const lastProcess = processes?.[processes.length - 1];
-  const isLastProcessRunning = lastProcess?.lastStatus.toLowerCase() === ProcessStatus.RUNNING;
+const SUBSCRIPTION_ACTION_TARGETS = [
+  WorkflowTarget.VALIDATE,
+  WorkflowTarget.RECONCILE,
+  WorkflowTarget.MODIFY,
+  WorkflowTarget.TERMINATE,
+];
 
-  const [processId, setProcessId] = useState<string | null>(null);
+export const RUNNING_WORKFLOW_CLEAR_DELAY_MS = 1000;
+
+export const getActionTargetOfWorkflow = (
+  workflowName: string | undefined,
+  subscriptionActions: SubscriptionActions | undefined,
+): WorkflowTarget | undefined => {
+  if (!workflowName) return undefined;
+  return SUBSCRIPTION_ACTION_TARGETS.find((target) =>
+    getActionItemsByTarget(target, subscriptionActions).some(({ name }) => name === workflowName),
+  );
+};
+
+const useDebouncedClear = <T>(value: T | undefined, delay: number): T | undefined => {
+  const [heldValue, setHeldValue] = useState(value);
 
   useEffect(() => {
-    if (isLastProcessRunning) {
-      setProcessId(lastProcess.processId);
+    if (value !== undefined) {
+      setHeldValue(value);
+      return;
     }
-  }, [lastProcess, isLastProcessRunning]);
+    const timeout = setTimeout(() => setHeldValue(undefined), delay);
+    return () => clearTimeout(timeout);
+  }, [value, delay]);
 
-  const { data: activeProcessData } = useGetProcessDetailQuery({ processId: processId ?? '' }, { skip: !processId });
+  return value ?? heldValue;
+};
 
-  const processDetail = activeProcessData?.processes[0];
-  const lastStatus = processDetail?.lastStatus.toLowerCase() as ProcessStatus;
-  const hasActiveProcess = lastStatus === ProcessStatus.RUNNING || isLastProcessRunning;
-  const lastState = processDetail?.steps?.[processDetail.steps.length - 1]?.status;
-  const isCompleted = lastState !== undefined && [StepStatus.COMPLETE, StepStatus.SUCCESS].includes(lastState);
+export const useRunningWorkflowName = (subscriptionId: string, { skip }: { skip: boolean }) => {
+  const { currentData, isLoading } = useGetSubscriptionRunningProcessQuery(
+    { subscriptionId },
+    { skip, refetchOnMountOrArgChange: true },
+  );
+  const runningWorkflowName = useDebouncedClear(
+    currentData?.runningProcess?.workflowName,
+    RUNNING_WORKFLOW_CLEAR_DELAY_MS,
+  );
 
-  return { hasActiveProcess, isCompleted, setProcessId };
+  return { runningWorkflowName, isLoading };
 };
