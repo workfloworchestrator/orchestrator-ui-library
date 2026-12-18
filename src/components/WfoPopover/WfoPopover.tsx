@@ -5,13 +5,24 @@ import { EuiContextMenuPanel, EuiLoadingSpinner, EuiPanel, EuiPopover } from '@e
 interface WfoPopoverProps {
   id: string;
   isLoading: boolean;
-  PopoverContent: string | React.JSXElementConstructor<unknown>;
+  PopoverContent?: string | React.JSXElementConstructor<unknown>;
+  children?: React.ReactNode;
   button: NonNullable<React.ReactNode> | undefined;
   isPopoverOpen: boolean;
   closePopover: () => void;
 }
 
-export const WfoPopover = ({ id, isLoading, PopoverContent, button, isPopoverOpen, closePopover }: WfoPopoverProps) => {
+export const WfoPopover = ({
+  id,
+  isLoading,
+  PopoverContent,
+  children,
+  button,
+  isPopoverOpen,
+  closePopover,
+}: WfoPopoverProps) => {
+  const renderContent = () => children ?? (PopoverContent && <PopoverContent />);
+
   return (
     <EuiPopover
       id={id}
@@ -30,7 +41,7 @@ export const WfoPopover = ({ id, isLoading, PopoverContent, button, isPopoverOpe
         <EuiPanel hasBorder={false} color="transparent" paddingSize="s">
           {isLoading ?
             <EuiLoadingSpinner />
-          : <PopoverContent />}
+          : renderContent()}
         </EuiPanel>
       </EuiContextMenuPanel>
     </EuiPopover>
