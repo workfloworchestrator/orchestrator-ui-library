@@ -8,7 +8,7 @@ import { ConfirmationDialogContext } from '@/contexts';
 import { ProcessStatus, ToastTypes } from '@/types';
 
 import { WfoBulkProcessActionButton, WfoConfirmedBulkProcessAction } from './WfoBulkProcessActionButton';
-import type { ProcessListItem } from './WfoProcessesList';
+import type { ProcessListRow } from './utils';
 
 const mockIsAllowed = jest.fn();
 const mockIsEngineRunningNow = jest.fn();
@@ -44,7 +44,7 @@ const getTask = (processId: string, lastStatus: ProcessStatus, retryAllowed = tr
     lastStatus,
     isTask: true,
     userPermissions: { retryAllowed, resumeAllowed: retryAllowed },
-  }) as ProcessListItem;
+  }) as ProcessListRow;
 
 const failedTask = getTask('failed-task', ProcessStatus.FAILED);
 const waitingTask = getTask('waiting-task', ProcessStatus.WAITING);
@@ -85,7 +85,7 @@ const actionCases: {
   },
 ];
 
-const renderButton = (action: WfoConfirmedBulkProcessAction, selectedProcesses: ProcessListItem[]) => {
+const renderButton = (action: WfoConfirmedBulkProcessAction, selectedProcesses: ProcessListRow[]) => {
   const showConfirmDialog = jest.fn();
   const onActionDone = jest.fn();
   render(

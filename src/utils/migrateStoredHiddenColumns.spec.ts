@@ -1,6 +1,7 @@
 import {
-  ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY,
+  ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+  COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   METADATA_TASKS_TABLE_LOCAL_STORAGE_KEY,
   SUBSCRIPTIONS_TABLE_LOCAL_STORAGE_KEY,
 } from '@/components/WfoTable/utils/constants';
@@ -29,15 +30,21 @@ describe('migrateStoredHiddenColumns()', () => {
     },
     {
       name: 'workflows and tasks',
-      key: COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+      key: COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
       stored: ['customer', 'customerAbbreviation', 'note'],
       expected: ['customer.fullname', 'customer.shortcode', 'note'],
     },
     {
       name: 'the active tasks as well',
-      key: ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY,
+      key: ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
       stored: ['productName', 'tag'],
       expected: ['product.name', 'product.tag'],
+    },
+    {
+      name: 'nothing for the legacy workflows list, which keeps its own names',
+      key: COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+      stored: ['productName', 'customer'],
+      expected: ['productName', 'customer'],
     },
     {
       name: 'nothing for tables that were not renamed',

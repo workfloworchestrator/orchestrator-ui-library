@@ -10,11 +10,11 @@ import { WfoCode, WfoRefresh } from '@/icons';
 import { useRetryProcessMutation } from '@/rtk/endpoints/processDetail';
 
 import { WfoProcessListDeltaModal, hasProcessDelta } from './WfoProcessListDeltaModal';
-import type { ProcessListItem } from './WfoProcessesList';
+import type { ProcessListRow } from './utils';
 import { isProcessRetryable } from './utils';
 
 type WfoProcessListRowActionsProps = {
-  processListItem: ProcessListItem;
+  processListItem: ProcessListRow;
 };
 type WfoProcessRetryMenuItemProps = WfoProcessListRowActionsProps;
 type WfoProcessDeltaMenuItemProps = WfoProcessListRowActionsProps;
@@ -24,7 +24,7 @@ type WfoProcessListActionsProps = WfoProcessListRowActionsProps;
 export const useIsProcessRetryAllowed = () => {
   const { isAllowed } = usePolicy();
 
-  return (processListItem: ProcessListItem) =>
+  return (processListItem: ProcessListRow) =>
     isAllowed(PolicyResource.PROCESS_RETRY) && isProcessRetryable(processListItem);
 };
 
