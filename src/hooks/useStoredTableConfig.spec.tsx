@@ -20,6 +20,7 @@ const mockGetTableConfigFromLocalStorage = jest.mocked(getTableConfigFromLocalSt
 
 const STRUCTURED_SEARCH_KEY = 'activeProcessesStructuredSearchListTable';
 const LEGACY_KEY = 'activeProcessesListTable';
+const MIGRATION_MARKER_KEY = `${STRUCTURED_SEARCH_KEY}.migratedFromLegacy`;
 
 const defaultHiddenColumns = ['product.name', 'customer.fullname', 'assignee', 'processId', 'startedAt'];
 
@@ -28,9 +29,12 @@ const mockStoredSettings = (settingsByKey: Record<string, unknown>) =>
     (storageKey: string) => settingsByKey[storageKey] as ReturnType<typeof getTableConfigFromLocalStorage>,
   );
 
+const readStoredJson = (storageKey: string) => JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+
 describe('useStoredTableConfig', () => {
   beforeEach(() => {
     mockGetTableConfigFromLocalStorage.mockReset();
+    localStorage.clear();
   });
 
   it('uses the settings saved under the key as they are and does not read the legacy key', () => {
@@ -79,5 +83,66 @@ describe('useStoredTableConfig', () => {
     expect(storedTableConfig?.hiddenColumns).toEqual(defaultHiddenColumns);
     expect(mockGetTableConfigFromLocalStorage).toHaveBeenCalledTimes(1);
     expect(mockGetTableConfigFromLocalStorage).toHaveBeenCalledWith(STRUCTURED_SEARCH_KEY);
+  });
+
+  describe('migrating the legacy settings', () => {
+    const legacySettings = { hiddenColumns: ['productName', 'customer'], selectedPageSize: 25 };
+
+    it('persists the migrated settings under the key and sets the marker on the first read', () => {
+      mockStoredSettings({ [LEGACY_KEY]: legacySettings });
+
+      const { result } = renderHook(() => useStoredTableConfig(STRUCTURED_SEARCH_KEY, LEGACY_KEY));
+      result.current();
+
+      expect(readStoredJson(STRUCTURED_SEARCH_KEY)).toEqual({
+        hiddenColumns: ['product.name', 'customer.fullname'],
+        selectedPageSize: 25,
+      });
+      expect(localStorage.getItem(MIGRATION_MARKER_KEY)).not.toBeNull();
+    });
+
+    it('does not read the legacy key again after the settings under the key were cleared', () => {
+      mockStoredSettings({ [LEGACY_KEY]: legacySettings });
+      const { result: firstResult } = renderHook(() => useStoredTableConfig(STRUCTURED_SEARCH_KEY, LEGACY_KEY));
+      firstResult.current();
+      localStorage.removeItem(STRUCTURED_SEARCH_KEY);
+      mockGetTableConfigFromLocalStorage.mockClear();
+
+      const { result: secondResult } = renderHook(() => useStoredTableConfig(STRUCTURED_SEARCH_KEY, LEGACY_KEY));
+      const storedTableConfig = secondResult.current();
+
+      expect(storedTableConfig?.hiddenColumns).toEqual(defaultHiddenColumns);
+      expect(mockGetTableConfigFromLocalStorage).not.toHaveBeenCalledWith(LEGACY_KEY);
+    });
+
+    it('never rewrites the legacy key', () => {
+      localStorage.setItem(LEGACY_KEY, JSON.stringify(legacySettings));
+      mockStoredSettings({ [LEGACY_KEY]: legacySettings });
+
+      const { result } = renderHook(() => useStoredTableConfig(STRUCTURED_SEARCH_KEY, LEGACY_KEY));
+      result.current();
+
+      expect(readStoredJson(LEGACY_KEY)).toEqual(legacySettings);
+    });
+
+    it('writes no marker and no settings without a legacy key', () => {
+      mockStoredSettings({ [LEGACY_KEY]: legacySettings });
+
+      const { result } = renderHook(() => useStoredTableConfig(STRUCTURED_SEARCH_KEY));
+      result.current();
+
+      expect(localStorage.getItem(MIGRATION_MARKER_KEY)).toBeNull();
+      expect(localStorage.getItem(STRUCTURED_SEARCH_KEY)).toBeNull();
+    });
+
+    it('writes no marker when nothing is saved under the legacy key', () => {
+      mockStoredSettings({});
+
+      const { result } = renderHook(() => useStoredTableConfig(STRUCTURED_SEARCH_KEY, LEGACY_KEY));
+      result.current();
+
+      expect(localStorage.getItem(MIGRATION_MARKER_KEY)).toBeNull();
+      expect(localStorage.getItem(STRUCTURED_SEARCH_KEY)).toBeNull();
+    });
   });
 });

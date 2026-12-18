@@ -1,7 +1,7 @@
 import { useGetVersionsQuery } from '@/rtk/endpoints/versions';
 import { compareVersions } from '@/utils/compareVersions';
 
-const CORE_VERSION_PREFIX = 'orchestrator-core ';
+const CORE_VERSION_PATTERN = /^orchestrator-core:?\s+(\S+)/;
 const VERSION_PATTERN = /^\d+\.\d+/;
 
 export const useIsOrchestratorCoreVersionSupported = (
@@ -10,9 +10,8 @@ export const useIsOrchestratorCoreVersionSupported = (
   const { data, isFetching } = useGetVersionsQuery();
 
   const coreVersion = data?.version?.applicationVersions
-    ?.find((applicationVersion) => applicationVersion.startsWith(CORE_VERSION_PREFIX))
-    ?.slice(CORE_VERSION_PREFIX.length)
-    .trim();
+    ?.map((applicationVersion) => CORE_VERSION_PATTERN.exec(applicationVersion)?.[1])
+    .find((versionText) => versionText !== undefined);
 
   const isSupported =
     coreVersion !== undefined && VERSION_PATTERN.test(coreVersion) && compareVersions(coreVersion, minimumVersion) >= 0;

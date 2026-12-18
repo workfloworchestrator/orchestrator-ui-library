@@ -17,12 +17,13 @@ const withApplicationVersions = (applicationVersions: string[]) => ({
 
 describe('useIsOrchestratorCoreVersionSupported', () => {
   it.each([
-    ['equal version', ['orchestrator-core 5.7.0'], true],
-    ['core not first', ['orchestrator-ui 1.0.0', 'orchestrator-core 5.10.0'], true],
-    ['older version', ['orchestrator-core 5.6.9'], false],
-    ['pre-release', ['orchestrator-core 5.7.0a1'], false],
-    ['unparsable version', ['orchestrator-core TEST-VERSION'], false],
-    ['no core entry', ['orchestrator-ui 1.0.0'], false],
+    ['equal version', ['orchestrator-core: 5.7.0'], true],
+    ['version without a colon', ['orchestrator-core 5.7.0'], true],
+    ['core not first', ['orchestrator-ui: 1.0.0', 'orchestrator-core: 5.10.0'], true],
+    ['older version', ['orchestrator-core: 5.6.9'], false],
+    ['pre-release', ['orchestrator-core: 5.7.0a1'], false],
+    ['unparsable version', ['orchestrator-core: TEST-VERSION'], false],
+    ['no core entry', ['orchestrator-ui: 1.0.0'], false],
   ])('handles %s', (_description, applicationVersions, isSupported) => {
     mockVersionsQuery.mockReturnValue(withApplicationVersions(applicationVersions));
 
@@ -37,6 +38,17 @@ describe('useIsOrchestratorCoreVersionSupported', () => {
     const { result } = renderHook(() => useIsOrchestratorCoreVersionSupported('5.7.0'));
 
     expect(result.current).toEqual({ isSupported: false, isLoading: true });
+  });
+
+  it('stays supported while refetching in the background', () => {
+    mockVersionsQuery.mockReturnValue({
+      ...withApplicationVersions(['orchestrator-core: 5.7.0']),
+      isFetching: true,
+    });
+
+    const { result } = renderHook(() => useIsOrchestratorCoreVersionSupported('5.7.0'));
+
+    expect(result.current).toEqual({ isSupported: true, isLoading: false });
   });
 
   it('is unsupported on a fetch error', () => {
