@@ -1,3 +1,5 @@
+export * from './WfoProcessesList';
+export * from './processListObjectMappers';
 export * from './WfoProcessesStructuredSearchList';
 export * from './WfoProcessListActions';
 export * from './WfoBulkProcessActions';
