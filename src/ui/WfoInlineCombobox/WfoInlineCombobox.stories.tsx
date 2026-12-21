@@ -63,7 +63,7 @@ export const DisabledWithTooltip: Story = {
       const label = <WfoHighlight text={option.label} search={searchValue} />;
       if (!option.disabled) return label;
       return (
-        <WfoTooltip content="Action disabled due to insufficient rights">
+        <WfoTooltip tooltipContent="Action disabled due to insufficient rights">
           <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             <span aria-hidden="true" style={{ display: 'inline-flex' }}>
               <WfoLockFilled />

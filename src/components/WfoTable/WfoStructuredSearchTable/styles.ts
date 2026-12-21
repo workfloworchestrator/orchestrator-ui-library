@@ -105,22 +105,6 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     cursor: 'pointer',
   });
 
-  const expandingSearchRowStyles = css({
-    padding: `${theme.base / 4}px ${theme.base / 2}px`,
-    borderRadius: theme.border.radius.medium,
-    border: `thin solid ${theme.colors.highlight}`,
-    backgroundColor: theme.colors.highlight,
-  });
-  const expandingRowBodyStyles = css({
-    display: 'flex',
-    justifyContent: 'space-between',
-    // Size to the visible scroll viewport (minus the td padding) instead of
-    // the full table width, and keep it pinned there on horizontal scroll
-    position: 'sticky',
-    left: theme.base / 2,
-    width: `calc(100cqw - ${theme.base}px)`,
-  });
-
   const addRulePlusStyles = css({
     fontSize: theme.size.l,
   });
@@ -168,13 +152,6 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     },
   });
 
-  const hideExpandedRowStyle = css({
-    display: 'none',
-  });
-  const dotStyles = css({
-    padding: `${theme.base / 8}px ${theme.base / 4}px`,
-  });
-
   const applyFilterContentStyles = css({
     display: 'inline-flex',
     alignItems: 'center',
@@ -201,12 +178,6 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
       paddingInlineStart: `${level * 1}rem`,
     });
 
-  const expandingRowFieldStyles = css({
-    display: 'flex',
-    padding: `${theme.base / 8}px ${theme.base / 4}px`,
-    alignItems: 'center',
-  });
-
   const nextPageButtonStyle = {
     '& > *': { display: 'none' },
     '&::after': { content: '"..."' },
@@ -222,17 +193,12 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     innerGroupContainerWhiteStyles,
     innerGroupContainerBlueStyles,
     removeGroupActionStyles,
-    expandingSearchRowStyles,
-    expandingRowBodyStyles,
     addRulePlusStyles,
     addRuleContainerStyles,
     addGroupStyles,
     inlineCombinatorStyles,
     ruleGroupBodyGridStyles,
-    hideExpandedRowStyle,
-    expandingRowFieldStyles,
     applyFilterContentStyles,
-    dotStyles,
     optionsMenuButtonStyles,
     optionsMenuSectionTitleStyles,
     optionsMenuCheckboxStyles,

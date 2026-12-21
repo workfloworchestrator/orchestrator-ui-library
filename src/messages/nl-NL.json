@@ -17,6 +17,8 @@
     "insyncFalse": "out-of-sync",
     "insyncTrue": "in-sync",
     "loading": "Laden",
+    "matchedByFilter": "Filter",
+    "matchedBySearch": "Zoeken",
     "newSubscription": "Nieuwe subscription",
     "newSubscriptionOtherGroup": "Overig",
     "newTask": "Nieuwe task",

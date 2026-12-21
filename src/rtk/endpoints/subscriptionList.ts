@@ -91,6 +91,7 @@ export const getSubscriptionListSearchQuery = (fields: string[]) =>
                     text
                     path
                     highlightIndices
+                    retriever
                 }
                 node {
                     ${getSubscriptionNodeSelection(fields)}

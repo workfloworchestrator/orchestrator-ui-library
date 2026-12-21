@@ -38,6 +38,7 @@ export const getProcessListSearchQuery = (fields: string[], includeSubscriptions
                     text
                     path
                     highlightIndices
+                    retriever
                 }
                 node {
                     ${getProcessNodeSelection(fields, includeSubscriptions)}
