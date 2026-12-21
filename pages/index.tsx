@@ -7,6 +7,7 @@ import {
 
 import { SurfCorelinksInMaintenanceSummaryCard } from '@/components/SurfSummaryCards/SurfCorelinksInMaintenanceSummaryCard';
 import { SurfPlannedWorksSummaryCard } from '@/components/SurfSummaryCards/SurfPlannedWorksSummaryCard';
+import { SurfScheduledCorelinkMaintenanceSummaryCard } from '@/components/SurfSummaryCards/SurfScheduledCorelinkMaintenanceSummaryCard';
 
 // Page
 export function Index() {
@@ -20,6 +21,7 @@ export const startPageOverrides: OrchestratorComponentOverride['startPage'] = {
     summaryCardConfigurationOverride: (defaultSummaryCards) => [
         <SurfPlannedWorksSummaryCard key="plannedWorksSummaryCard" />,
         <SurfCorelinksInMaintenanceSummaryCard key="corelinksInMaintenanceSummaryCard" />,
+        <SurfScheduledCorelinkMaintenanceSummaryCard key="scheduledCorelinkMaintenanceSummaryCard" />,
         ...defaultSummaryCards,
     ],
 };

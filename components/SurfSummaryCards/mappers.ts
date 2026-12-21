@@ -1,4 +1,6 @@
 import {
+    PATH_SUBSCRIPTIONS,
+    ScheduledTaskSearchNode,
     SummaryCardListItem,
     formatDate,
 } from '@orchestrator-ui/orchestrator-ui-components';
@@ -22,3 +24,13 @@ export const mapPlannedWorkToSummaryCardListItem = (
         url: `${PATH_SERVICE_TICKETS}/${plannedWork.id}`,
     };
 };
+
+export const mapScheduledTaskToSummaryCardListItem = (
+    scheduledTask: ScheduledTaskSearchNode,
+): SummaryCardListItem => ({
+    title: scheduledTask.subscriptionDescription || scheduledTask.name || '',
+    value: formatDate(scheduledTask.nextRunTime),
+    url: scheduledTask.subscriptionId
+        ? `${PATH_SUBSCRIPTIONS}/${scheduledTask.subscriptionId}`
+        : undefined,
+});

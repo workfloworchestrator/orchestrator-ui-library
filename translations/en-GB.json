@@ -462,6 +462,11 @@
             "buttonText": "Show all Planned works and Incidents",
             "headerTitle": "Total Planned works and Incidents",
             "listTitle": "Actual Planned works and Incidents"
+        },
+        "scheduledCorelinkMaintenance": {
+            "buttonText": "Show all scheduled corelink maintenance tasks",
+            "headerTitle": "Total scheduled corelink maintenance tasks",
+            "listTitle": "Upcoming corelink maintenance tasks"
         }
     },
     "wfoComponents": {
