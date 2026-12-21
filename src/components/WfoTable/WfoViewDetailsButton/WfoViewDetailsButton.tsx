@@ -4,9 +4,9 @@ import { useTranslations } from 'next-intl';
 
 import { EuiButtonIcon } from '@elastic/eui';
 
-import { WfoToolTip } from '@/components';
 import { useOrchestratorTheme } from '@/hooks';
 import { WfoArrowsExpand } from '@/icons';
+import { WfoTooltip } from '@/ui';
 
 type WfoViewDetailsButtonProps = {
   onClick: () => void;
@@ -20,12 +20,12 @@ export const WfoViewDetailsButton: FC<WfoViewDetailsButtonProps> = ({ onClick })
   const t = useTranslations('common');
 
   return (
-    <WfoToolTip tooltipContent={t('showAllColumnsInDetailView')}>
+    <WfoTooltip tooltipContent={t('showAllColumnsInDetailView')}>
       <EuiButtonIcon
         iconType={() => <WfoArrowsExpand color={theme.colors.textDisabled} />}
         onClick={onClick}
         aria-label={t('showAllColumnsInDetailView')}
       />
-    </WfoToolTip>
+    </WfoTooltip>
   );
 };

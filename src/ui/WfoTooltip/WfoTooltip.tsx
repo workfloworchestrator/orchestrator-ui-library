@@ -4,12 +4,12 @@ import { Tooltip } from '@base-ui/react/tooltip';
 
 import { joinClassNames } from '@/utils/joinClassNames';
 
-import styles from './WfoToolTip.module.css';
+import styles from './WfoTooltip.module.css';
 
 /** Space between the children and the tooltip in pixels. The arrow fills part of it. */
 const TOOLTIP_OFFSET = 10;
 
-export type WfoToolTipProps = {
+export type WfoTooltipProps = {
   /** The content of the tooltip: a short text, or a longer value of a table cell. */
   tooltipContent: ReactNode;
   /**
@@ -29,7 +29,7 @@ export type WfoToolTipProps = {
  * Extra text for an element, on hover and keyboard focus. Screen readers do not read it and touch screens do not
  * show it: give the element its own accessible name, and put text that people need on the page.
  */
-export const WfoToolTip: FC<WfoToolTipProps> = ({
+export const WfoTooltip: FC<WfoTooltipProps> = ({
   tooltipContent,
   children,
   className,

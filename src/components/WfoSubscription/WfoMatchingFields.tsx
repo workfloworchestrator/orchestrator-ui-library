@@ -2,11 +2,10 @@ import React, { FC } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { css } from '@emotion/react';
-
 import { WfoHighlightedText } from '@/components/WfoHighlightedText';
 import type { MatchingField, MatchingFieldRetriever } from '@/types';
-import { toSpaceValue } from '@/ui/space';
+
+import styles from './WfoMatchingFields.module.css';
 
 /**
  * Names the input of the user that matched a field: the search text or a filter. All text retrievers map to search,
@@ -24,13 +23,6 @@ const getMatchSourceTranslationKey = (retriever: MatchingField['retriever']): st
   retriever ? MATCH_SOURCE_TRANSLATION_KEYS[retriever] : undefined;
 
 const getMatchingFieldKey = ({ path, text }: MatchingField) => `${path}:${text}`;
-
-// A little room between the matches, so a value that wraps does not run into the next match
-const matchingFieldListStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: toSpaceValue(50),
-});
 
 type WfoMatchingFieldsProps = {
   matchingFields?: MatchingField[] | null;
@@ -52,7 +44,7 @@ export const WfoMatchingFields: FC<WfoMatchingFieldsProps> = ({ matchingFields }
   };
 
   return (
-    <ul css={matchingFieldListStyles}>
+    <ul className={styles.list}>
       {matchingFields.map((matchingField) => (
         <li key={getMatchingFieldKey(matchingField)}>
           {renderMatchSourceLabel(matchingField.retriever)}

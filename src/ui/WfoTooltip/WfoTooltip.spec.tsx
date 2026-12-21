@@ -4,15 +4,15 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { WfoButton } from '../WfoButton';
-import { WfoToolTip } from './WfoToolTip';
+import { WfoTooltip } from './WfoTooltip';
 
-describe('WfoToolTip', () => {
+describe('WfoTooltip', () => {
   it('shows the content on hover and hides it when the pointer leaves', async () => {
     const user = userEvent.setup();
     render(
-      <WfoToolTip tooltipContent="You may not start this workflow" delay={0}>
+      <WfoTooltip tooltipContent="You may not start this workflow" delay={0}>
         <span>core link</span>
-      </WfoToolTip>,
+      </WfoTooltip>,
     );
 
     expect(screen.queryByText('You may not start this workflow')).not.toBeInTheDocument();
@@ -27,9 +27,9 @@ describe('WfoToolTip', () => {
   it('shows the content when an element inside gets keyboard focus', async () => {
     const user = userEvent.setup();
     render(
-      <WfoToolTip tooltipContent="Reload the page data">
+      <WfoTooltip tooltipContent="Reload the page data">
         <WfoButton>Refresh</WfoButton>
-      </WfoToolTip>,
+      </WfoTooltip>,
     );
 
     await user.tab();
@@ -41,9 +41,9 @@ describe('WfoToolTip', () => {
   it('opens below plain text, like a table cell value', async () => {
     const user = userEvent.setup();
     render(
-      <WfoToolTip tooltipContent="Search: subscription.description: IRB SP" delay={0}>
+      <WfoTooltip tooltipContent="Search: subscription.description: IRB SP" delay={0}>
         IRB SP ah001a-jnx-okt-rg26-0a
-      </WfoToolTip>,
+      </WfoTooltip>,
     );
 
     await user.hover(screen.getByText('IRB SP ah001a-jnx-okt-rg26-0a'));
@@ -54,9 +54,9 @@ describe('WfoToolTip', () => {
   it('puts the className on the tooltip itself, not on the children', async () => {
     const user = userEvent.setup();
     render(
-      <WfoToolTip tooltipContent="A note" className="hidden-tooltip" delay={0}>
+      <WfoTooltip tooltipContent="A note" className="hidden-tooltip" delay={0}>
         <span>Note</span>
-      </WfoToolTip>,
+      </WfoTooltip>,
     );
 
     await user.hover(screen.getByText('Note'));

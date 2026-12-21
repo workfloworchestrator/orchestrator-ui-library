@@ -6,11 +6,11 @@ import { WfoLockFilled } from '@/icons';
 import { withRow } from '@/storybook/decorators';
 
 import { WfoButton } from '../WfoButton';
-import { WfoToolTip } from './WfoToolTip';
+import { WfoTooltip } from './WfoTooltip';
 
-const meta: Meta<typeof WfoToolTip> = {
+const meta: Meta<typeof WfoTooltip> = {
   title: 'Design system/Tooltip',
-  component: WfoToolTip,
+  component: WfoTooltip,
   args: {
     tooltipContent: 'Action disabled due to insufficient rights',
     side: 'bottom',
@@ -32,14 +32,14 @@ const meta: Meta<typeof WfoToolTip> = {
 };
 export default meta;
 
-type Story = StoryObj<typeof WfoToolTip>;
+type Story = StoryObj<typeof WfoTooltip>;
 
 /** Hover the button, or move focus to it with Tab. */
 export const Playground: Story = {
   render: (args) => (
-    <WfoToolTip {...args}>
+    <WfoTooltip {...args}>
       <WfoButton variant="secondary">Hover me</WfoButton>
-    </WfoToolTip>
+    </WfoTooltip>
   ),
 };
 
@@ -47,13 +47,13 @@ export const Playground: Story = {
 export const OnText: Story = {
   decorators: [withRow],
   render: (args) => (
-    <WfoToolTip {...args}>
+    <WfoTooltip {...args}>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
         <span aria-hidden="true" style={{ display: 'inline-flex' }}>
           <WfoLockFilled />
         </span>
         core link
       </span>
-    </WfoToolTip>
+    </WfoTooltip>
   ),
 };

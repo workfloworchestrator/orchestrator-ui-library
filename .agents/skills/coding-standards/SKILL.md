@@ -32,7 +32,7 @@ import { WfoHighlight } from '../WfoHighlight';
 
 ### Prefixes and casing
 
-- Library components: `Wfo` prefix (`WfoButton`, `WfoSelectable`).
+- Library components: `Wfo` prefix (`WfoButton`, `WfoInlineCombobox`).
 - Props types: the component name with a `Props` suffix (`WfoButtonProps`).
 - Custom hooks: `use` prefix.
 - Enums and types: PascalCase.

@@ -15,4 +15,3 @@ export * from './WfoTableSkeletonRows';
 
 export * from './WfoTruncateCell';
 export * from './WfoDataCell';
-export { WfoToolTip } from '@/ui';

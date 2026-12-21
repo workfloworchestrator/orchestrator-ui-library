@@ -10,7 +10,7 @@ import { withMaxWidth } from '@/storybook/decorators';
 import { WfoButton } from '../WfoButton';
 import { WfoHighlight } from '../WfoHighlight';
 import { WfoPopoverPopup, WfoPopoverRoot, WfoPopoverTrigger } from '../WfoPopover';
-import { WfoToolTip } from '../WfoToolTip';
+import { WfoTooltip } from '../WfoTooltip';
 import { WfoInlineCombobox, WfoInlineComboboxProps } from './WfoInlineCombobox';
 import { WfoInlineComboboxOption } from './inlineComboboxOptions';
 
@@ -63,14 +63,14 @@ export const DisabledWithTooltip: Story = {
       const label = <WfoHighlight text={option.label} search={searchValue} />;
       if (!option.disabled) return label;
       return (
-        <WfoToolTip tooltipContent="Action disabled due to insufficient rights">
+        <WfoTooltip tooltipContent="Action disabled due to insufficient rights">
           <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             <span aria-hidden="true" style={{ display: 'inline-flex' }}>
               <WfoLockFilled />
             </span>
             {label}
           </span>
-        </WfoToolTip>
+        </WfoTooltip>
       );
     },
   },
