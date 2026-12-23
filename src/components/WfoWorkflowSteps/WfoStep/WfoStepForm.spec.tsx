@@ -13,6 +13,7 @@ import { WfoStepForm } from './WfoStepForm';
 let mockProvider: PydanticFormApiProvider;
 const mockShowToastMessage = jest.fn();
 const mockResumeProcess = jest.fn();
+const mockNotifyEngineNotRunning = jest.fn();
 
 jest.mock('pydantic-forms', () => ({ PydanticForm: () => null }));
 jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
@@ -20,6 +21,7 @@ jest.mock('@/components/WfoWorkflowSteps/WfoStep/WfoStepFormFooter', () => ({ St
 jest.mock('@/hooks', () => ({
   useOrchestratorTheme: () => ({ theme: { size: { m: 0 } } }),
   useShowToastMessage: () => ({ showToastMessage: mockShowToastMessage }),
+  useEngineNotRunningToast: () => mockNotifyEngineNotRunning,
   useGetPydanticFormsConfig: (getProvider: () => PydanticFormApiProvider) => {
     mockProvider = getProvider();
     return {};
@@ -66,10 +68,23 @@ describe('WfoStepForm on a denied resume', () => {
     expect(mockResumeProcess).toHaveBeenCalledWith({ processId: 'process-1', userInputs: USER_INPUT });
   });
 
+  it('reports a paused engine as a root error instead of rethrowing', async () => {
+    await expect(
+      submit({ status: 503, data: { detail: 'Engine is locked cannot accept changes on processes at this time' } }),
+    ).resolves.toEqual({
+      validation_errors: [
+        { loc: ['__root__'], msg: 'notAllowedWhenEngineIsNotRunningMessage', type: 'engine_not_running' },
+      ],
+    });
+    expect(mockNotifyEngineNotRunning).toHaveBeenCalled();
+    expect(mockShowToastMessage).not.toHaveBeenCalled();
+  });
+
   it('rethrows other errors without a toast', async () => {
     const error = { status: 500, data: {} };
 
     await expect(submit(error)).rejects.toBe(error);
     expect(mockShowToastMessage).not.toHaveBeenCalled();
+    expect(mockNotifyEngineNotRunning).not.toHaveBeenCalled();
   });
 });
