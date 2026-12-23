@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Project coding standards for this repo. Invoke before writing or editing code, and consult when reviewing a diff, to enforce naming conventions (variables, functions, booleans, callbacks), formatting, imports, component patterns and other house rules that go beyond ESLint/Prettier.
+description: Project coding standards for this repo. Invoke before writing or editing code, and consult when reviewing a diff, to enforce naming conventions (variables, functions, booleans, callbacks), no magic values, formatting, imports, component patterns and other house rules that go beyond ESLint/Prettier.
 ---
 
 # Coding standards
@@ -107,6 +107,43 @@ Booleans use `is`, `has`, `should`, or `show` prefixes: `isLoading`, `hasValue`,
 ### Older code
 
 Some older code still uses short or generic names. Don't copy them into new code. If you spot a violation in code you're already editing, fix it in the same edit. Don't open a separate cleanup pass for unrelated files.
+
+## No magic values
+
+Don't write a string or number with a domain meaning inline: operators, combinators, sort directions, statuses, search paths, column names, limits, durations.
+
+**Search the repo every time, before you write such a value.** Search `src` for the value itself (`grep -rnE "'and'" src`) and for an enum or constant of the concept (`grep -rniE "(enum|const) \w*combinator" src`). Then:
+
+1. If an enum or constant exists, use it. For example `QueryCombinator`, `QueryOperator` and `SortOrder` in `src/types`. Check that its value fits: `SortOrder.ASC` is `'ASC'`, not `'asc'`.
+2. If a constant exists but is private to another file, move it to a file both can import instead of adding a second one.
+3. If nothing exists, add a named constant: at the top of the file when only that file uses it, in a shared file when more do. Type it when it refers to keys of a type, so a typo is a compile error.
+
+Existing inline values are no reason to add another one.
+
+**Bad**
+
+```ts
+columns: ['name', 'nextRunTime'],
+order_by: { element: 'schedule.next_run_time', direction: 'asc' },
+filters: parseRuleGroupToFilters({ combinator: 'and', rules }),
+```
+
+**Good**
+
+```ts
+const SCHEDULE_NEXT_RUN_TIME_SEARCH_PATH = 'schedule.next_run_time';
+const SCHEDULE_SUMMARY_COLUMNS: (keyof ScheduledTaskDefinition)[] = ['name', 'nextRunTime'];
+
+columns: SCHEDULE_SUMMARY_COLUMNS,
+order_by: { element: SCHEDULE_NEXT_RUN_TIME_SEARCH_PATH, direction: SortOrder.ASC },
+filters: parseRuleGroupToFilters({ combinator: QueryCombinator.AND, rules }),
+```
+
+Exceptions:
+
+- Values that explain themselves where they stand: `0`, `1`, `''`, `true`, an array index.
+- Component props typed as a string union (`size="s"`), translation keys and CSS values.
+- Expected values in tests: write them out, so a wrong constant makes the test fail.
 
 ## Components
 
