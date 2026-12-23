@@ -8,7 +8,7 @@ import { PydanticForm } from 'pydantic-forms';
 
 import { PATH_TASKS, PATH_WORKFLOWS } from '@/components';
 import { Footer } from '@/components/WfoPydanticForm/Footer';
-import { useShowToastMessage } from '@/hooks';
+import { useEngineNotRunningToast, useShowToastMessage } from '@/hooks';
 import { useGetPydanticFormsConfig } from '@/hooks/useGetPydanticFormsConfig';
 import { StartWorkflowPayload } from '@/pages/processes/WfoStartProcessPage';
 import { HttpStatus, getErrorDetail, isFetchBaseForbiddenError, isFetchBaseQueryError, isRecord } from '@/rtk';
@@ -43,7 +43,9 @@ export const WfoPydanticForm = ({
   const [startProcess] = useStartProcessMutation();
   const router = useRouter();
   const t = useTranslations('pydanticForms.userInputForm');
+  const tErrors = useTranslations('errors');
   const { showToastMessage } = useShowToastMessage();
+  const notifyEngineNotRunning = useEngineNotRunningToast();
 
   const onSuccess = useCallback(
     (_fieldValues: object, req: object) => {
@@ -115,6 +117,13 @@ export const WfoPydanticForm = ({
                     },
                   ],
                 });
+              } else if (error.status === HttpStatus.ServiceUnavailable) {
+                // The workflow engine is paused: keep the user on this page with the input they typed.
+                const msg = tErrors('notAllowedWhenEngineIsNotRunningMessage');
+                notifyEngineNotRunning();
+                resolve({
+                  validation_errors: [{ loc: ['__root__'], msg, type: 'engine_not_running' }],
+                });
               }
             } else if (data) {
               resolve({
@@ -137,7 +146,7 @@ export const WfoPydanticForm = ({
     };
 
     return pydanticFormProvider;
-  }, [startProcess, startProcessPayload, t, showToastMessage, router, isTask]);
+  }, [startProcess, startProcessPayload, t, tErrors, notifyEngineNotRunning, showToastMessage, router, isTask]);
 
   const config = useGetPydanticFormsConfig(getPydanticFormProvider, (props) => <Footer {...props} isTask={isTask} />);
 
