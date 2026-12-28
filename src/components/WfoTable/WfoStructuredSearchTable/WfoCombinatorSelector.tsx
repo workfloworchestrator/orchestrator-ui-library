@@ -1,4 +1,5 @@
 import React from 'react';
+import { toFlatOptionArray } from 'react-querybuilder';
 import type { CombinatorSelectorProps } from 'react-querybuilder';
 
 import { WfoToggleGroup, WfoToggleGroupItem } from '@/ui';
@@ -6,23 +7,19 @@ import { WfoToggleGroup, WfoToggleGroupItem } from '@/ui';
 export const WfoCombinatorSelector = (props: CombinatorSelectorProps) => {
   if (props.rules.length < 2) return null;
 
-  const options = props.options.map((option) => ({
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore This seems to be a typing error in the react-querybuilde library. Option.name does exist
-    id: option.name as string,
-    label: option.label,
-  }));
+  // The options can be a flat list or a list of option groups; the toggle shows them all side by side.
+  const combinators = toFlatOptionArray(props.options);
 
   return (
     <WfoToggleGroup
       aria-label="Combinator"
       disallowEmptySelection
-      value={[props.value || options[0].id]}
+      value={[props.value || combinators[0].name]}
       onValueChange={([selectedCombinator]) => props.handleOnChange(selectedCombinator)}
     >
-      {options.map((option) => (
-        <WfoToggleGroupItem key={option.id} value={option.id}>
-          {option.label}
+      {combinators.map((combinator) => (
+        <WfoToggleGroupItem key={combinator.name} value={combinator.name}>
+          {combinator.label}
         </WfoToggleGroupItem>
       ))}
     </WfoToggleGroup>
