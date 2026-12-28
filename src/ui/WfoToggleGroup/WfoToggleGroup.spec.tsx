@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { WfoToggleGroup, WfoToggleGroupItem } from './WfoToggleGroup';
 
@@ -18,7 +19,8 @@ const ControlledExample = () => {
 };
 
 describe('WfoToggleGroup', () => {
-  it('presses one item at a time by default', () => {
+  it('presses one item at a time by default', async () => {
+    const user = userEvent.setup();
     render(<ControlledExample />);
     const listItem = screen.getByRole('button', { name: 'List' });
     const gridItem = screen.getByRole('button', { name: 'Grid' });
@@ -26,13 +28,14 @@ describe('WfoToggleGroup', () => {
     expect(listItem).toHaveAttribute('aria-pressed', 'true');
     expect(gridItem).toHaveAttribute('aria-pressed', 'false');
 
-    fireEvent.click(gridItem);
+    await user.click(gridItem);
     expect(listItem).toHaveAttribute('aria-pressed', 'false');
     expect(gridItem).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('status')).toHaveTextContent('grid');
   });
 
-  it('presses more items with multiple', () => {
+  it('presses more items with multiple', async () => {
+    const user = userEvent.setup();
     render(
       <WfoToggleGroup aria-label="Columns" multiple defaultValue={['name']}>
         <WfoToggleGroupItem value="name">Name</WfoToggleGroupItem>
@@ -40,7 +43,7 @@ describe('WfoToggleGroup', () => {
       </WfoToggleGroup>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Status' }));
+    await user.click(screen.getByRole('button', { name: 'Status' }));
     expect(screen.getByRole('button', { name: 'Name' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Status' })).toHaveAttribute('aria-pressed', 'true');
   });
@@ -48,7 +51,8 @@ describe('WfoToggleGroup', () => {
   it.each([
     ['one item', false],
     ['multiple items', true],
-  ])('keeps the last pressed item pressed with disallowEmptySelection (%s)', (_, isMultiple) => {
+  ])('keeps the last pressed item pressed with disallowEmptySelection (%s)', async (_, isMultiple) => {
+    const user = userEvent.setup();
     const handleValueChange = jest.fn();
     render(
       <WfoToggleGroup
@@ -64,15 +68,16 @@ describe('WfoToggleGroup', () => {
     );
     const listItem = screen.getByRole('button', { name: 'List' });
 
-    fireEvent.click(listItem);
+    await user.click(listItem);
     expect(listItem).toHaveAttribute('aria-pressed', 'true');
     expect(handleValueChange).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Grid' }));
+    await user.click(screen.getByRole('button', { name: 'Grid' }));
     expect(handleValueChange).toHaveBeenCalledWith(isMultiple ? ['list', 'grid'] : ['grid'], expect.anything());
   });
 
-  it('unpresses the last pressed item without disallowEmptySelection', () => {
+  it('unpresses the last pressed item without disallowEmptySelection', async () => {
+    const user = userEvent.setup();
     render(
       <WfoToggleGroup aria-label="View" defaultValue={['list']}>
         <WfoToggleGroupItem value="list">List</WfoToggleGroupItem>
@@ -80,7 +85,7 @@ describe('WfoToggleGroup', () => {
     );
     const listItem = screen.getByRole('button', { name: 'List' });
 
-    fireEvent.click(listItem);
+    await user.click(listItem);
     expect(listItem).toHaveAttribute('aria-pressed', 'false');
   });
 

@@ -164,6 +164,18 @@ const getGroupStyle = (style: CSSProperties | undefined, gap: WfoSpace) =>
 ## Tests
 
 - Unit tests use Jest, in `*.spec.ts` / `*.spec.tsx` files next to the code they test.
+- Simulate user interaction with `@testing-library/user-event`, not `fireEvent`. `user-event` runs the full chain of browser events (pointer, focus, keyboard), like a real user. Create the user at the start of the test and `await` every interaction:
+
+  ```tsx
+  it('presses the item', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+
+    await user.click(screen.getByRole('button', { name: 'Grid' }));
+  });
+  ```
+
+  Use `fireEvent` only for an event that `user-event` cannot produce (for example a `scroll` or a custom event).
 
 ## Git and releases
 
