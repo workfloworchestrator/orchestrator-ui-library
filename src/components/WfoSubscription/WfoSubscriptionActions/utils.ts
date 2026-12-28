@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
-
 import { getActionItemsByTarget } from '@/components/WfoSubscription/utils/utils';
+import { useDebouncedClear } from '@/hooks/useDebouncedClear';
 import { useGetSubscriptionRunningProcessQuery } from '@/rtk';
 import { SubscriptionActions, WorkflowTarget } from '@/types';
 
@@ -21,21 +20,6 @@ export const getActionTargetOfWorkflow = (
   return SUBSCRIPTION_ACTION_TARGETS.find((target) =>
     getActionItemsByTarget(target, subscriptionActions).some(({ name }) => name === workflowName),
   );
-};
-
-const useDebouncedClear = <T>(value: T | undefined, delay: number): T | undefined => {
-  const [heldValue, setHeldValue] = useState(value);
-
-  useEffect(() => {
-    if (value !== undefined) {
-      setHeldValue(value);
-      return;
-    }
-    const timeout = setTimeout(() => setHeldValue(undefined), delay);
-    return () => clearTimeout(timeout);
-  }, [value, delay]);
-
-  return value ?? heldValue;
 };
 
 export const useRunningWorkflowName = (subscriptionId: string, { skip }: { skip: boolean }) => {
