@@ -1,11 +1,13 @@
 import React, { FC, useState } from 'react';
 
-import { EuiButtonEmpty } from '@elastic/eui';
+import { useTranslations } from 'next-intl';
 
+import { WfoChevronDown } from '@/icons';
 import { ProductLifecycleStatus } from '@/types';
+import { WfoButton, WfoFlexGroup, WfoPopoverPopup, WfoPopoverRoot, WfoPopoverTrigger } from '@/ui';
 
 import { WfoProductStatusBadge } from '../WfoBadges';
-import { WfoPopover } from '../WfoPopover';
+import styles from './WfoMetadataStatusField.module.css';
 
 interface WfoMetadataStatusFieldProps {
   onSave: (updatedStatus: ProductLifecycleStatus) => void;
@@ -13,29 +15,17 @@ interface WfoMetadataStatusFieldProps {
 }
 
 export const WfoMetadataStatusField: FC<WfoMetadataStatusFieldProps> = ({ onSave, currentStatus }) => {
+  const t = useTranslations('common');
   const [isPopoverOpen, setPopover] = useState<boolean>(false);
-  const onButtonClick = () => setPopover(!isPopoverOpen);
   const button = (
-    <EuiButtonEmpty iconType="chevronSingleDown" iconSide="right" onClick={onButtonClick} color={'text'}>
-      <WfoProductStatusBadge status={currentStatus} />
-    </EuiButtonEmpty>
-  );
-
-  const wrappedButton = (
-    <div
-      css={{
-        ':hover': {
-          '.euiIcon': {
-            visibility: 'visible',
-          },
-        },
-        '.euiIcon': {
-          visibility: isPopoverOpen ? 'visible' : 'hidden',
-        },
-      }}
+    <WfoButton
+      variant="ghost"
+      icon={<WfoChevronDown color="currentColor" />}
+      iconPosition="end"
+      className={styles.statusButton}
     >
-      {button}
-    </div>
+      <WfoProductStatusBadge status={currentStatus} />
+    </WfoButton>
   );
 
   const handleOnSelectOption = (updatedStatus: ProductLifecycleStatus) => {
@@ -45,20 +35,20 @@ export const WfoMetadataStatusField: FC<WfoMetadataStatusFieldProps> = ({ onSave
 
   const setNewStatusBadges = () =>
     Object.values(ProductLifecycleStatus).map((productStatus) => (
-      <EuiButtonEmpty onClick={() => handleOnSelectOption(productStatus)}>
+      <WfoButton key={productStatus} variant="ghost" onClick={() => handleOnSelectOption(productStatus)}>
         <WfoProductStatusBadge status={productStatus} />
-      </EuiButtonEmpty>
+      </WfoButton>
     ));
 
   return (
-    <WfoPopover
-      id={'productStatusPopover'}
-      isLoading={false}
-      button={wrappedButton}
-      isPopoverOpen={isPopoverOpen}
-      closePopover={() => setPopover(false)}
-      PopoverContent={setNewStatusBadges}
-    />
+    <WfoPopoverRoot open={isPopoverOpen} onOpenChange={setPopover}>
+      <WfoPopoverTrigger render={button} />
+      <WfoPopoverPopup align="start" padding={100} aria-label={t('productStatus')}>
+        <WfoFlexGroup gap={0} isResponsive={false}>
+          {setNewStatusBadges()}
+        </WfoFlexGroup>
+      </WfoPopoverPopup>
+    </WfoPopoverRoot>
   );
 };
 

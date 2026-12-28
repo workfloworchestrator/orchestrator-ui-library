@@ -45,5 +45,4 @@ export * from './WfoWorkflowUserGuide';
 export * from './WfoMonacoCodeBlock';
 export * from './WfoLogoSpinner';
 export * from './WfoMenu';
-export * from './WfoPopover';
 export * from './WfoButtonWithConfirm';

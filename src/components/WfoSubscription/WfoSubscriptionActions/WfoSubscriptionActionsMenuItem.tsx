@@ -30,14 +30,8 @@ export const WfoSubscriptionActionsMenuItem: FC<MenuItemProps> = ({
   isLoading = false,
   subscriptionPath,
 }) => {
-  const {
-    linkMenuItemStyle,
-    tooltipMenuItemStyle,
-    disabledIconStyle,
-    iconStyle,
-    secondaryIconStyle,
-    contextMenuItemStyle,
-  } = useWithOrchestratorTheme(getSubscriptionActionStyles);
+  const { tooltipMenuItemStyle, disabledIconStyle, iconStyle, secondaryIconStyle, contextMenuItemStyle } =
+    useWithOrchestratorTheme(getSubscriptionActionStyles);
 
   const { isEngineRunningNow } = useCheckEngineStatus();
   const t = useTranslations('subscriptions.detail.actions');
@@ -47,21 +41,12 @@ export const WfoSubscriptionActionsMenuItem: FC<MenuItemProps> = ({
     : isLoading ? 'subscription.running_process'
     : undefined;
 
-  const linkIt = (actionItem: React.ReactNode) => {
-    const handleLinkClick = async (e: React.MouseEvent) => {
-      e.preventDefault();
-      setPopover(false);
+  const handleActionClick = async () => {
+    setPopover(false);
 
-      if (await isEngineRunningNow()) {
-        onClick();
-      }
-    };
-
-    return (
-      <div css={linkMenuItemStyle} onClick={handleLinkClick}>
-        {actionItem}
-      </div>
-    );
+    if (await isEngineRunningNow()) {
+      onClick();
+    }
   };
 
   // TODO: remove UUID-only fallback when orchestrator-core 6.0.0 is released and only use the _detail variants
@@ -134,10 +119,15 @@ export const WfoSubscriptionActionsMenuItem: FC<MenuItemProps> = ({
   };
 
   const actionItem = (
-    <EuiContextMenuItem icon={getIcon()} disabled={!!subscriptionActionReason} css={contextMenuItemStyle}>
+    <EuiContextMenuItem
+      icon={getIcon()}
+      disabled={!!subscriptionActionReason}
+      onClick={subscriptionActionReason ? undefined : handleActionClick}
+      css={contextMenuItemStyle}
+    >
       {subscriptionAction.description}
     </EuiContextMenuItem>
   );
 
-  return subscriptionActionReason ? tooltipIt(actionItem) : linkIt(actionItem);
+  return subscriptionActionReason ? tooltipIt(actionItem) : actionItem;
 };

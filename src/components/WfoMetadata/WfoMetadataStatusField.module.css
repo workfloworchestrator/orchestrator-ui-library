@@ -1,0 +1,8 @@
+.statusButton svg {
+  color: var(--wfo-color-text-default);
+}
+
+/* The chevron only shows while the button is hovered, focused with the keyboard, or its popover is open. */
+.statusButton:not(:hover, :focus-visible, [data-popup-open]) svg {
+  visibility: hidden;
+}

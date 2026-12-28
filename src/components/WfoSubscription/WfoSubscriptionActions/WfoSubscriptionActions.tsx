@@ -3,14 +3,13 @@ import React, { FC, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiButton, EuiButtonIcon, EuiLoadingSpinner, EuiTitle, EuiToolTip } from '@elastic/eui';
+import { EuiLoadingSpinner, EuiTitle } from '@elastic/eui';
 
 import {
   PATH_START_NEW_TASK,
   PATH_START_NEW_WORKFLOW,
   PATH_SUBSCRIPTIONS,
   WfoInSyncField,
-  WfoPopover,
   useOptionalWfoMenu,
 } from '@/components';
 import { getActionItemsByTarget } from '@/components/WfoSubscription';
@@ -23,6 +22,7 @@ import {
 } from '@/components/WfoSubscription/WfoSubscriptionActions/utils';
 import { PolicyResource } from '@/configuration/policy-resources';
 import { useOrchestratorTheme, usePolicy, useWithOrchestratorTheme } from '@/hooks';
+import { WfoChevronDown } from '@/icons/WfoChevronDown';
 import { WfoDotsHorizontal } from '@/icons/WfoDotsHorizontal';
 import {
   useGetSubscriptionActionsQuery,
@@ -30,6 +30,7 @@ import {
   useStartSubscriptionProcessWithOptimisticUpdateMutation,
 } from '@/rtk';
 import { SubscriptionAction, WorkflowTarget } from '@/types';
+import { WfoButton, WfoPopoverPopup, WfoPopoverRoot, WfoPopoverTrigger, WfoSpinner, WfoTooltip } from '@/ui';
 
 type MenuBlockProps = {
   title: string;
@@ -105,7 +106,6 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
       )
     : actionItems;
 
-  const onButtonClick = () => setPopover(!isPopoverOpen);
   const closePopover = () => setPopover(false);
 
   const { SUBSCRIPTION_VALIDATE, SUBSCRIPTION_RECONCILE, SUBSCRIPTION_MODIFY, SUBSCRIPTION_TERMINATE, SET_IN_SYNC } =
@@ -131,23 +131,25 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
 
   const button =
     compactMode ?
-      <EuiButtonIcon
-        iconType={hasRunningProcess ? EuiLoadingSpinner : RowMenuDotsIcon}
-        onClick={onButtonClick}
+      <WfoButton
+        variant="ghost"
+        size="xsmall"
+        icon={hasRunningProcess ? <WfoSpinner label="" /> : <RowMenuDotsIcon />}
         aria-label="Row context menu"
         isLoading={isLoading}
       />
-    : <EuiToolTip position="top" content={noActionItems ? t('noAllowedActions') : undefined}>
-        <EuiButton
-          iconType="chevronSingleDown"
-          iconSide="right"
-          onClick={onButtonClick}
-          isLoading={isLoading}
-          disabled={noActionItems}
-        >
-          {t('actions')}
-        </EuiButton>
-      </EuiToolTip>;
+    : <WfoButton
+        variant="secondary"
+        icon={<WfoChevronDown color="currentColor" />}
+        iconPosition="end"
+        isLoading={isLoading}
+        disabled={noActionItems}
+      >
+        {t('actions')}
+      </WfoButton>;
+
+  const popoverTrigger = <WfoPopoverTrigger render={button} />;
+  const showNoActionsTooltip = !compactMode && noActionItems;
 
   const redirectToUrl = (actionName: string, isTask: boolean = false) => {
     const path = isTask ? PATH_START_NEW_TASK : PATH_START_NEW_WORKFLOW;
@@ -270,14 +272,19 @@ export const WfoSubscriptionActions: FC<WfoSubscriptionActionsProps> = ({
   }
 
   return (
-    <WfoPopover
-      id={'subscriptionActionPopover'}
-      isLoading={isMenuLoading}
-      button={button}
-      isPopoverOpen={isPopoverOpen}
-      closePopover={() => setPopover(false)}
-    >
-      {menuItems}
-    </WfoPopover>
+    <WfoPopoverRoot open={isPopoverOpen} onOpenChange={setPopover}>
+      {showNoActionsTooltip ?
+        <div>
+          <WfoTooltip side="top" tooltipContent={t('noAllowedActions')}>
+            {popoverTrigger}
+          </WfoTooltip>
+        </div>
+      : popoverTrigger}
+      <WfoPopoverPopup align="start" padding={100} aria-label={t('actions')}>
+        {isMenuLoading ?
+          <EuiLoadingSpinner />
+        : menuItems}
+      </WfoPopoverPopup>
+    </WfoPopoverRoot>
   );
 };
