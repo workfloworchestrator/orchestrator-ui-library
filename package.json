@@ -41,6 +41,7 @@
     "tsc": "tsc --noEmit",
     "lint": "eslint",
     "dev": "tsup --watch",
+    "start": "pnpm run storybook",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "prettier": "prettier -c \"{**/*,*}.{ts,tsx,json,js,md,css}\"",
