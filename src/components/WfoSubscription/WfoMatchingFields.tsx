@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -24,14 +24,16 @@ const getMatchSourceTranslationKey = (retriever: MatchingField['retriever']): st
 
 const getMatchingFieldKey = ({ path, text }: MatchingField) => `${path}:${text}`;
 
+// A search match without a highlight does not tell the user why the row matched. A filter match always does.
+const isVisibleMatchingField = ({ retriever, highlightIndices }: MatchingField): boolean =>
+  getMatchSourceTranslationKey(retriever) !== 'matchedBySearch' || !!highlightIndices?.length;
+
 type WfoMatchingFieldsProps = {
-  matchingFields?: MatchingField[] | null;
+  matchingFields: MatchingField[];
 };
 
-export const WfoMatchingFields: FC<WfoMatchingFieldsProps> = ({ matchingFields }) => {
+const WfoMatchingFields: FC<WfoMatchingFieldsProps> = ({ matchingFields }) => {
   const t = useTranslations('common');
-
-  if (!matchingFields || matchingFields.length === 0) return null;
 
   const renderMatchSourceLabel = (retriever: MatchingField['retriever']) => {
     const matchSourceTranslationKey = getMatchSourceTranslationKey(retriever);
@@ -54,4 +56,10 @@ export const WfoMatchingFields: FC<WfoMatchingFieldsProps> = ({ matchingFields }
       ))}
     </ul>
   );
+};
+
+/** The tooltip content of a confidence. Returns null, not an empty component, so that no empty tooltip opens. */
+export const renderMatchingFields = (matchingFields?: MatchingField[] | null): ReactNode => {
+  const visibleMatchingFields = matchingFields?.filter(isVisibleMatchingField);
+  return visibleMatchingFields?.length ? <WfoMatchingFields matchingFields={visibleMatchingFields} /> : null;
 };

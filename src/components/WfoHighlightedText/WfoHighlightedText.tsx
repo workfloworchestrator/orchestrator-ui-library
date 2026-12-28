@@ -6,7 +6,7 @@ import { useOrchestratorTheme } from '@/hooks';
 
 interface WfoHighlightedTextProps {
   text: string;
-  highlightIndices: [number, number][];
+  highlightIndices: [number, number][] | null;
 }
 
 export const WfoHighlightedText: FC<WfoHighlightedTextProps> = ({ text, highlightIndices }) => {

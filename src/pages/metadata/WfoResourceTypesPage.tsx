@@ -13,7 +13,7 @@ import {
 import type { StoredTableConfig } from '@/components';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
-import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
+import { renderMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import {
   TableColumnKeys,
   WfoFirstPartUUID,
@@ -144,7 +144,7 @@ export const WfoResourceTypesPage = () => {
           fullyConfident={committedFilterString !== '' && committedQueryString === ''}
         />
       ),
-      renderTooltip: (value) => <WfoMatchingFields matchingFields={value?.matchingFields} />,
+      renderTooltip: (value) => renderMatchingFields(value?.matchingFields),
     },
     resourceTypeId: {
       columnType: ColumnType.DATA,

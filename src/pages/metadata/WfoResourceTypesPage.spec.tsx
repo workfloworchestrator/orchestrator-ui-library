@@ -107,7 +107,7 @@ jest.mock('@/theme', () => ({
 
 jest.mock('@/components/WfoMetadata/WfoMetadataDescriptionField', () => ({ WfoMetadataDescriptionField: () => null }));
 jest.mock('@/components/WfoSubscription/WfoConfidenceScore', () => ({ WfoConfidenceScore: () => null }));
-jest.mock('@/components/WfoSubscription/WfoMatchingFields', () => ({ WfoMatchingFields: () => null }));
+jest.mock('@/components/WfoSubscription/WfoMatchingFields', () => ({ renderMatchingFields: () => null }));
 
 jest.mock('@/components/WfoBadges/WfoProductBlockBadge/WfoProductBlockBadge', () => ({
   WfoProductBlockBadge: ({ children }: { children?: React.ReactNode }) => <span>{children}</span>,

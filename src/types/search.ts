@@ -49,7 +49,7 @@ export type MatchingFieldRetriever = 'fuzzy' | 'semantic' | 'hybrid' | 'structur
 export interface MatchingField {
   text: string;
   path: string;
-  highlightIndices: [number, number][];
+  highlightIndices: [number, number][] | null;
   /** Empty with orchestrator-core before 5.7.0, which did not report it. */
   retriever?: MatchingFieldRetriever | null;
 }

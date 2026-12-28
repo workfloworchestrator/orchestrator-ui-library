@@ -34,7 +34,7 @@ import {
   useStructuredSearchState,
 } from '@/components';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
-import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
+import { renderMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import { WfoRowDetails, useTableCsvExport } from '@/components/WfoTable/WfoStructuredSearchTable';
 import {
   buildRowDetailsSearchPayload,
@@ -178,7 +178,7 @@ export const WfoSubscriptionsListPage = ({
           fullyConfident={committedFilterString !== '' && committedQueryString === ''}
         />
       ),
-      renderTooltip: (value) => <WfoMatchingFields matchingFields={value?.matchingFields} />,
+      renderTooltip: (value) => renderMatchingFields(value?.matchingFields),
     },
     description: {
       columnType: ColumnType.DATA,
