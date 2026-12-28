@@ -3,6 +3,7 @@ import {
   CacheTagType,
   EntityKind,
   Filter,
+  MatchingField,
   PaginatedSearchResults,
   PathAutocompleteResponse,
   RetrieverType,
@@ -44,7 +45,7 @@ const ENDPOINT_PATHS: Record<EntityKind, string> = {
 
 const getEndpointPath = (entityType: EntityKind): string => ENDPOINT_PATHS[entityType] || ENDPOINT_PATHS.SUBSCRIPTION;
 
-type RestMatchingField = { text: string; path: string; highlight_indices: [number, number][] };
+type RestMatchingField = Omit<MatchingField, 'highlightIndices'> & { highlight_indices: [number, number][] };
 type RestSearchResult = Omit<SearchResult, 'matchingFields'> & { matching_fields?: RestMatchingField[] | null };
 type RestPaginatedSearchResults = Omit<PaginatedSearchResults, 'data'> & { data: RestSearchResult[] };
 

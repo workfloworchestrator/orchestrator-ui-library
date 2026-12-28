@@ -31,7 +31,7 @@ const columnConfig: WfoTableColumnConfig<Item> = {
   },
 };
 
-// Mimics WfoExpandingSearchRow: a <tr> that hides itself
+// An expanded row is a <tr> that hides itself
 const hideStyle = css({ display: 'none' });
 const DetailRow = ({ text }: { text: string }) => (
   <tr css={hideStyle}>

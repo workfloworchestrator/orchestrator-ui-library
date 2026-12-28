@@ -51,7 +51,7 @@ export const WfoStartButtonComboBox = ({
       return label;
     }
     return (
-      <WfoTooltip content={t('disabledInsufficientRights')}>
+      <WfoTooltip tooltipContent={t('disabledInsufficientRights')}>
         <WfoFlexGroup alignItems="center" gap={50} isResponsive={false}>
           <span aria-hidden="true">
             <WfoLockFilled />

@@ -43,10 +43,15 @@ export enum RetrieverType {
   Hybrid = 'hybrid',
 }
 
+/** What matched a field: a text retriever for a match on the search text, or structured for a match on a filter. */
+export type MatchingFieldRetriever = 'fuzzy' | 'semantic' | 'hybrid' | 'structured';
+
 export interface MatchingField {
   text: string;
   path: string;
   highlightIndices: [number, number][];
+  /** Empty with orchestrator-core before 5.7.0, which did not report it. */
+  retriever?: MatchingFieldRetriever | null;
 }
 
 export interface SearchResult {

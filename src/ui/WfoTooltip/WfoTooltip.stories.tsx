@@ -11,16 +11,21 @@ import { WfoTooltip } from './WfoTooltip';
 const meta: Meta<typeof WfoTooltip> = {
   title: 'Design system/Tooltip',
   component: WfoTooltip,
-  args: { content: 'Action disabled due to insufficient rights', side: 'top', delay: 250 },
+  args: {
+    tooltipContent: 'Action disabled due to insufficient rights',
+    side: 'bottom',
+    delay: 250,
+  },
   argTypes: {
     side: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] },
     children: { control: false },
+    className: { control: false },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'Short extra text on hover and keyboard focus. Screen readers do not read it and touch screens do not show it, so never put text that people need only in a tooltip. Built on Base UI Tooltip.',
+          'Extra text on hover and keyboard focus, also for the values in table cells. The children are wrapped in a full width block and the tooltip is at most 600px wide. Screen readers do not read it and touch screens do not show it, so never put text that people need only in a tooltip. Built on Base UI Tooltip.',
       },
     },
   },

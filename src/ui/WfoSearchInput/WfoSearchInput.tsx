@@ -47,7 +47,7 @@ const WfoSearchInputClear = ({ label, render, onClick }: WfoSearchInputClearProp
       // Keeps the focus in the field.
       onMouseDown: (event: MouseEvent) => event.preventDefault(),
       onClick,
-      children: <WfoXCircleFill color="currentColor" />,
+      children: <WfoXCircleFill width={24} height={24} color="currentColor" />,
     },
   });
 

@@ -21,6 +21,7 @@ export const resourceTypeListSearchQuery = `query ResourceTypeListSearch(
                     text
                     path
                     highlightIndices
+                    retriever
                 }
                 node {
                     resourceTypeId

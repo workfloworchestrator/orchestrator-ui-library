@@ -41,6 +41,7 @@ export const getProductListSearchQuery = (
                     text
                     path
                     highlightIndices
+                    retriever
                 }
                 node {
                     ${getProductNodeSelection(fields, includeProductBlocks, includeFixedInputs)}

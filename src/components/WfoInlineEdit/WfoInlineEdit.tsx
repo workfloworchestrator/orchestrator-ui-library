@@ -3,7 +3,7 @@ import type { ChangeEvent, FC } from 'react';
 
 import { EuiInlineEditText } from '@elastic/eui';
 
-import { WfoToolTip } from '@/components';
+import { WfoTooltip } from '@/ui';
 import { INVISIBLE_CHARACTER } from '@/utils';
 
 interface WfoInlineEditProps {
@@ -46,7 +46,7 @@ export const WfoInlineEdit: FC<WfoInlineEditProps> = ({ value, onlyShowOnHover =
         },
       }}
     >
-      <WfoToolTip
+      <WfoTooltip
         css={{
           visibility: isTooltipVisible && note !== INVISIBLE_CHARACTER ? 'visible' : 'hidden',
         }}
@@ -113,7 +113,7 @@ export const WfoInlineEdit: FC<WfoInlineEditProps> = ({ value, onlyShowOnHover =
             }}
           />
         </span>
-      </WfoToolTip>
+      </WfoTooltip>
     </div>
   );
 };

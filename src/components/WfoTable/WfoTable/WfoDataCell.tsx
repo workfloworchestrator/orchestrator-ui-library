@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 
-import { WfoToolTip } from '@/components';
+import { WfoTooltip } from '@/ui';
 
 interface WfoDataCellProps {
   customTooltip: ReactNode;
@@ -11,7 +11,7 @@ export const WfoDataCell: FC<WfoDataCellProps> = ({ customTooltip, children }) =
   const tooltipContent = customTooltip || (typeof children === 'string' ? children : null);
 
   if (tooltipContent) {
-    return <WfoToolTip tooltipContent={tooltipContent}>{children}</WfoToolTip>;
+    return <WfoTooltip tooltipContent={tooltipContent}>{children}</WfoTooltip>;
   }
   return <>{children}</>;
 };

@@ -17,6 +17,8 @@
     "insyncFalse": "out-of-sync",
     "insyncTrue": "in-sync",
     "loading": "Loading",
+    "matchedByFilter": "Filter",
+    "matchedBySearch": "Search",
     "newSubscription": "New subscription",
     "newSubscriptionOtherGroup": "Other",
     "newTask": "New task",

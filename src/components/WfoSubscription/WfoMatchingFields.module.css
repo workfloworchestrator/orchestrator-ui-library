@@ -1,0 +1,9 @@
+/* A little room between the matches, so a value that wraps does not run into the next match. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wfo-space-50);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
