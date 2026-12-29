@@ -5,13 +5,12 @@ import type { ValueEditorProps } from 'react-querybuilder';
 import moment from 'moment';
 import { useTranslations } from 'next-intl';
 
-import { EuiButtonGroup, EuiDatePicker, EuiFieldNumber, EuiFieldText } from '@elastic/eui';
+import { EuiDatePicker, EuiFieldNumber, EuiFieldText } from '@elastic/eui';
 
 import { WfoRangeEditor } from '@/components/WfoTable/WfoStructuredSearchTable/WfoRangeEditor';
-import { getWfoStructuredSearchTableStyles } from '@/components/WfoTable/WfoStructuredSearchTable/styles';
-import { useWithOrchestratorTheme } from '@/hooks';
 import { QueryOperator } from '@/types';
 import type { WfoQueryBuilderContext } from '@/types';
+import { WfoToggleGroup, WfoToggleGroupItem } from '@/ui';
 
 export interface EditorInputFieldProps<T = string> {
   handleOnChange: ValueEditorProps['handleOnChange'];
@@ -50,32 +49,19 @@ const BooleanEditor = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const { buttonGroupStyles } = useWithOrchestratorTheme(getWfoStructuredSearchTableStyles);
-  const options = [
-    {
-      id: 'true',
-      label: 'True',
-    },
-    {
-      id: 'false',
-      label: 'False',
-    },
-  ];
-
   return (
-    <EuiButtonGroup
-      css={buttonGroupStyles}
-      legend="Combinator"
-      type="single"
-      options={options}
-      idSelected={value}
-      onChange={(id) => {
-        setValue(id);
-        handleOnChange(id);
+    <WfoToggleGroup
+      aria-label="Value"
+      disallowEmptySelection
+      value={[value]}
+      onValueChange={([selectedValue]) => {
+        setValue(selectedValue);
+        handleOnChange(selectedValue);
       }}
-      buttonSize="m"
-      color="primary"
-    />
+    >
+      <WfoToggleGroupItem value="true">True</WfoToggleGroupItem>
+      <WfoToggleGroupItem value="false">False</WfoToggleGroupItem>
+    </WfoToggleGroup>
   );
 };
 

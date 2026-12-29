@@ -2,6 +2,8 @@ import React from 'react';
 
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
+import { withColumn } from '@/storybook/decorators';
+
 import { WfoHeading } from './WfoHeading';
 
 const levels = [1, 2, 3, 4, 5, 6] as const;
@@ -24,14 +26,15 @@ export const Default: Story = {};
 
 /** Every level with its own look. */
 export const AllLevels: Story = {
+  decorators: [withColumn],
   render: () => (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <>
       {levels.map((level) => (
         <WfoHeading key={level} level={level}>
           Heading level {level}
         </WfoHeading>
       ))}
-    </div>
+    </>
   ),
 };
 

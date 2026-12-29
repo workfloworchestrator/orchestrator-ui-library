@@ -15,42 +15,6 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
     padding: theme.base * 0.75,
   });
 
-  const buttonGroupStyles = css({
-    alignSelf: 'center',
-    backgroundColor: 'transparent',
-    height: theme.base * 2,
-    '.euiButtonGroup__buttons': {
-      backgroundColor: 'transparent',
-      height: theme.base * 2,
-      minHeight: theme.base * 2,
-      // EUI 122 adds an inset padding, gap and border frame around the buttons
-      padding: 0,
-      gap: 0,
-      borderRadius: theme.base,
-      '&::after': {
-        display: 'none',
-      },
-    },
-    'button.euiButtonGroupButton': {
-      height: theme.base * 2,
-      minHeight: theme.base * 2,
-      blockSize: theme.base * 2,
-      borderRadius: 0,
-      transition: 'none',
-    },
-    'button.euiButtonGroupButton:not(.euiButtonGroupButton-isSelected)': {
-      backgroundColor: theme.colors.backgroundBasePlain,
-    },
-    'button.euiButtonGroupButton:first-of-type': {
-      borderTopLeftRadius: theme.base,
-      borderBottomLeftRadius: theme.base,
-    },
-    'button.euiButtonGroupButton:last-of-type': {
-      borderTopRightRadius: theme.base,
-      borderBottomRightRadius: theme.base,
-    },
-  });
-
   const ruleContainerStyles = css({
     '& > .rule': {
       display: 'flex',
@@ -186,7 +150,6 @@ export const getWfoStructuredSearchTableStyles = ({ theme, isDarkModeActive }: W
   return {
     toggleButtonStyles,
     queryBuilderContainerStyles,
-    buttonGroupStyles,
     ruleContainerStyles,
     ruleGroupContainerBlueStyles,
     ruleGroupContainerWhiteStyles,
