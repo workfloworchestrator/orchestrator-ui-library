@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
+import { withColumn } from '@/storybook/decorators';
+
 import { WfoToggleGroup, WfoToggleGroupItem } from './WfoToggleGroup';
 
 const meta: Meta<typeof WfoToggleGroup> = {
@@ -45,15 +47,15 @@ const ControlledToggleGroup = () => {
   const [viewValue, setViewValue] = useState<string[]>(['grid']);
 
   return (
-    <div style={{ display: 'grid', gap: 8 }}>
+    <>
       <WfoToggleGroup aria-label="View" value={viewValue} onValueChange={setViewValue}>
         <WfoToggleGroupItem value="list">List</WfoToggleGroupItem>
         <WfoToggleGroupItem value="grid">Grid</WfoToggleGroupItem>
       </WfoToggleGroup>
       <span>Pressed: {viewValue.join(', ') || 'none'}</span>
-    </div>
+    </>
   );
 };
 
 /** The value lives in React state through `value` and `onValueChange`. */
-export const Controlled: Story = { render: () => <ControlledToggleGroup /> };
+export const Controlled: Story = { decorators: [withColumn], render: () => <ControlledToggleGroup /> };

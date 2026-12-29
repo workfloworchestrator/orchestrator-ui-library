@@ -12,6 +12,13 @@ export const withRow: Decorator = (Story) => (
   </div>
 );
 
+/** Puts the parts of a story below each other. Each part keeps its own width. */
+export const withColumn: Decorator = (Story) => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16 }}>
+    <Story />
+  </div>
+);
+
 /** Gives the story the width of a card or a sidebar. */
 export const withMaxWidth =
   (maxWidth: number): Decorator =>
