@@ -5,7 +5,7 @@ import { useBulkProcessActionMutation } from '@/rtk/endpoints/processDetail';
 import { getErrorDetail } from '@/rtk/utils';
 import { ProcessBulkAction, ToastTypes } from '@/types';
 
-import type { ProcessListItem } from './WfoProcessesList';
+import type { ProcessListRow } from './utils';
 
 export type WfoBulkProcessAction = 'retry' | 'abort' | 'delete' | 'note';
 
@@ -27,7 +27,7 @@ export const useBulkProcessAction = ({ action, translationNamespace, onActionDon
   const { showToastMessage } = useShowToastMessage();
   const [bulkProcessAction, { isLoading }] = useBulkProcessActionMutation();
 
-  const runBulkProcessAction = async (processes: ProcessListItem[], note?: string | null): Promise<boolean> => {
+  const runBulkProcessAction = async (processes: ProcessListRow[], note?: string | null): Promise<boolean> => {
     try {
       const { count, results } = await bulkProcessAction({
         action: processBulkActions[action],

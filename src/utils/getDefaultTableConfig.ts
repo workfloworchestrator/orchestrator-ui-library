@@ -1,8 +1,12 @@
 import {
   ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+  ACTIVE_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY,
+  ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY,
+  COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   COMPLETED_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY,
+  COMPLETED_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY,
   DEFAULT_PAGE_SIZE,
   METADATA_PRODUCT_BLOCKS_TABLE_LOCAL_STORAGE_KEY,
   METADATA_PRODUCT_TABLE_LOCAL_STORAGE_KEY,
@@ -13,7 +17,7 @@ import {
   SUBSCRIPTIONS_TABLE_LOCAL_STORAGE_KEY,
 } from '@/components';
 import type { StoredTableConfig } from '@/components';
-import { ProcessListItem } from '@/components';
+import { ProcessListItem, ProcessStructuredSearchListItem } from '@/components';
 import { SubscriptionSearchListItem } from '@/components/WfoSubscriptionsList';
 import {
   ProductBlockDefinition,
@@ -66,8 +70,8 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
     }
     case ACTIVE_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY: {
       const activeProcessColumns: (keyof ProcessListItem)[] = [
-        'product.name',
-        'customer.fullname',
+        'productName',
+        'customer',
         'assignee',
         'processId',
         'startedAt',
@@ -77,8 +81,8 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
     case COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY: {
       const completedProcessColumns: (keyof ProcessListItem)[] = [
         'lastStep',
-        'product.name',
-        'customer.fullname',
+        'productName',
+        'customer',
         'assignee',
         'processId',
         'startedAt',
@@ -89,14 +93,55 @@ export const getDefaultTableConfig = <T>(storageKey: string) => {
       const activeTasksColumns: (keyof ProcessListItem)[] = [
         'assignee',
         'workflowTarget',
-        'product.name',
-        'customer.fullname',
+        'productName',
+        'customer',
         'processId',
       ];
       return getTableConfig<T>(activeTasksColumns as (keyof T)[]);
     }
     case COMPLETED_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY: {
       const completedTasksColumns: (keyof ProcessListItem)[] = [
+        'assignee',
+        'workflowTarget',
+        'productName',
+        'customer',
+        'processId',
+      ];
+      return getTableConfig<T>(completedTasksColumns as (keyof T)[]);
+    }
+    case ACTIVE_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY: {
+      const activeProcessColumns: (keyof ProcessStructuredSearchListItem)[] = [
+        'product.name',
+        'customer.fullname',
+        'assignee',
+        'processId',
+        'startedAt',
+      ];
+      return getTableConfig<T>(activeProcessColumns as (keyof T)[]);
+    }
+    case COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY: {
+      const completedProcessColumns: (keyof ProcessStructuredSearchListItem)[] = [
+        'lastStep',
+        'product.name',
+        'customer.fullname',
+        'assignee',
+        'processId',
+        'startedAt',
+      ];
+      return getTableConfig<T>(completedProcessColumns as (keyof T)[]);
+    }
+    case ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY: {
+      const activeTasksColumns: (keyof ProcessStructuredSearchListItem)[] = [
+        'assignee',
+        'workflowTarget',
+        'product.name',
+        'customer.fullname',
+        'processId',
+      ];
+      return getTableConfig<T>(activeTasksColumns as (keyof T)[]);
+    }
+    case COMPLETED_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY: {
+      const completedTasksColumns: (keyof ProcessStructuredSearchListItem)[] = [
         'assignee',
         'workflowTarget',
         'product.name',

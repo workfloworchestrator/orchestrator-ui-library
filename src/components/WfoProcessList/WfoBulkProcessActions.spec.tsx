@@ -7,7 +7,7 @@ import { ProcessStatus } from '@/types';
 
 import type { WfoBulkProcessActionButtonProps } from './WfoBulkProcessActionButton';
 import { WfoBulkProcessActions } from './WfoBulkProcessActions';
-import type { ProcessListItem } from './WfoProcessesList';
+import type { ProcessListRow } from './utils';
 
 jest.mock('./WfoBulkProcessActionButton', () => ({
   WfoBulkProcessActionButton: ({ translationNamespace, action }: WfoBulkProcessActionButtonProps) => (
@@ -21,7 +21,7 @@ jest.mock('./WfoBulkProcessNoteButton', () => ({
   ),
 }));
 
-const failedWorkflow = { processId: 'failed-workflow', lastStatus: ProcessStatus.FAILED } as ProcessListItem;
+const failedWorkflow = { processId: 'failed-workflow', lastStatus: ProcessStatus.FAILED } as ProcessListRow;
 
 describe('WfoBulkProcessActions', () => {
   it('renders the buttons of the actions in their order with the translation namespace', () => {

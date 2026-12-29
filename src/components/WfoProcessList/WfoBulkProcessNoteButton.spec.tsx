@@ -6,7 +6,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ProcessStatus, ToastTypes } from '@/types';
 
 import { WfoBulkProcessNoteButton } from './WfoBulkProcessNoteButton';
-import type { ProcessListItem } from './WfoProcessesList';
+import type { ProcessListRow } from './utils';
 
 const mockShowToastMessage = jest.fn();
 const mockBulkProcessAction = jest.fn();
@@ -25,14 +25,14 @@ jest.mock('next-intl', () => ({
 }));
 
 const getTask = (processId: string, lastStatus: ProcessStatus) =>
-  ({ processId, lastStatus, isTask: true }) as ProcessListItem;
+  ({ processId, lastStatus, isTask: true }) as ProcessListRow;
 
 const selectedTasks = [
   getTask('running-task', ProcessStatus.RUNNING),
   getTask('completed-task', ProcessStatus.COMPLETED),
 ];
 
-const renderButton = (selectedProcesses: ProcessListItem[]) => {
+const renderButton = (selectedProcesses: ProcessListRow[]) => {
   const onActionDone = jest.fn();
   render(
     <WfoBulkProcessNoteButton

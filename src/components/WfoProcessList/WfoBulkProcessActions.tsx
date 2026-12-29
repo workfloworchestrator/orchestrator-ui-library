@@ -2,15 +2,15 @@ import React from 'react';
 
 import { WfoBulkProcessActionButton } from './WfoBulkProcessActionButton';
 import { WfoBulkProcessNoteButton } from './WfoBulkProcessNoteButton';
-import type { ProcessListItem } from './WfoProcessesList';
 import type { WfoBulkProcessAction } from './useBulkProcessAction';
+import type { ProcessListRow } from './utils';
 
 export type { WfoBulkProcessAction } from './useBulkProcessAction';
 
 export type WfoBulkProcessActionsProps = {
   actions: WfoBulkProcessAction[];
   translationNamespace: string;
-  selectedProcesses: ProcessListItem[];
+  selectedProcesses: ProcessListRow[];
   onActionDone: () => void;
 };
 

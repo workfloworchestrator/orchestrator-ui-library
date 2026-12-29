@@ -4,16 +4,17 @@ import { useTranslations } from 'next-intl';
 
 import { EuiLoadingSpinner } from '@elastic/eui';
 
-import { ProcessListItem, WfoInformationModal } from '@/components';
+import { WfoInformationModal } from '@/components';
 import WfoDiff, { getSubscriptionDiffTexts } from '@/components/WfoDiff/WfoDiff';
 import { useWithOrchestratorTheme } from '@/hooks';
 import { useGetRawProcessDetailQuery } from '@/rtk/endpoints/processDetail';
 import { WorkflowTarget } from '@/types';
 
 import { getWfoProcessListDeltaStyles } from './styles';
+import type { ProcessListRow } from './utils';
 
 // Only modify workflows change a subscription, so only they have a delta
-export const hasProcessDelta = ({ workflowTarget }: ProcessListItem) => workflowTarget === WorkflowTarget.MODIFY;
+export const hasProcessDelta = ({ workflowTarget }: ProcessListRow) => workflowTarget === WorkflowTarget.MODIFY;
 
 type WfoProcessListDeltaModalProps = {
   processId: string;

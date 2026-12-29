@@ -7,6 +7,14 @@ export const COMPLETED_PROCESSES_LIST_TABLE_LOCAL_STORAGE_KEY = 'completedProces
 export const ACTIVE_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY = 'activeTasksListTable';
 export const COMPLETED_TASKS_LIST_TABLE_LOCAL_STORAGE_KEY = 'completedTasksListTable';
 
+export const ACTIVE_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY =
+  'activeProcessesStructuredSearchListTable';
+export const COMPLETED_PROCESSES_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY =
+  'completedProcessesStructuredSearchListTable';
+
+export const ACTIVE_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY = 'activeTasksStructuredSearchListTable';
+export const COMPLETED_TASKS_STRUCTURED_SEARCH_LIST_TABLE_LOCAL_STORAGE_KEY = 'completedTasksStructuredSearchListTable';
+
 export const METADATA_RESOURCE_TYPES_TABLE_LOCAL_STORAGE_KEY = 'metadataResourceTypesTable';
 export const METADATA_PRODUCT_BLOCKS_TABLE_LOCAL_STORAGE_KEY = 'metadataProductBlocksTable';
 export const METADATA_PRODUCT_TABLE_LOCAL_STORAGE_KEY = 'metadataProductTable';

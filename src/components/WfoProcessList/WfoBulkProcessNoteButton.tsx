@@ -7,14 +7,14 @@ import { EuiButton, EuiFormRow, EuiTextArea } from '@elastic/eui';
 import { WfoSubmitModal } from '@/components/WfoSettingsModal/WfoSubmitModal';
 import { WfoPencilAlt } from '@/icons';
 
-import type { ProcessListItem } from './WfoProcessesList';
 import { useBulkProcessAction } from './useBulkProcessAction';
+import type { ProcessListRow } from './utils';
 
 export const PROCESS_NOTE_MAX_LENGTH = 5000;
 
 export type WfoBulkProcessNoteButtonProps = {
   translationNamespace: string;
-  selectedProcesses: ProcessListItem[];
+  selectedProcesses: ProcessListRow[];
   onActionDone: () => void;
 };
 
