@@ -7,3 +7,8 @@
   padding: 0;
   list-style: none;
 }
+
+.noExactMatch {
+  font-style: italic;
+  opacity: 0.7;
+}
