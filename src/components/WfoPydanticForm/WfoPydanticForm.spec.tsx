@@ -11,6 +11,7 @@ import { WfoPydanticForm } from './WfoPydanticForm';
 // Same approach as WfoStepForm.spec.tsx: capture the provider through the config hook.
 let mockProvider: PydanticFormApiProvider;
 const mockShowToastMessage = jest.fn();
+const mockNotifyEngineNotRunning = jest.fn();
 const mockStartProcess = jest.fn();
 const mockReplace = jest.fn();
 
@@ -19,7 +20,10 @@ jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 jest.mock('next/router', () => ({ useRouter: () => ({ replace: mockReplace }) }));
 jest.mock('@/components', () => ({ PATH_TASKS: '/tasks', PATH_WORKFLOWS: '/workflows' }));
 jest.mock('@/components/WfoPydanticForm/Footer', () => ({ Footer: () => null }));
-jest.mock('@/hooks', () => ({ useShowToastMessage: () => ({ showToastMessage: mockShowToastMessage }) }));
+jest.mock('@/hooks', () => ({
+  useShowToastMessage: () => ({ showToastMessage: mockShowToastMessage }),
+  useEngineNotRunningToast: () => mockNotifyEngineNotRunning,
+}));
 jest.mock('@/hooks/useGetPydanticFormsConfig', () => ({
   useGetPydanticFormsConfig: (getProvider: () => PydanticFormApiProvider) => {
     mockProvider = getProvider();
@@ -114,5 +118,20 @@ describe('WfoPydanticForm on a denied start', () => {
   it('resolves empty without a toast for other errors', async () => {
     await expect(start({ status: 500, data: {} })).resolves.toEqual({});
     expect(mockShowToastMessage).not.toHaveBeenCalled();
+  });
+});
+
+describe('WfoPydanticForm when the engine is not running', () => {
+  it('shows the engine-not-running popup and keeps the form, unlike a 412', async () => {
+    await expect(
+      start({ status: 503, data: { detail: 'Engine is locked cannot accept changes on processes at this time' } }),
+    ).resolves.toEqual({
+      validation_errors: [
+        { loc: ['__root__'], type: 'engine_not_running', msg: 'notAllowedWhenEngineIsNotRunningMessage' },
+      ],
+    });
+
+    expect(mockNotifyEngineNotRunning).toHaveBeenCalled();
+    expect(mockReplace).not.toHaveBeenCalled();
   });
 });

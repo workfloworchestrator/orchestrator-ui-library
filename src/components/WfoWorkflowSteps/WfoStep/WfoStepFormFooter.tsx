@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { EuiButton, EuiHorizontalRule } from '@elastic/eui';
 
 import { RenderFormErrors } from '@/components/WfoPydanticForm/RenderFormErrors';
+import { useEngineStatusSubmitGuard } from '@/hooks';
 import { WfoPlayCircle } from '@/icons';
 
 interface StepFormFooterProps {
@@ -14,6 +15,7 @@ interface StepFormFooterProps {
 
 export const StepFormFooter = ({ isTask, isResumeAllowed }: StepFormFooterProps) => {
   const t = useTranslations('pydanticForms.userInputForm');
+  const { containerRef } = useEngineStatusSubmitGuard();
 
   const SubmitButton = () => {
     const submitButtonLabel = isTask ? t('resumeTask') : t('resumeWorkflow');
@@ -36,7 +38,7 @@ export const StepFormFooter = ({ isTask, isResumeAllowed }: StepFormFooterProps)
   };
 
   return (
-    <div data-testid="pydantic-step-form-footer">
+    <div ref={containerRef} data-testid="pydantic-step-form-footer">
       <RenderFormErrors />
       <EuiHorizontalRule />
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

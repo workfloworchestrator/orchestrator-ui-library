@@ -41,7 +41,12 @@ import { RenderFormErrors } from '@/components/WfoPydanticForm/RenderFormErrors'
 import { WfoBetaArrayField } from '@/components/WfoPydanticForm/fields';
 import { TUCKED_GUIDE_MIN_WIDTH, WfoTuckedGuide } from '@/components/WfoWorkflowUserGuide/WfoTuckedGuide';
 import { ConfirmationDialogContext } from '@/contexts';
-import { useGetOrchestratorConfig, useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
+import {
+  useEngineStatusSubmitGuard,
+  useGetOrchestratorConfig,
+  useOrchestratorTheme,
+  useWithOrchestratorTheme,
+} from '@/hooks';
 import { useGetDescriptionForWorkflowNameQuery, useGetSubscriptionDetailQuery } from '@/rtk';
 import type { WfoComputedTheme } from '@/theme';
 
@@ -319,6 +324,7 @@ const StepFooter = ({
 }: PydanticFormFooterProps & { isTask: boolean }) => {
   const t = useTranslations('pydanticForms.userInputForm');
   const { setNavigation, onCancel } = useContext(FormStepsContext);
+  const { containerRef } = useEngineStatusSubmitGuard();
 
   useEffect(() => {
     setNavigation(hasPrevious, hasNext, onPrevious);
@@ -331,7 +337,7 @@ const StepFooter = ({
     : t('startWorkflow'));
 
   return (
-    <div data-testid="pydantic-form-footer">
+    <div ref={containerRef} data-testid="pydantic-form-footer">
       <RenderFormErrors />
       <EuiHorizontalRule />
       <EuiFlexGroup justifyContent="spaceBetween" alignItems="center" responsive={false} wrap>

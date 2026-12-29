@@ -11,7 +11,7 @@ import type { PydanticFormFooterProps } from 'pydantic-forms';
 import { EuiButton, EuiFlexGroup, EuiHorizontalRule } from '@elastic/eui';
 
 import { ConfirmationDialogContext } from '@/contexts';
-import { useOrchestratorTheme } from '@/hooks';
+import { useEngineStatusSubmitGuard, useOrchestratorTheme } from '@/hooks';
 import { WfoPlayCircle } from '@/icons';
 import { WfoComputedTheme } from '@/theme';
 
@@ -29,6 +29,7 @@ export const Footer = ({ onCancel, onPrevious, hasNext, hasPrevious, isTask = fa
   const { theme } = useOrchestratorTheme();
   const t = useTranslations('pydanticForms.userInputForm');
   const { showConfirmDialog } = useContext(ConfirmationDialogContext);
+  const { containerRef } = useEngineStatusSubmitGuard();
 
   const handlePrevious = useCallback(() => {
     if (onCancel) {
@@ -161,7 +162,7 @@ export const Footer = ({ onCancel, onPrevious, hasNext, hasPrevious, isTask = fa
   };
 
   return (
-    <div data-testid="pydantic-form-footer">
+    <div ref={containerRef} data-testid="pydantic-form-footer">
       <RenderFormErrors />
       <EuiHorizontalRule />
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
