@@ -2,10 +2,11 @@ import React from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiButton, EuiHorizontalRule } from '@elastic/eui';
+import { EuiButton } from '@elastic/eui';
 
 import { RenderFormErrors } from '@/components/WfoPydanticForm/RenderFormErrors';
 import { WfoPlayCircle } from '@/icons';
+import { WfoSeparator } from '@/ui';
 
 interface StepFormFooterProps {
   isTask: boolean;
@@ -38,7 +39,7 @@ export const StepFormFooter = ({ isTask, isResumeAllowed }: StepFormFooterProps)
   return (
     <div data-testid="pydantic-step-form-footer">
       <RenderFormErrors />
-      <EuiHorizontalRule />
+      <WfoSeparator />
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <SubmitButton />
       </div>

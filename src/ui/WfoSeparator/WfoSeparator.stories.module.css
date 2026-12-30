@@ -1,0 +1,15 @@
+.example {
+  align-self: stretch;
+}
+
+.noSpace {
+  --wfo-separator-margin: 0;
+}
+
+.space100 {
+  --wfo-separator-margin: var(--wfo-space-100);
+}
+
+.space150 {
+  --wfo-separator-margin: var(--wfo-space-150);
+}

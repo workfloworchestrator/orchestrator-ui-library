@@ -2,20 +2,14 @@ import React, { FC } from 'react';
 
 import { useRouter } from 'next/router';
 
-import {
-  EuiButton,
-  EuiFlexItem,
-  EuiHorizontalRule,
-  EuiPanel,
-  EuiSkeletonText,
-  EuiSpacer,
-  useEuiScrollBar,
-} from '@elastic/eui';
+import { EuiButton, EuiFlexItem, EuiPanel, EuiSkeletonText, EuiSpacer, useEuiScrollBar } from '@elastic/eui';
 
 import { useWithOrchestratorTheme } from '@/hooks';
+import { WfoSeparator } from '@/ui';
 import { warnDeprecated } from '@/utils/warnDeprecated';
 
 import type { SummaryCardButtonConfig, SummaryCardListItem } from '../../types';
+import styles from './WfoSummaryCardList.module.css';
 import { WfoSummaryCardListItem } from './WfoSummaryCardListItem';
 import { getWfoSummaryCardListStyles } from './styles';
 
@@ -44,7 +38,7 @@ export const WfoSummaryCardList: FC<WfoSummaryCardListProps> = ({ title, items, 
               {items?.map((item, index) => (
                 <div key={index}>
                   <WfoSummaryCardListItem title={item.title} value={item.value} url={item.url} />
-                  {index === items.length - 1 ? null : <EuiHorizontalRule margin="none" />}
+                  {index === items.length - 1 ? null : <WfoSeparator className={styles.separator} />}
                 </div>
               ))}
             </div>

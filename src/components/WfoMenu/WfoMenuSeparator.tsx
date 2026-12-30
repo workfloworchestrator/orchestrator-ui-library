@@ -1,5 +1,7 @@
 import React, { FC } from 'react';
 
-import { EuiHorizontalRule } from '@elastic/eui';
+import { WfoSeparator } from '@/ui';
 
-export const WfoMenuSeparator: FC = () => <EuiHorizontalRule margin="none" />;
+import styles from './WfoMenuSeparator.module.css';
+
+export const WfoMenuSeparator: FC = () => <WfoSeparator className={styles.separator} />;

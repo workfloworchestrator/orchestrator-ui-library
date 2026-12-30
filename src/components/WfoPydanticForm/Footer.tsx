@@ -8,12 +8,13 @@ import React, { useCallback, useContext, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PydanticFormFooterProps } from 'pydantic-forms';
 
-import { EuiButton, EuiFlexGroup, EuiHorizontalRule } from '@elastic/eui';
+import { EuiButton, EuiFlexGroup } from '@elastic/eui';
 
 import { ConfirmationDialogContext } from '@/contexts';
 import { useOrchestratorTheme } from '@/hooks';
 import { WfoPlayCircle } from '@/icons';
 import { WfoComputedTheme } from '@/theme';
+import { WfoSeparator } from '@/ui';
 
 import { RenderFormErrors } from './RenderFormErrors';
 
@@ -163,7 +164,7 @@ export const Footer = ({ onCancel, onPrevious, hasNext, hasPrevious, isTask = fa
   return (
     <div data-testid="pydantic-form-footer">
       <RenderFormErrors />
-      <EuiHorizontalRule />
+      <WfoSeparator />
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <div>{(hasPrevious && <PreviousCancelButtonGroup />) || <CancelButton />}</div>
 

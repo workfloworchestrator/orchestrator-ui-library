@@ -2,13 +2,8 @@ import React from 'react';
 
 import type { PydanticFormElement } from 'pydantic-forms';
 
-import { EuiHorizontalRule } from '@elastic/eui';
+import { WfoSeparator } from '@/ui';
 
-import { useOrchestratorTheme } from '@/hooks';
-
-export const WfoDivider: PydanticFormElement = ({ pydanticFormField }) => {
-  const { theme } = useOrchestratorTheme();
-  return (
-    <EuiHorizontalRule data-testid={pydanticFormField.id} style={{ marginTop: theme.base }} id={pydanticFormField.id} />
-  );
-};
+export const WfoDivider: PydanticFormElement = ({ pydanticFormField }) => (
+  <WfoSeparator data-testid={pydanticFormField.id} id={pydanticFormField.id} />
+);

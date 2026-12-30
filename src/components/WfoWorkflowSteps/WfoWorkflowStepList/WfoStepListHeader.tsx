@@ -9,7 +9,6 @@ import {
   EuiFlexGroup,
   EuiForm,
   EuiFormRow,
-  EuiHorizontalRule,
   EuiPopover,
   EuiRadioGroup,
   EuiSwitch,
@@ -20,8 +19,10 @@ import {
 import { useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
 import { WfoCode, WfoEyeFill } from '@/icons';
 import { StepDetailLevel } from '@/types';
+import { WfoSeparator } from '@/ui';
 
 import { getWorkflowStepsStyles } from '../styles';
+import styles from './WfoStepListHeader.module.css';
 
 export type WfoStepListHeaderProps = {
   detailLevel: StepDetailLevel;
@@ -157,7 +158,7 @@ export const WfoStepListHeader: FC<WfoStepListHeaderProps> = ({
                       }}
                     />
                   </EuiFormRow>
-                  <EuiHorizontalRule margin="s" />
+                  <WfoSeparator className={styles.separator} />
                 </>
               )}
               <EuiFormRow>

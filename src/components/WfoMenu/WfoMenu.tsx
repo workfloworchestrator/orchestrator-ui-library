@@ -10,11 +10,11 @@ import { WfoDotsHorizontal } from '@/icons/WfoDotsHorizontal';
 import { WfoMenuContext, WfoMenuContextValue } from './WfoMenuContext';
 import { useWfoMenuModalHost } from './WfoMenuModalHost';
 
-// A menu shaped like the Base UI Menu, with EUI inside:
+// A menu shaped like the Base UI Menu. The separator is our own design system part; the other two have EUI inside:
 //   WfoMenu          -> Menu.Root + Menu.Trigger ("...") + Menu.Popup
 //   WfoMenuItem      -> Menu.Item
 //   WfoMenuSeparator -> Menu.Separator
-// Moving to Base UI only changes the inside of these three components.
+// Moving to Base UI only changes the inside of these components.
 
 export type WfoMenuProps = {
   children: ReactNode;

@@ -17,7 +17,6 @@ import {
   EuiFlexGroup,
   EuiFormErrorText,
   EuiFormLabel,
-  EuiHorizontalRule,
   EuiIcon,
   EuiLink,
   EuiPanel,
@@ -44,6 +43,7 @@ import { ConfirmationDialogContext } from '@/contexts';
 import { useGetOrchestratorConfig, useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
 import { useGetDescriptionForWorkflowNameQuery, useGetSubscriptionDetailQuery } from '@/rtk';
 import type { WfoComputedTheme } from '@/theme';
+import { WfoSeparator } from '@/ui';
 
 import { getInitialProcessPayload } from './WfoStartProcessPage';
 import { FORM_INPUT_MAX_WIDTH, getStartProcessPageBetaStyles } from './styles';
@@ -333,7 +333,7 @@ const StepFooter = ({
   return (
     <div data-testid="pydantic-form-footer">
       <RenderFormErrors />
-      <EuiHorizontalRule />
+      <WfoSeparator />
       <EuiFlexGroup justifyContent="spaceBetween" alignItems="center" responsive={false} wrap>
         <EuiButton
           fill
