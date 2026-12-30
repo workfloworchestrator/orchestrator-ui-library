@@ -26,6 +26,12 @@ const portSpeedMatch: MatchingField = {
   retriever: 'structured',
 };
 
+const noHighlightMatch: MatchingField = {
+  text: 'Node ledn005b-jnx-dev-rg5-1a',
+  path: 'subscription.vc.saps.0.port.node.title',
+  highlightIndices: [],
+};
+
 const renderMatchingFields = (matchingFields: MatchingField[] | null) =>
   render(
     <NextIntlClientProvider locale="en-GB" messages={messages}>
@@ -59,6 +65,57 @@ describe('WfoMatchingFields', () => {
     expect(getMatchingFieldTexts()).toEqual([
       'subscription.description: IRB SP ah001a-jnx-okt-rg26-0a',
       'subscription.port_speed: 400000',
+    ]);
+  });
+
+  it.each(['fuzzy', 'semantic', 'hybrid'] as const)(
+    'only says there is no exact match for a %s match that has nothing to highlight',
+    (retriever) => {
+      renderMatchingFields([{ ...noHighlightMatch, retriever }]);
+
+      expect(getMatchingFieldTexts()).toEqual(['Search: (No exact match)']);
+    },
+  );
+
+  it('shows one line when several search matches have nothing to highlight', () => {
+    renderMatchingFields([
+      { ...noHighlightMatch, retriever: 'semantic' },
+      { ...noHighlightMatch, path: 'subscription.note', retriever: 'semantic' },
+    ]);
+
+    expect(getMatchingFieldTexts()).toEqual(['Search: (No exact match)']);
+  });
+
+  it('leaves out a search match that has nothing to highlight next to one that has a highlight', () => {
+    renderMatchingFields([
+      { ...noHighlightMatch, retriever: 'semantic' },
+      { ...descriptionMatch, retriever: 'semantic' },
+    ]);
+
+    expect(getMatchingFieldTexts()).toEqual(['Search: subscription.description: IRB SP ah001a-jnx-okt-rg26-0a']);
+    expect(screen.queryByText('(No exact match)')).not.toBeInTheDocument();
+  });
+
+  it('shows the line for no exact match before the matches on a filter', () => {
+    renderMatchingFields([portSpeedMatch, { ...noHighlightMatch, retriever: 'fuzzy' }]);
+
+    expect(getMatchingFieldTexts()).toEqual(['Search: (No exact match)', 'Filter: subscription.port_speed: 400000']);
+  });
+
+  it('keeps a filter match that has nothing to highlight, which is still a match', () => {
+    renderMatchingFields([
+      { text: '14', path: 'subscription.port.native_vlan', highlightIndices: [], retriever: 'structured' },
+    ]);
+
+    expect(getMatchingFieldTexts()).toEqual(['Filter: subscription.port.native_vlan: 14']);
+  });
+
+  it('keeps a match that has nothing to highlight when the backend does not report the retriever', () => {
+    renderMatchingFields([noHighlightMatch, { ...noHighlightMatch, path: 'subscription.note', retriever: null }]);
+
+    expect(getMatchingFieldTexts()).toEqual([
+      'subscription.vc.saps.0.port.node.title: Node ledn005b-jnx-dev-rg5-1a',
+      'subscription.note: Node ledn005b-jnx-dev-rg5-1a',
     ]);
   });
 

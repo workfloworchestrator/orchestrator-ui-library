@@ -22,6 +22,7 @@
     "newSubscription": "New subscription",
     "newSubscriptionOtherGroup": "Other",
     "newTask": "New task",
+    "noExactMatch": "No exact match",
     "noFailedTasks": "No failed tasks!",
     "noItemsFound": "No items found",
     "noMatchingOptions": "<strong>{searchValue}</strong> doesn't match any options",

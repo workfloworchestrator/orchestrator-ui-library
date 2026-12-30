@@ -24,6 +24,17 @@ const getMatchSourceTranslationKey = (retriever: MatchingField['retriever']): st
 
 const getMatchingFieldKey = ({ path, text }: MatchingField) => `${path}:${text}`;
 
+const isSearchMatch = ({ retriever }: MatchingField) =>
+  retriever === 'fuzzy' || retriever === 'semantic' || retriever === 'hybrid';
+
+/**
+ * A text retriever can return a field that only resembles the search text, so nothing in it is highlighted and its path
+ * and value do not explain the match. A match on a filter can have nothing to highlight as well, for example with `!=`,
+ * and is still a match: its value is what the user asked for.
+ */
+const hasNoExactMatch = (matchingField: MatchingField) =>
+  isSearchMatch(matchingField) && !matchingField.highlightIndices?.length;
+
 type WfoMatchingFieldsProps = {
   matchingFields?: MatchingField[] | null;
 };
@@ -43,9 +54,21 @@ export const WfoMatchingFields: FC<WfoMatchingFieldsProps> = ({ matchingFields }
     );
   };
 
+  const renderNoExactMatchLine = (matchingField: MatchingField) => (
+    <li>
+      {renderMatchSourceLabel(matchingField.retriever)}
+      <span className={styles.noExactMatch}>({t('noExactMatch')})</span>
+    </li>
+  );
+
+  const noExactMatchField = matchingFields.find(hasNoExactMatch);
+  const exactMatchingFields = matchingFields.filter((matchingField) => !hasNoExactMatch(matchingField));
+  const hasHighlightedSearchMatch = exactMatchingFields.some(isSearchMatch);
+
   return (
     <ul className={styles.list}>
-      {matchingFields.map((matchingField) => (
+      {noExactMatchField && !hasHighlightedSearchMatch && renderNoExactMatchLine(noExactMatchField)}
+      {exactMatchingFields.map((matchingField) => (
         <li key={getMatchingFieldKey(matchingField)}>
           {renderMatchSourceLabel(matchingField.retriever)}
           {matchingField.path}:{' '}
