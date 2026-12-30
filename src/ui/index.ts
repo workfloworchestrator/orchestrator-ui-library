@@ -11,6 +11,7 @@ export * from './WfoList';
 export * from './WfoPanel';
 export * from './WfoPopover';
 export * from './WfoSearchInput';
+export * from './WfoSeparator';
 export * from './WfoInlineCombobox';
 export * from './WfoSkeleton';
 export * from './WfoSortableItem';

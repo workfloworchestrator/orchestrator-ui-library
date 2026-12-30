@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { EuiForm, EuiFormRow, EuiHorizontalRule, EuiSelect, EuiSpacer, EuiSwitch, useEuiScrollBar } from '@elastic/eui';
+import { EuiForm, EuiFormRow, EuiSelect, EuiSpacer, EuiSwitch, useEuiScrollBar } from '@elastic/eui';
 
 import { WfoSettingsModal } from '@/components';
 import { getWfoTableSettingsModalStyles } from '@/components/WfoTable/WfoTableSettingsModal/styles';
 import { useWithOrchestratorTheme } from '@/hooks';
+import { WfoSeparator } from '@/ui';
+
+import styles from './WfoTableSettingsModal.module.css';
 
 export type TableSettingsColumnConfig<T> = {
   field: keyof T;
@@ -88,7 +91,7 @@ export const TableSettingsModal = <T,>({
                   compressed
                 />
               </EuiFormRow>
-              <EuiHorizontalRule margin="xs" />
+              <WfoSeparator className={styles.separator} />
             </div>
           ))}
         </div>

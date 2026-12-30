@@ -1,0 +1,17 @@
+/* The line is a border, not a background, so it stays visible in forced colors mode. */
+.separator {
+  flex-shrink: 0;
+  border: 0 solid var(--wfo-color-border-default);
+}
+
+.separator[data-orientation='horizontal'] {
+  width: 100%;
+  margin-block: var(--wfo-separator-margin, var(--wfo-space-200));
+  border-block-start-width: var(--wfo-border-width-default);
+}
+
+.separator[data-orientation='vertical'] {
+  align-self: stretch;
+  margin-inline: var(--wfo-separator-margin, var(--wfo-space-200));
+  border-inline-start-width: var(--wfo-border-width-default);
+}

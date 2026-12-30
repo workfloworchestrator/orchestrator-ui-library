@@ -4,7 +4,7 @@ import { JSONSchema6 } from 'json-schema';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiFlexGroup, EuiFlexItem, EuiHorizontalRule, EuiPanel, EuiText } from '@elastic/eui';
+import { EuiFlexGroup, EuiFlexItem, EuiPanel, EuiText } from '@elastic/eui';
 
 import { WfoError, WfoPageWithUserGuide } from '@/components';
 import { WfoPydanticForm } from '@/components/WfoPydanticForm';
@@ -14,6 +14,7 @@ import { useOrchestratorTheme, useWithOrchestratorTheme } from '@/hooks';
 import { useGetDescriptionForWorkflowNameQuery, useGetTimeLineItemsQuery } from '@/rtk';
 import { useGetSubscriptionDetailQuery } from '@/rtk';
 import { ProcessDetail, ProcessStatus, StepStatus } from '@/types';
+import { WfoSeparator } from '@/ui';
 
 import { WfoProcessDetail } from './WfoProcessDetail';
 import { WfoStartProcessPageBeta } from './WfoStartProcessPageBeta';
@@ -153,7 +154,7 @@ const WfoStartProcessPageCurrent = ({ processName, isTask = false }: WfoStartPro
               <EuiText size="m">{t(isTask ? 'submitTaskFormLabel' : 'submitWorkflowFormLabel')}</EuiText>
             </EuiFlexItem>
           </EuiFlexGroup>
-          <EuiHorizontalRule />
+          <WfoSeparator />
           {(hasError && <WfoError />) || (
             <WfoPydanticForm processName={processName} startProcessPayload={startProcessPayload} isTask={isTask} />
           )}

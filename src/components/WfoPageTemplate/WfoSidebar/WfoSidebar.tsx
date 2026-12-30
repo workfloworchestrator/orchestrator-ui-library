@@ -3,7 +3,7 @@ import React, { FC, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import { EuiHorizontalRule, EuiSideNav, EuiSpacer, htmlIdGenerator } from '@elastic/eui';
+import { EuiSideNav, EuiSpacer, htmlIdGenerator } from '@elastic/eui';
 import { EuiSideNavItemType } from '@elastic/eui/src/components/side_nav/side_nav_types';
 
 import { WfoIsAllowedToRender, menuItemIsAllowed } from '@/components';
@@ -12,6 +12,7 @@ import { getMenuStyles } from '@/components/WfoPageTemplate/WfoSidebar/styles';
 import { WfoStartWorkflowButtonComboBox } from '@/components/WfoStartButton/WfoStartWorkflowComboBox';
 import { PolicyResource } from '@/configuration/policy-resources';
 import { usePolicy, useWithOrchestratorTheme } from '@/hooks';
+import { WfoSeparator } from '@/ui';
 
 import {
   PATH_METADATA,
@@ -28,6 +29,7 @@ import {
   PATH_WORKFLOWS,
 } from '../paths';
 import { WfoCopyright } from './WfoCopyright';
+import styles from './WfoSidebar.module.css';
 
 export const urlPolicyMap = new Map<string, PolicyResource>([
   [PATH_WORKFLOWS, PolicyResource.NAVIGATION_WORKFLOWS],
@@ -41,7 +43,7 @@ export const urlPolicyMap = new Map<string, PolicyResource>([
 export const createSideNavDivider = (): EuiSideNavItemType<object> => ({
   name: '',
   id: htmlIdGenerator('menuDivider')(),
-  renderItem: () => <EuiHorizontalRule margin="xs" />,
+  renderItem: () => <WfoSeparator className={styles.separator} />,
 });
 
 export type WfoSidebarProps = {

@@ -1,13 +1,15 @@
 import React, { FC, useState } from 'react';
 
-import { EuiHorizontalRule, EuiPopover, EuiText, useGeneratedHtmlId } from '@elastic/eui';
+import { EuiPopover, EuiText, useGeneratedHtmlId } from '@elastic/eui';
 
 import { WfoSortDirectionIcon } from '@/components';
 import { WfoPopoverContent } from '@/components/WfoTable/WfoTable/WfoTableHeaderCell/WfoPopoverContent';
 import { getUpdatedSortOrder } from '@/components/WfoTable/WfoTable/utils';
 import { useWithOrchestratorTheme } from '@/hooks';
 import { SortOrder } from '@/types';
+import { WfoSeparator } from '@/ui';
 
+import styles from './WfoTableHeaderCell.module.css';
 import { HEADER_CELL_SORT_BUTTON_CLASS, HEADER_CELL_TITLE_BUTTON_CLASS, getWfoBasicTableStyles } from './styles';
 
 export type WfoTableHeaderCellProps = {
@@ -74,7 +76,7 @@ export const WfoTableHeaderCell: FC<WfoTableHeaderCellProps> = ({
         anchorPosition="downLeft"
       >
         <WfoPopoverHeader />
-        <EuiHorizontalRule margin="none" />
+        <WfoSeparator className={styles.separator} />
         <WfoPopoverContent
           fieldName={fieldName}
           onSearch={onSearch}
