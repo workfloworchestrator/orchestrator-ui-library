@@ -69,23 +69,40 @@ describe('WfoMatchingFields', () => {
   });
 
   it.each(['fuzzy', 'semantic', 'hybrid'] as const)(
-    'says there is no exact match for a %s match that has nothing to highlight',
+    'only says there is no exact match for a %s match that has nothing to highlight',
     (retriever) => {
       renderMatchingFields([{ ...noHighlightMatch, retriever }]);
 
-      expect(getMatchingFieldTexts()).toEqual([
-        'Search: subscription.vc.saps.0.port.node.title: Node ledn005b-jnx-dev-rg5-1a (No exact match)',
-      ]);
+      expect(getMatchingFieldTexts()).toEqual(['Search: (No exact match)']);
     },
   );
 
-  it('does not say there is no exact match for a search match that has a highlight', () => {
-    renderMatchingFields([{ ...descriptionMatch, retriever: 'semantic' }]);
+  it('shows one line when several search matches have nothing to highlight', () => {
+    renderMatchingFields([
+      { ...noHighlightMatch, retriever: 'semantic' },
+      { ...noHighlightMatch, path: 'subscription.note', retriever: 'semantic' },
+    ]);
 
+    expect(getMatchingFieldTexts()).toEqual(['Search: (No exact match)']);
+  });
+
+  it('leaves out a search match that has nothing to highlight next to one that has a highlight', () => {
+    renderMatchingFields([
+      { ...noHighlightMatch, retriever: 'semantic' },
+      { ...descriptionMatch, retriever: 'semantic' },
+    ]);
+
+    expect(getMatchingFieldTexts()).toEqual(['Search: subscription.description: IRB SP ah001a-jnx-okt-rg26-0a']);
     expect(screen.queryByText('(No exact match)')).not.toBeInTheDocument();
   });
 
-  it('does not say there is no exact match for a filter match, which can have nothing to highlight', () => {
+  it('shows the line for no exact match before the matches on a filter', () => {
+    renderMatchingFields([portSpeedMatch, { ...noHighlightMatch, retriever: 'fuzzy' }]);
+
+    expect(getMatchingFieldTexts()).toEqual(['Search: (No exact match)', 'Filter: subscription.port_speed: 400000']);
+  });
+
+  it('keeps a filter match that has nothing to highlight, which is still a match', () => {
     renderMatchingFields([
       { text: '14', path: 'subscription.port.native_vlan', highlightIndices: [], retriever: 'structured' },
     ]);
@@ -93,7 +110,7 @@ describe('WfoMatchingFields', () => {
     expect(getMatchingFieldTexts()).toEqual(['Filter: subscription.port.native_vlan: 14']);
   });
 
-  it('does not say there is no exact match when the backend does not report the retriever', () => {
+  it('keeps a match that has nothing to highlight when the backend does not report the retriever', () => {
     renderMatchingFields([noHighlightMatch, { ...noHighlightMatch, path: 'subscription.note', retriever: null }]);
 
     expect(getMatchingFieldTexts()).toEqual([
