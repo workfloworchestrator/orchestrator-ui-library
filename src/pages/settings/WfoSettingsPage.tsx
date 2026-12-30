@@ -7,6 +7,7 @@ import { EuiCodeBlock, EuiFlexItem, EuiPanel, EuiSpacer, EuiTab, EuiText } from 
 import { css } from '@emotion/react';
 
 import { WfoEngineStatus, WfoFlushSettings, WfoModifySettings, WfoWorkerStatus } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { getStyles } from '@/components/WfoFilterTabs/styles';
 import { WfoAoStackStatus } from '@/components/WfoSettings/WfoAoStackStatus';
@@ -127,6 +128,7 @@ export const settingsTabs = [
 export const WfoSettingsPage = () => {
   const t = useTranslations('main');
   const tabTranslations = useTranslations('settings.tabs');
+  useWfoAgentPage({ page: 'settings' });
   const { tabStyle } = useWithOrchestratorTheme(getStyles);
 
   const [selectedTabId, setSelectedTabId] = useQueryParam(

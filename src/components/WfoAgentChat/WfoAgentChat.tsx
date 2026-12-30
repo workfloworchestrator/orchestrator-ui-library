@@ -1,16 +1,20 @@
 import React, { FC, useMemo } from 'react';
 
+import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 
-import type { WfoChatColors } from '@orchestrator-ui/orchestrator-agent-chat';
+import type { WfoChatAction, WfoChatColors, WfoChatProps } from '@orchestrator-ui/orchestrator-agent-chat';
 
 import { useGetOrchestratorConfig, useOrchestratorTheme, useWfoSession } from '@/hooks';
 import type { WfoComputedTheme } from '@/theme';
 
+import { useWfoAgentPageState } from './WfoAgentPageContext';
+
 // The popup keeps its thread in session storage and renders in a shadow root: client only.
-const WfoChat = dynamic(() => import('@orchestrator-ui/orchestrator-agent-chat').then((module) => module.WfoChat), {
-  ssr: false,
-});
+const WfoChat = dynamic<WfoChatProps>(
+  () => import('@orchestrator-ui/orchestrator-agent-chat').then((module) => module.WfoChat),
+  { ssr: false },
+);
 
 /**
  * The popup's colours from the theme, so that it wears the WFO UI's own, a deployment's overrides included.
@@ -39,12 +43,28 @@ export const getWfoChatColors = (theme: WfoComputedTheme, isDarkModeActive: bool
  * The WFO agent as a chat popup in the corner of every page, for a deployment that names its agent
  * (`orchestratorAgentUrl`). The person's access token goes along, so the agent acts as them, and the theme
  * goes along, so the popup looks like the page.
+ *
+ * Inside a `WfoAgentPageProvider` the page the person is looking at goes along with every message (`context`, see
+ * `useWfoAgentPage`), a button on the page can ask the agent about it (`ask`), and chips above the input ask about
+ * the page or the open start form (`actions`). With `orchestratorAgentPageContext: false` none of these is passed.
  */
 export const WfoAgentChat: FC = () => {
   const { orchestratorAgentUrl } = useGetOrchestratorConfig();
   const { session } = useWfoSession();
   const { theme, isDarkModeActive } = useOrchestratorTheme();
   const colors = useMemo(() => getWfoChatColors(theme, isDarkModeActive), [theme, isDarkModeActive]);
+  const t = useTranslations('agent');
+  const { isEnabled, page, context, ask } = useWfoAgentPageState();
+  const hasContext = context.length > 0;
+  const hasForm = hasContext && !!page?.form;
+
+  const actions = useMemo<WfoChatAction[] | undefined>(() => {
+    if (!hasContext) return undefined;
+    return [
+      { id: 'askAboutPage', label: t('askAboutPageChip'), text: t('askAboutPage') },
+      ...(hasForm ? [{ id: 'fillForm', label: t('fillFormChip'), text: t('fillForm') }] : []),
+    ];
+  }, [hasContext, hasForm, t]);
 
   if (!orchestratorAgentUrl) {
     return null;
@@ -56,6 +76,9 @@ export const WfoAgentChat: FC = () => {
       token={session?.accessToken}
       theme={isDarkModeActive ? 'dark' : 'light'}
       colors={colors}
+      context={isEnabled ? context : undefined}
+      ask={ask}
+      actions={actions}
     />
   );
 };

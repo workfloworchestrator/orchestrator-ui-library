@@ -17,6 +17,8 @@ import {
   WfoProductBlockBadge,
   WfoScheduledTasksBadges,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { WfoAgentVisible, buildWfoAgentListPage, isWfoAgentUuid } from '@/components/WfoAgentChat/pageContext';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
@@ -68,6 +70,18 @@ type ScheduledTaskListItem = ScheduledTaskDefinition & {
 };
 
 const SCHEDULE_ID_SEARCH_PATH = 'schedule.schedule_id';
+
+// Code-defined schedules lack a schedule UUID. Share their workflow UUID when available.
+const getVisibleSchedules = (schedules: Pick<ScheduledTaskListItem, 'id' | 'workflowId'>[]): WfoAgentVisible[] => {
+  const scheduleIds = schedules.filter(({ id }) => isWfoAgentUuid(id)).map(({ id }) => id);
+  const workflowIds = schedules
+    .filter(({ id, workflowId }) => !isWfoAgentUuid(id) && isWfoAgentUuid(workflowId))
+    .map(({ workflowId }) => workflowId);
+  return [
+    { kind: 'SCHEDULE', ids: scheduleIds },
+    ...(workflowIds.length > 0 ? [{ kind: 'WORKFLOW' as const, ids: [...new Set(workflowIds)] }] : []),
+  ];
+};
 
 const buildMatchAllRuleGroup = (): RuleGroupType => ({
   combinator: QueryCombinator.AND,
@@ -315,7 +329,7 @@ export const WfoSchedulesPage = () => {
     }),
     includeSubscription: !hiddenColumns.includes('subscriptionId'),
   };
-  const { data, error, isFetching } = useGetScheduledTasksSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching } = useGetScheduledTasksSearchQuery(searchPayload);
 
   const scheduledTaskListItems = data && !isSearchBlocked ? getItemsFromGraphqlResponse(data) : [];
 
@@ -338,6 +352,17 @@ export const WfoSchedulesPage = () => {
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible: currentData && !isSearchBlocked && !error ? getVisibleSchedules(scheduledTaskListItems) : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   const [getScheduledTasksSearchTrigger] = useLazyGetScheduledTasksSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<
@@ -423,6 +448,7 @@ export const WfoSchedulesPage = () => {
         hasNextPage={hasNextPage}
         onExportData={exportData}
         exportDataIsLoading={isExporting}
+        showAskAgent
       />
     </>
   );

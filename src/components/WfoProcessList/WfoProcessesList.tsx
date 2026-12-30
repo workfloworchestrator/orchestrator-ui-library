@@ -14,6 +14,8 @@ import {
   WfoProcessStatusBadge,
   WfoWorkflowTargetBadge,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { WfoAgentTab, buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
 import { WfoMatchingFields } from '@/components/WfoSubscription/WfoMatchingFields';
 import {
@@ -170,6 +172,11 @@ export type WfoProcessesListProps = {
     defaultTableColumns: WfoStructuredSearchTableColumnConfig<ProcessListItem>,
   ) => WfoStructuredSearchTableColumnConfig<ProcessListItem>;
   bulkEditConfiguration?: WfoStructuredSearchTableBulkEditConfiguration<ProcessListItem>;
+  /**
+   * The list is the page's main list: it tells the agent which processes are on screen and shows the "ask the agent"
+   * button. `activeTab` is the tab as the page resolved it.
+   */
+  agentPage?: { page: 'workflows' | 'tasks'; activeTab?: WfoAgentTab };
 };
 
 export const WfoProcessesList = ({
@@ -179,6 +186,7 @@ export const WfoProcessesList = ({
   localStorageKey,
   overrideDefaultTableColumns,
   bulkEditConfiguration,
+  agentPage,
 }: WfoProcessesListProps) => {
   const t = useTranslations('processes.index');
   const router = useRouter();
@@ -377,7 +385,7 @@ export const WfoProcessesList = ({
     includeSubscriptions: !hiddenColumns.includes('subscriptions'),
   };
 
-  const { data, error, isFetching } = useGetProcessListSearchQuery(searchPayload);
+  const { data, currentData, error, isFetching } = useGetProcessListSearchQuery(searchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -399,6 +407,21 @@ export const WfoProcessesList = ({
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    agentPage
+      && buildWfoAgentListPage({
+        ...agentPage,
+        visible:
+          currentData && !isSearchBlocked && !error ?
+            [{ kind: 'PROCESS', ids: processListItems.map(({ processId }) => processId) }]
+          : undefined,
+        filtered: !!(committedQueryString || committedFilterString),
+        pageIndex,
+        pageSize,
+        totalItems,
+      }),
+  );
 
   const [getProcessListSearchTrigger] = useLazyGetProcessListSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<ProcessListItem, ProcessListSearchPayload, ProcessSearchNode>({
@@ -470,6 +493,7 @@ export const WfoProcessesList = ({
       exportDataIsLoading={isExporting}
       bulkEditConfiguration={bulkEditConfiguration}
       renderRowActions={(processListItem) => <WfoProcessListRowActions processListItem={processListItem} />}
+      showAskAgent={!!agentPage}
     />
   );
 };

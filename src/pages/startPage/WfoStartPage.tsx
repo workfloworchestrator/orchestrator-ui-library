@@ -13,6 +13,7 @@ import {
   WfoProductsSummaryCard,
   WfoSummaryCards,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { PolicyResource } from '@/configuration';
 import { usePolicy, useWfoSession } from '@/hooks';
@@ -22,6 +23,7 @@ import { useStartPageSummaryCardConfigurationOverride } from './useStartPageSumm
 
 export const WfoStartPage = () => {
   const t = useTranslations('main');
+  useWfoAgentPage({ page: 'start' });
 
   const { overrideSummaryCards } = useStartPageSummaryCardConfigurationOverride();
 

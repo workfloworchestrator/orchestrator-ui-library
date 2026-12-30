@@ -34,6 +34,7 @@ import {
 import { css } from '@emotion/react';
 
 import { PATH_TASKS, PATH_WORKFLOWS, WfoTitleWithWebsocketBadge } from '@/components';
+import { WfoAskAgentButton } from '@/components/WfoAgentChat/WfoAskAgentButton';
 import { WfoContentHeader } from '@/components/WfoContentHeader/WfoContentHeader';
 import { WfoInfoItem, WfoProcessInfoLine, WfoProcessInfoLineItem } from '@/components/WfoProcessInfoLine';
 import { BetaLayoutContext, BetaPageFieldsContext, WfoPydanticForm } from '@/components/WfoPydanticForm';
@@ -47,6 +48,7 @@ import type { WfoComputedTheme } from '@/theme';
 
 import { getInitialProcessPayload } from './WfoStartProcessPage';
 import { FORM_INPUT_MAX_WIDTH, getStartProcessPageBetaStyles } from './styles';
+import { useWfoAgentStartForm } from './useWfoAgentStartForm';
 
 /*
  * New start-workflow layout (opt-in with the layout toggle, next to the current page):
@@ -598,6 +600,19 @@ export const WfoStartProcessPageBeta = ({ processName, isTask = false }: WfoStar
     workflowName: processName,
   });
   const workflowTitle = workflowMetadata?.description || (isErrorWorkflowDescription && processName) || '';
+  // The same request as the subscription line under the title (it shares the cached result)
+  const { data: subscriptionDetail, isError: isErrorSubscriptionDetail } = useGetSubscriptionDetailQuery(
+    { subscriptionId: subscriptionId || '' },
+    { skip: !subscriptionId },
+  );
+  useWfoAgentStartForm({
+    isTask,
+    workflowName: processName,
+    loadedWorkflowName: workflowMetadata?.name,
+    subscriptionId,
+    loadedSubscriptionId: subscriptionDetail?.subscription.subscriptionId,
+    hasError: isErrorSubscriptionDetail,
+  });
   // While loading: a skeleton (a span, inside the h1) the height of the title line, so nothing moves when the name comes in
   const pageTitle =
     isLoadingWorkflowDescription ? <EuiSkeletonRectangle width={320} height={36} borderRadius="s" /> : workflowTitle;
@@ -701,7 +716,9 @@ export const WfoStartProcessPageBeta = ({ processName, isTask = false }: WfoStar
             </div>
           }
           spacerSize="xxl"
-        />
+        >
+          <WfoAskAgentButton textKey="fillForm" />
+        </WfoContentHeader>
         <div
           css={{
             display: 'grid',

@@ -10,6 +10,8 @@ import {
   WfoDateTime,
   WfoProductBlockBadge,
 } from '@/components';
+import { useWfoAgentPage } from '@/components/WfoAgentChat/WfoAgentPageContext';
+import { buildWfoAgentListPage } from '@/components/WfoAgentChat/pageContext';
 import { WfoMetadataStatusField } from '@/components/WfoMetadata';
 import { WfoMetadataDescriptionField } from '@/components/WfoMetadata/WfoMetadataDescriptionField';
 import { WfoConfidenceScore } from '@/components/WfoSubscription/WfoConfidenceScore';
@@ -330,7 +332,7 @@ export const WfoProductsPage = () => {
     includeProductBlocks: !hiddenColumns.includes('productBlocks'),
     includeFixedInputs: !hiddenColumns.includes('fixedInputs'),
   };
-  const { data, error, isFetching } = useGetProductListSearchQuery(productListSearchPayload);
+  const { data, currentData, error, isFetching } = useGetProductListSearchQuery(productListSearchPayload);
 
   useEffect(() => {
     const storedConfig = getStoredTableConfig();
@@ -354,6 +356,20 @@ export const WfoProductsPage = () => {
   const totalItems = !isSearchBlocked && (data?.pageInfo?.totalItems || false);
   const hasNextPage = !isSearchBlocked && (data?.pageInfo?.hasNextPage ?? false);
   const nextPageCursor = data?.nextPageCursor ?? undefined;
+
+  useWfoAgentPage(
+    buildWfoAgentListPage({
+      page: 'metadata',
+      visible:
+        currentData && !isSearchBlocked && !error ?
+          [{ kind: 'PRODUCT', ids: productListItems.map(({ productId }) => productId) }]
+        : undefined,
+      filtered: !!(committedQueryString || committedFilterString),
+      pageIndex,
+      pageSize,
+      totalItems,
+    }),
+  );
 
   const [getProductListSearchTrigger] = useLazyGetProductListSearchQuery();
   const { exportData, isExporting } = useTableCsvExport<ProductListItem, ProductListSearchPayload, ProductSearchNode>({
@@ -390,6 +406,7 @@ export const WfoProductsPage = () => {
     <WfoMetadataPageLayout>
       <WfoStructuredSearchTable<ProductListItem>
         entityKind={EntityKind.PRODUCT}
+        showAskAgent
         detailModalTitle="Details - Product"
         renderRowDetails={renderRowDetails}
         data={productListItems}
